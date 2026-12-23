@@ -1,0 +1,31 @@
+name: gcp-auth-check
+
+# Proves GitHub Actions can sign in to Google Cloud with no stored key
+# (Workload Identity Federation). Runs when this file changes, or by hand.
+on:
+    push:
+        branches: ['phase/**']
+        paths: ['.github/workflows/gcp-auth-check.yml']
+    workflow_dispatch:
+
+permissions:
+    contents: read
+    id-token: write # lets the job ask GitHub for a short-lived OIDC token
+
+jobs:
+    auth:
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        steps:
+            - uses: google-github-actions/auth@v3
+              with:
+                  workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+                  service_account: ${{ vars.GCP_DEPLOY_SA }}
+
+            - uses: google-github-actions/setup-gcloud@v3
+
+            - name: Who am I, and what can I see?
+              run: |
+                  gcloud auth list --filter=status:ACTIVE --format='value(account)'
+                  gcloud run services list --project '${{ vars.GCP_PROJECT_ID }}' --region '${{ vars.GCP_REGION }}' --format='value(name)'
+                  gcloud artifacts repositories describe bourbon --project '${{ vars.GCP_PROJECT_ID }}' --location '${{ vars.GCP_REGION }}' --format='value(name)'
