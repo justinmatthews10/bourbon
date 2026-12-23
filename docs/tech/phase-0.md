@@ -58,3 +58,14 @@ Done before the scaffold, so Phase 1 starts with nothing left to install.
 | R2 stand-in | `minio/minio` and `quay.io/minio/minio` can no longer be pulled. Switched to `chrislusf/seaweedfs` (pulled; bucket create, PUT and GET with a content type all worked). Pre-signed URLs to be checked in Phase 1 |
 | Ports | 8000 (app), 8001 (QA app), 5432 (Postgres), 8333 (SeaweedFS S3) are free |
 | New skills and agents | `implement-phase`, `qa-test`, `qa-tester` in `.claude/` (copied to the repo in Phase 1) |
+
+## Phase 1: Google Cloud access for GitHub (2026-12-22)
+| Piece | Value |
+|---|---|
+| Region | `us-east5` (Columbus, Ohio): closest Google region to Neon `aws-us-east-2` |
+| Workload identity pool / provider | `github` / `bourbon-repo`, issuer `token.actions.githubusercontent.com`, condition: repository id `1507943071` **and** owner id `50888228` (renaming the repo or a look-alike repo can't use it) |
+| Deployer | `github-deployer@…`: `roles/run.admin` (project), `roles/artifactregistry.writer` (repo `bourbon` only), act-as `bourbon-run` only. No keys exist |
+| Runtime | `bourbon-run@…`: no roles yet; gets Secret Accessor on each of its own secrets (C3) |
+| Images | Artifact Registry `us-east5-docker.pkg.dev/bourbon-app-517519/bourbon`; keeps the 10 newest, deletes untagged after 7 days |
+| GitHub repo variables (not secret) | `GCP_PROJECT_ID`, `GCP_REGION`, `GCP_WIF_PROVIDER`, `GCP_DEPLOY_SA`, `GCP_RUN_SA`, `GCP_IMAGE_REPO` |
+| Proof | `gcp-auth-check.yml` signed in as `github-deployer` with no stored key (run 51230420069) |
