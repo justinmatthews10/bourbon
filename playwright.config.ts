@@ -5,7 +5,8 @@ import { defineConfig, devices } from '@playwright/test';
 const port = Number(process.env.E2E_PORT ?? 8010);
 const baseURL = `http://127.0.0.1:${port}`;
 const databaseUrl = process.env.E2E_DATABASE_URL ?? 'postgres://bourbon:bourbon@127.0.0.1:5432/bourbon_e2e';
-const binary = process.env.CI ? 'cargo run --release --quiet --' : 'cargo run --quiet --';
+// Debug build in CI too: it reuses the test build, keeping CI under its 15-minute budget.
+const binary = 'cargo run --quiet --';
 
 export default defineConfig({
     testDir: 'e2e',

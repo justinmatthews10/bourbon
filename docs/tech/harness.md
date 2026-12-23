@@ -103,7 +103,7 @@ Priority: security > bugs > UI/UX > standards > ease of development.
 ## 5. CI/CD: GitHub Actions
 | Workflow | When | Steps |
 |---|---|---|
-| `check.yml` | every push / PR | Postgres + SeaweedFS services → Rust cache → `bin/check` (Playwright runs against a release build with a seeded DB). Upload Playwright traces on failure. |
+| `check.yml` | every push / PR | Postgres + SeaweedFS services → Rust cache → `bin/check` (Playwright runs against a debug build with a seeded DB, reusing the test build). Upload Playwright traces on failure. |
 | `deploy.yml` | push to `main`, after check passes | build Docker image → push to Artifact Registry → staging: migrate Job → deploy `bourbon-staging` → smoke test `/up` + login page |
 | `release.yml` | git tag `v*` | same image → production: migrate Job → deploy `bourbon` → smoke test. Rollback: shift traffic to the previous revision |
 | `backup.yml` | nightly schedule | `pg_dump` production → R2 `bourbon-private/backups/`, delete dumps older than 30 days |
