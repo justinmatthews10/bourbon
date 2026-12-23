@@ -1,0 +1,7 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Local, test-only values that are not secrets"
+paths = ['''docker/seaweedfs-s3\.json''', '''\.env\.example''', '''node_modules/''', '''target/''', '''public/build/''']
+regexes = ['''local-test-(key|secret)''']

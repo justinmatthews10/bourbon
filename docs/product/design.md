@@ -1,0 +1,217 @@
+# Design philosophy
+
+**The idea in one line:** your bourbon collection, presented the way an RPG presents your gear. Your bottles sit in a **stash**, each bourbon opens as an **item tooltip** of real label facts, and the bottles you're after go on your **wishlist**, styled like a quest list. The fantasy sits around the edges; the jobs in `story-map.md` stay fast and plain.
+
+Prototype: [`docs/design/prototype.html`](../design/prototype.html) (open it in a browser at phone width).
+
+The genre influences are classic fantasy MMOs: item rarity tiers, tooltip line order, bag grids, quest logs and gold-trimmed panels. **We borrow the conventions, never the assets.** See "Homage, not copy" below.
+
+---
+
+## 1. Principles (each one settles real arguments)
+
+1. **We choose the lookup over the lore.** Search and the list view are plain, instant and readable in a bright store: no ornament, animation or theme words on that path. *Settles:* story 1.1's search results are a plain list with the state in words, even inside the stash. The stash grid is a second view, never the only one.
+2. **We choose real facts over fake stats.** A tooltip shows only what's on the label or in your own records (style, proof, age, mashbill, your bottles, your rating). There are no invented stats like "+5 Warmth". *Settles:* the tooltip's lines and their order come straight from `catalog.md` and `entities.md` (section 4).
+3. **We choose scarcity over price.** Rarity means *how hard a bottle is to find*, never what it costs. *Settles:* rarity comes from a new catalog field, **Availability**, not from Price range. That way the "best buy" in analytics story 7.3 can be a Common bottle, and nothing implies that expensive means better (`decisions.md` J).
+4. **We choose variety over volume.** Progress and achievements reward trying different things (styles, proofs, distilleries, writing tasting notes), never drinking more, faster or more often. *Settles:* no streaks or "bottles finished" counts. The "25 bottles finished" badge idea is replaced with "Taste all 8 styles".
+5. **We choose words over color.** Every rarity, status and state carries its word (and rarity also shows 1–5 gem pips), so the theme works in grayscale, for color-blind users and with a screen reader. *Settles:* the color-blind check in section 5 fails for the genre's color set, so color can never carry rarity alone.
+6. **We choose plain where it matters.** Anything about identity, age, money, privacy, deleting things or errors gets plain screens and plain words, with no jokes. *Settles:* the age gate, account deletion and error messages never say "quest" or "adventurer".
+7. **We choose homage over copy.** We use only genre conventions, with our own names, fonts, art and wording. *Settles:* we say "Stash", not "Bags". Banned terms are listed in section 6.
+
+---
+
+## 2. Where the theme goes
+
+**Full** = trim, rarity, Cinzel headings, game vocabulary. **Light** = parchment surfaces and fonts, but plain layout and words. **Plain** = standard components, no flavor.
+
+| Screen (story) | Level | Why |
+|---|---|---|
+| Stash grid (1.x view) | Full | The fun view of your collection |
+| Shelf search and list (1.1, 1.2) | Light | Principle 1: the store lookup must be instant |
+| Bourbon detail = item tooltip (2.x, 3.3) | Full | Principle 2: real facts, presented as loot |
+| Wishlist (2.1, 2.4) | Full | Moving a bottle to Owned is the "found it" moment |
+| Add bottle flow (2.1–2.3, 2.5) | Light | A form; only the confirmation toast is themed |
+| Bottle status: open / finish / undo (2.7) | Light | Fast taps; the word is the status |
+| Rate and review (3.1, 3.2) | Light | Writing notes needs calm, not chrome |
+| Stats page (7.x) | Light | Gold-trimmed header; charts follow the dataviz rules, and rarity colors are never used for chart series |
+| Sign up, log in, age gate, reset (0.1–0.4) | Plain | Principle 6 |
+| Profile, export, delete account (0.3, 6.1) | Plain | Principle 6 |
+| Errors and validation messages | Plain | Principle 6 |
+| Admin (A.x) | Plain | A tool for you, not part of the fantasy |
+| "Recommendations: coming soon" (6.2) | Light | A teaser |
+
+---
+
+## 3. Checking each metaphor
+
+| Metaphor | What it could teach | Verdict |
+|---|---|---|
+| Rarity from price ($–$$$$) | Expensive = better; it fights the "best buy" chart | **Changed:** rarity from Availability (below) |
+| Rarity from availability | Hard to find = special | **Kept.** This is how collectors actually talk ("allocated", "unicorn") and it doesn't rank taste |
+| Stash | Your collection | Kept |
+| Item tooltip | A bottle as a thing with facts | Kept; real facts only |
+| "Sell price: none" | The app doesn't trade (`decisions.md` F) | Kept as a one-line joke on Common items only |
+| Wishlist styled as a quest list, "0 / 1 found" | Wishlist as a quest | Kept. "Seen at…" notes stay an optional feature, not MVP |
+| Achievements for bottles finished | Drink more | **Dropped** (principle 4) |
+| Achievements for variety | Explore styles, write notes | Kept for later (not MVP) |
+| Levels / XP | Grind, drink to level up | **Dropped** |
+| Stats page as a character sheet | Your taste profile | Kept as a light touch: "Your stats", no XP |
+
+**Availability → rarity** (new catalog field, set by the admin on approval; see `catalog.md`):
+
+| Rarity | Availability | Examples of the idea |
+|---|---|---|
+| Common | On most shelves, any time | Flagship releases |
+| Uncommon | Most good stores carry it | Single barrels, BiB lines |
+| Rare | Limited or seasonal release | Annual small batches |
+| Epic | Allocated: lottery, waitlist, one per customer | Famous allocated names |
+| Legendary | Discontinued, dusty or one-off | Old bottlings, one-off releases |
+
+Store and barrel picks inherit the product's rarity unless the admin sets the release higher.
+
+---
+
+## 4. Look
+
+**Mood:** parchment and oak by day, a candle-lit cellar by night. Light mode is designed first, because the main job happens in bright stores. Dark mode follows the phone's setting and can be toggled.
+
+**Fonts** (free Google Fonts, two families only, so pages load fast):
+- **Cinzel** (400/500) for item names, page titles and achievement names: it gives a carved, Roman-inscription fantasy feel with no ties to any game's typeface. It's capitals only, so it's used only for short text at 16px and up.
+- **Inter** (400/500) for everything else, including all numbers (with `font-variant-numeric: tabular-nums`, so proof and prices line up). Flavor quotes use Inter italic in gold.
+
+**Shapes:** panels have 2px trim borders with 8px radius. Bag slots are 52px squares (above the 44px touch minimum) with a 2px rarity-colored border. There are no textures, images of stone or wood, glows or drop shadows: the trim and colors do the work, which keeps pages fast and avoids the "cheap game skin" look.
+
+**Sorting (story 1.3):** one "Sort" control beside the Grid / List switch, using plain words: Recently added, Name A–Z, My rating, Rarity, Proof, Open first. Sorting the stash is a nod to the genre's "sort bags" button, but the labels stay plain. Search results ignore it and keep relevance order (principle 1).
+
+**Motion:** 150ms fades only. Nothing moves on the search path (principle 1). `prefers-reduced-motion` turns motion off.
+
+### Tokens (OKLCH for Tailwind v4 `@theme`; hex shown for reference)
+
+| Token | Light | Dark |
+|---|---|---|
+| `--bg` | oklch(0.95 0.022 85) #f5eede | oklch(0.17 0.012 60) #130e0a |
+| `--panel` | oklch(0.985 0.012 85) #fefaf1 | oklch(0.22 0.018 60) #211912 |
+| `--slot` | oklch(0.91 0.025 80) #eae0cf | oklch(0.14 0.01 60) #0c0806 |
+| `--ink` | oklch(0.27 0.03 55) #322318 | oklch(0.93 0.02 85) #eee7d9 |
+| `--ink-muted` | oklch(0.47 0.035 60) #6a5647 | oklch(0.74 0.03 80) #b5a996 |
+| `--trim` (borders only) | oklch(0.57 0.11 72) #9f6b1e | oklch(0.7 0.11 78) #c49548 |
+| `--gold-text` | oklch(0.47 0.09 70) #7b5117 | oklch(0.8 0.11 82) #e1b767 |
+| `--primary` (one main button per screen) | oklch(0.43 0.11 45) #7f3812 | oklch(0.78 0.12 72) #e7aa5b |
+| `--on-primary` | oklch(0.985 0.012 85) #fefaf1 | oklch(0.17 0.012 60) #130e0a |
+| `--tip-bg` (tooltip is dark in both modes) | oklch(0.2 0.025 280) #141521 | oklch(0.13 0.02 280) #06060f |
+| `--tip-ink` | oklch(0.93 0.015 85) #ece7dd | same |
+| `--tip-gold` | oklch(0.82 0.12 85) #e8be62 | same |
+| `--r-common` | oklch(0.36 0 0) #3d3d3d | oklch(0.92 0 0) #e4e4e4 |
+| `--r-uncommon` | oklch(0.5 0.14 150) #007834 | oklch(0.8 0.17 145) #6fda75 |
+| `--r-rare` | oklch(0.42 0.16 260) #0a46a2 | oklch(0.68 0.15 250) #449df0 |
+| `--r-epic` | oklch(0.5 0.2 320) #922ba8 | oklch(0.8 0.13 330) #ed9ee5 |
+| `--r-legendary` | oklch(0.55 0.14 60) #ab5900 | oklch(0.82 0.14 70) #feb354 |
+
+Inside the tooltip, rarity always uses the dark-mode values, because the tooltip background is dark in both modes.
+
+**Rarity display rule:** always the word plus 1–5 gem pips (◆), with the color on top as flavor. Rarity colors are never used as chart series; charts use `--primary` plus gray.
+
+---
+
+### Screen sizes
+
+Designed for the phone first; bigger screens get more room, never different features.
+
+| Width | Layout | Item details | Navigation |
+|---|---|---|---|
+| Phone, under 640px | One column; stash grid 5 slots wide | Bottom sheet over the page | Bottom tab bar |
+| Tablet, 640–1023px | One column, content up to 720px; grid 8 wide | Bottom sheet | Bottom tab bar |
+| Desktop, 1024px and up | Sidebar, content and a docked details panel (like a character pane beside your bags); max width 1280px | Docked panel on the right. **Hovering** or focusing a slot previews it there, and a click keeps it | Left sidebar with labels |
+
+Desktop-only extras, all optional, since every action also works by click and touch:
+- Hover previews follow WCAG 2.2 SC 1.4.13: they appear on focus too, stay while hovered, and close with Esc.
+- Keyboard: `/` jumps to search, arrow keys move between slots, Enter opens a bottle, Esc closes it.
+- The Stats page shows its charts two per row.
+
+Built with Tailwind's `sm` / `lg` breakpoints (640 / 1024). The `ux-reviewer` takes screenshots at 375px and 1280px (already in its brief).
+
+## 5. Checks (run 2026-12-22)
+
+**WCAG 2.2 contrast:** all 47 text and border pairs pass (text needs 4.5:1, borders and slot outlines need 3:1). The first run failed one pair: the light trim on a slot was 2.82:1. Trim was darkened to oklch(0.57 0.11 72), which gives 3.49:1. Lowest text pairs: Legendary on the light panel at 4.85:1, and Uncommon on the light panel at 5.40:1.
+
+**Color-blind check (dataviz `validate_palette.js`, all pairs):**
+
+| Set | Contrast vs surface | Normal-vision separation | Color-blind separation |
+|---|---|---|---|
+| Light rarity on parchment | PASS | PASS (worst ΔE 17.1) | **FAIL**: Epic vs Rare ΔE 1.3 (protan) |
+| Rarity on dark tooltip | PASS | PASS (worst ΔE 17.1) | **FAIL**: Legendary vs Uncommon ΔE 5.5 (deutan) |
+
+**What the failure means:** the genre's five rarity hues can't all be told apart under color blindness, whatever the exact shades. It also flags gray Common as "reads gray", which is intended. So principle 5 is not optional: rarity always shows its word and pip count, and color is never its only signal. Re-run the validator in Phase 1 when the tokens move into `resources/css`.
+
+---
+
+## 6. Words
+
+**Voice:** a friend who knows bourbon and plays games. Warm, quick and a little playful in themed places; plain everywhere in section 2's Plain rows. Sentence case. No snobbery about price or proof.
+
+| Use | Instead of |
+|---|---|
+| Stash (your owned bottles) | Inventory, Bags |
+| Wishlist; "Add to wishlist"; "Found it" | Hunt log, Quest log, Quests |
+| Rarity: Common, Uncommon, Rare, Epic, Legendary | (shown only with pips) |
+| Your stats | Character sheet, Level, XP |
+| Sealed, Open, Finished | Killed, Emptied (killed is a search alias only) |
+| Achievement (later) | Badge, Trophy |
+
+**Never use:** Blizzard or WoW names, places, factions or terms (Azeroth, Horde, Alliance, soulbound, "binds when picked up", hearthstone, "/roll", gold as a currency); anything about how much or how fast you drink (chug, streak, kill count, "drink up"); "please", "successfully", "simply".
+
+**Empty states**
+- Stash: "Your stash is empty." / "Add the first bottle you own." / button *Add bottle*
+- Wishlist: "Your wishlist is empty." / "Add a bourbon you're looking for and it'll wait here." / *Add to wishlist*
+- Search, no match: "Nothing in your shelf matches "blan"." / *Search the catalog*
+- Tastings: "No tastings yet." / "Rate a pour to start your notes." / *Rate a pour*
+- Stats below the minimum: the story's own line, e.g. "Rate and price 5 bourbons to see whether price matches your taste."
+
+**Errors (plain)**
+- "That date's in the future. Pick today or earlier."
+- "The finished date can't be before the opened date."
+- "Photos must be images under 5 MB."
+- "Couldn't save the bottle. Check your connection and try again."
+- "That email is already registered. Log in instead."
+
+**Toasts**
+- "Added to your stash"
+- "Weller Special Reserve opened" (with *Undo*)
+- "Last bottle finished. Moved to Tasted." (with *Undo*)
+- "Found it. Blanton's moved to your stash." (from the wishlist)
+- Later: "Achievement: Bonded — taste 10 bottled-in-bonds"
+
+---
+
+## 7. Homage, not copy: originality check
+
+Things that could be traced to a specific game, and what we do instead:
+
+| Risk | Status |
+|---|---|
+| Five-tier rarity with gray / green / blue / purple / orange | A genre convention used across many games (looter shooters, ARPGs, MMOs); our own shades and names, always paired with pips. Kept |
+| Tooltip line order (name, type, stats, flavor quote) | A genre convention; our lines are real label facts. Kept |
+| Gold-trimmed dark panels | A genre convention; no textures, art or frame artwork copied. Kept |
+| Font | Cinzel (OFL, Google Fonts), not any game's licensed typeface |
+| Icons | Our own simple bottle and gem icons (Tabler, MIT) |
+| Words | Banned list above; "Stash" is ours; Wishlist is the plain word |
+| Sounds, logos, screenshots, maps | None used |
+
+Nothing on the list is a specific asset, typeface, term or exact layout from World of Warcraft.
+
+---
+
+## 8. Friend test (run with 3–5 bourbon drinkers, on a phone)
+
+**5-second test:** open the prototype on the Stash, show it for 5 seconds, then hide it. Ask:
+1. "What is this app for?"
+2. "What do the colored borders mean?"
+3. "What's one word for how it felt?"
+
+**Fails if** most people can't say it tracks a bourbon collection, or most answer "price" or "how expensive" to question 2.
+
+**Timed lookup:** say "You're in a store. Do you own Blanton's?" Start the timer when they get the phone, and stop it when they answer. Run it on the themed prototype and then on the plain version (the prototype's "Plain version" switch), alternating which goes first between people.
+
+**Fails if** the themed version's median time is slower than the plain version's. (The correct answer is "No, it's on my wishlist".)
+
+Write the results under this section with the date.

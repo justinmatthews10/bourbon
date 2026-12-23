@@ -1,0 +1,1227 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Bourbon stash prototype</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Inter:ital,wght@0,400;0,500;1,400&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            :root {
+                --bg: oklch(0.95 0.022 85);
+                --panel: oklch(0.985 0.012 85);
+                --slot: oklch(0.91 0.025 80);
+                --ink: oklch(0.27 0.03 55);
+                --ink-muted: oklch(0.47 0.035 60);
+                --trim: oklch(0.57 0.11 72);
+                --gold-text: oklch(0.47 0.09 70);
+                --primary: oklch(0.43 0.11 45);
+                --on-primary: oklch(0.985 0.012 85);
+                --tip-bg: oklch(0.2 0.025 280);
+                --tip-ink: oklch(0.93 0.015 85);
+                --tip-gold: oklch(0.82 0.12 85);
+                --r-common: oklch(0.36 0 0);
+                --r-uncommon: oklch(0.5 0.14 150);
+                --r-rare: oklch(0.42 0.16 260);
+                --r-epic: oklch(0.5 0.2 320);
+                --r-legendary: oklch(0.55 0.14 60);
+                --t-common: oklch(0.92 0 0);
+                --t-uncommon: oklch(0.8 0.17 145);
+                --t-rare: oklch(0.68 0.15 250);
+                --t-epic: oklch(0.8 0.13 330);
+                --t-legendary: oklch(0.82 0.14 70);
+            }
+            @media (prefers-color-scheme: dark) {
+                html[data-theme='system'] {
+                    color-scheme: dark;
+                    --bg: oklch(0.17 0.012 60);
+                    --panel: oklch(0.22 0.018 60);
+                    --slot: oklch(0.14 0.01 60);
+                    --ink: oklch(0.93 0.02 85);
+                    --ink-muted: oklch(0.74 0.03 80);
+                    --trim: oklch(0.7 0.11 78);
+                    --gold-text: oklch(0.8 0.11 82);
+                    --primary: oklch(0.78 0.12 72);
+                    --on-primary: oklch(0.17 0.012 60);
+                    --tip-bg: oklch(0.13 0.02 280);
+                    --r-common: oklch(0.92 0 0);
+                    --r-uncommon: oklch(0.8 0.17 145);
+                    --r-rare: oklch(0.68 0.15 250);
+                    --r-epic: oklch(0.8 0.13 330);
+                    --r-legendary: oklch(0.82 0.14 70);
+                }
+            }
+            html[data-theme='dark'] {
+                color-scheme: dark;
+                --bg: oklch(0.17 0.012 60);
+                --panel: oklch(0.22 0.018 60);
+                --slot: oklch(0.14 0.01 60);
+                --ink: oklch(0.93 0.02 85);
+                --ink-muted: oklch(0.74 0.03 80);
+                --trim: oklch(0.7 0.11 78);
+                --gold-text: oklch(0.8 0.11 82);
+                --primary: oklch(0.78 0.12 72);
+                --on-primary: oklch(0.17 0.012 60);
+                --tip-bg: oklch(0.13 0.02 280);
+                --r-common: oklch(0.92 0 0);
+                --r-uncommon: oklch(0.8 0.17 145);
+                --r-rare: oklch(0.68 0.15 250);
+                --r-epic: oklch(0.8 0.13 330);
+                --r-legendary: oklch(0.82 0.14 70);
+            }
+            * {
+                box-sizing: border-box;
+            }
+            .phone {
+                container: app/inline-size;
+            }
+            .phone.desktop {
+                width: min(1280px, calc(100% - 32px));
+            }
+            .shell {
+                display: block;
+            }
+            #detail {
+                display: none;
+            }
+            select {
+                font:
+                    14px Inter,
+                    sans-serif;
+                color: var(--ink);
+                background: var(--panel);
+                border: 1px solid var(--trim);
+                border-radius: 8px;
+                padding: 6px 8px;
+                min-height: 36px;
+            }
+            .sub {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .hint {
+                color: var(--ink-muted);
+                font-size: 14px;
+                line-height: 1.6;
+            }
+            kbd {
+                font:
+                    12px Inter,
+                    sans-serif;
+                border: 1px solid var(--ink-muted);
+                border-radius: 4px;
+                padding: 0 4px;
+            }
+            body {
+                margin: 0;
+                background: #77706a;
+                font-family: Inter, system-ui, sans-serif;
+                color: var(--ink);
+                font-variant-numeric: tabular-nums;
+            }
+            .phone {
+                width: 375px;
+                min-height: 760px;
+                margin: 16px auto;
+                background: var(--bg);
+                border-radius: 24px;
+                overflow: hidden;
+                position: relative;
+                display: flex;
+                flex-direction: column;
+            }
+            header {
+                padding: 16px 16px 8px;
+            }
+            .top {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            h1 {
+                font-family: Cinzel, serif;
+                font-weight: 500;
+                font-size: 22px;
+                margin: 0;
+                color: var(--gold-text);
+            }
+            .proto {
+                display: flex;
+                gap: 8px;
+                justify-content: center;
+                align-items: center;
+                padding: 12px 8px 0;
+                color: #f2ede6;
+                font-size: 13px;
+            }
+            .proto button {
+                color: #f2ede6 !important;
+                border-color: #f2ede6 !important;
+                font:
+                    12px Inter,
+                    sans-serif;
+                color: var(--ink-muted);
+                background: transparent;
+                border: 1px solid var(--ink-muted);
+                border-radius: 8px;
+                padding: 6px 8px;
+                min-height: 32px;
+                cursor: pointer;
+            }
+            .search {
+                margin-top: 12px;
+                width: 100%;
+                font:
+                    16px Inter,
+                    sans-serif;
+                padding: 12px;
+                border-radius: 10px;
+                border: 1px solid var(--ink-muted);
+                background: var(--panel);
+                color: var(--ink);
+                min-height: 44px;
+            }
+            .sub {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-top: 10px;
+                font-size: 13px;
+                color: var(--ink-muted);
+            }
+            .seg {
+                display: flex;
+                border: 1px solid var(--trim);
+                border-radius: 8px;
+                overflow: hidden;
+            }
+            .seg button {
+                font:
+                    13px Inter,
+                    sans-serif;
+                background: transparent;
+                color: var(--ink);
+                border: 0;
+                padding: 6px 12px;
+                min-height: 36px;
+                cursor: pointer;
+            }
+            .seg button[aria-pressed='true'] {
+                background: var(--trim);
+                color: var(--panel);
+            }
+            main {
+                flex: 1;
+                padding: 8px 16px 96px;
+                overflow: auto;
+            }
+            .bag {
+                background: var(--panel);
+                border: 2px solid var(--trim);
+                border-radius: 8px;
+                padding: 12px;
+            }
+            .grid {
+                display: grid;
+                grid-template-columns: repeat(5, 52px);
+                gap: 10px;
+                justify-content: space-between;
+            }
+            .slot {
+                width: 52px;
+                height: 52px;
+                border-radius: 6px;
+                background: var(--slot);
+                border: 2px solid var(--trim);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                position: relative;
+                cursor: pointer;
+                padding: 0;
+                color: var(--ink);
+            }
+            .slot svg {
+                width: 26px;
+                height: 26px;
+            }
+            .slot .pips {
+                position: absolute;
+                bottom: 1px;
+                left: 0;
+                right: 0;
+                font-size: 8px;
+                letter-spacing: -1px;
+                text-align: center;
+            }
+            .slot .st {
+                position: absolute;
+                top: 2px;
+                right: 3px;
+                font-size: 9px;
+                font-weight: 500;
+            }
+            .slot.empty {
+                border-color: var(--slot);
+                cursor: default;
+            }
+            .slot:focus-visible,
+            button:focus-visible,
+            input:focus-visible {
+                outline: 3px solid var(--primary);
+                outline-offset: 2px;
+            }
+            .legend {
+                font-size: 12px;
+                color: var(--ink-muted);
+                margin-top: 10px;
+                line-height: 1.6;
+            }
+            .list {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+            }
+            .list li {
+                border-bottom: 1px solid color-mix(in oklch, var(--ink-muted) 30%, transparent);
+            }
+            .list button {
+                all: unset;
+                box-sizing: border-box;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                width: 100%;
+                min-height: 56px;
+                padding: 8px 4px;
+                cursor: pointer;
+            }
+            .list .n {
+                font-size: 15px;
+                font-weight: 500;
+            }
+            .list .m {
+                font-size: 12px;
+                color: var(--ink-muted);
+            }
+            .list .s {
+                font-size: 12px;
+                text-align: right;
+            }
+            .state {
+                display: inline-block;
+                font-size: 11px;
+                padding: 2px 8px;
+                border-radius: 99px;
+                border: 1px solid var(--ink-muted);
+                color: var(--ink);
+            }
+            .hunt {
+                background: color-mix(in oklch, var(--panel) 85%, var(--trim));
+                border: 2px solid var(--trim);
+                border-radius: 8px;
+                padding: 12px;
+            }
+            .hunt h2 {
+                font-family: Cinzel, serif;
+                font-weight: 500;
+                font-size: 17px;
+                margin: 0 0 8px;
+                color: var(--gold-text);
+            }
+            .quest {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 8px;
+                padding: 10px 0;
+                border-top: 1px solid color-mix(in oklch, var(--trim) 40%, transparent);
+            }
+            .quest .n {
+                font-size: 15px;
+                font-weight: 500;
+            }
+            .btn {
+                white-space: nowrap;
+                font:
+                    500 14px Inter,
+                    sans-serif;
+                border-radius: 8px;
+                padding: 10px 14px;
+                min-height: 44px;
+                cursor: pointer;
+                border: 1px solid var(--trim);
+                background: transparent;
+                color: var(--ink);
+            }
+            .btn.primary {
+                background: var(--primary);
+                color: var(--on-primary);
+                border-color: var(--primary);
+            }
+            nav {
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                display: flex;
+                background: var(--panel);
+                border-top: 2px solid var(--trim);
+            }
+            nav button {
+                flex: 1;
+                font:
+                    12px Inter,
+                    sans-serif;
+                background: transparent;
+                border: 0;
+                color: var(--ink-muted);
+                padding: 8px 0 14px;
+                min-height: 60px;
+                cursor: pointer;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 3px;
+            }
+            nav button svg {
+                width: 22px;
+                height: 22px;
+            }
+            nav button[aria-current='page'] {
+                color: var(--gold-text);
+                font-weight: 500;
+            }
+            .sheet {
+                position: absolute;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.45);
+                display: flex;
+                align-items: flex-end;
+                padding: 12px;
+            }
+            .tip {
+                background: var(--tip-bg);
+                color: var(--tip-ink);
+                border: 2px solid #8a8aa0;
+                border-radius: 8px;
+                padding: 14px 16px;
+                width: 100%;
+                font-size: 14px;
+                line-height: 1.55;
+                max-height: 88%;
+                overflow: auto;
+            }
+            .tip .name {
+                font-family: Cinzel, serif;
+                font-size: 19px;
+                font-weight: 500;
+                margin: 0;
+            }
+            .tip p {
+                margin: 0;
+            }
+            .tip hr {
+                border: 0;
+                border-top: 1px solid #4a4a5c;
+                margin: 10px 0;
+            }
+            .tip .gold {
+                color: var(--tip-gold);
+            }
+            .tip .quote {
+                color: var(--tip-gold);
+                font-style: italic;
+                margin-top: 8px;
+            }
+            .tip .muted {
+                color: #a9a4b8;
+            }
+            .bottle {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 4px 0;
+            }
+            .tip .btn {
+                color: var(--tip-ink);
+                border-color: #8a8aa0;
+                min-height: 40px;
+                padding: 6px 12px;
+                font-size: 13px;
+            }
+            .tip .close {
+                float: right;
+                background: transparent;
+                border: 0;
+                color: var(--tip-ink);
+                font-size: 22px;
+                min-width: 44px;
+                min-height: 44px;
+                margin: -10px -12px 0 0;
+                cursor: pointer;
+            }
+            .toast {
+                position: absolute;
+                left: 12px;
+                right: 12px;
+                bottom: 76px;
+                background: var(--ink);
+                color: var(--bg);
+                border-radius: 10px;
+                padding: 10px 12px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                font-size: 14px;
+            }
+            .toast button {
+                background: transparent;
+                border: 0;
+                color: var(--bg);
+                font:
+                    500 14px Inter,
+                    sans-serif;
+                text-decoration: underline;
+                min-height: 40px;
+                cursor: pointer;
+            }
+            .stub {
+                color: var(--ink-muted);
+                padding: 24px 4px;
+                font-size: 14px;
+            }
+            .sr {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip: rect(0 0 0 0);
+            }
+            @media (prefers-reduced-motion: no-preference) {
+                .sheet,
+                .toast {
+                    animation: f 0.15s ease-out;
+                }
+                @keyframes f {
+                    from {
+                        opacity: 0;
+                    }
+                }
+            }
+            @container app (min-width:600px) {
+                .grid {
+                    grid-template-columns: repeat(auto-fill, 52px);
+                    justify-content: start;
+                }
+                .content {
+                    max-width: 720px;
+                }
+            }
+            @container app (min-width:900px) {
+                .shell {
+                    display: grid;
+                    grid-template-columns: 200px minmax(0, 1fr) 360px;
+                    min-height: 760px;
+                }
+                nav {
+                    position: static;
+                    grid-column: 1;
+                    grid-row: 1;
+                    flex-direction: column;
+                    border-top: 0;
+                    border-right: 2px solid var(--trim);
+                    padding-top: 20px;
+                }
+                nav button {
+                    flex: none;
+                    flex-direction: row;
+                    justify-content: flex-start;
+                    gap: 12px;
+                    padding: 0 20px;
+                    min-height: 48px;
+                    font-size: 15px;
+                }
+                .content {
+                    grid-column: 2;
+                    grid-row: 1;
+                    min-width: 0;
+                }
+                main {
+                    padding-bottom: 24px;
+                }
+                .grid {
+                    grid-template-columns: repeat(auto-fill, 52px);
+                    justify-content: start;
+                }
+                #detail {
+                    display: block;
+                    grid-column: 3;
+                    grid-row: 1;
+                    border-left: 2px solid var(--trim);
+                    padding: 20px 16px;
+                }
+                #detail .tip {
+                    max-height: none;
+                }
+                .toast {
+                    left: auto;
+                    right: 16px;
+                    bottom: 16px;
+                    width: 340px;
+                }
+            }
+            html.plain nav {
+                border-right-color: color-mix(in oklch, var(--ink-muted) 40%, transparent);
+            }
+            html.plain #detail {
+                border-left-color: color-mix(in oklch, var(--ink-muted) 40%, transparent);
+            }
+            /* Plain version: the test baseline. No trim, no Cinzel, no rarity color. */
+            html.plain h1,
+            html.plain .hunt h2,
+            html.plain .tip .name {
+                font-family: Inter, sans-serif;
+                color: var(--ink);
+            }
+            html.plain .bag,
+            html.plain .hunt {
+                border: 1px solid color-mix(in oklch, var(--ink-muted) 40%, transparent);
+                background: var(--panel);
+            }
+            html.plain nav {
+                border-top: 1px solid color-mix(in oklch, var(--ink-muted) 40%, transparent);
+            }
+            html.plain .seg,
+            html.plain .legend,
+            html.plain .pips {
+                display: none;
+            }
+            html.plain [style*='--rc'] {
+                color: inherit !important;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="proto" aria-label="Prototype controls">
+            <span>Prototype controls</span>
+            <button id="theme" aria-label="Color theme">Theme: auto</button>
+            <button id="plain" aria-pressed="false">Plain version</button>
+            <button id="frame" aria-pressed="false">Desktop view</button>
+        </div>
+        <div class="phone" id="app">
+            <div class="shell">
+                <div class="content">
+                    <header>
+                        <div class="top">
+                            <h1 id="title">Your stash</h1>
+                        </div>
+                        <label class="sr" for="q">Search your shelf</label>
+                        <input
+                            id="q"
+                            class="search"
+                            type="search"
+                            placeholder="Search your shelf: Blanton's, Weller…"
+                            autocomplete="off"
+                        />
+                        <div class="sub" id="sub"></div>
+                    </header>
+                    <main id="main"></main>
+                </div>
+                <nav aria-label="Main">
+                    <button data-tab="stash" aria-current="page">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <rect x="3" y="6" width="18" height="14" rx="2" />
+                            <path d="M8 6V4h8v2M3 11h18" /></svg
+                        >Stash
+                    </button>
+                    <button data-tab="add">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M12 8v8M8 12h8" /></svg
+                        >Add
+                    </button>
+                    <button data-tab="hunt">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <path d="M6 3h10l2 3v15H6z" />
+                            <path d="M9 10h6M9 14h6" /></svg
+                        >Wishlist
+                    </button>
+                    <button data-tab="stats">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <path d="M5 20V10M12 20V4M19 20v-7" /></svg
+                        >Stats
+                    </button>
+                    <button data-tab="you">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <circle cx="12" cy="8" r="4" />
+                            <path d="M4 21c1-4 4-6 8-6s7 2 8 6" /></svg
+                        >You
+                    </button>
+                </nav>
+                <aside id="detail" aria-label="Bottle details"></aside>
+            </div>
+            <div id="live" class="sr" aria-live="polite"></div>
+        </div>
+        <script>
+            const R = ['Common', 'Uncommon', 'Rare', 'Epic', 'Legendary'];
+            const B =
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 2h4v4l1.5 2.5V21a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1V8.5L10 6z"/><path d="M8.5 13h7"/></svg>';
+            // Example data. Facts are kept to what a label shows; mashbills not published are "undisclosed".
+            let D = [
+                {
+                    n: 'Buffalo Trace',
+                    r: 0,
+                    style: 'Straight bourbon',
+                    proof: 90,
+                    age: 'NAS',
+                    mash: 'Undisclosed (rye recipe)',
+                    state: 'owned',
+                    b: ['open'],
+                    stars: 4,
+                    tags: 'caramel, vanilla, toffee',
+                    note: 'The one I always have open.',
+                },
+                {
+                    n: 'Wild Turkey 101',
+                    r: 0,
+                    style: 'Straight bourbon, high-rye',
+                    proof: 101,
+                    age: 'NAS',
+                    mash: '75% corn, 13% rye, 12% barley',
+                    state: 'owned',
+                    b: ['open', 'sealed'],
+                    stars: 4,
+                    tags: 'pepper, caramel, oak',
+                    note: 'Punches above its price.',
+                },
+                {
+                    n: 'Weller Special Reserve',
+                    r: 1,
+                    style: 'Wheated',
+                    proof: 90,
+                    age: 'NAS',
+                    mash: 'Undisclosed (wheat recipe)',
+                    state: 'owned',
+                    b: ['sealed', 'open'],
+                    stars: 4.5,
+                    tags: 'caramel, honey, bread',
+                    note: 'Soft and sweet. The everyday pour.',
+                },
+                {
+                    n: 'Four Roses Single Barrel',
+                    r: 1,
+                    style: 'Single barrel',
+                    proof: 100,
+                    age: 'NAS',
+                    mash: '60% corn, 35% rye, 5% barley',
+                    state: 'owned',
+                    b: ['sealed'],
+                    stars: null,
+                    tags: '',
+                    note: '',
+                },
+                {
+                    n: 'Old Forester 1920',
+                    r: 1,
+                    style: 'Straight bourbon',
+                    proof: 115,
+                    age: 'NAS',
+                    mash: '72% corn, 18% rye, 10% barley',
+                    state: 'owned',
+                    b: ['open'],
+                    stars: 4.5,
+                    tags: 'chocolate, cherry, oak',
+                    note: 'Dessert in a glass.',
+                },
+                {
+                    n: 'Eagle Rare 10',
+                    r: 2,
+                    style: 'Single barrel',
+                    proof: 90,
+                    age: '10 years',
+                    mash: 'Undisclosed (rye recipe)',
+                    state: 'owned',
+                    b: ['sealed'],
+                    stars: 4,
+                    tags: 'leather, cherry, honey',
+                    note: '',
+                },
+                {
+                    n: 'Elijah Craig Barrel Proof',
+                    r: 2,
+                    style: 'Cask strength',
+                    proof: 124.2,
+                    age: '12 years',
+                    mash: '78% corn, 10% rye, 12% barley',
+                    state: 'owned',
+                    b: ['sealed', 'finished'],
+                    stars: 4.5,
+                    tags: 'cinnamon, caramel, oak',
+                    note: 'Batch C923 was a monster.',
+                },
+                {
+                    n: 'Weller 12',
+                    r: 3,
+                    style: 'Wheated',
+                    proof: 90,
+                    age: '12 years',
+                    mash: 'Undisclosed (wheat recipe)',
+                    state: 'owned',
+                    b: ['sealed'],
+                    stars: null,
+                    tags: '',
+                    note: '',
+                },
+                {
+                    n: 'Old Fitzgerald BiB (1970s)',
+                    r: 4,
+                    style: 'Bottled-in-bond, wheated',
+                    proof: 100,
+                    age: '4+ years',
+                    mash: 'Undisclosed (wheat recipe)',
+                    state: 'owned',
+                    b: ['open'],
+                    stars: 5,
+                    tags: 'dark fruit, mint, old leather',
+                    note: "A dusty from Dad's cabinet.",
+                },
+                {
+                    n: 'Pappy Van Winkle 15',
+                    r: 3,
+                    style: 'Wheated',
+                    proof: 107,
+                    age: '15 years',
+                    mash: 'Undisclosed (wheat recipe)',
+                    state: 'tasted',
+                    b: [],
+                    stars: 4,
+                    tags: 'cherry, oak, caramel',
+                    note: 'Bar pour. Great, not $90-a-pour great.',
+                },
+                {
+                    n: "Booker's",
+                    r: 2,
+                    style: 'Cask strength',
+                    proof: 125.7,
+                    age: '6+ years',
+                    mash: '77% corn, 13% rye, 10% barley',
+                    state: 'tasted',
+                    b: [],
+                    stars: 4,
+                    tags: 'peanut, oak, caramel',
+                    note: '',
+                },
+                {
+                    n: "Blanton's Original",
+                    r: 2,
+                    style: 'Single barrel',
+                    proof: 93,
+                    age: 'NAS',
+                    mash: 'Undisclosed (high-rye recipe)',
+                    state: 'wishlist',
+                    b: [],
+                    stars: null,
+                    tags: '',
+                    note: '',
+                },
+                {
+                    n: 'George T. Stagg',
+                    r: 3,
+                    style: 'Cask strength',
+                    proof: 130,
+                    age: '15+ years',
+                    mash: 'Undisclosed (rye recipe)',
+                    state: 'wishlist',
+                    b: [],
+                    stars: null,
+                    tags: '',
+                    note: '',
+                },
+                {
+                    n: 'E.H. Taylor Small Batch',
+                    r: 1,
+                    style: 'Bottled-in-bond',
+                    proof: 100,
+                    age: '4+ years',
+                    mash: 'Undisclosed',
+                    state: 'wishlist',
+                    b: [],
+                    stars: null,
+                    tags: '',
+                    note: '',
+                },
+            ];
+            [
+                '2026-11-02',
+                '2026-06-14',
+                '2026-12-01',
+                '2026-09-20',
+                '2026-10-05',
+                '2026-08-11',
+                '2026-07-30',
+                '2026-12-15',
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+            ].forEach((d, i) => (D[i].added = d));
+            const SORTS = {
+                recent: 'Recently added',
+                name: 'Name A–Z',
+                rating: 'My rating',
+                rarity: 'Rarity',
+                proof: 'Proof',
+                open: 'Open first',
+            };
+            const store = {
+                get(k) {
+                    try {
+                        return localStorage.getItem(k);
+                    } catch {
+                        return null;
+                    }
+                },
+                set(k, v) {
+                    try {
+                        localStorage.setItem(k, v);
+                    } catch {}
+                },
+            };
+            let sortBy = store.get('sort') || 'recent',
+                pinned = null;
+            function sorted(a) {
+                const last = (v) => v == null;
+                return [...a].sort((x, y) => {
+                    let c = 0;
+                    if (sortBy === 'recent') {
+                        c = last(x.added) - last(y.added) || (y.added || '').localeCompare(x.added || '');
+                    } else if (sortBy === 'rating') {
+                        c = last(x.stars) - last(y.stars) || (y.stars || 0) - (x.stars || 0);
+                    } else if (sortBy === 'rarity') {
+                        c = y.r - x.r;
+                    } else if (sortBy === 'proof') {
+                        c = y.proof - x.proof;
+                    } else if (sortBy === 'open') {
+                        c = counts(y.b).open - counts(x.b).open;
+                    }
+                    return c || x.n.localeCompare(y.n);
+                });
+            }
+            const isDesk = () => document.getElementById('app').clientWidth >= 900;
+            const $ = (s) => document.querySelector(s),
+                main = $('#main');
+            let tab = 'stash',
+                view = 'grid',
+                toastT,
+                lastUndo;
+            const pips = (r) => '◆'.repeat(r + 1) + '◇'.repeat(4 - r);
+            const counts = (b) => {
+                const c = { sealed: 0, open: 0, finished: 0 };
+                b.forEach((x) => c[x]++);
+                return c;
+            };
+            const summary = (x) => {
+                if (x.state !== 'owned') return x.state === 'tasted' ? 'Tasted' : 'On your wishlist';
+                const c = counts(x.b);
+                return [
+                    c.sealed && c.sealed + ' sealed',
+                    c.open && c.open + ' open',
+                    c.finished && c.finished + ' finished',
+                ]
+                    .filter(Boolean)
+                    .join(' · ');
+            };
+            const stars = (s) => (s == null ? 'Not rated' : '★ ' + s);
+            const esc = (s) =>
+                String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+            const isPlain = () => document.documentElement.classList.contains('plain');
+
+            function render() {
+                document
+                    .querySelectorAll('nav button')
+                    .forEach((b) =>
+                        b.dataset.tab === tab
+                            ? b.setAttribute('aria-current', 'page')
+                            : b.removeAttribute('aria-current'),
+                    );
+                const q = $('#q').value.trim().toLowerCase();
+                $('#q').style.display = tab === 'stash' ? '' : 'none';
+                if (tab === 'stash') {
+                    $('#title').textContent = isPlain() ? 'Your shelf' : 'Your stash';
+                    const owned = sorted(D.filter((x) => x.state === 'owned'));
+                    if (q) {
+                        // Principle 1: search results are always a plain list, across all states
+                        const rank = (x) => {
+                            const n = x.n.toLowerCase();
+                            return n === q ? 0 : n.startsWith(q) ? 1 : 2;
+                        };
+                        const hits = D.filter((x) => x.n.toLowerCase().includes(q)).sort(
+                            (a, b) => rank(a) - rank(b) || a.n.localeCompare(b.n),
+                        );
+                        $('#sub').innerHTML =
+                            `<span>${hits.length} match${hits.length === 1 ? '' : 'es'} across your shelf</span>`;
+                        main.innerHTML = hits.length
+                            ? list(hits)
+                            : `<p class="stub">Nothing in your shelf matches "${esc(q)}".<br><button class="btn" style="margin-top:12px">Search the catalog</button></p>`;
+                        return bind();
+                    }
+                    const open = owned.reduce((a, x) => a + counts(x.b).open, 0),
+                        bottles = owned.reduce((a, x) => a + x.b.filter((s) => s !== 'finished').length, 0);
+                    $('#sub').innerHTML =
+                        `<span>${bottles} bottles · ${open} open</span><label class="sr" for="sort">Sort</label><select id="sort">${Object.entries(
+                            SORTS,
+                        )
+                            .map(
+                                ([k, v]) =>
+                                    `<option value="${k}"${k === sortBy ? ' selected' : ''}>Sort: ${v}</option>`,
+                            )
+                            .join('')}</select>` +
+                        (isPlain()
+                            ? ''
+                            : `<div class="seg" role="group" aria-label="View"><button data-v="grid" aria-pressed="${view === 'grid'}">Grid</button><button data-v="list" aria-pressed="${view === 'list'}">List</button></div>`);
+                    if (isPlain() || view === 'list') {
+                        main.innerHTML = list(owned);
+                    } else {
+                        const slots = owned
+                            .map((x, i) => {
+                                const c = counts(x.b);
+                                return `<button class="slot" data-i="${D.indexOf(x)}" style="--rc:var(--r-${R[x.r].toLowerCase()});border-color:var(--rc);color:var(--rc)" aria-label="${esc(x.n)}, ${R[x.r]}, ${summary(x)}">${B}${c.open ? '<span class="st" aria-hidden="true">open</span>' : ''}<span class="pips" aria-hidden="true">${pips(x.r)}</span></button>`;
+                            })
+                            .join('');
+                        const empty = Array(Math.max(0, (isDesk() ? 30 : 15) - owned.length))
+                            .fill('<div class="slot empty" aria-hidden="true"></div>')
+                            .join('');
+                        main.innerHTML = `<div class="bag"><div class="grid">${slots}${empty}</div><p class="legend">Border and gems show rarity: how hard a bottle is to find, never its price. ◆ Common · ◆◆ Uncommon · ◆◆◆ Rare · ◆◆◆◆ Epic · ◆◆◆◆◆ Legendary. Tap a bottle for details.</p></div>`;
+                    }
+                } else if (tab === 'hunt') {
+                    $('#title').textContent = 'Wishlist';
+                    const w = D.filter((x) => x.state === 'wishlist');
+                    $('#sub').innerHTML =
+                        `<span>${w.length} bourbon${w.length === 1 ? '' : 's'} you're looking for</span>`;
+                    main.innerHTML = w.length
+                        ? `<div class="hunt"><h2>${'Looking for'}</h2>${w.map((x) => `<div class="quest"><div><div class="n" style="--rc:var(--r-${R[x.r].toLowerCase()});color:var(--rc)">${esc(x.n)}</div><div class="list"><span class="m">${R[x.r]} ${isPlain() ? '' : pips(x.r)} · ${x.proof} proof · 0 / 1 found</span></div></div><button class="btn primary" data-found="${D.indexOf(x)}">Found it</button></div>`).join('')}</div>`
+                        : `<p class="stub">Your wishlist is empty. Add a bourbon you're looking for and it'll wait here.<br><button class="btn" style="margin-top:12px">Add to wishlist</button></p>`;
+                } else {
+                    const t = {
+                        add: [
+                            'Add a bottle',
+                            'Search the catalog, pick Owned, Tasted or Wishlist, then how many. (Not built in this prototype.)',
+                        ],
+                        stats: [
+                            'Your stats',
+                            'What you paid, spending by month, and the six charts from stories 7.1–7.7. (Not built in this prototype.)',
+                        ],
+                        you: [
+                            'Profile',
+                            'Account, export and delete account. These screens stay plain (design.md, principle 6).',
+                        ],
+                    }[tab];
+                    $('#title').textContent = t[0];
+                    $('#sub').innerHTML = '';
+                    main.innerHTML = `<p class="stub">${t[1]}</p>`;
+                }
+                bind();
+            }
+            function list(items) {
+                return `<ul class="list">${items.map((x) => `<li><button data-i="${D.indexOf(x)}"><span><span class="n">${esc(x.n)}</span><br><span class="m">${x.proof} proof · ${R[x.r]}${isPlain() ? '' : ' ' + pips(x.r)}</span></span><span class="s"><span class="state">${x.state === 'owned' ? 'Owned' : x.state === 'tasted' ? 'Tasted' : 'Wishlist'}</span><br><span class="m">${summary(x)} · ${stars(x.stars)}</span></span></button></li>`).join('')}</ul>`;
+            }
+            function tooltip(i, preview) {
+                if (isDesk()) {
+                    if (!preview) pinned = i;
+                    return dock(i);
+                }
+                const el = document.createElement('div');
+                el.className = 'sheet';
+                el.innerHTML = tipHTML(i, true);
+                $('#app').appendChild(el);
+                el.querySelector('.tip').focus();
+                const close = () => {
+                    el.remove();
+                    render();
+                };
+                el.addEventListener('click', (e) => {
+                    if (e.target === el || e.target.closest('.close')) close();
+                    const m = e.target.closest('[data-mv]');
+                    if (m) {
+                        const [a, k, s] = m.dataset.mv.split(',');
+                        move(+a, +k, s);
+                        el.remove();
+                        tooltip(+a);
+                    }
+                });
+                el.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') close();
+                });
+            }
+            function tipHTML(i, modal) {
+                const x = D[i],
+                    col = `var(--t-${R[x.r].toLowerCase()})`;
+                const rows = x.b
+                    .map(
+                        (s, k) =>
+                            `<div class="bottle"><span>Bottle ${k + 1}: <strong>${s[0].toUpperCase() + s.slice(1)}</strong></span>${s === 'sealed' ? `<button class="btn" data-mv="${i},${k},open">Mark open</button>` : s === 'open' ? `<button class="btn" data-mv="${i},${k},finished">Mark finished</button>` : ''}</div>`,
+                    )
+                    .join('');
+                return `<div class="tip" ${modal ? `role="dialog" aria-modal="true"` : ''} aria-label="${esc(x.n)}" tabindex="-1">
+   ${modal ? '<button class="close" aria-label="Close">×</button>' : ''}
+   <p class="name" style="color:${isPlain() ? 'inherit' : col}">${esc(x.n)}</p>
+   <p style="color:${isPlain() ? 'inherit' : col}">${R[x.r]} ${pips(x.r)}</p>
+   <p>${esc(x.style)}</p><p>${x.proof} proof · ${esc(x.age)}</p><p class="muted">Mashbill: ${esc(x.mash)}</p>
+   <hr>${x.state === 'owned' ? `<p class="gold">Your bottles</p>${rows}` : `<p class="gold">${x.state === 'tasted' ? 'Tasted, not owned' : 'On your wishlist'}</p>`}
+   <p style="margin-top:8px">${stars(x.stars)}${x.tags ? ' · ' + esc(x.tags) : ''}</p>
+   ${x.note ? `<p class="quote">"${esc(x.note)}"</p>` : ''}
+   ${x.r === 0 && !isPlain() ? '<p class="muted" style="margin-top:8px">Sell price: none. This app doesn\'t do trading.</p>' : ''}
+  </div>`;
+            }
+            function dock(i) {
+                const d = $('#detail');
+                d.innerHTML =
+                    i == null
+                        ? `<p class="hint">Hover or tab to a bottle to preview it here; click to keep it.<br><br><kbd>/</kbd> search · arrow keys move · <kbd>Esc</kbd> clears</p>`
+                        : tipHTML(i, false);
+            }
+            $('#detail').addEventListener('click', (e) => {
+                const m = e.target.closest('[data-mv]');
+                if (m) {
+                    const [a, k, s] = m.dataset.mv.split(',');
+                    move(+a, +k, s);
+                    render();
+                    dock(+a);
+                }
+            });
+            function move(i, k, to) {
+                const x = D[i],
+                    prev = x.b[k],
+                    prevState = x.state;
+                x.b[k] = to;
+                let msg = `${x.n} ${to === 'open' ? 'opened' : 'finished'}`;
+                if (x.b.every((s) => s === 'finished')) {
+                    x.state = 'tasted';
+                    msg = 'Last bottle finished. Moved to Tasted.';
+                }
+                toast(msg, () => {
+                    x.b[k] = prev;
+                    x.state = prevState;
+                });
+            }
+            function toast(msg, undo) {
+                document.querySelector('.toast')?.remove();
+                clearTimeout(toastT);
+                const t = document.createElement('div');
+                t.className = 'toast';
+                t.innerHTML = `<span>${esc(msg)}</span>${undo ? '<button>Undo</button>' : ''}`;
+                $('#app').appendChild(t);
+                $('#live').textContent = msg;
+                t.querySelector('button')?.addEventListener('click', () => {
+                    undo();
+                    t.remove();
+                    document.querySelector('.sheet')?.remove();
+                    render();
+                });
+                toastT = setTimeout(() => t.remove(), 5000);
+            }
+            function bind() {
+                main.querySelectorAll('[data-i]').forEach((b) => {
+                    b.onclick = () => tooltip(+b.dataset.i);
+                    b.onmouseenter = b.onfocus = () => isDesk() && dock(+b.dataset.i);
+                    b.onmouseleave = () => isDesk() && dock(pinned);
+                });
+                const so = $('#sort');
+                if (so)
+                    so.onchange = () => {
+                        sortBy = so.value;
+                        store.set('sort', sortBy);
+                        render();
+                    };
+                const g = main.querySelector('.grid');
+                if (g)
+                    g.onkeydown = (e) => {
+                        const sl = [...g.querySelectorAll('.slot[data-i]')],
+                            k = sl.indexOf(document.activeElement);
+                        if (k < 0) return;
+                        const cols = getComputedStyle(g).gridTemplateColumns.split(' ').length,
+                            step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols }[e.key];
+                        if (step) {
+                            e.preventDefault();
+                            sl[Math.min(sl.length - 1, Math.max(0, k + step))].focus();
+                        }
+                    };
+                if (isDesk() && !$('#detail').innerHTML) dock(pinned);
+                document.querySelectorAll('[data-v]').forEach(
+                    (b) =>
+                        (b.onclick = () => {
+                            view = b.dataset.v;
+                            render();
+                        }),
+                );
+                main.querySelectorAll('[data-found]').forEach(
+                    (b) =>
+                        (b.onclick = () => {
+                            const x = D[+b.dataset.found];
+                            x.state = 'owned';
+                            x.b = ['sealed'];
+                            toast(`Found it. ${x.n} moved to your stash.`, () => {
+                                x.state = 'wishlist';
+                                x.b = [];
+                            });
+                            render();
+                        }),
+                );
+            }
+            document.querySelectorAll('nav button').forEach(
+                (b) =>
+                    (b.onclick = () => {
+                        tab = b.dataset.tab;
+                        render();
+                    }),
+            );
+            $('#q').addEventListener('input', render);
+            const modes = ['system', 'light', 'dark'];
+            $('#theme').onclick = () => {
+                const h = document.documentElement,
+                    m = modes[(modes.indexOf(h.dataset.theme) + 1) % 3];
+                h.dataset.theme = m;
+                $('#theme').textContent = 'Theme: ' + (m === 'system' ? 'auto' : m);
+            };
+            $('#plain').onclick = () => {
+                const p = document.documentElement.classList.toggle('plain');
+                $('#plain').setAttribute('aria-pressed', p);
+                $('#plain').textContent = p ? 'Themed version' : 'Plain version';
+                render();
+            };
+            $('#frame').onclick = () => {
+                const d = $('#app').classList.toggle('desktop');
+                $('#frame').setAttribute('aria-pressed', d);
+                $('#frame').textContent = d ? 'Phone view' : 'Desktop view';
+                $('#detail').innerHTML = '';
+                render();
+            };
+            document.addEventListener('keydown', (e) => {
+                if (e.key === '/' && document.activeElement !== $('#q')) {
+                    e.preventDefault();
+                    $('#q').focus();
+                }
+                if (e.key === 'Escape' && isDesk()) {
+                    pinned = null;
+                    dock(null);
+                }
+            });
+            let lastW = 0;
+            new ResizeObserver(() => {
+                const w = $('#app').clientWidth;
+                if (w >= 900 !== lastW >= 900) {
+                    $('#detail').innerHTML = '';
+                    render();
+                }
+                lastW = w;
+            }).observe($('#app'));
+            render();
+        </script>
+    </body>
+</html>

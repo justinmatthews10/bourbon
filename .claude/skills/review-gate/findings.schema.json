@@ -1,0 +1,130 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Reviewer report",
+    "type": "object",
+    "required": ["story", "round", "area", "machine_checks", "findings"],
+    "additionalProperties": false,
+    "properties": {
+        "story": {
+            "type": "string"
+        },
+        "round": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2
+        },
+        "area": {
+            "enum": ["security", "bug", "ux", "standards", "qa"]
+        },
+        "machine_checks": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["name", "command", "exit_code", "summary"],
+                "additionalProperties": false,
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "command": {
+                        "type": "string"
+                    },
+                    "exit_code": {
+                        "type": "integer"
+                    },
+                    "summary": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "findings": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["id", "severity", "title", "file", "line", "evidence", "fix"],
+                "additionalProperties": false,
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "e.g. SEC-1, BUG-2, UX-3, STD-4, QA-5"
+                    },
+                    "severity": {
+                        "enum": ["blocker", "major", "minor"]
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "file": {
+                        "type": "string"
+                    },
+                    "line": {
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    "evidence": {
+                        "type": "string",
+                        "description": "The code, tool output or screenshot path showing the problem"
+                    },
+                    "standard": {
+                        "type": "string",
+                        "description": "e.g. ASVS 4.1.2, WCAG 2.2 SC 3.3.2, Nielsen #5, Rust API Guidelines C-CASE, story AC 2.1"
+                    },
+                    "fix": {
+                        "type": "string"
+                    },
+                    "proof": {
+                        "type": "object",
+                        "description": "Required for bug and qa findings marked blocker or major",
+                        "required": ["test_file", "command", "failing_output"],
+                        "additionalProperties": false,
+                        "properties": {
+                            "test_file": {
+                                "type": "string"
+                            },
+                            "command": {
+                                "type": "string"
+                            },
+                            "failing_output": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "recheck_of": {
+                        "type": "string",
+                        "description": "Round 2: id of the round-1 finding this re-checks"
+                    },
+                    "status": {
+                        "enum": ["new", "still_open", "fixed"]
+                    },
+                    "qa_type": {
+                        "enum": [
+                            "functional",
+                            "usability",
+                            "accessibility",
+                            "compatibility",
+                            "performance",
+                            "security-smoke"
+                        ],
+                        "description": "QA findings only; sets the finding's priority at the gate"
+                    },
+                    "repro_steps": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "QA findings only: the fewest steps from a fresh page load"
+                    },
+                    "environment": {
+                        "type": "string",
+                        "description": "QA findings only: browser, viewport, theme, time zone"
+                    },
+                    "flaky": {
+                        "type": "boolean",
+                        "description": "QA findings only: seen but not reliably reproducible; never above minor"
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,132 @@
+# Architecture
+
+Stack: Laravel Rust (0.x beta) + Inertia + React + TypeScript + Tailwind + shadcn/ui, on Google Cloud Run, Neon Postgres, Cloudflare R2. Facts about Laravel Rust come from its docs at laravel.com/rust/docs (0.x), read 2026-12-12.
+
+## Big picture
+
+```
+ Browser (React pages via Inertia)          Phone app (later, Expo)
+        │  HTTPS                                   │  Bearer token
+        ▼                                          ▼
+ ┌──────────────── Google Cloud Run (one container, scales to zero) ───────────────┐
+ │  bourbon binary  (Laravel Rust: web routes + /api routes + /up health check)    │
+ │  + public/build (Vite output), resources/, bootstrap/ssr/ beside the binary     │
+ └───────────┬──────────────────────────────┬───────────────────────────────────────┘
+             │ DATABASE_URL (TLS, pooled)    │ S3 API (AWS_ENDPOINT = R2)
+             ▼                               ▼
+      Neon Postgres (free)          Cloudflare R2 (free)
+      all app data                  bourbon-public: stock images
+                                    bourbon-private: user bottle photos, backups
+
+ Cloud Run Job (same image): `bourbon migrate --force`, run on each deploy before traffic switches
+```
+
+## Why it's shaped this way
+- **One binary, one container.** Laravel Rust compiles the server, commands and migrations into one program. Cloud Run runs it only when requests arrive, which costs $0 at hobby traffic.
+- **Nothing is stored on the container's disk.** Cloud Run containers are wiped whenever they stop. So:
+  - Uploads use the `s3` disk pointed at R2 (Cargo feature `s3`, plus `AWS_ENDPOINT`). The docs name R2 as supported.
+  - Sessions, cache and queue use the database, not files.
+- **No background workers in the MVP.** With scale-to-zero, a queue worker or scheduler wouldn't stay running. `QUEUE_CONNECTION=sync` for now.
+- **Migrations run as a Cloud Run Job.** The docs say to run `migrate --force` from one place before the new version serves traffic. A Job using the same image does exactly that.
+
+## Code layout (scaffold, plus our additions)
+Scaffolded by `laravel new bourbon --rust`:
+```
+src/
+  app.rs                 config, health route (/up)
+  routes/web.rs          Inertia pages (session auth, CSRF)
+  routes/api.rs          stateless JSON (phone app, export)
+  http/handlers/         one module per area (below)
+  http/middleware/       admin-only, age-verified
+  models/                #[model] structs
+  config/                database.rs, services.rs (Google OAuth), filesystems.rs (R2)
+  console/               our commands: catalog:import
+database/migrations/     forward-only Rust migrations
+database/seeders/        flavor tags, catalog sample, demo user
+resources/js/pages/      React pages (Shelf, Bourbon, Analytics, Admin…)
+tests/                   #[laravel::test] HTTP tests
+```
+Our additions: `e2e/` (Playwright), `docker/` (Dockerfile, compose), `bin/check`, `data/seed/`, `docs/`, `.github/workflows/`.
+
+## Areas (each = handlers + models + pages + tests)
+| Area | Pages | Stories |
+|---|---|---|
+| Auth & account | register (with date of birth), login, Google, profile, delete | 0.x |
+| Catalog | search, bourbon detail, add-missing form | 2.1, 2.2, 2.5 |
+| Shelf | My Shelf (tabs Owned/Tasted/Wishlist, search, filters), owned details, bottle status | 1.x, 2.3, 2.4, 2.6, 2.7 |
+| Tastings | rate/review on bourbon page, history | 3.x |
+| Analytics | one page: summary tiles + 6 charts, each with a table view; aggregates computed in SQL, scoped to the current user | 7.x |
+| Export | download JSON/CSV; `/api/me/export` | 6.1 |
+| Admin | catalog approval queue, merge | A.x |
+
+## Data (Postgres tables)
+`users` (role, date_of_birth, google_id, shelf_sort), `password_resets`, `products` (incl. `distillery_name` text), `product_aliases`, `releases`, `images` (source_url, license, credit, kind), `shelf_entries` (unique user+product, state), `bottles` (one row per physical bottle: status `sealed`/`open`/`finished`, `opened_on`, `finished_on`, price, store, purchase_date, size_ml default 750; no quantity), `tastings`, `flavor_tags`, `tasting_flavor_tags`, `photos` (owner, R2 key; attached to a bottle), `submissions`, `api_tokens` (sha256 hash), plus sessions/cache tables.
+Bottle status rules (allowed moves, date order, last-bottle-finished moves the shelf entry to Tasted) live in one Rust module, run in the same database transaction as the status change, with unit tests for every move in `decisions.md` I.
+Validation from 27 CFR Part 5 (BiB = 100 proof and 4+ years, etc.) lives in one Rust module used by both forms and the admin approval screen.
+
+## Auth
+- **Web:** built-in session auth. Google login through the built-in OAuth support. Registration requires a date of birth showing age 21+.
+- **Admin:** `role = admin` checked by a `#[policy]` and an admin middleware.
+- **Phone app / API (later):** no built-in token system exists. Use the documented pattern: implement `RequestGuard`, store a SHA-256 hash of each token in `api_tokens`, and read `Authorization: Bearer`. We write the token issue/revoke endpoints ourselves.
+
+## Photos
+- Browser uploads go straight to R2 via `storage::temporary_upload_url` (pre-signed). Big files never pass through Cloud Run.
+- Validation: images only, max ~5 MB, resized on the client before upload.
+- Private photos are shown through short-lived signed URLs. Stock images come from the public bucket with credits on the page.
+
+## Configuration
+Env vars (from the docs): `APP_ENV=production`, `APP_DEBUG=false`, `APP_KEY`, `APP_URL`, `DATABASE_URL`, `DB_MAX_CONNECTIONS=5`, `FILESYSTEM_DISK=s3`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_DEFAULT_REGION=auto`, `AWS_BUCKET`, `AWS_ENDPOINT`, `SESSION_*`, `CACHE_STORE=database`, `QUEUE_CONNECTION=sync`, `SERVER_HOST=0.0.0.0`, `SERVER_PORT=8080` (Cloud Run's port), plus Google OAuth client id/secret.
+Secrets live in Google Secret Manager and are mounted into Cloud Run as env vars.
+
+## Environments
+| | Database | Storage | Run by |
+|---|---|---|---|
+| Local | Postgres in Docker Compose | SeaweedFS in Compose (`chrislusf/seaweedfs`, S3-compatible, stands in for R2; MinIO stopped publishing free Docker images) | `npm run dev` |
+| CI | Postgres service container | `storage::fake` (HTTP tests), SeaweedFS (e2e) | GitHub Actions |
+| Production | Neon (pooled URL, TLS) | R2 | Cloud Run |
+
+## Staging, releases and rollback
+- Two Cloud Run services from the same image: `bourbon-staging` (Neon `staging` branch, its own R2 prefix) and `bourbon` (production). Both free tier.
+- Merge to `main` → deploy to staging. Push a git tag `v*` → promote **the same image** to production.
+- **Rollback:** shift traffic to the previous Cloud Run revision (`gcloud run services update-traffic`), well under 5 minutes.
+- **Expand/contract migrations** (migrations are forward-only): every migration must keep working with the previous app version. Add new columns or tables first, switch code over, and remove old columns only in a later release.
+
+## Backups
+- Neon Free keeps only 6 hours of history and 1 manual snapshot, so we keep our own backups.
+- A scheduled GitHub Action runs `pg_dump` nightly → `bourbon-private/backups/` in R2, keeping 30 days.
+- `bin/restore-drill` restores the latest dump into a scratch Neon branch and runs smoke tests. Run it in Phase 1, then monthly.
+
+## Observability
+- Structured JSON logs → Cloud Logging. Cloud Error Reporting emails on new errors. Cloud Monitoring uptime check on `/up`. All free tier.
+- OpenTelemetry tracing (built in) stays off until needed.
+
+## Security baseline (OWASP ASVS Level 1)
+Each item has a named test (see `harness.md`):
+- Passwords: ≥12 characters, breached-password check (HIBP k-anonymity range API), no composition rules.
+- Login: generic errors, rate limited per account and IP.
+- Sessions: `Secure`/`HttpOnly`/`SameSite=Lax` cookies, new session ID on login, logout invalidates. **Sessions must use the database or cookie driver, never files** (Cloud Run restarts).
+- CSRF on web routes (built in). Security headers middleware: CSP, `X-Content-Type-Options: nosniff`, `Referrer-Policy`.
+- Password reset: single-use, ≤1 hour, same response for unknown emails. Mail via Resend.
+- Every user-owned record is looked up **scoped to the current user** (another user's ID → 404). Admin routes return 403 for non-admins.
+- Uploads:
+  - The pre-signed URL is limited to image content types.
+  - After upload, the server checks the object's size and file signature before attaching it.
+  - The client strips EXIF/GPS and resizes first.
+  - Random object keys; private bucket with short-lived signed URLs.
+- API tokens: SHA-256 hashed, shown once, revocable.
+
+## Cost caps
+Cloud Run `max-instances=2` per service; per-user upload rate limit; $1 Google Cloud budget alert.
+
+## Known risks
+- **Beta churn:** pin the exact `laravel` crate version (`=0.x.y`) and commit `Cargo.lock`. Upgrade only in its own PR using the scaffold's `upgrading-laravel-rust` skill, with `bin/check` green before and after. Exclude the crate from automated dependency bots.
+- **Unverified in the docs (check first in Phase 1):**
+  - a database or cookie session driver (**blocks deploy if missing**);
+  - built-in login throttling;
+  - R2-compatible pre-signed PUT uploads with content-type limits;
+  - which `make:*` generators exist (only `make:migration` is documented);
+  - what `npm run check` runs;
+  - the Google OAuth config shape.
+- **No official Dockerfile:** we write one (multi-stage: Rust 1.99 + Node build, then slim runtime with binary + `public/`, `resources/`, `bootstrap/ssr/`).
+- **Cold starts:** Cloud Run wakes in about 1s, and Neon's free tier also sleeps, so the first request after idle is slower. That's acceptable for a hobby app.
+- **Shared Cargo build cache:** the scaffold sets a shared build-dir. Never run plain `cargo clean`.

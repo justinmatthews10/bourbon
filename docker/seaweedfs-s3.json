@@ -1,0 +1,9 @@
+{
+    "identities": [
+        {
+            "name": "local",
+            "credentials": [{ "accessKey": "local-test-key", "secretKey": "local-test-secret" }],
+            "actions": ["Admin", "Read", "Write", "List", "Tagging"]
+        }
+    ]
+}

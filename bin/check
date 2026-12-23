@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# One command for "is it done?". Exit code 0 = green. See docs/tech/harness.md section 1.
+#   bin/check          everything (CI runs this)
+#   bin/check --fast   skips Playwright and the slower security scans (inner loop, pre-push)
+set -uo pipefail
+cd "$(dirname "$0")/.."
+
+fast=0
+[[ "${1:-}" == "--fast" ]] && fast=1
+failed=()
+
+step() {
+    local name="$1"; shift
+    printf '\n\033[1m▶ %s\033[0m\n' "$name"
+    if "$@"; then printf '\033[32m✔ %s\033[0m\n' "$name"; else printf '\033[31m✘ %s\033[0m\n' "$name"; failed+=("$name"); fi
+}
+
+step "rustfmt"            cargo fmt --check
+step "clippy"             cargo clippy --quiet --all-targets -- -D warnings
+step "rust tests"         cargo nextest run --no-fail-fast
+step "frontend check"     npm run --silent check
+step "types"              npm run --silent types:check
+step "secrets (gitleaks)" gitleaks dir . --no-banner --redact --log-level error
+
+if (( ! fast )); then
+    step "cargo audit"    cargo audit --quiet
+    step "cargo deny"     cargo deny --log-level error check
+    step "npm audit"      npm audit --omit=dev --audit-level=high
+    step "build assets"   npm run --silent build
+    step "playwright"     npx playwright test
+fi
+
+echo
+if (( ${#failed[@]} )); then
+    printf '\033[31mFAILED: %s\033[0m\n' "${failed[*]}"
+    exit 1
+fi
+printf '\033[32mAll checks passed%s.\033[0m\n' "$( (( fast )) && echo ' (fast)')"

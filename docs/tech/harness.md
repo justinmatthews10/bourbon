@@ -1,0 +1,190 @@
+# Development harness and build plan
+
+The harness is the loop Claude (and you) work inside: one command proves the app works, CI repeats it on every push, and every feature from `docs/product/story-map.md` arrives with a test. It gets built **before** any features.
+
+## 1. One command: `bin/check`
+Runs everything the Laravel Rust docs list as pre-PR checks, plus our end-to-end tests:
+```
+cargo fmt --check
+cargo clippy --all-targets -- -D warnings
+cargo nextest run          # #[laravel::test] HTTP tests (cargo test also works)
+npm run check              # frontend format + lint + types (Vite Plus)
+npm run types:check
+npx playwright test        # browser end-to-end (not built into Laravel Rust; we add it)
+```
+- `bin/check --fast` skips Playwright, for the inner loop.
+- `bin/check` also runs security scans: `gitleaks`, `cargo audit`, `cargo deny check`, `npm audit --omit=dev --audit-level=high`.
+- Exit code ≠ 0 means not done. Claude reports the failing output instead of saying "done."
+- **Time budgets** (measured with `hyperfine` in Phase 1 and recorded here): `bin/check --fast` < 90s on your Mac; CI < 15 min. If a budget is blown, fix the loop before adding features.
+
+**Three speeds of checking:**
+| When | What runs |
+|---|---|
+| End of each Claude turn (Stop hook) | `cargo check` + `npm run types:check`, only if files changed |
+| Before `git push` (pre-push hook) | `bin/check --fast` |
+| CI | full `bin/check` incl. Playwright + security scans |
+
+## 2. Test layers
+| Layer | Tool | What it covers |
+|---|---|---|
+| HTTP / feature | `#[laravel::test]` + `refresh_database` (each test gets its own Postgres DB) | Every story's acceptance criteria: auth rules, age gate, shelf state changes, 27 CFR validation, admin-only routes, privacy (user A can't see user B's shelf) |
+| Fakes | `storage::fake`, `queue::fake` | Uploads without touching R2 |
+| Unit | plain `#[test]` | Pure logic: CFR rules, flavor-tag mapping, export JSON shape |
+| Browser QA (per story) | `qa-tester` agent: Playwright MCP for exploration, Playwright scripts for the matrix | Each AC run as a user, exploratory charters, boundaries and state changes, Chromium / WebKit at phone and desktop sizes in light and dark mode, keyboard flow, console and network errors. Bugs come with a failing `e2e/qa-probe-*` spec that becomes a regression test |
+| End-to-end | Playwright (Chromium, plus mobile viewport) | Golden paths: sign up → add bottle → rate it; open a bottle, finish it and see the entry move to Tasted (then Undo); admin approves a submission; Analytics on the seeded shelf, each chart's "Show as table" (charts checked by `data-testid` and table text, never pixels) |
+
+Rule: **every MVP story gets at least one HTTP test named after it** (e.g. `story_2_7_open_a_sealed_bottle`). A story without a test isn't done.
+
+**Required test patterns:**
+- **Ownership:** for every user-owned resource (shelf entry, bottle, tasting, photo, export), user B requesting user A's record gets 404.
+- **Security (ASVS L1):** one named test per item in `architecture.md` → Security baseline (e.g. `sec_session_rotates_on_login`, `sec_upload_rejects_non_image_signature`).
+- **Data:** `flavor-tags.csv`: ~30 unique tags, each with a family.
+- **Bottle status:** a unit test for every allowed and forbidden move in `decisions.md` I, plus the date-order rules.
+
+**Keeping Playwright stable:**
+- CI runs against local Postgres (never Neon), with fixed seed IDs and a frozen clock.
+- `retries: 1`, and any test that only passes on retry gets reported as flaky.
+
+## 3. Local services: `docker/compose.yml`
+- `postgres:18` (matches Neon): the app database plus throwaway test databases (the user needs CREATE DATABASE, which `refresh_database` requires).
+- `seaweedfs` (`chrislusf/seaweedfs`, `server -s3`, port 8333): S3-compatible stand-in for R2, so uploads behave the same locally. (MinIO was the original pick, but its images can no longer be pulled. Checked 2026-12-22.) Verify pre-signed PUT with a content-type limit against it in Phase 1, along with the R2 check in `architecture.md` → Known risks.
+
+`cargo run -- migrate:fresh --seed` gives a full demo dataset:
+- flavor tags
+- ~20 sample bourbons
+- a demo shelf with bottles in every status (sealed, open, finished, and one bourbon whose last bottle is finished), with prices, purchase dates over 12 months and tagged tastings, enough to draw every analytics chart, plus one bottle with no price
+- a demo user, a second demo user (for ownership checks) and an admin user (test-only credentials, stored in `.env.example`)
+- a big-shelf seed (200 bottles across every state and status) for volume testing, run on request
+
+## 4. Claude Code setup
+- **`CLAUDE.md` / `AGENTS.md`**: the scaffold creates these (`CLAUDE.md` imports `AGENTS.md`). We add a project section:
+  - where the product docs live, and "read the story before building it"
+  - the `bin/check` rule
+  - never copy label images or marketing text
+  - never run plain `cargo clean`
+  - pin and upgrade Laravel Rust only on purpose
+- **Agent skills**: the scaffold's 8 skills (`.agents/skills/`: models, validation, auth, testing, inertia-frontend, upgrading…). We add one project skill, **`build-story`**: read story → migration → model → handler → React page → HTTP test → Playwright step if user-facing → `bin/check`.
+- **Hooks** in `.claude/settings.json`:
+  - After editing a `.rs` file: `cargo fmt` on it.
+  - After editing a `.ts`/`.tsx` file: `npm run check:fix`.
+  - When Claude stops: `cargo check` + `npm run types:check`, skipped if no files changed. On failure it exits with code 2, so the error goes back to Claude to fix. It checks `stop_hook_active` so it can't loop forever.
+  - Git pre-push hook: `bin/check --fast`.
+- **Pinned framework:** `laravel = "=0.x.y"` with `Cargo.lock` committed. Upgrades go in their own PR via `upgrading-laravel-rust`.
+- **Permissions**: allow `cargo`, `npm`, `npx playwright`, `laravel`, `docker compose`, and `bin/check` without prompts. Deploys and anything touching production stay prompt-only.
+
+## 4b. Review graph (how stories get built)
+A whole phase runs through the `implement-phase` skill: stories ordered by dependency, each through `implement-story` on a `phase/<n>` branch, then a phase-wide QA regression pass, the exit gate, and one PR to `main` that you merge. It saves state in `.graph/phase-<n>/` so it can resume in a new session.
+
+Every story runs through the `implement-story` skill (`.claude/skills/implement-story/`):
+1. preflight
+2. test plan
+3. test-first build (`build-story`)
+4. `bin/check` gate
+5. **independent reviewers in parallel**: `security-reviewer` (only when risky paths change), `bug-reviewer`, `ux-reviewer` (only when the frontend changes), `standards-reviewer`, and **`qa-tester`** (browser QA on its own app instance, whenever anything a user can see or do changed; method in the `qa-test` skill) (all in `.claude/agents/`)
+6. `review-gate` merges the JSON findings and decides PASS/FAIL
+7. at most 2 fix rounds, then escalate to you
+8. your approval before any commit or PR
+
+Priority: security > bugs > UI/UX > standards > ease of development.
+- `calibrate-reviewers` plants 10 known defects to prove the reviewers work. Run it after Phase 3 and after any reviewer change. Pass = ≥9/10 caught, both security defects caught, and at least one browser-only defect caught by `qa-tester`.
+- Project Clippy lints (add to `Cargo.toml` in Phase 1):
+  ```toml
+  [lints.clippy]
+  unwrap_used = "deny"
+  expect_used = "deny"
+  panic = "deny"
+  dbg_macro = "deny"
+  todo = "deny"
+  ```
+  (Allowed in tests via `#[cfg(test)]` / `clippy.toml` `allow-unwrap-in-tests = true`, `allow-expect-in-tests = true`.)
+- `.graph/` (per-story state, findings, screenshots) is git-ignored.
+- Extra review tools to install in Phase 0: `semgrep`, `gitleaks`, `cargo-audit`, `cargo-deny`, `cargo-mutants`, `cargo-nextest`, `hyperfine`; npm dev deps `@axe-core/playwright`, `@lhci/cli`.
+
+## 5. CI/CD: GitHub Actions
+| Workflow | When | Steps |
+|---|---|---|
+| `check.yml` | every push / PR | Postgres + SeaweedFS services → Rust cache → `bin/check` (Playwright runs against a release build with a seeded DB). Upload Playwright traces on failure. |
+| `deploy.yml` | push to `main`, after check passes | build Docker image → push to Artifact Registry → staging: migrate Job → deploy `bourbon-staging` → smoke test `/up` + login page |
+| `release.yml` | git tag `v*` | same image → production: migrate Job → deploy `bourbon` → smoke test. Rollback: shift traffic to the previous revision |
+| `backup.yml` | nightly schedule | `pg_dump` production → R2 `bourbon-private/backups/`, delete dumps older than 30 days |
+
+- GitHub signs in to Google Cloud via Workload Identity Federation (no stored service-account keys).
+- Branch protection: `main` requires `check.yml` to pass.
+
+## 6. Build phases
+Each phase ends with `bin/check` green in CI and a deploy.
+
+**Phase 0: Accounts and tools (you, ~1 hour, guided)**
+- Install: Rust 1.99+ (rustup), Node LTS, Docker Desktop, the Laravel CLI (`curl -fsSL https://laravel.com/install.sh | sh`), GitHub CLI.
+- Create: GitHub repo; Google Cloud project with billing plus a **$1 budget alert**; Neon project (+ `staging` branch); Cloudflare R2 buckets (`bourbon-public`, `bourbon-private`) and API token; Google OAuth client; Resend account (free) for password-reset email.
+- You enter passwords, card details and keys yourself. I'll walk you through each screen.
+
+**Phase 1: Scaffold and harness (no features)**
+- QA setup (prepared before Phase 1, see `docs/tech/phase-0.md` → Pre-Phase-1 prep): `npx playwright install chromium webkit`; Playwright projects `chromium-phone`, `chromium-desktop`, `webkit-iphone` (Firefox dropped 2026-12-22: not needed); the Playwright MCP server in `.mcp.json` (`npx @playwright/mcp@latest --headless --isolated`); check the `mcp__playwright__*` tool names with `claude mcp list` and match them in `.claude/agents/qa-tester.md`; confirm two app instances can run side by side (ports 8000 and 8001, separate databases).
+- `laravel new bourbon --rust`, pin crate version, add shadcn/ui, compose, `bin/check`, one HTTP test, one Playwright smoke test, Dockerfile, both workflows, Claude hooks, `build-story` skill.
+- **First thing: verify the scaffold assumptions** listed in `architecture.md` → Known risks. If there's no database or cookie session driver, stop and decide before going further.
+- Staging + production services, `backup.yml`, `bin/restore-drill` run once, uptime check, error alerts, `max-instances=2`.
+- Measure time budgets with `hyperfine` and record them here.
+- First deploy: the welcome page and `/up` live on staging, then promoted to production by tag.
+- **Harness proof:**
+  - Push a commit that deliberately breaks a test → CI must fail and block the merge. Revert → green.
+  - Roll back a deliberately broken deploy by shifting traffic, in under 5 minutes.
+
+**Phase 2: Accounts**: email/password (ASVS password rules, throttling), Google login + date-of-birth step, age gate, password reset via Resend, profile, delete account, `user:promote-admin` command (stories 0.x, A.0).
+
+**Phase 3: Catalog**: tables, 27 CFR validation, seed import, search and detail pages, generic bottle illustrations, admin approval queue, add-missing-bourbon. **Answers open question #1:** photo upload to R2 via pre-signed URL.
+
+**Phase 4: Shelf, bottles and tastings**: three states, owned details with "How many?", bottle status (sealed / open / finished, dates, undo, last-bottle-finished → Tasted), search/filter, half-star rating, notes, flavor tags, history (stories 1.x–3.x, including 2.7).
+
+**Phase 5: Export and API**: JSON/CSV export, `RequestGuard` bearer-token auth, `/api/me/export`. **Answers open question #2:** phone-app login works with curl. "Recommendations: coming soon" placeholder.
+
+**Parallel data track** (any time after Phase 1): Claude drafts catalog entries into `data/seed/catalog-drafts/` for admin approval.
+
+**Phase 6: Analytics**: the Analytics page, stories 7.1–7.7. First write `docs/tech/analytics-expected.md` by hand from the fixture shelf `tests/fixtures/analytics_shelf`, then write the tests against it, then the queries. Run the dataviz palette validator on the chart hue, accent and gray in light and dark mode.
+
+(The map and visits, formerly Phase 5, are parked: `docs/product/optional-features.md` → Parked.)
+
+## 6b. Story → tables → tests → phase
+Every MVP story, the tables it touches, its planned test names (HTTP unless marked), and its phase. A story with no test, or a table no story uses, is a gap. Ownership tests apply wherever a user-owned table is listed.
+
+| Story | Tables | Planned tests | Phase |
+|---|---|---|---|
+| 0.1 Sign up / log in | users, sessions | `story_0_1_*`, `sec_password_*`, `sec_login_*`, `sec_session_*`; e2e sign-up | 2 |
+| 0.2 Age gate | users | `story_0_2_under_21_rejected`, `story_0_2_google_asks_dob` | 2 |
+| 0.3 Delete account | users + all user-owned, photos (R2) | `story_0_3_deletes_everything_incl_r2`, `story_0_3_keeps_approved_submissions` | 2 |
+| 0.4 Reset password | password_resets | `story_0_4_link_single_use`, `sec_reset_same_response` | 2 |
+| A.0 Promote admin | users | `story_A_0_command_promotes`, `story_A_0_non_admin_403` | 2 |
+| 2.1 Search catalog and add | products, product_aliases, images, shelf_entries, bottles | `story_2_1_add_owned_in_3_taps` (e2e), `story_2_1_results_show_image_proof_age` | 3 (search) / 4 (add to shelf) |
+| 2.2 Pick a release | releases, bottles | `story_2_2_add_without_release` | 3 |
+| 2.5 Add a missing bourbon | submissions, products | `story_2_5_pending_404_for_others` | 3 |
+| A.1 Approve / merge | submissions, products, shelf_entries, bottles, tastings | `story_A_1_merge_keeps_stronger_state`, `story_A_1_merge_moves_bottles`, `story_A_1_nothing_public_unapproved` | 3 |
+| 1.1 Search my shelf | shelf_entries, bottles, tastings | `story_1_1_shows_state_rating_bottle_counts` | 4 |
+| 1.2 Filter my shelf | shelf_entries, bottles, products | `story_1_2_filters_combine`, `story_1_2_killed_matches_finished` | 4 |
+| 1.3 Sort my shelf | shelf_entries, bottles, tastings, products, users | `story_1_3_sort_applies_to_grid_and_list`, `story_1_3_unrated_and_undated_go_last`, `story_1_3_choice_remembered`, `story_1_3_search_keeps_relevance_order` | 4 |
+| 2.3 Owned details | bottles | `story_2_3_how_many_creates_n_sealed` | 4 |
+| 2.4 Move between states | shelf_entries | `story_2_4_keeps_ratings` | 4 |
+| 2.6 Personal photo | photos, bottles | `story_2_6_only_owner_sees`, `sec_upload_rejects_non_image_signature`, `story_2_6_exif_stripped` | 4 |
+| 2.7 Bottle status | bottles, shelf_entries | unit: every move in `decisions.md` I; `story_2_7_open_a_sealed_bottle`, `story_2_7_finish_rejects_date_before_open`, `story_2_7_last_finished_moves_to_tasted`, `story_2_7_undo`, `story_2_7_other_user_404`; e2e open → finish → Undo | 4 |
+| 3.1 Rate | tastings, shelf_entries | `story_3_1_rating_adds_tasted` | 4 |
+| 3.2 Review | tastings, tasting_flavor_tags, flavor_tags | `story_3_2_stars_only_ok` | 4 |
+| 3.3 Multiple tastings | tastings | `story_3_3_latest_on_shelf_average_on_page` | 4 |
+| 6.1 Export | all user-owned | `story_6_1_json_shape` (unit), `story_6_1_includes_bottle_status_dates` | 5 |
+| 6.2 Coming-soon placeholder | none | `story_6_2_placeholder_in_nav` (e2e) | 5 |
+| 7.1 Summary tiles | bottles | `story_7_1_paid_counts_sealed_and_open_only`, `story_7_1_unpriced_not_counted_as_zero`, `story_7_1_cost_per_pour_uses_size`, `story_7_1_no_market_wording`, `story_7_1_only_my_bottles` | 6 |
+| 7.2 Spending by month | bottles | `story_7_2_matches_fixture`, `story_7_2_finished_bottles_count`, `story_7_2_empty_state` | 6 |
+| 7.3 Rating vs price | bottles, tastings, products | `story_7_3_matches_fixture`, `story_7_3_best_buy_tie_goes_to_cheaper`, `story_7_3_unpriced_not_plotted` | 6 |
+| 7.4 What I love | tastings, tasting_flavor_tags, flavor_tags | `story_7_4_matches_fixture`, `story_7_4_untagged_stay_in_denominator` | 6 |
+| 7.5 Bottle life | bottles | `story_7_5_median_and_bins`, `story_7_5_gifts_excluded` | 6 |
+| 7.6 Proof spread | bottles, releases, products, tastings | `story_7_6_release_proof_overrides`, `story_7_6_best_range_needs_2_tastings` | 6 |
+| 7.7 Style mix | bottles, products | `story_7_7_multi_style_counts_once_each` | 6 |
+
+Tables with no story of their own: `api_tokens` (Phase 5 API, needed by 6.1's `/api/me/export`), `sessions`/cache (infrastructure).
+
+## 7. How we know the harness works
+- A fresh clone runs `docker compose up -d && cargo run -- migrate:fresh --seed && bin/check` green with no manual steps. **Fails if** any step needs undocumented setup.
+- A deliberately broken feature makes CI red and blocks merging. **Fails if** CI stays green.
+- Every MVP story has a test with its story number. **Fails if** `grep` finds a story with none.
+- Production deploys only through `release.yml`, and `/up` returns 200 after each deploy.
+- `hyperfine 'bin/check --fast'` stays under 90s; CI under 15 min.
+- `bin/restore-drill` restores last night's dump and the smoke tests pass.
+- Every ASVS item in `architecture.md` maps to a named test.

@@ -1,0 +1,31 @@
+# Local services. App runs on the host (npm run dev). Test-only credentials.
+services:
+    postgres:
+        image: postgres:18
+        environment:
+            POSTGRES_USER: bourbon
+            POSTGRES_PASSWORD: bourbon
+            POSTGRES_DB: bourbon
+        ports: ['5432:5432']
+        volumes:
+            - pgdata:/var/lib/postgresql
+            - ./docker/postgres-init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+        healthcheck:
+            test: ['CMD-SHELL', 'pg_isready -U bourbon']
+            interval: 2s
+            retries: 30
+    s3:
+        # Stand-in for Cloudflare R2 (MinIO images are no longer pullable).
+        image: chrislusf/seaweedfs:latest
+        command: server -s3 -s3.config=/etc/seaweedfs/s3.json -dir=/data
+        ports: ['8333:8333']
+        volumes:
+            - s3data:/data
+            - ./docker/seaweedfs-s3.json:/etc/seaweedfs/s3.json:ro
+        healthcheck:
+            test: ['CMD-SHELL', 'wget -qO- http://127.0.0.1:8333/status || exit 1']
+            interval: 2s
+            retries: 30
+volumes:
+    pgdata:
+    s3data:

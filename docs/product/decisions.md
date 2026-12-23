@@ -1,0 +1,92 @@
+# Product decisions
+
+Each record: the decision, why, and what it rules out. Date: 2026-12-12.
+
+## A. Bourbon catalog is our own database
+**Decision:** One shared catalog of bourbons that every user's shelf and ratings point to, stored in our own database. Details in `catalog.md`.
+**Why:** No free, complete, maintained bourbon API exists (HB API is discontinued). Paid options (Whiskystats, Whiskybase) lean toward Scotch, cost money, and usually restrict storing their data and images. Owning the data also gives the future AI recommender rich local data.
+**Consequences:** We maintain the data. To keep that manageable: seed ~300 popular bourbons, Claude drafts entries, an admin approves them, and users can add missing bourbons through the same approval flow. The catalog sits behind one internal interface so an outside API could add data later.
+
+## B. Three shelf states
+**Decision:** A user's link to a bourbon is **Owned**, **Tasted**, or **Wishlist**. Ratings attach to tastings, so users can rate without owning.
+**Rules out:** fill level, low-bottle alerts.
+*Changed 2026-12-22:* the original record also ruled out opened/finished status and stored a `quantity` per owned bourbon. Both are replaced by **I** below.
+
+## C. Rating format
+**Decision:** Overall rating of 1–5 stars in half steps. Optional nose / palate / finish notes and flavor tags from a fixed list (~30 tags in families: sweet, fruit, spice, wood, grain, other).
+**Why:** Stars are fast. Tags make taste data structured enough for the future AI recommender to explain itself.
+**Check:** The most common descriptors in the r/bourbon review archive should all map to a tag.
+
+## D. Distillery map and visit checklist: parked (2026-12-22)
+**Decision:** Not in the MVP. The full design (stories, data sources, map tech) is kept in `optional-features.md` → Parked, so it can come back unchanged.
+**Why:** To ship the core shelf + tasting app sooner and put bottle status (I) in its place.
+**Consequence:** a product's distillery is a plain text field in the catalog for now, not a link to a distillery record.
+
+## E. Recommendations: AI assistant, designed now, built later
+**Decision:** Recommendations will come from an AI tool (an LLM such as Claude) given the user's own ratings, reviews, flavor tags, shelf and wishlist, suggesting catalog bourbons with reasons. Not in the MVP.
+**What the MVP does to prepare:**
+- Captures ratings in structured form (stars + tags + text).
+- Provides an "export my taste data" JSON; the AI tool will read the same shape.
+- Ensures recommendations can only point to catalog entries.
+- Shows a "Recommendations: coming soon" placeholder.
+
+## F. Trust and legal
+- 21+ age gate at signup.
+- No selling, price brokering, or trading of bottles.
+- Shelves, bottles and tastings are private by default.
+- Users can export and delete all their data.
+- Every catalog image has a recorded source and license (see `catalog.md`).
+
+## H. Settled in the 2026-12-12 review
+- **Shelf rating:** the shelf shows the latest rating; the bourbon page also shows the average.
+- **Merging duplicates:** move all shelf entries, bottles and tastings to the kept product. A user who had both keeps the stronger state (Owned > Tasted > Wishlist).
+- **Deleted accounts:** approved bourbons the user submitted stay in the catalog, with the submitter removed.
+- **Pending submissions:** visible only to the person who submitted them until approved.
+- **Email:** password reset mail goes through Resend (free tier). Laravel Rust bundles Resend/SES transports, not SMTP.
+- **Flavor tags:** the ~30 tags live in `data/seed/flavor-tags.csv`, checked against common r/bourbon descriptors.
+- **Photos:** location data (EXIF/GPS) is stripped before upload.
+
+## I. Bottle status: sealed / open / finished (2026-12-22, reverses part of B)
+**Decision:** Each **physical bottle** is its own record with a status:
+
+```
+            open (sets opened_on)           finish (sets finished_on)
+  Sealed ─────────────────────────► Open ─────────────────────────► Finished
+     │                               ▲  ◄───────── undo ─────────────  │
+     │                               └── undo (clears opened_on)       │
+     └──────────── finish without opening (gift, given away) ──────────┘
+                   (sets finished_on; opened_on stays empty)
+```
+- **Dates:** each move records a date, defaulting to today and editable. No future dates. `opened_on` ≥ purchase date, and `finished_on` ≥ `opened_on` (when those are set).
+- **Undo:** moves back one step and clears that step's date. From Finished, undo returns to Open if `opened_on` is set, otherwise to Sealed.
+- **Several of the same bourbon:** "How many?" when adding creates that many bottle records with the same price, store and date. Each then has its own status. `quantity` is gone.
+- **Shelf state follows the bottles:** a bourbon is **Owned** while at least one bottle is Sealed or Open. When the last one is Finished, the shelf entry moves to **Tasted** automatically, with a notice and an Undo. Adding a new bottle moves it back to Owned. Finished bottles stay in the bourbon page's history.
+- **Words:** the app shows **Sealed · Open · Finished**. Collectors also say "killed"; it is a search alias in the shelf filter, not a label, because "Finished" is clearer to casual users.
+- **Still out:** fill level, low-bottle alerts, linking a tasting to a specific bottle.
+
+**Why it came back:** you want to see at a glance what's open and what's still sealed, and the history of finished bottles (how long a bottle lasted) is useful taste data for the AI recommender later.
+
+**Cases it must handle** (from the design review):
+| Case | Recorded as |
+|---|---|
+| One bottle, unopened | 1 bottle, Sealed |
+| Two of the same, one open | 2 bottles: Open + Sealed |
+| Bought, opened years ago, finished last week | 1 bottle, Finished, both dates (past dates allowed) |
+| Gave a sealed bottle away | Finished without opening |
+| Opened by mistake in the app | Undo → Sealed |
+| Finished the last one | entry moves to Tasted; bottle kept in history |
+| Store pick and the regular release, both owned | 2 bottles on the same product, each with its own release |
+
+## J. Analytics: "value" means what you paid (2026-12-22)
+**Decision:** The analytics page (Job 7) reports only money you actually recorded, never what a bottle is worth today. F and `catalog.md` ("Not in the catalog") rule out market and resale prices, and the app has no source for them.
+- **Paid for what's on your shelf:** the sum of `price` over bottles that are Sealed or Open. Open bottles count at full price, because fill level isn't tracked (B).
+- **Spending:** the sum of `price` by month of `purchase_date`, over all bottles, Finished included (the money was spent).
+- **Cost per pour:** `price ÷ (size_ml ÷ 44.36)`. A pour is 1.5 US fl oz (44.36 ml), the US standard drink, so a 750 ml bottle holds about 16.9 pours. This needs the bottle's size, so `bottles.size_ml` is added (375 / 700 / 750 / 1000 / 1750, default 750, so adding a bottle takes no extra tap).
+- **Missing data is never zero:** a bottle with no price, or no purchase date for spending, is left out and counted in a "not counted: N bottles" note under the figure. A $0 price is allowed only if you type 0 (a gift).
+- **Words:** labels say "Paid", "Spent" and "Cost per pour". The page never says "worth", "market", "resale" or "value" alone.
+- **Small numbers:** each chart has a minimum amount of data before it draws; below it, the chart is replaced by one line saying what to add.
+
+**Rules out:** market or auction prices, "your collection is worth $X", price-trend lines per bourbon.
+
+## G. Social is a later phase
+**Decision:** Private at launch. Friends and sharing are in `optional-features.md`.

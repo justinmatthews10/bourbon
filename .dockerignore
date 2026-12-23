@@ -1,0 +1,14 @@
+.git
+.graph
+.wrangler
+.env
+.env.*
+node_modules
+target
+public/build
+public/hot
+storage/logs
+test-results
+playwright-report
+docs
+e2e

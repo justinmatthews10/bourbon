@@ -1,0 +1,122 @@
+@import 'tailwindcss';
+
+@source '../js';
+
+@source not '../../src';
+@source not '../../storage';
+@source not '../../target';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens: docs/product/design.md section 4. Change them there first. */
+:root {
+    --bg: oklch(0.95 0.022 85);
+    --panel: oklch(0.985 0.012 85);
+    --slot: oklch(0.91 0.025 80);
+    --ink: oklch(0.27 0.03 55);
+    --ink-muted: oklch(0.47 0.035 60);
+    --trim: oklch(0.57 0.11 72);
+    --gold-text: oklch(0.47 0.09 70);
+    --primary: oklch(0.43 0.11 45);
+    --on-primary: oklch(0.985 0.012 85);
+    --tip-bg: oklch(0.2 0.025 280);
+    --tip-ink: oklch(0.93 0.015 85);
+    --tip-gold: oklch(0.82 0.12 85);
+    --r-common: oklch(0.36 0 0);
+    --r-uncommon: oklch(0.5 0.14 150);
+    --r-rare: oklch(0.42 0.16 260);
+    --r-epic: oklch(0.5 0.2 320);
+    --r-legendary: oklch(0.55 0.14 60);
+}
+
+.dark {
+    --bg: oklch(0.17 0.012 60);
+    --panel: oklch(0.22 0.018 60);
+    --slot: oklch(0.14 0.01 60);
+    --ink: oklch(0.93 0.02 85);
+    --ink-muted: oklch(0.74 0.03 80);
+    --trim: oklch(0.7 0.11 78);
+    --gold-text: oklch(0.8 0.11 82);
+    --primary: oklch(0.78 0.12 72);
+    --on-primary: oklch(0.17 0.012 60);
+    --tip-bg: oklch(0.13 0.02 280);
+    --tip-ink: oklch(0.93 0.015 85);
+    --tip-gold: oklch(0.82 0.12 85);
+    --r-common: oklch(0.92 0 0);
+    --r-uncommon: oklch(0.8 0.17 145);
+    --r-rare: oklch(0.68 0.15 250);
+    --r-epic: oklch(0.8 0.13 330);
+    --r-legendary: oklch(0.82 0.14 70);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not(.light) {
+        --bg: oklch(0.17 0.012 60);
+        --panel: oklch(0.22 0.018 60);
+        --slot: oklch(0.14 0.01 60);
+        --ink: oklch(0.93 0.02 85);
+        --ink-muted: oklch(0.74 0.03 80);
+        --trim: oklch(0.7 0.11 78);
+        --gold-text: oklch(0.8 0.11 82);
+        --primary: oklch(0.78 0.12 72);
+        --on-primary: oklch(0.17 0.012 60);
+        --tip-bg: oklch(0.13 0.02 280);
+        --tip-ink: oklch(0.93 0.015 85);
+        --tip-gold: oklch(0.82 0.12 85);
+        --r-common: oklch(0.92 0 0);
+        --r-uncommon: oklch(0.8 0.17 145);
+        --r-rare: oklch(0.68 0.15 250);
+        --r-epic: oklch(0.8 0.13 330);
+        --r-legendary: oklch(0.82 0.14 70);
+    }
+}
+
+@theme inline {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Cinzel', ui-serif, Georgia, serif;
+
+    /* shadcn/ui names mapped onto our tokens */
+    --color-background: var(--bg);
+    --color-foreground: var(--ink);
+    --color-card: var(--panel);
+    --color-card-foreground: var(--ink);
+    --color-popover: var(--panel);
+    --color-popover-foreground: var(--ink);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--on-primary);
+    --color-secondary: var(--slot);
+    --color-secondary-foreground: var(--ink);
+    --color-muted: var(--slot);
+    --color-muted-foreground: var(--ink-muted);
+    --color-accent: var(--slot);
+    --color-accent-foreground: var(--ink);
+    --color-destructive: oklch(0.5 0.19 27);
+    --color-border: var(--trim);
+    --color-input: var(--trim);
+    --color-ring: var(--gold-text);
+
+    /* bourbon-specific */
+    --color-panel: var(--panel);
+    --color-slot: var(--slot);
+    --color-trim: var(--trim);
+    --color-gold: var(--gold-text);
+    --color-tip: var(--tip-bg);
+    --color-tip-ink: var(--tip-ink);
+    --color-tip-gold: var(--tip-gold);
+    --color-r-common: var(--r-common);
+    --color-r-uncommon: var(--r-uncommon);
+    --color-r-rare: var(--r-rare);
+    --color-r-epic: var(--r-epic);
+    --color-r-legendary: var(--r-legendary);
+
+    --radius: 0.5rem;
+}
+
+@layer base {
+    body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        font-variant-numeric: tabular-nums;
+    }
+}
