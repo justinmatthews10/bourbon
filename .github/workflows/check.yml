@@ -3,14 +3,15 @@ name: check
 # Runs the same bin/check as on your Mac. main requires this to pass.
 on:
     push:
-        branches: [main, 'phase/**', 'story/**', 'fix/**']
+        branches: ['phase/**', 'story/**', 'fix/**']
     pull_request:
+    workflow_call: # deploy.yml runs these checks before every deploy, so main is covered there
 
 permissions:
     contents: read
 
 concurrency:
-    group: ${{ github.workflow }}-${{ github.ref }}
+    group: check-${{ github.workflow }}-${{ github.ref }}
     cancel-in-progress: true
 
 jobs:
