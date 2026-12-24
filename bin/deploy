@@ -9,9 +9,7 @@ cd "$(dirname "$0")/.."
 
 env=${1:-}
 image=${2:-}
-project=bourbon-app-517519
-project_number=216657127299
-region=us-east5
+source bin/project.sh
 
 case "$env" in
     staging) service=bourbon-staging secrets=bourbon-staging account=bourbon-run-staging ;;

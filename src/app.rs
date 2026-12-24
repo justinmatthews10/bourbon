@@ -2,7 +2,7 @@ use laravel::foundation::ApplicationBuilder;
 use laravel::{Application, inertia, model};
 
 use crate::config::proxy::Proxy;
-use crate::http::middleware::{HandleInertiaRequests, example_middleware};
+use crate::http::middleware::{HandleInertiaRequests, security_headers};
 use crate::models::User;
 use crate::routes;
 
@@ -16,11 +16,7 @@ pub fn configure() -> ApplicationBuilder {
             auth.session::<model::Users<User>>();
         })
         .with_routing(|routing, _| {
-            routing
-                .web(routes::web::routes)
-                .api(routes::api::routes)
-                .channels(routes::channels::routes)
-                .health("/up");
+            routing.web(routes::web::routes).health("/up");
         })
         .with_middleware(|middleware, config| {
             if config.section::<Proxy>().trust_hosting_proxy.unwrap_or(false) {
@@ -29,9 +25,9 @@ pub fn configure() -> ApplicationBuilder {
                 let host = config.app.url.trim_start_matches("https://");
                 middleware.trust_hosts([host.to_owned(), format!("candidate---{host}")]);
             }
+            middleware.append(security_headers);
             middleware.web(|web| {
-                web.append(inertia::middleware(HandleInertiaRequests))
-                    .append(example_middleware);
+                web.append(inertia::middleware(HandleInertiaRequests));
             });
         })
 }

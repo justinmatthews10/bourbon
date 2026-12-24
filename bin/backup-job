@@ -4,16 +4,16 @@
 #   bin/backup-job run      back up production now
 #   bin/backup-job drill    restore the newest backup into an empty server, as a test
 set -euo pipefail
+source "$(dirname "$0")/project.sh"
 job=bourbon-backup
-project=bourbon-app-517519
-common=(--project "$project" --region us-east5 --quiet)
+common=(--project "$project" --region "$region" --quiet)
 
 case "${1:-}" in
     deploy)
         [[ "${2:-}" == *@sha256:* ]] || { echo "usage: bin/backup-job deploy <image@digest>" >&2; exit 1; }
         gcloud run jobs deploy "$job" "${common[@]}" --image "$2" \
             --service-account "bourbon-run@$project.iam.gserviceaccount.com" \
-            --set-env-vars "S3_BUCKET=bourbon-private,S3_ENDPOINT=https://d9e5d044e13f3cdccb3e07015e587356.r2.cloudflarestorage.com" \
+            --set-env-vars "S3_BUCKET=bourbon-private,S3_ENDPOINT=$r2_endpoint" \
             --set-secrets "DATABASE_URL=bourbon-prod-database-url:latest,S3_ACCESS_KEY_ID=bourbon-r2-access-key-id:latest,S3_SECRET_ACCESS_KEY=bourbon-r2-secret-access-key:latest" \
             --memory 1Gi --cpu 1 --max-retries 0 --task-timeout 15m
         ;;

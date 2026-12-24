@@ -2,8 +2,8 @@
 # Creates the email alerts and, once production exists, its uptime check. Safe to run again.
 # Alerts go to the Google account you're signed in with (gcloud).
 set -euo pipefail
-project=bourbon-app-517519
-host="bourbon-216657127299.us-east5.run.app"
+source "$(dirname "$0")/project.sh"
+host="bourbon-$project_number.$region.run.app"
 api="https://monitoring.googleapis.com/v3/projects/$project"
 
 call() { # method, path, [body]

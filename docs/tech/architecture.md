@@ -93,7 +93,7 @@ Secrets live in Google Secret Manager and are mounted into Cloud Run as env vars
 
 ## Backups
 - Neon Free keeps only 6 hours of history and 1 manual snapshot, so we keep our own backups.
-- A nightly GitHub Action starts a Cloud Run job (`docker/backup`): `pg_dump` → `bourbon-private/backups/` in R2 → restore that copy into an empty Postgres and compare row counts. Sessions and cache are left out. The bucket locks backups for 30 days and deletes them after 31.
+- `backup.yml` (by hand until the first production release, then nightly) starts a Cloud Run job (`docker/backup`): `pg_dump` → `bourbon-private/backups/` in R2 → restore that copy into an empty Postgres and compare row counts. Sessions and cache are left out. The bucket locks backups for 30 days and deletes them after 31.
 - `bin/restore-drill` restores the newest backup into a throwaway Postgres inside the job. Run it in Phase 1, then monthly.
 - `bin/setup-monitoring` creates the email alerts (server errors, failed jobs) and, once production is live, its uptime check. Run it again after the first release.
 
