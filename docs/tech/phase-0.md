@@ -53,8 +53,19 @@ Done before the scaffold, so Phase 1 starts with nothing left to install.
 |---|---|
 | Playwright browsers | Installed with Playwright 1.66.1: Chromium 161 (v1260), WebKit 27.2 (v2413), Firefox 162 (v1589), in `~/Library/Caches/ms-playwright`. Phase 1's `@playwright/test` should be 1.66.x to reuse them; a newer version downloads its own |
 | Playwright MCP server | `@playwright/mcp@0.0.88`, pinned in `.mcp.json` (copied to the repo root in Phase 1). Its 25 tools were listed over stdio, and every name in `.claude/agents/qa-tester.md` exists. `browser_run_code_unsafe` is deliberately left out |
-| Playwright MCP browser launch | **Not yet confirmed.** A scripted launch test from the shell hung on all three engines; this may be a problem with the test script itself. Check in Phase 1 from a real Claude session: `claude mcp list`, then open `http://localhost:8000/up` through the tool |
+| Playwright MCP browser launch | **Works** (2026-12-24): opened the welcome page from a real Claude session. It needs its own Chromium build (1259; the tests use 1260), which is why the first scripted test hung. New machine: `npx @playwright/mcp@0.0.88 install-browser chrome-for-testing` |
 | Docker | Running. `postgres:18` pulled (reports 18.7); two databases (`bourbon`, `bourbon_qa`) created side by side in one container |
 | R2 stand-in | `minio/minio` and `quay.io/minio/minio` can no longer be pulled. Switched to `chrislusf/seaweedfs` (pulled; bucket create, PUT and GET with a content type all worked). Pre-signed URLs to be checked in Phase 1 |
 | Ports | 8000 (app), 8001 (QA app), 5432 (Postgres), 8333 (SeaweedFS S3) are free |
 | New skills and agents | `implement-phase`, `qa-test`, `qa-tester` in `.claude/` (copied to the repo in Phase 1) |
+
+## Phase 1: Google Cloud access for GitHub (2026-12-22)
+| Piece | Value |
+|---|---|
+| Region | `us-east5` (Columbus, Ohio): closest Google region to Neon `aws-us-east-2` |
+| Workload identity pool / provider | `github` / `bourbon-repo`, issuer `token.actions.githubusercontent.com`, condition: repository id `1507943071` **and** owner id `50888228` (renaming the repo or a look-alike repo can't use it) |
+| Deployer | `github-deployer@…`: `roles/run.admin` (project), `roles/artifactregistry.writer` (repo `bourbon` only), act-as `bourbon-run` only. No keys exist |
+| Runtime | `bourbon-run@…` (production) and `bourbon-run-staging@…` (staging). Each reads only its own app key and database URL, plus the shared Resend secret. The R2 key is production's only (staging's old access is still to be removed: `before-production.md`). Set up by `bin/setup-secrets core` |
+| Images | Artifact Registry `us-east5-docker.pkg.dev/bourbon-app-517519/bourbon`; keeps the 10 newest, deletes untagged after 7 days |
+| GitHub repo variables (not secret) | `GCP_PROJECT_ID`, `GCP_REGION`, `GCP_WIF_PROVIDER`, `GCP_DEPLOY_SA`, `GCP_RUN_SA`, `GCP_IMAGE_REPO` |
+| Proof | `gcp-auth-check.yml` (since removed: every deploy proves it) signed in as `github-deployer` with no stored key (run 51230420069) |

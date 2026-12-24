@@ -1,0 +1,60 @@
+name: release
+
+# Tag a commit on main (v1.2.3) to send it to production. Ships the exact image staging tested.
+on:
+    push:
+        tags: ['v*']
+
+permissions:
+    contents: read
+
+concurrency:
+    group: deploy-production
+    cancel-in-progress: false
+
+jobs:
+    production:
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        permissions:
+            contents: read
+            id-token: write
+        steps:
+            - name: Is production ready?
+              if: vars.PRODUCTION_READY != 'true'
+              run: |
+                  echo "::error::Finish docs/tech/before-production.md, then set the PRODUCTION_READY variable to true."
+                  exit 1
+
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+            - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+              with:
+                  workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+                  service_account: ${{ vars.GCP_DEPLOY_SA }}
+
+            - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
+
+            - name: Find the image that passed on staging
+              id: image
+              run: |
+                  digest=$(gcloud artifacts docker images describe "$REPO/app:staging-ok-$GITHUB_SHA" \
+                      --format='value(image_summary.digest)') || digest=''
+                  if [[ -z "$digest" ]]; then
+                      echo "::error::This commit hasn't passed on staging. Tag a commit on main after its deploy is green."
+                      exit 1
+                  fi
+                  echo "ref=$REPO/app@$digest" >> "$GITHUB_OUTPUT"
+              env:
+                  REPO: ${{ vars.GCP_IMAGE_REPO }}
+
+            - name: Deploy to production
+              run: bin/deploy production "$IMAGE"
+              env:
+                  IMAGE: ${{ steps.image.outputs.ref }}
+
+            - name: Protect the live image from cleanup
+              run: gcloud artifacts docker tags add "$IMAGE" "$REPO/app:production"
+              env:
+                  IMAGE: ${{ steps.image.outputs.ref }}
+                  REPO: ${{ vars.GCP_IMAGE_REPO }}

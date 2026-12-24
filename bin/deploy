@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# Deploys an image that is already in Artifact Registry. GitHub Actions runs this.
+#   bin/deploy <staging|production> <image@sha256:digest>
+#
+# Migrate, start the new version without traffic, smoke-test it, and only then send visitors to it.
+# If any step fails, visitors stay on the old version.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+env=${1:-}
+image=${2:-}
+source bin/project.sh
+
+case "$env" in
+    staging) service=bourbon-staging secrets=bourbon-staging account=bourbon-run-staging ;;
+    production) service=bourbon secrets=bourbon-prod account=bourbon-run ;;
+    *) echo "usage: bin/deploy <staging|production> <image@digest>" >&2; exit 1 ;;
+esac
+[[ "$image" == *@sha256:* ]] || { echo "deploy by digest, so what was tested is what ships" >&2; exit 1; }
+
+url="https://$service-$project_number.$region.run.app"
+common=(--project "$project" --region "$region" --quiet)
+
+# R2, Resend and Google login settings join this list in the phase that first uses them.
+settings=(
+    "APP_NAME=Bourbon" "APP_URL=$url"
+    "DB_CONNECTION=postgres" "DB_MAX_CONNECTIONS=5"
+    "TRUST_HOSTING_PROXY=true"
+    "CACHE_STORE=database" "QUEUE_CONNECTION=sync"
+)
+env_vars=$(IFS=,; echo "${settings[*]}")
+secret_vars="APP_KEY=$secrets-app-key:latest,DATABASE_URL=$secrets-database-url:latest"
+runtime=(
+    --image "$image"
+    --service-account "$account@$project.iam.gserviceaccount.com"
+    --set-env-vars "$env_vars"
+    --set-secrets "$secret_vars"
+    --memory 512Mi --cpu 1
+)
+
+echo "▶ migrate ($env)"
+gcloud run jobs deploy "$service-migrate" "${common[@]}" "${runtime[@]}" \
+    --args=migrate,--force --max-retries 0 --task-timeout 5m --execute-now --wait
+
+revision="$service-$(date -u +%Y%m%d-%H%M%S)"
+serve=(
+    --revision-suffix "${revision#"$service"-}" --port 8080
+    --max-instances 2 --concurrency 80 --cpu-boost --allow-unauthenticated
+    --startup-probe "httpGet.path=/up,httpGet.port=8080,periodSeconds=2,timeoutSeconds=2,failureThreshold=30"
+)
+
+echo "▶ start $revision"
+exists=$(gcloud run services list "${common[@]}" --filter="metadata.name=$service" --format='value(metadata.name)')
+if [[ -z "$exists" ]]; then
+    # The very first deploy can't hold traffic back: there is no old version to keep serving.
+    gcloud run deploy "$service" "${common[@]}" "${runtime[@]}" "${serve[@]}"
+else
+    gcloud run deploy "$service" "${common[@]}" "${runtime[@]}" "${serve[@]}" --no-traffic --tag candidate
+    echo "▶ smoke-test before sending traffic"
+    bin/smoke "https://candidate---$service-$project_number.$region.run.app"
+    gcloud run services update-traffic "$service" "${common[@]}" --to-revisions "$revision=100"
+fi
+
+echo "▶ smoke-test $url"
+bin/smoke "$url"
+echo "✔ $env is running $revision"

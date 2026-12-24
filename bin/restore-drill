@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Monthly: prove the newest production backup restores. Touches neither the live database nor the backups.
+exec "$(dirname "$0")/backup-job" drill

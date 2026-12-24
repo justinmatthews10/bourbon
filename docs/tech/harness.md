@@ -103,13 +103,13 @@ Priority: security > bugs > UI/UX > standards > ease of development.
 ## 5. CI/CD: GitHub Actions
 | Workflow | When | Steps |
 |---|---|---|
-| `check.yml` | every push / PR | Postgres + SeaweedFS services → Rust cache → `bin/check` (Playwright runs against a release build with a seeded DB). Upload Playwright traces on failure. |
-| `deploy.yml` | push to `main`, after check passes | build Docker image → push to Artifact Registry → staging: migrate Job → deploy `bourbon-staging` → smoke test `/up` + login page |
-| `release.yml` | git tag `v*` | same image → production: migrate Job → deploy `bourbon` → smoke test. Rollback: shift traffic to the previous revision |
-| `backup.yml` | nightly schedule | `pg_dump` production → R2 `bourbon-private/backups/`, delete dumps older than 30 days |
+| `check.yml` | every `phase/`, `story/`, `fix/` push and every PR; also called by `deploy.yml` | Postgres + SeaweedFS services → Rust cache → `bin/check` (Playwright runs against a debug build with a seeded DB, reusing the test build). Upload Playwright traces on failure. |
+| `deploy.yml` | push to `main` (or a `staging/<name>` branch, to try something before merging) | `check.yml` first, then build the image → Artifact Registry → `bin/deploy staging`: migrate Job → new version with no traffic → `bin/smoke` on its `candidate---` address → switch traffic → smoke again. A failure leaves visitors on the old version. On `main`, tags the image `staging-ok-<sha>` |
+| `release.yml` | git tag `v*` | takes the image marked `staging-ok-<sha>` (refuses if there is none) → `bin/deploy production`, same steps. Rollback: shift traffic to the previous revision |
+| `backup.yml` | by hand, from `main` only. The nightly schedule gets switched on with the first production release | `bin/backup-job`: a Cloud Run job dumps production → R2 `bourbon-private/backups/`, then downloads the copy, restores it into an empty Postgres and compares every table's row count. Bucket rules lock backups for 30 days and delete them after 31 |
 
 - GitHub signs in to Google Cloud via Workload Identity Federation (no stored service-account keys).
-- Branch protection: `main` requires `check.yml` to pass.
+- Branch protection needs GitHub Pro (or a public repo), so on the free plan GitHub won't block a red merge. `deploy.yml` runs every check itself, so a red `main` can't reach staging or production.
 
 ## 6. Build phases
 Each phase ends with `bin/check` green in CI and a deploy.
@@ -120,7 +120,7 @@ Each phase ends with `bin/check` green in CI and a deploy.
 - You enter passwords, card details and keys yourself. I'll walk you through each screen.
 
 **Phase 1: Scaffold and harness (no features)**
-- QA setup (prepared before Phase 1, see `docs/tech/phase-0.md` → Pre-Phase-1 prep): `npx playwright install chromium webkit`; Playwright projects `chromium-phone`, `chromium-desktop`, `webkit-iphone` (Firefox dropped 2026-12-22: not needed); the Playwright MCP server in `.mcp.json` (`npx @playwright/mcp@latest --headless --isolated`); check the `mcp__playwright__*` tool names with `claude mcp list` and match them in `.claude/agents/qa-tester.md`; confirm two app instances can run side by side (ports 8000 and 8001, separate databases).
+- QA setup (prepared before Phase 1, see `docs/tech/phase-0.md` → Pre-Phase-1 prep): `npx playwright install chromium webkit`; `npx @playwright/mcp@0.0.88 install-browser chrome-for-testing` for the QA tool; Playwright projects `chromium-phone`, `chromium-desktop`, `webkit-iphone` (Firefox dropped 2026-12-22: not needed); the Playwright MCP server in `.mcp.json` (pinned `@playwright/mcp@0.0.88`); check the `mcp__playwright__*` tool names with `claude mcp list` and match them in `.claude/agents/qa-tester.md`; confirm two app instances can run side by side (ports 8000 and 8001, separate databases).
 - `laravel new bourbon --rust`, pin crate version, add shadcn/ui, compose, `bin/check`, one HTTP test, one Playwright smoke test, Dockerfile, both workflows, Claude hooks, `build-story` skill.
 - **First thing: verify the scaffold assumptions** listed in `architecture.md` → Known risks. If there's no database or cookie session driver, stop and decide before going further.
 - Staging + production services, `backup.yml`, `bin/restore-drill` run once, uptime check, error alerts, `max-instances=2`.
@@ -181,7 +181,7 @@ Every MVP story, the tables it touches, its planned test names (HTTP unless mark
 Tables with no story of their own: `api_tokens` (Phase 5 API, needed by 6.1's `/api/me/export`), `sessions`/cache (infrastructure).
 
 ## 7. How we know the harness works
-- A fresh clone runs `docker compose up -d && cargo run -- migrate:fresh --seed && bin/check` green with no manual steps. **Fails if** any step needs undocumented setup.
+- A fresh clone runs `bin/setup && bin/check` green with no manual steps (the tools it needs are in `README.md`). **Fails if** any step needs undocumented setup.
 - A deliberately broken feature makes CI red and blocks merging. **Fails if** CI stays green.
 - Every MVP story has a test with its story number. **Fails if** `grep` finds a story with none.
 - Production deploys only through `release.yml`, and `/up` returns 200 after each deploy.

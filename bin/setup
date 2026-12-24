@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Gets a fresh clone ready to work on. Safe to run again: it never replaces your .env or your data.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+missing=()
+for tool in docker cargo node npm jq gitleaks cargo-nextest cargo-audit cargo-deny; do
+    command -v "$tool" >/dev/null || missing+=("$tool")
+done
+if (( ${#missing[@]} )); then
+    printf '✘ Install these first (see README.md): %s\n' "${missing[*]}" >&2
+    exit 1
+fi
+
+git config core.hooksPath .githooks # runs bin/check --fast before every push
+npm ci
+npx playwright install chromium webkit
+docker compose up -d --wait
+if [[ ! -f .env ]]; then
+    cp .env.example .env
+    cargo run --quiet -- key:generate
+fi
+cargo run --quiet -- migrate
+printf '\n✔ Ready. Start the app with: npm run dev\n'

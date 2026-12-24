@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Checks a running copy of the app from the outside: bin/smoke <base-url>
+set -euo pipefail
+url=${1:?usage: bin/smoke <base-url>}
+body=$(mktemp); headers=$(mktemp)
+trap 'rm -f "$body" "$headers"' EXIT
+
+fail() { printf '✘ %s\n' "$*" >&2; exit 1; }
+
+# Retries cover a cold start: Cloud Run and Neon both sleep when idle.
+curl -fsS --max-time 20 --retry 5 --retry-delay 3 --retry-all-errors -o /dev/null "$url/up" || fail "/up is not healthy"
+printf '✔ /up\n'
+
+# The page starts a session, which is stored in the database, so a 200 with a cookie proves both.
+curl -fsS --max-time 20 --retry 3 --retry-delay 3 --retry-all-errors -D "$headers" -o "$body" "$url/" || fail "the home page failed"
+grep -q 'Welcome' "$body" || fail "the home page is not the Bourbon welcome page"
+grep -qi '^set-cookie: .*session=' "$headers" || fail "no session cookie, so the database may be unreachable"
+printf '✔ home page and session\n'
+
+css=$(grep -oE 'build/assets/[^"]+\.css' "$body" | head -1) || true
+[[ -n "$css" ]] || fail "the page links no stylesheet"
+curl -fsS --max-time 20 -o /dev/null "$url/$css" || fail "the stylesheet is missing"
+printf '✔ styles\n'
+
+if [[ "$url" == https://* ]]; then
+    grep -i '^set-cookie: .*session=' "$headers" | grep -qi 'secure' || fail "the session cookie is not marked Secure"
+    printf '✔ secure cookie\n'
+fi
