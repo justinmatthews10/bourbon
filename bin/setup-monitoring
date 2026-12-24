@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# Creates the email alerts and, once production exists, its uptime check. Safe to run again.
+# Alerts go to the Google account you're signed in with (gcloud).
+set -euo pipefail
+project=bourbon-app-517519
+host="bourbon-216657127299.us-east5.run.app"
+api="https://monitoring.googleapis.com/v3/projects/$project"
+
+call() { # method, path, [body]
+    curl -fsS -X "$1" "$api/$2" -H "Content-Type: application/json" ${3:+--data "$3"} \
+        -H @<(printf 'Authorization: Bearer %s' "$(gcloud auth print-access-token)")
+}
+
+channel=$(call GET notificationChannels | jq -r '[.notificationChannels[]? | select(.displayName == "Bourbon alerts")][0].name // empty')
+if [[ -z "$channel" ]]; then
+    channel=$(call POST notificationChannels "$(jq -n --arg email "$(gcloud config get account 2>/dev/null)" \
+        '{type: "email", displayName: "Bourbon alerts", labels: {email_address: $email}}')" | jq -r .name)
+    echo "✔ email channel created"
+fi
+
+policy() { # name, metric filter, advice, aligner
+    local id
+    id=$(call GET alertPolicies | jq -r --arg n "$1" '[.alertPolicies[]? | select(.displayName == $n)][0].name // empty')
+    [[ -z "$id" ]] || { echo "• $1: already set up"; return; }
+    call POST alertPolicies "$(jq -n --arg name "$1" --arg filter "$2" --arg doc "$3" --arg channel "$channel" '{
+        displayName: $name, combiner: "OR", notificationChannels: [$channel],
+        documentation: {content: $doc, mimeType: "text/markdown"},
+        alertStrategy: {autoClose: "1800s"},
+        conditions: [{displayName: $name, conditionThreshold: {
+            filter: $filter, comparison: "COMPARISON_GT", thresholdValue: 0, duration: "0s",
+            aggregations: [{alignmentPeriod: "300s", perSeriesAligner: "ALIGN_SUM"}]}}]}')" >/dev/null
+    echo "✔ $1: alert created"
+}
+
+policy "Bourbon: server errors" \
+    'resource.type = "cloud_run_revision" AND resource.labels.service_name = monitoring.regex.full_match("bourbon(-staging)?") AND metric.type = "run.googleapis.com/request_count" AND metric.labels.response_code_class = "5xx"' \
+    'The app answered with a 5xx error. Look at the Cloud Run logs for that service around this time.'
+policy "Bourbon: a job failed" \
+    'resource.type = "cloud_run_job" AND metric.type = "run.googleapis.com/job/completed_execution_count" AND metric.labels.result = "failed"' \
+    'A migration or the nightly backup failed. Open the job in Cloud Run and read its logs.'
+
+if ! curl -fsS --max-time 20 -o /dev/null "https://$host/up" 2>/dev/null; then
+    echo "• Production isn't live yet. Run this again after the first release to add its uptime check."
+    exit 0
+fi
+check=$(call GET uptimeCheckConfigs | jq -r '[.uptimeCheckConfigs[]? | select(.displayName == "Bourbon production")][0].name // empty')
+if [[ -z "$check" ]]; then
+    check=$(call POST uptimeCheckConfigs "$(jq -n --arg host "$host" --arg project "$project" '{
+        displayName: "Bourbon production", period: "300s", timeout: "10s",
+        selectedRegions: ["USA_OREGON", "USA_IOWA", "USA_VIRGINIA"],
+        monitoredResource: {type: "uptime_url", labels: {host: $host, project_id: $project}},
+        httpCheck: {path: "/up", port: 443, useSsl: true, validateSsl: true}}')" | jq -r .name)
+    echo "✔ uptime check created"
+fi
+down=$(call GET alertPolicies | jq -r '[.alertPolicies[]? | select(.displayName == "Bourbon: production is down")][0].name // empty')
+if [[ -z "$down" ]]; then
+    call POST alertPolicies "$(jq -n --arg id "${check##*/}" --arg channel "$channel" '{
+        displayName: "Bourbon: production is down", combiner: "OR", notificationChannels: [$channel],
+        documentation: {content: "The health check failed from at least two places.", mimeType: "text/markdown"},
+        conditions: [{displayName: "Health check failing", conditionThreshold: {
+            filter: ("resource.type = \"uptime_url\" AND metric.type = \"monitoring.googleapis.com/uptime_check/check_passed\" AND metric.labels.check_id = \"" + $id + "\""),
+            comparison: "COMPARISON_GT", thresholdValue: 1, duration: "60s",
+            aggregations: [{alignmentPeriod: "300s", perSeriesAligner: "ALIGN_NEXT_OLDER",
+                crossSeriesReducer: "REDUCE_COUNT_FALSE", groupByFields: ["resource.label.host"]}]}}]}')" >/dev/null
+    echo "✔ Bourbon: production is down: alert created"
+fi

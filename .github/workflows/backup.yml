@@ -1,0 +1,57 @@
+name: backup
+
+# Every night: back up production to R2, then restore that copy to prove it works.
+# GitHub emails you if it fails.
+on:
+    schedule:
+        - cron: '17 8 * * *' # 3:17 am Eastern (4:17 in summer)
+    workflow_dispatch:
+    push:
+        branches: ['phase/**']
+        paths: ['docker/backup/**', 'bin/backup-job', '.github/workflows/backup.yml']
+
+permissions:
+    contents: read
+    id-token: write
+
+concurrency:
+    group: backup
+    cancel-in-progress: false
+
+jobs:
+    backup:
+        runs-on: ubuntu-latest
+        timeout-minutes: 30
+        steps:
+            - uses: actions/checkout@v7
+
+            - uses: google-github-actions/auth@v3
+              id: auth
+              with:
+                  workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+                  service_account: ${{ vars.GCP_DEPLOY_SA }}
+                  token_format: access_token
+
+            - uses: google-github-actions/setup-gcloud@v3
+
+            - uses: docker/login-action@v4
+              with:
+                  registry: ${{ vars.GCP_REGION }}-docker.pkg.dev
+                  username: oauth2accesstoken
+                  password: ${{ steps.auth.outputs.access_token }}
+
+            - uses: docker/setup-buildx-action@v4
+
+            - uses: docker/build-push-action@v7
+              id: build
+              with:
+                  context: docker/backup
+                  push: true
+                  provenance: false
+                  tags: ${{ vars.GCP_IMAGE_REPO }}/backup:latest
+
+            - run: bin/backup-job deploy "$IMAGE"
+              env:
+                  IMAGE: ${{ vars.GCP_IMAGE_REPO }}/backup@${{ steps.build.outputs.digest }}
+
+            - run: bin/backup-job run

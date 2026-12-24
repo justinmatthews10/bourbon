@@ -106,7 +106,7 @@ Priority: security > bugs > UI/UX > standards > ease of development.
 | `check.yml` | every `phase/`, `story/`, `fix/` push and every PR; also called by `deploy.yml` | Postgres + SeaweedFS services → Rust cache → `bin/check` (Playwright runs against a debug build with a seeded DB, reusing the test build). Upload Playwright traces on failure. |
 | `deploy.yml` | push to `main` (or a `staging/<name>` branch, to try something before merging) | `check.yml` first, then build the image → Artifact Registry → `bin/deploy staging`: migrate Job → new version with no traffic → `bin/smoke` on its `candidate---` address → switch traffic → smoke again. A failure leaves visitors on the old version. On `main`, tags the image `staging-ok-<sha>` |
 | `release.yml` | git tag `v*` | takes the image marked `staging-ok-<sha>` (refuses if there is none) → `bin/deploy production`, same steps. Rollback: shift traffic to the previous revision |
-| `backup.yml` | nightly schedule | `pg_dump` production → R2 `bourbon-private/backups/`, delete dumps older than 30 days |
+| `backup.yml` | nightly schedule (GitHub only runs it from `main`), by hand, or when the backup files change on a phase branch | `bin/backup-job`: a Cloud Run job dumps production → R2 `bourbon-private/backups/`, then downloads the copy, restores it into an empty Postgres and compares every table's row count. Bucket rules lock backups for 30 days and delete them after 31 |
 
 - GitHub signs in to Google Cloud via Workload Identity Federation (no stored service-account keys).
 - Branch protection needs GitHub Pro (or a public repo), so on the free plan GitHub won't block a red merge. `deploy.yml` runs every check itself, so a red `main` can't reach staging or production.
