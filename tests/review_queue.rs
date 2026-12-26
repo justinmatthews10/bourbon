@@ -340,3 +340,29 @@ async fn story_a_1_reject_refuses_a_changed_or_approved_entry(app: Application) 
     }
     Ok(())
 }
+
+#[laravel::test]
+async fn story_a_1_sample_entries_are_never_public(app: Application) -> laravel::Result<()> {
+    app.command("db:seed").await.assert_successful();
+    let admin = User::query()
+        .filter(User::email.eq("admin@example.test"))
+        .first_or_fail()
+        .await?;
+    let other = User::query()
+        .filter(User::email.eq("demo2@example.test"))
+        .first_or_fail()
+        .await?;
+
+    assert_eq!(names(&app, &admin, "/admin/catalog").await.len(), 3);
+    assert_eq!(names(&app, &admin, "/admin/catalog?tab=rejected").await.len(), 1);
+    let waiting = Product::status.is_in([ProductStatus::Draft, ProductStatus::Rejected]);
+    assert_eq!(
+        Product::query()
+            .filter(waiting)
+            .filter(Product::visible_to(&other))
+            .count()
+            .await?,
+        0
+    );
+    Ok(())
+}

@@ -16,7 +16,7 @@ test('story A.0: an admin reaches the admin page from the header', async ({ page
     await page.getByTestId('admin-link').click();
 
     await expect(page).toHaveURL(/\/admin$/);
-    await expect(page.getByTestId('admin-empty')).toHaveText('Nothing to review yet.');
+    await expect(page.getByTestId('admin-waiting')).toHaveText(/waiting for review/);
     await expectAccessible(page, errors);
 });
 

@@ -8,7 +8,8 @@ if (existsSync('.worktree.env')) process.loadEnvFile('.worktree.env');
 // local dev data (8000) or the QA tester's instance (8001).
 const port = Number(process.env.E2E_PORT ?? 8010);
 const baseURL = `http://127.0.0.1:${port}`;
-const databaseUrl = process.env.E2E_DATABASE_URL ?? 'postgres://bourbon:bourbon@127.0.0.1:5432/bourbon_e2e';
+// Kept in the environment for the tests that run a console command (importDrafts in e2e/support.ts).
+const databaseUrl = (process.env.E2E_DATABASE_URL ??= 'postgres://bourbon:bourbon@127.0.0.1:5432/bourbon_e2e');
 // Each test process gets its own address. Otherwise all of them together trip the login and sign-up limits.
 const address = `10.${(process.pid >> 16) & 255}.${(process.pid >> 8) & 255}.${process.pid & 255}`;
 // Debug build in CI too: it reuses the test build, keeping CI under its 15-minute budget.

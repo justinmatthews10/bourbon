@@ -3,6 +3,8 @@ use laravel::model::create;
 
 use crate::models::{Role, User};
 
+mod review_queue;
+
 /// Local, CI and e2e data only. Never run against staging or production.
 /// Test-only logins (password "password") are listed in `.env.example`.
 #[seeder(default, without_events)]
@@ -26,5 +28,6 @@ pub async fn database() -> laravel::Result<()> {
         role: Role::Admin
     })
     .await?;
+    review_queue::seed().await?;
     Ok(())
 }

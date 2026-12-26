@@ -1,4 +1,8 @@
+import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page } from '@playwright/test';
 
@@ -55,4 +59,36 @@ export async function expectAccessible(page: Page, errors: string[]) {
 
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag22aa']).analyze();
     expect(results.violations).toEqual([]);
+}
+
+/** Puts made-up bourbons in the review queue, each test its own, so tests running side by side don't touch each other's. */
+export function importDrafts(drafts: { name: string; brand: string; [field: string]: unknown }[]) {
+    const folder = mkdtempSync(join(tmpdir(), 'bourbon-drafts-'));
+    try {
+        for (const draft of drafts) {
+            const entry = {
+                distillery: 'Made-Up Hollow Distillery',
+                styles: ['bourbon'],
+                proof: 90,
+                age: 'NAS',
+                mashbill: 'undisclosed',
+                price_range: '$$',
+                description: 'A made-up bourbon for a browser test.',
+                sources: ['https://made-up.example/bourbon'],
+                ...draft,
+            };
+            writeFileSync(join(folder, `${randomUUID()}.json`), JSON.stringify(entry));
+        }
+        execFileSync('cargo', ['run', '--quiet', '--', 'catalog:import', folder], {
+            env: { ...process.env, DATABASE_URL: process.env.E2E_DATABASE_URL },
+            stdio: 'pipe',
+        });
+    } finally {
+        rmSync(folder, { recursive: true });
+    }
+}
+
+export async function expectNoSidewaysScroll(page: Page) {
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
 }
