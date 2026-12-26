@@ -1,4 +1,9 @@
 @import 'tailwindcss';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/400-italic.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/cinzel/400.css';
+@import '@fontsource/cinzel/500.css';
 
 @source '../js';
 
@@ -10,6 +15,7 @@
 
 /* Design tokens: docs/product/design.md section 4. Change them there first. */
 :root {
+    color-scheme: light;
     --bg: oklch(0.95 0.022 85);
     --panel: oklch(0.985 0.012 85);
     --slot: oklch(0.91 0.025 80);
@@ -19,6 +25,7 @@
     --gold-text: oklch(0.47 0.09 70);
     --primary: oklch(0.43 0.11 45);
     --on-primary: oklch(0.985 0.012 85);
+    --destructive: oklch(0.5 0.19 27);
     --tip-bg: oklch(0.2 0.025 280);
     --tip-ink: oklch(0.93 0.015 85);
     --tip-gold: oklch(0.82 0.12 85);
@@ -30,6 +37,8 @@
 }
 
 .dark {
+    color-scheme: dark;
+    --destructive: oklch(0.72 0.17 27);
     --bg: oklch(0.17 0.012 60);
     --panel: oklch(0.22 0.018 60);
     --slot: oklch(0.14 0.01 60);
@@ -51,6 +60,8 @@
 
 @media (prefers-color-scheme: dark) {
     :root:not(.light) {
+        color-scheme: dark;
+        --destructive: oklch(0.72 0.17 27);
         --bg: oklch(0.17 0.012 60);
         --panel: oklch(0.22 0.018 60);
         --slot: oklch(0.14 0.01 60);
@@ -90,7 +101,7 @@
     --color-muted-foreground: var(--ink-muted);
     --color-accent: var(--slot);
     --color-accent-foreground: var(--ink);
-    --color-destructive: oklch(0.5 0.19 27);
+    --color-destructive: var(--destructive);
     --color-border: var(--trim);
     --color-input: var(--trim);
     --color-ring: var(--gold-text);
@@ -113,6 +124,12 @@
 }
 
 @layer base {
+    *,
+    ::before,
+    ::after {
+        border-color: var(--color-border);
+    }
+
     body {
         background: var(--bg);
         color: var(--ink);

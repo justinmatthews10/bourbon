@@ -1,21 +1,27 @@
-interface Props {
-    error: {
-        status: number;
-        message: string;
-    };
-}
+import { Head, Link } from '@inertiajs/react';
 
-export default function ErrorPage({ error }: Props) {
+import { Button } from '@/components/ui/button';
+
+const explanations: Record<number, string> = {
+    403: "You don't have access to this page.",
+    404: "This page doesn't exist.",
+    429: 'Too many tries. Wait a minute and try again.',
+    503: 'Bourbon is being updated. Try again in a few minutes.',
+};
+
+export default function ErrorPage({ error }: { error: { status: number } }) {
+    const explanation = explanations[error.status] ?? 'Something went wrong on our side. Try again in a minute.';
+
     return (
         <>
-            <div className="flex min-h-screen items-center justify-center px-6">
-                <main className="flex items-center gap-4 text-muted-foreground">
-                    <span className="border-r border-trim pr-4 text-lg font-medium text-foreground">
-                        {error.status}
-                    </span>
-                    <p className="text-sm">{error.message}</p>
-                </main>
-            </div>
+            <Head title="Error - Bourbon" />
+            <main className="flex min-h-svh flex-col items-center justify-center gap-4 p-6 text-center">
+                <h1 className="text-xl font-medium">{explanation}</h1>
+                <p className="text-sm text-muted-foreground">Error {error.status}</p>
+                <Button asChild variant="outline" size="touch">
+                    <Link href="/">Go to the start page</Link>
+                </Button>
+            </main>
         </>
     );
 }

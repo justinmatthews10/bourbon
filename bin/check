@@ -9,6 +9,12 @@ fast=0
 [[ "${1:-}" == "--fast" ]] && fast=1
 failed=()
 
+# Vite's dev server leaves this file, and the browser tests would load its scripts instead of the built ones.
+if (( ! fast )) && [[ -e public/hot ]]; then
+    echo "Stop \`npm run dev\` first (or delete public/hot if it isn't running)." >&2
+    exit 1
+fi
+
 step() {
     local name="$1"; shift
     printf '\n\033[1m▶ %s\033[0m\n' "$name"
