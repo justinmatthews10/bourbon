@@ -7,9 +7,10 @@ import { RequestProblem } from '@/components/request-problem';
 import { Button } from '@/components/ui/button';
 
 interface AuthFormProps {
-    action: '/login' | '/register';
+    action: '/login' | '/register' | '/register/google';
     submitLabel: string;
     busyLabel: string;
+    remember?: boolean;
     children: (errors: Record<string, string>) => React.ReactNode;
 }
 
@@ -24,8 +25,8 @@ function ClearOnSubmit({ processing, clearErrors }: { processing: boolean; clear
     return null;
 }
 
-export function AuthForm({ action, submitLabel, busyLabel, children }: AuthFormProps) {
-    const name = action.slice(1);
+export function AuthForm({ action, submitLabel, busyLabel, remember = true, children }: AuthFormProps) {
+    const name = action.slice(1).replace('/', '-');
 
     return (
         // noValidate: the server writes the messages, shown next to each field.
@@ -33,7 +34,7 @@ export function AuthForm({ action, submitLabel, busyLabel, children }: AuthFormP
             action={action}
             method="post"
             noValidate
-            transform={withRememberFlag}
+            transform={remember ? withRememberFlag : undefined}
             resetOnError={['password']}
             className="grid gap-4"
             data-testid={`${name}-form`}
@@ -44,7 +45,7 @@ export function AuthForm({ action, submitLabel, busyLabel, children }: AuthFormP
                     <FocusFirstError errors={errors} />
                     <RequestProblem />
                     {children(errors)}
-                    <RememberMe />
+                    {remember && <RememberMe />}
                     <Button type="submit" size="touch" disabled={processing} data-testid={`${name}-submit`}>
                         {processing ? busyLabel : submitLabel}
                     </Button>

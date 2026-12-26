@@ -31,3 +31,6 @@ Thumbs.db
 /playwright-report/
 /blob-report/
 /.playwright-mcp/
+
+# Made by bin/worktree
+.worktree.env

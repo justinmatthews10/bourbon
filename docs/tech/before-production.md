@@ -13,3 +13,5 @@ None of it matters while production has no release and no data.
 5. **Turn on nightly backups** in `backup.yml`: `schedule: [{ cron: '17 8 * * *' }]` (3:17 am Eastern, 4:17 in summer).
 6. **After the release:** run `bin/setup-monitoring` (adds the uptime check) and `bin/restore-drill`, and time a rollback
    (target: under 5 minutes).
+7. **Turn on Google login.** `bin/deploy` doesn't pass `GOOGLE_CLIENT_ID` or `GOOGLE_CLIENT_SECRET` yet, so staging and
+   production hide the button. Run `bin/setup-secrets google`, then add both to `bin/deploy`.

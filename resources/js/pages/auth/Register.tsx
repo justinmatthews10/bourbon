@@ -1,7 +1,9 @@
 import { Link } from '@inertiajs/react';
 
 import { AuthForm } from '@/components/auth-form';
+import { DateOfBirthField } from '@/components/date-of-birth-field';
 import { Field } from '@/components/field';
+import { GoogleLogin } from '@/components/google-login';
 import { PasswordInput } from '@/components/password-input';
 import { Input } from '@/components/ui/input';
 import { AuthLayout } from '@/layouts/auth-layout';
@@ -9,6 +11,7 @@ import { AuthLayout } from '@/layouts/auth-layout';
 export default function Register() {
     return (
         <AuthLayout title="Sign up">
+            <GoogleLogin />
             <AuthForm action="/register" submitLabel="Sign up" busyLabel="Signing up…">
                 {(errors) => (
                     <>
@@ -18,14 +21,7 @@ export default function Register() {
                         <Field name="email" label="Email" error={errors.email}>
                             {(control) => <Input {...control} type="email" autoComplete="email" required />}
                         </Field>
-                        <Field
-                            name="date_of_birth"
-                            label="Date of birth"
-                            hint="We ask because Bourbon is for people 21 and older."
-                            error={errors.date_of_birth}
-                        >
-                            {(control) => <Input {...control} type="date" autoComplete="bday" required />}
-                        </Field>
+                        <DateOfBirthField error={errors.date_of_birth} />
                         <Field
                             name="password"
                             label="Password"

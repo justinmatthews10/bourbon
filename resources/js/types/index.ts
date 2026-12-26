@@ -7,6 +7,8 @@ declare module '@inertiajs/core' {
     export interface InertiaConfig {
         sharedPageProps: {
             auth: { user: User | null };
+            /** A one-time message from the page before, such as why Google login didn't work. */
+            status: string | null;
         };
     }
 }

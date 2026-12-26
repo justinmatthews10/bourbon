@@ -4,6 +4,8 @@
 #   bin/check --fast   skips Playwright and the slower security scans (inner loop, pre-push)
 set -uo pipefail
 cd "$(dirname "$0")/.."
+# Copies made by bin/worktree have their own test databases and port.
+[[ -f .worktree.env ]] && source .worktree.env
 
 fast=0
 [[ "${1:-}" == "--fast" ]] && fast=1
@@ -26,10 +28,10 @@ step "clippy"             cargo clippy --quiet --all-targets -- -D warnings
 step "rust tests"         cargo nextest run --no-fail-fast
 step "frontend check"     npm run --silent check
 step "types"              npm run --silent types:check
-step "secrets (gitleaks)" gitleaks dir . --no-banner --redact --log-level error
+step "secrets (gitleaks)" gitleaks dir . --config .gitleaks.files.toml --no-banner --redact --log-level error
+step "secrets in git history" gitleaks git . --no-banner --redact --log-level error
 
 if (( ! fast )); then
-    step "secrets in git history" gitleaks git . --no-banner --redact --log-level error
     step "cargo audit"    cargo audit --quiet
     step "cargo deny"     cargo deny --log-level error check
     step "npm audit"      npm audit --omit=dev --audit-level=high
