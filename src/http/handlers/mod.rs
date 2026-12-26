@@ -1,3 +1,4 @@
+pub mod admin;
 pub mod google_login;
 pub mod google_registration;
 pub mod registration;

@@ -2,8 +2,8 @@ use laravel::auth::{Authenticate, RedirectIfAuthenticated};
 use laravel::http::middleware::Throttle;
 use laravel::prelude::*;
 
-use crate::http::handlers::{google_login, google_registration, registration, session, shelf, welcome};
-use crate::http::middleware::never_cached;
+use crate::http::handlers::{admin, google_login, google_registration, registration, session, shelf, welcome};
+use crate::http::middleware::{never_cached, require_admin};
 
 pub fn routes(route: &mut Router) {
     route.middleware(RedirectIfAuthenticated).group(|route| {
@@ -31,6 +31,13 @@ pub fn routes(route: &mut Router) {
     route.middleware((Authenticate, never_cached)).group(|route| {
         route.get("/shelf", shelf::index);
     });
+
+    // Every admin page and action goes in this group.
+    route
+        .middleware((Authenticate, never_cached, require_admin))
+        .group(|route| {
+            route.get("/admin", admin::index);
+        });
 
     route.post("/logout", session::destroy);
 

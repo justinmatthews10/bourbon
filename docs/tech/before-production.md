@@ -13,3 +13,7 @@ None of it matters while production has no release and no data.
 5. **Turn on nightly backups** in `backup.yml`: `schedule: [{ cron: '17 8 * * *' }]` (3:17 am Eastern, 4:17 in summer).
 6. **After the release:** run `bin/setup-monitoring` (adds the uptime check) and `bin/restore-drill`, and time a rollback
    (target: under 5 minutes).
+
+## After the first production deploy: make yourself the admin
+Sign up on the live site, then run (if sign-up says your email is taken and it wasn't you, don't promote it):
+`gcloud run jobs execute bourbon-migrate --project bourbon-app-517519 --region us-east5 --args=user:promote-admin,YOUR_EMAIL --wait`
