@@ -11,4 +11,5 @@ pub mod reset_link;
 pub mod session;
 pub mod shelf;
 pub mod suggestions;
+pub mod tastings;
 pub mod welcome;

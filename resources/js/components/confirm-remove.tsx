@@ -1,4 +1,4 @@
-import { Form } from '@inertiajs/react';
+import { Form, usePage } from '@inertiajs/react';
 import * as React from 'react';
 
 import { RequestProblem } from '@/components/request-problem';
@@ -34,15 +34,32 @@ export function ConfirmRemove({
     const id = React.useId();
     const [open, setOpen] = React.useState(false);
     const dialog = React.useRef<HTMLDialogElement>(null);
+    const opener = React.useRef<HTMLButtonElement>(null);
+    const answered = React.useRef(false);
+    const { props } = usePage();
 
-    // The browser's own dialog: it keeps focus inside, closes on Esc and hands focus back to the button.
+    // The browser's own dialog: it keeps focus inside and closes on Esc.
     React.useEffect(() => {
         if (open) dialog.current?.showModal();
     }, [open]);
 
+    // An answer came back. A layout effect, so the dialog is out of the way when the page's message takes focus.
+    React.useLayoutEffect(() => {
+        answered.current = !!dialog.current?.open;
+        dialog.current?.close();
+    }, [props]);
+
+    function closed() {
+        setOpen(false);
+        // Safari doesn't do this by itself, because it doesn't focus a button that's clicked.
+        if (!answered.current) opener.current?.focus();
+        answered.current = false;
+    }
+
     return (
         <>
             <Button
+                ref={opener}
                 type="button"
                 variant="outline"
                 size="touch"
@@ -59,7 +76,7 @@ export function ConfirmRemove({
                 aria-labelledby={`${id}-title`}
                 aria-describedby={`${id}-text`}
                 data-testid={`${testId}-dialog`}
-                onClose={() => setOpen(false)}
+                onClose={closed}
                 className="m-auto w-[calc(100%-2rem)] max-w-md rounded-lg border-2 bg-panel p-5 text-foreground backdrop:bg-black/60"
             >
                 {open && (
@@ -76,7 +93,6 @@ export function ConfirmRemove({
                             action={action}
                             method="delete"
                             options={{ preserveScroll: true }}
-                            onSuccess={() => dialog.current?.close()}
                             className="flex flex-wrap gap-3"
                         >
                             {({ processing }) => (

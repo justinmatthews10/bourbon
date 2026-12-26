@@ -1,12 +1,14 @@
 import * as React from 'react';
 
 import { BottleImage } from '@/components/bottle-image';
+import { MyTastings } from '@/components/my-tastings';
 import { Rarity, rarityColor } from '@/components/rarity';
 import { ReviewBadge } from '@/components/review-badge';
 import { AppLayout } from '@/layouts/app-layout';
 import { describeAge, releaseKinds, styleNames } from '@/lib/bourbon';
 import { cn } from '@/lib/utils';
 import type { PriceRange, Product, Release } from '@/types';
+import type { TastingHistory } from '@/types/tasting';
 
 interface Mashbill {
     corn: number;
@@ -176,9 +178,14 @@ function ReviewNotice({ product }: { product: ProductDetails }) {
     );
 }
 
-export default function CatalogShow({ product }: { product: ProductDetails }) {
+interface ShowProps {
+    product: ProductDetails;
+    tastings: TastingHistory;
+}
+
+export default function CatalogShow({ product, tastings }: ShowProps) {
     return (
-        <AppLayout title={product.name}>
+        <AppLayout title={product.name} tabBarAtEnd>
             <div className="mx-auto max-w-[720px] lg:max-w-4xl">
                 <ReviewNotice product={product} />
                 <div className="grid gap-4 lg:grid-cols-[18rem_minmax(0,1fr)] lg:items-start lg:gap-8">
@@ -192,6 +199,7 @@ export default function CatalogShow({ product }: { product: ProductDetails }) {
                     </div>
                     <Tooltip product={product} />
                 </div>
+                <MyTastings product={product} tastings={tastings} />
             </div>
         </AppLayout>
     );

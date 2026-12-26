@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { BottleImage } from '@/components/bottle-image';
 import { Rarity } from '@/components/rarity';
 import { ReviewBadge } from '@/components/review-badge';
+import { describeStars } from '@/components/stars';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -79,7 +80,7 @@ function SearchBox({ q }: { q: string }) {
     );
 }
 
-function Result({ product }: { product: Product }) {
+function Result({ product, myRating }: { product: Product; myRating?: string }) {
     return (
         <li className="border-b last:border-b-0">
             <Link
@@ -95,6 +96,11 @@ function Result({ product }: { product: Product }) {
                         {product.proof} proof · {describeAge(product.age_years)}
                     </span>
                     {product.availability && <Rarity availability={product.availability} className="text-sm" />}
+                    {myRating && (
+                        <span data-testid="my-rating" className="text-sm">
+                            Your rating: {describeStars(myRating)}
+                        </span>
+                    )}
                     {product.review && (
                         <span>
                             <ReviewBadge review={product.review} />
@@ -137,7 +143,14 @@ function describeCount(q: string, total: number) {
     return `${bourbons} ${total === 1 ? 'matches' : 'match'} "${q}"`;
 }
 
-export default function CatalogIndex({ q, products }: { q: string; products: Results }) {
+interface IndexProps {
+    q: string;
+    products: Results;
+    /** The person's latest rating, by bourbon id. */
+    my_ratings: Record<number, string>;
+}
+
+export default function CatalogIndex({ q, products, my_ratings: myRatings }: IndexProps) {
     return (
         <AppLayout title="Catalog">
             <div className="mx-auto max-w-[720px]">
@@ -153,7 +166,7 @@ export default function CatalogIndex({ q, products }: { q: string; products: Res
                 {products.total > 0 && (
                     <ul data-testid="results" className="mt-3 rounded-lg border-2 bg-panel">
                         {products.data.map((product) => (
-                            <Result key={product.id} product={product} />
+                            <Result key={product.id} product={product} myRating={myRatings[product.id]} />
                         ))}
                     </ul>
                 )}

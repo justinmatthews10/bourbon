@@ -1,0 +1,229 @@
+//! Rating a bourbon, with or without notes, and changing or removing a rating later.
+//!
+//! A tasting's `updated_at` is its version: every change here sets it, also when only its flavors changed. A page sends
+//! back the one it showed, so a form left open in another tab can't undo newer work.
+
+use std::collections::HashMap;
+
+use laravel::db;
+use laravel::model::{create, update};
+use laravel::numeric::Decimal;
+use laravel::time::Timestamp;
+use laravel::time::civil::Date;
+use laravel::validation::InvalidInput;
+
+use crate::models::{FlavorTag, Release, Tasting, User};
+use crate::rules::Paragraphs;
+use crate::stash::{dates, lock, shelf};
+
+/// The rating form. Everything but the stars and the date is optional.
+#[laravel::input]
+#[validate(authenticated)]
+#[derive(Clone, Debug)]
+pub struct TastingForm {
+    #[validate(bail, required.message("Choose from half a star to 5 stars."), between(0.5, 5).message("Choose from half a star to 5 stars."), multiple_of(0.5).message("Choose whole or half stars."), invalid = "Choose from half a star to 5 stars.")]
+    pub stars: Decimal,
+    #[validate(required.message("Enter the date you tasted it."), invalid = "Enter the date you tasted it.")]
+    pub tasted_on: Date,
+    #[validate(invalid = "Choose a release from the list, or none.")]
+    pub release_id: Option<u64>,
+    #[validate(max_length(1000).message("Use :max characters or fewer."), Paragraphs)]
+    pub nose: Option<String>,
+    #[validate(max_length(1000).message("Use :max characters or fewer."), Paragraphs)]
+    pub palate: Option<String>,
+    #[validate(max_length(1000).message("Use :max characters or fewer."), Paragraphs)]
+    pub finish: Option<String>,
+    #[serde(default)]
+    #[validate(invalid = "Choose flavors from the list.")]
+    pub flavor_tags: Vec<u64>,
+}
+
+pub enum Rated {
+    /// `put_on_shelf` is true if the bourbon wasn't on the shelf before.
+    Saved { put_on_shelf: bool },
+    /// The page sent the same form twice.
+    AlreadySaved,
+    /// The bourbon was merged into another one.
+    Merged,
+}
+
+/// `Changed` means the tasting isn't how the page showed it, so nothing was done.
+pub enum Outcome {
+    Done(Tasting),
+    Changed(Tasting),
+}
+
+/// What someone's own ratings of one bourbon add up to.
+#[derive(Clone, Debug, PartialEq, Eq, db::FromRow)]
+pub struct Rating {
+    pub product_id: u64,
+    pub latest: Decimal,
+    /// To one decimal.
+    pub average: Decimal,
+    pub tastings: i64,
+}
+
+/// Saves a rating. A bourbon that wasn't on the shelf is Tasted now. `newest_shown` is the highest id among the
+/// person's tastings of it when the page was made, 0 without any: an equal one saved since is this form sent twice.
+pub async fn rate(user: &User, product_id: u64, form: &TastingForm, newest_shown: u64) -> laravel::Result<Rated> {
+    check_date(form)?;
+
+    db::transaction(async |_| {
+        if lock::bourbon(user, product_id).await?.is_none() {
+            return Ok(Rated::Merged);
+        }
+        let tags = checked_tags(product_id, form).await?;
+
+        let since = of_bourbon(user, product_id).filter(Tasting::id.gt(newest_shown));
+        for saved in since.with(Tasting::flavor_tags).get().await? {
+            if says_the_same(&saved, form) {
+                return Ok(Rated::AlreadySaved);
+            }
+        }
+
+        let put_on_shelf = shelf::entry(user, product_id).await?.is_none();
+        let tasting = create!(Tasting {
+            user: user,
+            product_id: product_id,
+            release_id: form.release_id,
+            tasted_on: form.tasted_on,
+            stars: &form.stars,
+            nose: form.nose.as_deref(),
+            palate: form.palate.as_deref(),
+            finish: form.finish.as_deref(),
+        })
+        .await?;
+        tasting.flavor_tags().sync(&tags).await?;
+        shelf::settle(user, product_id).await?;
+        Ok(Rated::Saved { put_on_shelf })
+    })
+    .await
+}
+
+/// Replaces everything on a tasting with what's on the form.
+pub async fn change(
+    user: &User,
+    tasting_id: u64,
+    shown_version: Option<Timestamp>,
+    form: &TastingForm,
+) -> laravel::Result<Outcome> {
+    check_date(form)?;
+
+    db::transaction(async |_| {
+        let mut tasting = lock::tasting(user, tasting_id).await?;
+        // Also for a second tap, whose page still shows how it was before the first.
+        if says_the_same(&tasting, form) {
+            return Ok(Outcome::Done(tasting));
+        }
+        if shown_version != Some(tasting.updated_at) {
+            return Ok(Outcome::Changed(tasting));
+        }
+
+        let tags = checked_tags(tasting.product_id, form).await?;
+        update!(tasting {
+            release_id: form.release_id,
+            tasted_on: form.tasted_on,
+            stars: &form.stars,
+            nose: form.nose.as_deref(),
+            palate: form.palate.as_deref(),
+            finish: form.finish.as_deref(),
+            updated_at: laravel::now(),
+        })
+        .await?;
+        tasting.flavor_tags().sync(&tags).await?;
+        shelf::settle(user, tasting.product_id).await?;
+        Ok(Outcome::Done(tasting))
+    })
+    .await
+}
+
+/// Deletes a tasting for good.
+pub async fn remove(user: &User, tasting_id: u64, shown_version: Option<Timestamp>) -> laravel::Result<Outcome> {
+    db::transaction(async |_| {
+        let tasting = lock::tasting(user, tasting_id).await?;
+        if shown_version != Some(tasting.updated_at) {
+            return Ok(Outcome::Changed(tasting));
+        }
+
+        let gone = tasting.clone();
+        tasting.delete().await?;
+        shelf::settle(user, gone.product_id).await?;
+        Ok(Outcome::Done(gone))
+    })
+    .await
+}
+
+/// The person's latest rating and average for each of these bourbons, by bourbon id. Those they never rated are left
+/// out. Latest is by the date tasted, then by when it was added.
+pub async fn ratings(user: &User, product_ids: &[u64]) -> laravel::Result<HashMap<u64, Rating>> {
+    if product_ids.is_empty() {
+        return Ok(HashMap::new());
+    }
+    let user_id = user.id;
+    let ratings = db::query!(
+        "select product_id,
+            (array_agg(stars order by tasted_on desc, id desc))[1] as latest,
+            round(avg(stars), 1) as average,
+            count(*) as tastings
+        from tastings where user_id = {user_id} and product_id in ({...product_ids})
+        group by product_id"
+    )
+    .select_as::<Rating>()
+    .await?;
+    Ok(ratings.into_iter().map(|rating| (rating.product_id, rating)).collect())
+}
+
+pub fn of_bourbon(user: &User, product_id: u64) -> db::Builder<Tasting> {
+    user.tastings().filter(Tasting::product_id.eq(product_id))
+}
+
+fn check_date(form: &TastingForm) -> laravel::Result<()> {
+    match dates::problem(form.tasted_on) {
+        Some(problem) => Err(InvalidInput::new().with("tasted_on", problem).into()),
+        None => Ok(()),
+    }
+}
+
+/// The flavors on the form, each once. Fails if one, or the release, isn't on the lists the page offers.
+async fn checked_tags(product_id: u64, form: &TastingForm) -> laravel::Result<Vec<u64>> {
+    let mut problems = InvalidInput::new();
+    if let Some(release_id) = form.release_id {
+        let own = Release::query().filter(Release::id.eq(release_id) & Release::product_id.eq(product_id));
+        if !own.exists().await? {
+            problems.add("release_id", "Choose a release from the list, or none.");
+        }
+    }
+
+    let tags = tag_ids(form);
+    let known = FlavorTag::query().filter(FlavorTag::id.is_in(tags.iter().copied()));
+    if known.count().await? != tags.len() as u64 {
+        problems.add("flavor_tags", "Choose flavors from the list.");
+    }
+
+    if problems.is_empty() {
+        Ok(tags)
+    } else {
+        Err(problems.into())
+    }
+}
+
+/// In order, each once.
+fn tag_ids(form: &TastingForm) -> Vec<u64> {
+    let mut ids = form.flavor_tags.clone();
+    ids.sort_unstable();
+    ids.dedup();
+    ids
+}
+
+fn says_the_same(tasting: &Tasting, form: &TastingForm) -> bool {
+    let mut tags: Vec<_> = tasting.flavor_tags.iter().map(|tag| tag.id).collect();
+    tags.sort_unstable();
+
+    tasting.stars == form.stars
+        && tasting.tasted_on == form.tasted_on
+        && tasting.release_id == form.release_id
+        && tasting.nose == form.nose
+        && tasting.palate == form.palate
+        && tasting.finish == form.finish
+        && tags == tag_ids(form)
+}
