@@ -51,8 +51,29 @@ function LogInWithGoogleAgain() {
     );
 }
 
-export default function ProfileDelete({ proof }: { proof: Proof }) {
+interface ProfileDeleteProps {
+    proof: Proof;
+    only_admin: boolean;
+}
+
+export default function ProfileDelete({ proof, only_admin: onlyAdmin }: ProfileDeleteProps) {
     const { user, admin } = usePage().props.auth;
+
+    if (onlyAdmin) {
+        return (
+            <AppLayout title="Delete account">
+                <div className="max-w-sm">
+                    <h1 className="mb-5 text-2xl font-medium">Delete account</h1>
+                    <p data-testid="only-admin">
+                        You're the only admin, so your account can't be deleted yet. Make someone else an admin first.
+                    </p>
+                    <Link href="/profile" className="mt-4 inline-flex min-h-11 items-center text-primary underline">
+                        Back to your profile
+                    </Link>
+                </div>
+            </AppLayout>
+        );
+    }
 
     return (
         <AppLayout title="Delete account">
@@ -71,7 +92,10 @@ export default function ProfileDelete({ proof }: { proof: Proof }) {
                     <li>your stash and everything in it</li>
                     {admin && <li>your admin access</li>}
                 </ul>
-                <p className="mb-6 font-medium">This can't be undone.</p>
+                <p className="font-medium">This can't be undone.</p>
+                <p className="mt-1 mb-6 text-sm text-muted-foreground" data-testid="delete-backups">
+                    Our backups keep a copy for about a month. Then it's gone from there too.
+                </p>
                 {proof === 'old_google_login' ? (
                     <LogInWithGoogleAgain />
                 ) : (

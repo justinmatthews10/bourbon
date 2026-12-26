@@ -1,6 +1,6 @@
 mod common;
 
-use app::models::User;
+use app::models::{Role, User};
 use laravel::auth::Passwords;
 use laravel::auth::social::{self, Provider};
 use laravel::cache;
@@ -15,6 +15,8 @@ use laravel::time::ToSpan;
 use common::{PASSWORD, log_in, user_with_password};
 
 const EMAIL: &str = "sam@gmail.com";
+const ONLY_ADMIN: &str =
+    "You're the only admin, so your account can't be deleted yet. Make someone else an admin first.";
 const DELETED: &str = "Your account is deleted.";
 const TOO_MANY: &str = "Too many tries. Try again in 3 minutes.";
 
@@ -425,5 +427,39 @@ async fn sec_delete_regression_only_the_account_shown(app: Application) -> larav
         .await
         .assert_redirect_to("/login");
     assert!(exists(&sam).await? && !exists(&alex).await?);
+    Ok(())
+}
+
+/// Without an admin, nobody could approve bourbons, and only the console can make a new one.
+#[laravel::test]
+async fn story_0_3_the_only_admin_cannot_delete_their_account(app: Application) -> laravel::Result<()> {
+    let admin = create!(User::factory() { email: EMAIL, password: PASSWORD, role: Role::Admin }).await?;
+    user_with_password("other@example.test").await?;
+    let delete = async || {
+        app.post("/profile/delete")
+            .acting_as(&admin)
+            .form([("shown_email", EMAIL), ("password", PASSWORD)])
+            .await
+    };
+
+    app.get("/profile/delete")
+        .acting_as(&admin)
+        .await
+        .assert_inertia()
+        .equals("only_admin", true);
+    delete()
+        .await
+        .assert_redirect_to("/profile/delete")
+        .assert_session_has("status", ONLY_ADMIN);
+    assert!(exists(&admin).await?);
+
+    create!(User::factory() { role: Role::Admin }).await?;
+    app.get("/profile/delete")
+        .acting_as(&admin)
+        .await
+        .assert_inertia()
+        .equals("only_admin", false);
+    delete().await.assert_redirect_to("/login");
+    assert!(!exists(&admin).await?);
     Ok(())
 }
