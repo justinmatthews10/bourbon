@@ -1,0 +1,32 @@
+import type { Availability, ReleaseKind, Style } from '@/types';
+
+export const styleNames: Record<Style, string> = {
+    bourbon: 'Bourbon',
+    straight_bourbon: 'Straight bourbon',
+    bottled_in_bond: 'Bottled-in-bond',
+    wheated: 'Wheated',
+    high_rye: 'High-rye',
+    small_batch: 'Small batch',
+    single_barrel: 'Single barrel',
+    cask_strength: 'Cask strength',
+};
+
+export const releaseKinds: Record<ReleaseKind, string> = {
+    batch: 'Batch',
+    year: 'Year',
+    pick: 'Store or barrel pick',
+};
+
+export const availabilityNames: Record<Availability, string> = {
+    everyday: 'Everyday',
+    wide: 'Wide',
+    limited: 'Limited',
+    allocated: 'Allocated',
+    discontinued: 'Discontinued',
+};
+
+export function describeAge(years: number | null) {
+    if (years === null) return 'NAS (no age statement)';
+
+    return years === 1 ? '1 year' : `${years} years`;
+}

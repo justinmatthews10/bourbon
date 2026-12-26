@@ -24,14 +24,19 @@ Our own database of bourbons (see `decisions.md` A).
 ## Validation rules (27 CFR Part 5)
 - Bottled-in-bond ⇒ exactly 100 proof, at least 4 years old.
 - Straight ⇒ at least 2 years old.
-- Bourbon ⇒ bottled at 80 proof or higher.
+- Bourbon ⇒ bottled at 80 proof or higher, and made from at least 51% corn.
+- No age statement or an undisclosed mashbill passes: unknown isn't wrong.
 Entries that break a rule can't be approved without fixing.
 
 ## Adding entries: draft, then approve
 1. **Claude drafts** an entry from the producer's own product page and the TTB COLA registry record. The draft lists the URLs it used.
 2. **Admin reviews** in the admin screen: approve, edit, reject, or merge with an existing entry.
 3. **User submissions** (story 2.5) go into the same queue. The submitter sees their entry right away; everyone else sees it after approval.
-4. Descriptions are written fresh, never copied from producer or retailer marketing text.
+   A rejected one stays visible to its submitter only, marked "Not added to the catalog", with the admin's reason if there is one.
+4. **An approved entry can be edited or merged, not rejected**, because people may have it on their shelf.
+5. **Merging** keeps one approved entry. The other's names and releases move to it. A release without its own proof or
+   availability keeps the one it had. It can't be undone.
+6. Descriptions are written fresh, never copied from producer or retailer marketing text.
 
 **Seed target:** ~300 popular, widely available bourbons, then grow from user submissions.
 
@@ -41,7 +46,7 @@ Every product shows an image, so users never have to upload one.
    - Wikimedia Commons photos under a CC license, with credit shown.
    - Producer press/media kit images, only after written permission.
 2. **Otherwise, a generic bottle illustration** we create, colored by style (e.g. wheated, high-rye, BiB), with the bourbon's name. No copying of real labels or logos.
-3. **User photo** (optional): shown on that user's shelf only.
+3. **User photo** (optional): shown on that user's shelf only, also when it was attached to a suggested bourbon.
 
 Each image stores: source URL, license, credit text, date added. Images without a recorded license are not allowed. Credits are shown on the bourbon page.
 

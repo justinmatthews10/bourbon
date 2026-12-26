@@ -1,5 +1,6 @@
 pub mod account_deletion;
 pub mod admin;
+pub mod catalog;
 pub mod google_login;
 pub mod google_registration;
 pub mod google_relogin;
@@ -9,4 +10,5 @@ pub mod registration;
 pub mod reset_link;
 pub mod session;
 pub mod shelf;
+pub mod suggestions;
 pub mod welcome;

@@ -110,6 +110,10 @@ Store and barrel picks inherit the product's rarity unless the admin sets the re
 
 Inside the tooltip, rarity always uses the dark-mode values, because the tooltip background is dark in both modes.
 
+**The drawn bottle** has its own `--bottle-*` colors in `resources/css/app.css`, the same in light and dark. The cap and label
+bands show the style. With several styles, the first of these wins: bottled-in-bond, wheated, high-rye, cask strength, single
+barrel, small batch, straight, bourbon. The styles are always written out on the bourbon page, so the color is only decoration.
+
 **Rarity display rule:** always the word plus 1–5 gem pips (◆), with the color on top as flavor. Rarity colors are never used as chart series; charts use `--primary` plus gray.
 
 ---

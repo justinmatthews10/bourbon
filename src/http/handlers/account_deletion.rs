@@ -50,8 +50,13 @@ pub struct DeleteAccount {
     shown_email: Option<String>,
 }
 
-pub async fn create(user: Authenticated<User>, session: Session) -> Page {
-    inertia::render("Profile/Delete", props! { proof => Proof::of(&user, &session) })
+pub async fn create(user: Authenticated<User>, session: Session) -> laravel::Result<Page> {
+    let only_admin = accounts::is_kept_as_only_admin(&user).await?;
+
+    Ok(inertia::render(
+        "Profile/Delete",
+        props! { proof => Proof::of(&user, &session), only_admin },
+    ))
 }
 
 pub async fn store(
@@ -72,7 +77,12 @@ pub async fn store(
         Proof::OldGoogleLogin => return Ok(redirect!(create)),
     }
 
-    accounts::delete((*user).clone()).await?;
+    if !accounts::delete((*user).clone()).await? {
+        return Ok(redirect!(create).with(
+            "status",
+            "You're the only admin, so your account can't be deleted yet. Make someone else an admin first.",
+        ));
+    }
     auth.logout_current_device().await?;
     inertia.clear_history();
 

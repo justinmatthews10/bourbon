@@ -41,7 +41,8 @@ Each record: the decision, why, and what it rules out. Date: 2026-12-12.
 - **Shelf rating:** the shelf shows the latest rating; the bourbon page also shows the average.
 - **Merging duplicates:** move all shelf entries, bottles and tastings to the kept product. A user who had both keeps the stronger state (Owned > Tasted > Wishlist).
 - **Deleted accounts:** approved bourbons the user submitted stay in the catalog, with the submitter removed.
-- **Pending submissions:** visible only to the person who submitted them until approved.
+- **Pending submissions:** visible only to the person who submitted them until approved. If rejected, they stay visible to that person only (2026-12-26).
+- **Deleted accounts with pending submissions:** the suggestion stays in the review queue without the person's name (2026-12-26).
 - **Email:** password reset mail goes through Resend (free tier). Laravel Rust bundles Resend/SES transports, not SMTP.
 - **Flavor tags:** the ~30 tags live in `data/seed/flavor-tags.csv`, checked against common r/bourbon descriptors.
 - **Photos:** location data (EXIF/GPS) is stripped before upload.

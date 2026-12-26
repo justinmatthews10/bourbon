@@ -1,7 +1,12 @@
+mod catalog;
+mod review_queue;
+
 use laravel::db::seeder;
 use laravel::model::create;
 
 use crate::models::{Role, User};
+
+pub use catalog::catalog;
 
 /// Local, CI and e2e data only. Never run against staging or production.
 /// Test-only logins (password "password") are listed in `.env.example`.
@@ -26,5 +31,7 @@ pub async fn database() -> laravel::Result<()> {
         role: Role::Admin
     })
     .await?;
+    catalog().await?;
+    review_queue::seed().await?;
     Ok(())
 }
