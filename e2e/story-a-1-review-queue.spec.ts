@@ -162,7 +162,7 @@ test('story A.1: every page is accessible and fits a small phone', async ({ page
     await page.getByLabel('Proof', { exact: true }).fill('');
     await page.getByLabel('Bourbon', { exact: true }).click();
     await page.getByTestId('approve').click();
-    await expect(page.getByTestId('proof-error')).toContainText('Enter a number');
+    await expect(page.getByTestId('proof-error')).toContainText('Enter the proof');
     await expectAccessible(page, errors);
 
     await page.setViewportSize({ width: 320, height: 640 });
