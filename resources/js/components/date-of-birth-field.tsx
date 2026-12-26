@@ -9,7 +9,7 @@ export function DateOfBirthField({ error }: { error?: string }) {
             hint="We ask because Bourbon is for people 21 and older."
             error={error}
         >
-            {(control) => <Input {...control} type="date" autoComplete="bday" required />}
+            {(control) => <Input {...control} type="date" max="9999-12-31" autoComplete="bday" required />}
         </Field>
     );
 }

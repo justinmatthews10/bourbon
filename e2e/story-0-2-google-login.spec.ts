@@ -18,7 +18,7 @@ async function openDateOfBirthStep(page: Page) {
 }
 
 for (const path of ['/login', '/register']) {
-    test(`${path} offers Google login`, async ({ page }) => {
+    test(`story 0.2: ${path} offers Google login`, async ({ page }) => {
         const errors = collectConsoleErrors(page);
         let askedGoogle = '';
         // Stopped at our own redirect: a browser test can't intercept the page a redirect leads to.
@@ -39,17 +39,18 @@ for (const path of ['/login', '/register']) {
     });
 }
 
-test('an old Google link goes back to the login page and says why', async ({ page }) => {
+test('story 0.2: an old Google link goes back to the login page and says why', async ({ page }) => {
     await page.goto('/auth/google/callback?code=old&state=old');
 
     await expect(page).toHaveURL(/\/login$/);
     await expect(page.getByTestId('status')).toHaveText('That Google login expired. Try again.');
+    await expect(page.getByTestId('status')).toBeFocused();
 
     await page.reload();
     await expect(page.getByTestId('status')).toBeHidden();
 });
 
-test('the date of birth step shows who is signing up and is accessible', async ({ page }) => {
+test('story 0.2: the date of birth step shows who is signing up and is accessible', async ({ page }) => {
     const errors = collectConsoleErrors(page);
     await openDateOfBirthStep(page);
 
@@ -58,12 +59,11 @@ test('the date of birth step shows who is signing up and is accessible', async (
     await expectAccessible(page, errors);
 });
 
-test('the date of birth step without a Google login starts over', async ({ page }) => {
+test('story 0.2: the date of birth step without a Google login starts over', async ({ page }) => {
     await openDateOfBirthStep(page);
 
     await page.getByLabel('Date of birth').fill(birthDate(30));
     await page.getByTestId('register-google-submit').click();
 
     await expect(page).toHaveURL(/\/register$/);
-    await expect(page.getByTestId('status')).toHaveText('That Google login expired. Try again.');
 });

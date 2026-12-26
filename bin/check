@@ -29,9 +29,9 @@ step "rust tests"         cargo nextest run --no-fail-fast
 step "frontend check"     npm run --silent check
 step "types"              npm run --silent types:check
 step "secrets (gitleaks)" gitleaks dir . --config .gitleaks.files.toml --no-banner --redact --log-level error
+step "secrets in git history" gitleaks git . --no-banner --redact --log-level error
 
 if (( ! fast )); then
-    step "secrets in git history" gitleaks git . --no-banner --redact --log-level error
     step "cargo audit"    cargo audit --quiet
     step "cargo deny"     cargo deny --log-level error check
     step "npm audit"      npm audit --omit=dev --audit-level=high

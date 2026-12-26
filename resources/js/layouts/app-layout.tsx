@@ -2,6 +2,7 @@ import { Form, Head, Link, usePage } from '@inertiajs/react';
 import * as React from 'react';
 
 import { RequestProblem } from '@/components/request-problem';
+import { StatusMessage } from '@/components/status-message';
 import { Button } from '@/components/ui/button';
 
 export function AppLayout({ title, children }: { title: string; children: React.ReactNode }) {
@@ -35,6 +36,7 @@ export function AppLayout({ title, children }: { title: string; children: React.
             </header>
             <main className="mx-auto max-w-7xl p-4">
                 <RequestProblem />
+                <StatusMessage />
                 {children}
             </main>
         </>

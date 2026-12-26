@@ -8,7 +8,7 @@ use laravel::time::civil::Date;
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 
-use super::google_login::back_to_login;
+use super::google_login::{GOOGLE_LOGIN_EXPIRED, back_to_login};
 use super::registration::{self, EMAIL_TAKEN};
 use super::shelf;
 use crate::models::User;
@@ -47,10 +47,17 @@ impl PendingSignUp {
         session.put(SESSION_KEY, self);
     }
 
-    fn find(session: &Session) -> Option<Self> {
-        session
-            .get::<Self>(SESSION_KEY)
-            .filter(|pending| pending.expires_at > laravel::now().into())
+    /// The waiting sign-up, or where to go when there is none.
+    fn find(session: &Session) -> Result<Self, Redirect> {
+        let Some(pending) = session.get::<Self>(SESSION_KEY) else {
+            return Err(redirect!(registration::create));
+        };
+        if pending.expires_at > laravel::now().into() {
+            return Ok(pending);
+        }
+
+        session.forget(SESSION_KEY);
+        Err(redirect!(registration::create).with("status", GOOGLE_LOGIN_EXPIRED))
     }
 }
 
@@ -59,11 +66,14 @@ impl PendingSignUp {
 pub struct GoogleRegister {
     #[validate(bail, required.message("Enter your date of birth."), DateOfBirth)]
     date_of_birth: Date,
+    /// The email the page showed. Only compared, never saved.
+    shown_email: Option<String>,
 }
 
 pub async fn create(session: Session) -> laravel::Result<Response> {
-    let Some(pending) = PendingSignUp::find(&session) else {
-        return Ok(redirect!(registration::create).into_response());
+    let pending = match PendingSignUp::find(&session) {
+        Ok(pending) => pending,
+        Err(elsewhere) => return Ok(elsewhere.into_response()),
     };
 
     Ok(inertia::render(
@@ -78,9 +88,18 @@ pub async fn store(
     session: Session,
     Valid(form): Valid<GoogleRegister>,
 ) -> laravel::Result<Redirect> {
-    let Some(pending) = PendingSignUp::find(&session) else {
-        return Ok(redirect!(registration::create).with("status", "That Google login expired. Try again."));
+    let pending = match PendingSignUp::find(&session) {
+        Ok(pending) => pending,
+        Err(elsewhere) => return Ok(elsewhere),
     };
+
+    // Another tab, or Back after switching Google accounts, can show someone else than the one waiting.
+    if form.shown_email.as_deref() != Some(pending.email.as_str()) {
+        return Ok(redirect!(create).with(
+            "status",
+            "You switched Google accounts. Check that this is the right one.",
+        ));
+    }
 
     let created = create!(User {
         name: &pending.name,
@@ -90,13 +109,16 @@ pub async fn store(
         google_id: &pending.google_id,
     })
     .await;
-    session.forget(SESSION_KEY);
 
     let user = match created {
-        Err(error) if db::is_unique_violation(&error) => return Ok(back_to_login(EMAIL_TAKEN)),
+        Err(error) if db::is_unique_violation(&error) => {
+            session.forget(SESSION_KEY);
+            return Ok(back_to_login(EMAIL_TAKEN));
+        }
         created => created?,
     };
 
+    session.forget(SESSION_KEY);
     auth.login(&user).await?;
 
     Ok(redirect!(shelf::index))

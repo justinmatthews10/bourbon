@@ -1,6 +1,6 @@
 use laravel::auth::{Authenticatable, RememberToken};
 use laravel::hash::PasswordHash;
-use laravel::model::{Faker, IntoCreate, create, factory, model};
+use laravel::model::{Faker, IntoCreate, create, factory, model, update};
 use laravel::prelude::*;
 use laravel::time::Timestamp;
 use laravel::time::civil::Date;
@@ -35,6 +35,26 @@ pub struct User {
     pub remember_token: Option<RememberToken>,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
+}
+
+impl User {
+    /// Lets this person log in with Google from now on. Returns whether their password was removed.
+    pub async fn link_google(&mut self, google_id: String) -> laravel::Result<bool> {
+        if self.email_verified_at.is_some() {
+            update!(self { google_id: google_id }).await?;
+            return Ok(false);
+        }
+
+        // Whoever chose this password never proved the email is theirs. Clearing it also logs them out.
+        let had_password = self.password.is_some();
+        update!(self {
+            google_id: google_id,
+            password: None,
+            email_verified_at: laravel::now()
+        })
+        .await?;
+        Ok(had_password)
+    }
 }
 
 #[factory(User)]

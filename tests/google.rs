@@ -9,7 +9,7 @@ use laravel::testing::prelude::*;
 use laravel::time::civil::Date;
 use laravel::time::{Dates, ToSpan};
 
-const EMAIL: &str = "sam@example.test";
+const EMAIL: &str = "sam@gmail.com";
 const PASSWORD: &str = "copper kettle on the porch";
 const CALLBACK: &str = "/auth/google/callback";
 
@@ -21,13 +21,13 @@ fn born(years_ago: i64) -> String {
 fn sam() -> social::FakeUser {
     social::User::fake("google-123")
         .name("Sam Porter")
-        .verified_email("Sam@Example.TEST")
+        .verified_email("Sam@Gmail.com")
 }
 
 async fn give_date_of_birth(app: &Application, callback: &TestResponse, date: String) -> TestResponse {
     app.post("/register/google")
         .with_cookies_from(callback)
-        .form([("date_of_birth", date)])
+        .form([("date_of_birth", date), ("shown_email", EMAIL.to_owned())])
         .await
 }
 
@@ -206,7 +206,13 @@ async fn sec_google_link_keeps_verified_password(app: Application) -> laravel::R
     let user = create!(User::factory() { email: EMAIL, password: PASSWORD }).await?;
     let _google = social::fake().with(Provider::GOOGLE, sam());
 
-    app.get(CALLBACK).await.assert_authenticated_as(&user);
+    let linked = app.get(CALLBACK).await;
+    linked.assert_authenticated_as(&user);
+    app.get("/shelf")
+        .with_cookies_from(&linked)
+        .await
+        .assert_inertia()
+        .equals("status", json!(null));
     app.post("/login")
         .form([("email", EMAIL), ("password", PASSWORD)])
         .await
@@ -234,6 +240,7 @@ async fn sec_google_form_cannot_change_who_signs_up(app: Application) -> laravel
         .with_cookies_from(&callback)
         .form([
             ("date_of_birth", born(30).as_str()),
+            ("shown_email", EMAIL),
             ("email", "victim@example.test"),
             ("google_id", "google-999"),
             ("role", "admin"),
@@ -252,6 +259,7 @@ async fn sec_google_form_cannot_change_who_signs_up(app: Application) -> laravel
 
 #[laravel::test]
 async fn sec_google_pending_sign_up_expires(app: Application) -> laravel::Result<()> {
+    app.freeze_time();
     let _google = social::fake().with(Provider::GOOGLE, sam());
     let callback = app.get(CALLBACK).await;
 
@@ -274,4 +282,122 @@ async fn sec_google_only_account_has_no_password_login(app: Application) -> lara
         .assert_invalid_messages(&[("email", "That email and password don't match an account.")])
         .assert_guest();
     Ok(())
+}
+
+/// An address outside Google may have a new owner since Google checked it.
+#[laravel::test]
+async fn sec_google_links_only_emails_google_runs(app: Application) -> laravel::Result<()> {
+    let work = "sam@work.example";
+    let user = create!(User::factory() { email: work }).await?;
+    let profile = || social::User::fake("google-123").verified_email(work);
+
+    let google = social::fake().with(Provider::GOOGLE, profile());
+    app.get(CALLBACK).await.assert_redirect_to("/login").assert_guest();
+    assert!(User::query().first_or_fail().await?.google_id.is_none());
+    drop(google);
+
+    let _google = social::fake().with(Provider::GOOGLE, profile().raw(json!({ "hd": "work.example" })));
+    app.get(CALLBACK)
+        .await
+        .assert_redirect_to("/shelf")
+        .assert_authenticated_as(&user);
+    Ok(())
+}
+
+#[laravel::test]
+async fn story_0_2_google_retry_after_a_failed_save(app: Application) -> laravel::Result<()> {
+    let _google = social::fake().with(Provider::GOOGLE, sam());
+    let callback = app.get(CALLBACK).await;
+
+    laravel::db::query!("ALTER TABLE users ADD CONSTRAINT nobody_fits CHECK (name = '')")
+        .statement()
+        .await?;
+    give_date_of_birth(&app, &callback, born(30)).await.assert_status(500);
+    laravel::db::query!("ALTER TABLE users DROP CONSTRAINT nobody_fits")
+        .statement()
+        .await?;
+
+    give_date_of_birth(&app, &callback, born(30))
+        .await
+        .assert_redirect_to("/shelf");
+    Ok(())
+}
+
+#[laravel::test]
+async fn story_0_2_google_problem_returns_to_login() {
+    let app = app::testing::configure()
+        .with_envs([
+            ("GOOGLE_CLIENT_ID", "test-client"),
+            ("GOOGLE_CLIENT_SECRET", "test-secret"),
+        ])
+        .create();
+
+    let back = app.get("/auth/google/callback?error=server_error").await;
+    back.assert_redirect_to("/login").assert_guest();
+    app.get("/login")
+        .with_cookies_from(&back)
+        .await
+        .assert_inertia()
+        .equals("status", "Google login isn't working right now. Try again in a minute.");
+}
+
+#[laravel::test]
+async fn sec_google_routes_throttled(app: Application) {
+    for _ in 0..30 {
+        app.get("/register/google").await.assert_redirect_to("/register");
+    }
+    app.get("/register/google").await.assert_status(429);
+    app.get(CALLBACK).await.assert_status(429);
+}
+
+/// The page still shows the first account, from another tab or with Back.
+#[laravel::test]
+async fn sec_google_signs_up_only_the_account_shown(app: Application) -> laravel::Result<()> {
+    let other = social::User::fake("google-456")
+        .name("Alex Porter")
+        .verified_email("alex@gmail.com");
+    let _google = social::fake().with(Provider::GOOGLE, other);
+    let callback = app.get(CALLBACK).await;
+
+    let switched = give_date_of_birth(&app, &callback, born(30)).await;
+    switched.assert_redirect_to("/register/google").assert_guest();
+    assert_eq!(User::query().count().await?, 0);
+
+    app.get("/register/google")
+        .with_cookies_from(&switched)
+        .await
+        .assert_inertia()
+        .equals("account", json!({ "name": "Alex Porter", "email": "alex@gmail.com" }))
+        .equals(
+            "status",
+            "You switched Google accounts. Check that this is the right one.",
+        );
+    Ok(())
+}
+
+#[laravel::test]
+async fn sec_google_made_up_errors_are_not_reported() {
+    let app = app::testing::configure()
+        .with_envs([
+            ("GOOGLE_CLIENT_ID", "test-client"),
+            ("GOOGLE_CLIENT_SECRET", "test-secret"),
+        ])
+        .create();
+
+    app.get("/auth/google/callback?error=x&error_description=anything")
+        .await
+        .assert_nothing_reported();
+
+    app.scope(async || {
+        let _http = client::fake();
+        let start = app.get("/auth/google/redirect").await;
+        let google = start.header("location").unwrap().to_owned();
+        let state = google.split("state=").nth(1).unwrap().split('&').next().unwrap();
+        app.get(format!("{CALLBACK}?code=real&state={state}"))
+            .with_cookies_from(&start)
+            .await
+            .assert_redirect_to("/login")
+            .assert_reported::<social::Error>();
+    })
+    .await;
 }

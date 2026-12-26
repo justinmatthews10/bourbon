@@ -10,7 +10,12 @@ export default function GoogleRegister({ account: { name, email } }: { account: 
                 Signing up as {name === email ? email : `${name} (${email})`}.
             </p>
             <AuthForm action="/register/google" submitLabel="Sign up" busyLabel="Signing up…" remember={false}>
-                {(errors) => <DateOfBirthField error={errors.date_of_birth} />}
+                {(errors) => (
+                    <>
+                        <input type="hidden" name="shown_email" value={email} />
+                        <DateOfBirthField error={errors.date_of_birth} />
+                    </>
+                )}
             </AuthForm>
             <p className="mt-4 flex flex-wrap items-center justify-center gap-x-2 text-sm">
                 Not you?

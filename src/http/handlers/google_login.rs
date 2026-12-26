@@ -1,11 +1,12 @@
 use laravel::auth::Auth;
 use laravel::auth::social::{self, Provider};
-use laravel::model::update;
 use laravel::prelude::*;
 
 use super::google_registration::{self, PendingSignUp};
 use super::{session, shelf};
 use crate::models::User;
+
+pub const GOOGLE_LOGIN_EXPIRED: &str = "That Google login expired. Try again.";
 
 pub fn is_configured() -> bool {
     laravel::config().social.client("google").is_some()
@@ -18,14 +19,22 @@ pub async fn create() -> laravel::Result<Redirect> {
         .redirect()
 }
 
+#[laravel::query]
+pub struct Callback {
+    error: Option<String>,
+}
+
 /// Google sends the visitor back here.
-pub async fn store(auth: Auth<User>, session: Session) -> laravel::Result<Redirect> {
+pub async fn store(auth: Auth<User>, session: Session, Query(callback): Query<Callback>) -> laravel::Result<Redirect> {
     let profile = match social::user(Provider::GOOGLE).await {
         Ok(profile) => profile,
         Err(social::Error::Denied) => return Ok(back_to_login("Google login was cancelled.")),
-        Err(social::Error::InvalidState) => return Ok(back_to_login("That Google login expired. Try again.")),
+        Err(social::Error::InvalidState) => return Ok(back_to_login(GOOGLE_LOGIN_EXPIRED)),
         Err(error @ social::Error::Provider(_)) => {
-            laravel::report(error);
+            // Anyone can open this page with a made-up error, so only our own failures are reported.
+            if callback.error.is_none() {
+                laravel::report(error);
+            }
             return Ok(back_to_login(
                 "Google login isn't working right now. Try again in a minute.",
             ));
@@ -40,7 +49,7 @@ pub async fn store(auth: Auth<User>, session: Session) -> laravel::Result<Redire
     // Google must vouch for the email, or anyone could claim someone else's account.
     let Some(email) = profile.verified_email().map(str::to_lowercase) else {
         return Ok(back_to_login(
-            "Google hasn't confirmed your email address, so we can't use it.",
+            "Google hasn't confirmed your email address yet. Confirm it with Google, or use an email and password.",
         ));
     };
 
@@ -51,23 +60,27 @@ pub async fn store(auth: Auth<User>, session: Session) -> laravel::Result<Redire
 
     if user.google_id.is_some() {
         return Ok(back_to_login(
-            "That email belongs to an account with a different Google login.",
+            "That email belongs to an account with a different Google login. Choose the one you used before.",
         ));
     }
 
-    if user.email_verified_at.is_none() {
-        // Whoever chose this password never proved the email is theirs. Clearing it also logs them out.
-        update!(user {
-            google_id: profile.id,
-            password: None,
-            email_verified_at: laravel::now()
-        })
-        .await?;
-    } else {
-        update!(user { google_id: profile.id }).await?;
+    // Google can only be sure who owns an address today if it runs the email itself.
+    if !email.ends_with("@gmail.com") && !profile.raw["hd"].is_string() {
+        return Ok(back_to_login(
+            "You already have an account with that email. Log in with your password.",
+        ));
     }
 
-    log_in(&auth, &user).await
+    let password_removed = user.link_google(profile.id).await?;
+    let to_shelf = log_in(&auth, &user).await?;
+    if password_removed {
+        return Ok(to_shelf.with(
+            "status",
+            "You now log in with Google. We removed the old password, because we never checked who set it.",
+        ));
+    }
+
+    Ok(to_shelf)
 }
 
 async fn log_in(auth: &Auth<User>, user: &User) -> laravel::Result<Redirect> {
