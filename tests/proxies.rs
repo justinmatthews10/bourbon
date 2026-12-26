@@ -37,3 +37,32 @@ async fn harness_forwarded_addresses_are_ignored_by_default() {
         .assert_ok()
         .assert_see("169.254.1.1");
 }
+
+/// Reset emails build their link from the request's host, so a forged one would send people elsewhere.
+#[laravel::test]
+async fn sec_forged_hosts_refused_in_production() {
+    // Not `testing::configure()`: the host check is off in the testing environment.
+    let app = app::configure()
+        .for_testing(env!("CARGO_MANIFEST_DIR"))
+        .with_envs([
+            ("APP_ENV", "production"),
+            ("APP_URL", "https://bourbon.example"),
+            ("TRUST_HOSTING_PROXY", "true"),
+            ("CACHE_STORE", "memory"),
+            ("SESSION_DRIVER", "memory"),
+        ])
+        .create();
+
+    for host in ["bourbon.example", "candidate---bourbon.example"] {
+        app.get("/forgot-password").header("host", host).await.assert_ok();
+    }
+    app.get("/forgot-password")
+        .header("host", "evil.example")
+        .await
+        .assert_status(400);
+    app.get("/forgot-password")
+        .header("host", "bourbon.example")
+        .header("x-forwarded-host", "evil.example")
+        .await
+        .assert_status(400);
+}

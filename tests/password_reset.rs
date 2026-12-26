@@ -1,3 +1,5 @@
+mod common;
+
 use app::models::User;
 use laravel::auth::ResetPasswordEmail;
 use laravel::auth::social::{self, Provider};
@@ -13,15 +15,14 @@ use laravel::testing::prelude::*;
 use laravel::time::{Timestamp, ToSpan};
 use sha1::{Digest, Sha1};
 
+use common::{PASSWORD, log_in, user_with_password};
+
 const EMAIL: &str = "sam@example.test";
-const OLD_PASSWORD: &str = "copper kettle on the porch";
 const NEW_PASSWORD: &str = "seven oak staves by the river";
+const STILL_LOGGED_IN: &str =
+    "You're logged in, so your password wasn't changed. To use a reset link, log out and open it again.";
 const LINK_SENT: &str = "If that email has an account, we've sent it a link. It works for 1 hour. \
                          Check your spam folder if you don't see it.";
-
-async fn sam() -> laravel::Result<User> {
-    create!(User::factory() { email: EMAIL, password: OLD_PASSWORD }).await
-}
 
 async fn ask(app: &Application, email: &str) -> TestResponse {
     app.post("/forgot-password")
@@ -52,12 +53,6 @@ async fn reset(app: &Application, link: &str, password: &str) -> TestResponse {
     app.post(link).form([("password", password)]).await
 }
 
-async fn log_in(app: &Application, password: &str) -> TestResponse {
-    app.post("/login")
-        .form([("email", EMAIL), ("password", password), ("remember", "true")])
-        .await
-}
-
 async fn assert_link_works(app: &Application, link: &str, works: bool) {
     let page = app.get(link).await;
     let page = page.assert_ok().assert_inertia();
@@ -81,7 +76,7 @@ async fn status_after(app: &Application, response: &TestResponse, page: &str, st
 #[laravel::test]
 async fn story_0_4_link_changes_the_password(app: Application) -> laravel::Result<()> {
     let (mail, _http) = (mail::fake(), client::fake());
-    let user = sam().await?;
+    let user = user_with_password(EMAIL).await?;
     app.get("/forgot-password")
         .await
         .assert_ok()
@@ -101,15 +96,15 @@ async fn story_0_4_link_changes_the_password(app: Application) -> laravel::Resul
     let status = "Your password is changed. Log in with the new one.";
     status_after(&app, &done, "/login", status).await;
 
-    log_in(&app, OLD_PASSWORD).await.assert_invalid(&["email"]);
-    log_in(&app, NEW_PASSWORD).await.assert_authenticated_as(&user);
+    log_in(&app, EMAIL, PASSWORD).await.assert_invalid(&["email"]);
+    log_in(&app, EMAIL, NEW_PASSWORD).await.assert_authenticated_as(&user);
     Ok(())
 }
 
 #[laravel::test]
 async fn story_0_4_link_single_use(app: Application) -> laravel::Result<()> {
     let (mail, _http) = (mail::fake(), client::fake());
-    sam().await?;
+    user_with_password(EMAIL).await?;
     let link = new_link(&app, &mail).await;
     reset(&app, &link, NEW_PASSWORD).await.assert_redirect_to("/login");
 
@@ -117,14 +112,14 @@ async fn story_0_4_link_single_use(app: Application) -> laravel::Result<()> {
     reset(&app, &link, "another good long password")
         .await
         .assert_redirect_to(&link);
-    log_in(&app, NEW_PASSWORD).await.assert_redirect_to("/shelf");
+    log_in(&app, EMAIL, NEW_PASSWORD).await.assert_redirect_to("/shelf");
     Ok(())
 }
 
 #[laravel::test]
 async fn story_0_4_link_used_twice_at_once(app: Application) -> laravel::Result<()> {
     let (mail, _http) = (mail::fake(), client::fake());
-    sam().await?;
+    user_with_password(EMAIL).await?;
     let link = new_link(&app, &mail).await;
 
     let (a, b, c) = task::join!(
@@ -141,7 +136,7 @@ async fn story_0_4_link_used_twice_at_once(app: Application) -> laravel::Result<
 #[laravel::test]
 async fn story_0_4_link_expires_within_an_hour(app: Application) -> laravel::Result<()> {
     let (mail, _http) = (mail::fake(), client::fake());
-    sam().await?;
+    user_with_password(EMAIL).await?;
     let link = new_link(&app, &mail).await;
 
     app.travel(59.minutes());
@@ -149,14 +144,14 @@ async fn story_0_4_link_expires_within_an_hour(app: Application) -> laravel::Res
     app.travel(61.seconds());
     assert_link_works(&app, &link, false).await;
     reset(&app, &link, NEW_PASSWORD).await.assert_redirect_to(&link);
-    log_in(&app, OLD_PASSWORD).await.assert_redirect_to("/shelf");
+    log_in(&app, EMAIL, PASSWORD).await.assert_redirect_to("/shelf");
     Ok(())
 }
 
 #[laravel::test]
 async fn story_0_4_newer_link_replaces_older(app: Application) -> laravel::Result<()> {
     let (mail, _http) = (mail::fake(), client::fake());
-    sam().await?;
+    user_with_password(EMAIL).await?;
     let older = new_link(&app, &mail).await;
     app.travel(61.seconds());
     let newer = new_link(&app, &mail).await;
@@ -171,12 +166,17 @@ async fn story_0_4_newer_link_replaces_older(app: Application) -> laravel::Resul
 #[laravel::test]
 async fn story_0_4_guests_only(app: Application) -> laravel::Result<()> {
     let mail = mail::fake();
-    let user = sam().await?;
+    let user = user_with_password(EMAIL).await?;
     let link = new_link(&app, &mail).await;
 
     for page in ["/forgot-password", &link] {
-        app.get(page).acting_as(&user).await.assert_redirect_to("/shelf");
-        app.post(page).acting_as(&user).await.assert_redirect_to("/shelf");
+        for visit in [app.get(page), app.post(page).form([("password", NEW_PASSWORD)])] {
+            visit
+                .acting_as(&user)
+                .await
+                .assert_redirect_to("/shelf")
+                .assert_session_has("status", STILL_LOGGED_IN);
+        }
     }
     assert_link_works(&app, &link, true).await;
     Ok(())
@@ -192,7 +192,7 @@ async fn story_0_4_account_without_a_password_can_set_one(app: Application) -> l
     let link = new_link(&app, &mail).await;
     reset(&app, &link, NEW_PASSWORD).await.assert_redirect_to("/login");
 
-    log_in(&app, NEW_PASSWORD).await.assert_authenticated_as(&user);
+    log_in(&app, EMAIL, NEW_PASSWORD).await.assert_authenticated_as(&user);
     let google = social::User::fake("google-123").verified_email(EMAIL);
     let _google = social::fake().with(Provider::GOOGLE, google);
     app.get("/auth/google/callback").await.assert_authenticated_as(&user);
@@ -202,7 +202,7 @@ async fn story_0_4_account_without_a_password_can_set_one(app: Application) -> l
 #[laravel::test]
 async fn story_0_4_email_is_plain(app: Application) -> laravel::Result<()> {
     let mail = mail::fake();
-    sam().await?;
+    user_with_password(EMAIL).await?;
     let link = new_link(&app, &mail).await;
 
     let email = &mail.queued::<ResetPasswordEmail>()[0];
@@ -241,7 +241,7 @@ async fn story_0_4_email_typos_get_a_plain_message(app: Application) {
 #[laravel::test]
 async fn story_0_4_mistakes_return_to_the_link(app: Application) -> laravel::Result<()> {
     let (mail, _http) = (mail::fake(), client::fake());
-    sam().await?;
+    user_with_password(EMAIL).await?;
     let link = new_link(&app, &mail).await;
     let other_tab = app.get("/register").await;
 
@@ -267,7 +267,7 @@ async fn story_0_4_mistakes_return_to_the_link(app: Application) -> laravel::Res
 #[laravel::test]
 async fn sec_reset_same_response(app: Application) -> laravel::Result<()> {
     let mail = mail::fake();
-    sam().await?;
+    user_with_password(EMAIL).await?;
 
     // The unknown email goes first, so an email to it would have arrived by the end.
     for email in ["nobody@example.test", EMAIL] {
@@ -305,7 +305,7 @@ async fn sec_reset_password_rules_match_sign_up(app: Application) -> laravel::Re
     let list = format!("{}:42\r\n", &hash[5..]);
     let _http = client::fake().with("api.pwnedpasswords.com/range/*", list);
     let mail = mail::fake();
-    sam().await?;
+    user_with_password(EMAIL).await?;
     let link = new_link(&app, &mail).await;
 
     for (password, message) in [
@@ -331,7 +331,7 @@ async fn sec_reset_password_rules_match_sign_up(app: Application) -> laravel::Re
 #[laravel::test]
 async fn sec_reset_made_up_links_do_nothing(app: Application) -> laravel::Result<()> {
     let (mail, http) = (mail::fake(), client::fake());
-    sam().await?;
+    user_with_password(EMAIL).await?;
     create!(User::factory() { email: "other@example.test" }).await?;
     let real = new_link(&app, &mail).await;
     let (token, _) = real.split_once('?').unwrap();
@@ -351,15 +351,15 @@ async fn sec_reset_made_up_links_do_nothing(app: Application) -> laravel::Result
             .assert_guest();
     }
     http.assert_sent_count(0);
-    log_in(&app, OLD_PASSWORD).await.assert_redirect_to("/shelf");
+    log_in(&app, EMAIL, PASSWORD).await.assert_redirect_to("/shelf");
     Ok(())
 }
 
 #[laravel::test]
 async fn sec_reset_ends_every_session(app: Application) -> laravel::Result<()> {
     let (mail, _http) = (mail::fake(), client::fake());
-    sam().await?;
-    let elsewhere = log_in(&app, OLD_PASSWORD).await;
+    user_with_password(EMAIL).await?;
+    let elsewhere = log_in(&app, EMAIL, PASSWORD).await;
     app.get("/shelf").with_cookies_from(&elsewhere).await.assert_ok();
 
     let link = new_link(&app, &mail).await;
@@ -405,7 +405,7 @@ async fn sec_reset_keeps_the_first_verified_date(app: Application) -> laravel::R
 #[laravel::test]
 async fn sec_reset_clears_login_limits(app: Application) -> laravel::Result<()> {
     let (mail, _http) = (mail::fake(), client::fake());
-    sam().await?;
+    user_with_password(EMAIL).await?;
     let link = new_link(&app, &mail).await;
     let tries_left = async || {
         let key = format!("login-account:{EMAIL}");
@@ -413,16 +413,16 @@ async fn sec_reset_clears_login_limits(app: Application) -> laravel::Result<()> 
         quota.unwrap().remaining()
     };
     for _ in 0..5 {
-        log_in(&app, "not the password").await.assert_invalid(&["email"]);
+        log_in(&app, EMAIL, "not the password").await.assert_invalid(&["email"]);
     }
-    log_in(&app, OLD_PASSWORD)
+    log_in(&app, EMAIL, PASSWORD)
         .await
         .assert_invalid_messages(&[("email", "Too many tries")]);
     assert!(tries_left().await < 99);
 
     reset(&app, &link, NEW_PASSWORD).await.assert_redirect_to("/login");
     assert!(tries_left().await >= 99);
-    log_in(&app, NEW_PASSWORD).await.assert_redirect_to("/shelf");
+    log_in(&app, EMAIL, NEW_PASSWORD).await.assert_redirect_to("/shelf");
     Ok(())
 }
 
@@ -430,7 +430,7 @@ async fn sec_reset_clears_login_limits(app: Application) -> laravel::Result<()> 
 #[laravel::test]
 async fn sec_reset_throttled_per_email(app: Application) -> laravel::Result<()> {
     let _mail = mail::fake();
-    sam().await?;
+    user_with_password(EMAIL).await?;
     let ask_from = async |address: u8, email: &str| {
         app.post("/forgot-password")
             .with_ip([203, 0, 113, address])
@@ -477,7 +477,7 @@ async fn sec_reset_throttled_per_address(app: Application) {
 #[laravel::test]
 async fn sec_reset_link_does_not_leak(app: Application) -> laravel::Result<()> {
     let (mail, _http) = (mail::fake(), client::fake());
-    sam().await?;
+    user_with_password(EMAIL).await?;
     let link = new_link(&app, &mail).await;
 
     let mut responses = vec![
@@ -495,4 +495,15 @@ async fn sec_reset_link_does_not_leak(app: Application) -> laravel::Result<()> {
         assert_eq!(response.header("referrer-policy"), Some("no-referrer"));
     }
     Ok(())
+}
+
+/// Postgres refuses a NUL character, so without a check this would be a server error.
+#[laravel::test]
+async fn story_0_4_regression_nul_in_a_link_is_a_dead_link(app: Application) {
+    let link = "/reset-password/made-up?email=a%00b";
+
+    assert_link_works(&app, link, false).await;
+    reset(&app, link, NEW_PASSWORD)
+        .await
+        .assert_redirect_contains("/reset-password/");
 }

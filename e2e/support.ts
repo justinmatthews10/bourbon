@@ -24,14 +24,17 @@ export async function signUp(page: Page, account: ReturnType<typeof newAccount>,
     await page.getByTestId('register-submit').click();
 }
 
-/** Uses a seeded account (.env.example), so it doesn't count against the sign-up limit. */
-export async function logInAsDemo(page: Page) {
+/** The seeded accounts (.env.example) all have the password "password". */
+export async function logIn(page: Page, email: string, password = 'password') {
     await page.goto('/login');
-    await page.getByLabel('Email', { exact: true }).fill('demo2@example.test');
-    await page.getByLabel('Password', { exact: true }).fill('password');
+    await page.getByLabel('Email', { exact: true }).fill(email);
+    await page.getByLabel('Password', { exact: true }).fill(password);
     await page.getByTestId('login-submit').click();
     await expect(page.getByTestId('user-name')).toBeVisible();
 }
+
+/** Uses a seeded account, so it doesn't count against the sign-up limit. */
+export const logInAsDemo = (page: Page) => logIn(page, 'demo2@example.test');
 
 export function collectConsoleErrors(page: Page) {
     const errors: string[] = [];

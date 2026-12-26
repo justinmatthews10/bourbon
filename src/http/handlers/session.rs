@@ -6,6 +6,7 @@ use laravel::rate_limit::{self, Limit};
 use laravel::validation::{ValidRequest, invalid};
 
 use super::{google_login, shelf};
+use crate::http::wait;
 use crate::models::User;
 
 #[laravel::input]
@@ -38,8 +39,8 @@ pub async fn store(auth: Auth<User>, form: ValidRequest<Login>) -> laravel::Resu
     let account = account_key(&form.email);
     for (key, limit) in [(&visitor, Limit::per_minute(5)), (&account, Limit::per_hour(100))] {
         if let Err(blocked) = rate_limit::attempt(key, limit).await? {
-            let seconds = blocked.retry_after().as_secs() + 1;
-            invalid!(email => format!("Too many tries. Try again in {seconds} seconds."));
+            let wait = wait::in_words(*blocked.retry_after());
+            invalid!(email => format!("Too many tries. Try again in {wait}."));
         }
     }
 

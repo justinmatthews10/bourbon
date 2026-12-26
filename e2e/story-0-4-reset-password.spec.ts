@@ -73,7 +73,8 @@ test('story 0.4: a link that does not work says so and leads to a new one', asyn
     const errors = collectConsoleErrors(page);
     await page.goto('/reset-password/made-up?email=nobody%40example.com');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText("This link doesn't work");
-    await expect(page.getByTestId('dead-link')).toBeVisible();
+    await expect(page.getByTestId('dead-link')).toContainText('No password was changed.');
+    await expect(page.getByTestId('dead-link')).toBeFocused();
     await expectAccessible(page, errors);
 
     await page.getByRole('link', { name: 'Get a new link' }).click();

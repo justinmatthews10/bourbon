@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 
 import { AccountForm } from '@/components/account-form';
 import { Field } from '@/components/field';
@@ -22,7 +22,7 @@ function DeleteForm({ askForPassword }: { askForPassword: boolean }) {
                     <Field
                         name="password"
                         label="Password"
-                        hint="Enter it to show this account is yours."
+                        hint="Enter it to show this account is yours. Forgot it? Log out, then choose “Forgot your password?” on the login page."
                         error={errors.password}
                     >
                         {(control) => <PasswordInput {...control} autoComplete="current-password" required />}
@@ -52,15 +52,24 @@ function LogInWithGoogleAgain() {
 }
 
 export default function ProfileDelete({ proof }: { proof: Proof }) {
+    const { user, admin } = usePage().props.auth;
+
     return (
         <AppLayout title="Delete account">
             <div className="max-w-sm">
                 <h1 className="mb-5 text-2xl font-medium">Delete account</h1>
-                <p>This deletes:</p>
+                <p>
+                    This deletes the account for{' '}
+                    <strong data-testid="delete-email" className="font-medium break-words">
+                        {user?.email}
+                    </strong>
+                    :
+                </p>
                 <ul className="my-3 list-disc pl-6">
                     <li>your name, email and date of birth</li>
                     <li>how you log in</li>
                     <li>your stash and everything in it</li>
+                    {admin && <li>your admin access</li>}
                 </ul>
                 <p className="mb-6 font-medium">This can't be undone.</p>
                 {proof === 'old_google_login' ? (

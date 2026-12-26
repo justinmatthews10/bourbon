@@ -5,6 +5,7 @@ use laravel::rate_limit::{self, Limit};
 use laravel::task;
 use laravel::validation::invalid;
 
+use crate::http::wait;
 use crate::models::User;
 
 const LINK_SENT: &str = "If that email has an account, we've sent it a link. It works for 1 hour. \
@@ -32,12 +33,7 @@ pub async fn store(passwords: Passwords<User>, Valid(form): Valid<ForgotPassword
     // Counted for every email, with an account or not. It stops one inbox being flooded.
     let key = format!("reset-link:{}", form.email);
     if let Err(blocked) = rate_limit::attempt(&key, Limit::per_hour(5)).await? {
-        let minutes = blocked.retry_after().as_secs().div_ceil(60).max(1);
-        let wait = if minutes == 1 {
-            "1 minute".to_owned()
-        } else {
-            format!("{minutes} minutes")
-        };
+        let wait = wait::in_words(*blocked.retry_after());
         invalid!(email => format!("Too many tries for this email. Try again in {wait}."));
     }
 

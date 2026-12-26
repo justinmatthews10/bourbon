@@ -6,7 +6,7 @@ use crate::http::handlers::{
     account_deletion, admin, google_login, google_registration, google_relogin, password_reset, profile, registration,
     reset_link, session, shelf, welcome,
 };
-use crate::http::middleware::{never_cached, no_referrer, require_admin};
+use crate::http::middleware::{never_cached, no_referrer, no_reset_while_logged_in, require_admin};
 
 pub fn routes(route: &mut Router) {
     route.middleware(RedirectIfAuthenticated).group(|route| {
@@ -29,7 +29,9 @@ pub fn routes(route: &mut Router) {
                 route.get("/register/google", google_registration::create);
                 route.post("/register/google", google_registration::store);
             });
+    });
 
+    route.middleware(no_reset_while_logged_in).group(|route| {
         route.get("/forgot-password", reset_link::create);
         // Per address. The handler also limits each email.
         route

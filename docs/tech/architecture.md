@@ -39,6 +39,7 @@ src/
   http/handlers/         one module per area (below)
   http/middleware/       admin-only, age-verified
   models/                #[model] structs
+  actions/               changes across several tables (accounts.rs: delete an account)
   rules/                 our own validation rules (age 21+, breached passwords)
   config/                database.rs, services.rs (Google OAuth), filesystems.rs (R2)
   console/               our commands: catalog:import

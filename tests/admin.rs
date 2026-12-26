@@ -1,20 +1,17 @@
+mod common;
+
 use app::models::{Role, User};
 use laravel::model::{create, update};
 use laravel::prelude::*;
-use laravel::testing::TestResponse;
 use laravel::testing::prelude::*;
 use serde_json::Value;
+
+use common::log_in;
 
 const EMAIL: &str = "sam@example.test";
 
 async fn person(email: &str, role: Role) -> laravel::Result<User> {
     create!(User::factory() { email: email, role: role }).await
-}
-
-async fn log_in(app: &Application, email: &str) -> TestResponse {
-    app.post("/login")
-        .form([("email", email), ("password", "password")])
-        .await
 }
 
 async fn role_of(email: &str) -> laravel::Result<Role> {
@@ -79,6 +76,20 @@ async fn story_a_0_command_says_already_admin(app: Application) -> laravel::Resu
     Ok(())
 }
 
+/// Anyone can sign up with the owner's email before they do.
+#[laravel::test]
+async fn sec_command_refuses_an_unconfirmed_email(app: Application) -> laravel::Result<()> {
+    create!(User::factory().unverified() { email: EMAIL }).await?;
+
+    app.command("user:promote-admin sam@example.test")
+        .await
+        .assert_exit_code(1)
+        .assert_error_output_contains("Nobody has confirmed that sam@example.test is theirs.");
+
+    assert_eq!(role_of(EMAIL).await?, Role::User);
+    Ok(())
+}
+
 #[laravel::test]
 async fn story_a_0_command_fails_without_an_account(app: Application) -> laravel::Result<()> {
     person("other@example.test", Role::User).await?;
@@ -96,7 +107,7 @@ async fn story_a_0_command_fails_without_an_account(app: Application) -> laravel
 #[laravel::test]
 async fn story_a_0_non_admin_403(app: Application) -> laravel::Result<()> {
     person(EMAIL, Role::User).await?;
-    let login = log_in(&app, EMAIL).await;
+    let login = log_in(&app, EMAIL, "password").await;
 
     let routes = admin_routes(&app).await?;
     assert!(routes.contains(&("GET".to_owned(), "/admin".to_owned())), "{routes:?}");
@@ -120,7 +131,7 @@ async fn story_a_0_non_admin_403(app: Application) -> laravel::Result<()> {
 #[laravel::test]
 async fn story_a_0_admin_sees_admin_page(app: Application) -> laravel::Result<()> {
     person(EMAIL, Role::Admin).await?;
-    let login = log_in(&app, EMAIL).await;
+    let login = log_in(&app, EMAIL, "password").await;
 
     let page = app.get("/admin").with_cookies_from(&login).await;
 
@@ -139,7 +150,7 @@ async fn story_a_0_only_admins_are_told_they_are_admin(app: Application) -> lara
 
     app.get("/").await.assert_inertia().equals("auth.admin", false);
 
-    let login = log_in(&app, EMAIL).await;
+    let login = log_in(&app, EMAIL, "password").await;
     app.get("/shelf")
         .with_cookies_from(&login)
         .await
@@ -152,7 +163,7 @@ async fn story_a_0_only_admins_are_told_they_are_admin(app: Application) -> lara
 #[laravel::test]
 async fn sec_demoted_admin_loses_access_at_once(app: Application) -> laravel::Result<()> {
     let mut user = person(EMAIL, Role::Admin).await?;
-    let login = log_in(&app, EMAIL).await;
+    let login = log_in(&app, EMAIL, "password").await;
     app.get("/admin").with_cookies_from(&login).await.assert_ok();
 
     update!(user { role: Role::User }).await?;
