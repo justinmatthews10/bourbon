@@ -1,10 +1,11 @@
-use laravel::model::{BelongsTo, Faker, IntoCreate, create, factory, model};
+use laravel::db::Condition;
+use laravel::model::{BelongsTo, Faker, HasMany, IntoCreate, create, factory, model};
 use laravel::numeric::Decimal;
 use laravel::prelude::*;
 use laravel::time::Timestamp;
 use serde::{Deserialize, Serialize};
 
-use crate::models::{Availability, Product};
+use crate::models::{Availability, Bottle, Product, Tasting};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Enum)]
 #[serde(rename_all = "snake_case")]
@@ -31,6 +32,17 @@ pub struct Release {
 
     #[belongs_to]
     pub product: BelongsTo<Product>,
+    #[has_many]
+    pub bottles: HasMany<Bottle>,
+    #[has_many]
+    pub tastings: HasMany<Tasting>,
+}
+
+impl Release {
+    /// Someone's bottle or tasting points at it, so it can't be removed.
+    pub fn is_in_use() -> Condition {
+        Release::bottles.exists() | Release::tastings.exists()
+    }
 }
 
 #[factory(Release)]

@@ -15,6 +15,8 @@ interface ConfirmMergeProps {
     new_aliases: string[];
     moved_releases: ReleaseLabel[];
     dropped_releases: Release[];
+    /** How many have the entry that goes away on their shelf. */
+    people: number;
     /** Why it can't go ahead. Usually empty. */
     problems: string[];
 }
@@ -70,6 +72,7 @@ export default function ConfirmMerge({
     new_aliases: names,
     moved_releases: moved,
     dropped_releases: dropped,
+    people,
     problems,
 }: ConfirmMergeProps) {
     // With the same name on both, the name alone doesn't say which one is meant.
@@ -112,6 +115,12 @@ export default function ConfirmMerge({
                                 title={`Releases ${stays} already has. It keeps its own, and these go away:`}
                                 items={dropped.map(withFacts)}
                             />
+                            <li data-testid="merge-people">
+                                {people === 0 && `Nobody has ${goes} on their shelf.`}
+                                {people === 1 && `One person has ${goes} on their shelf. `}
+                                {people > 1 && `${people} people have ${goes} on their shelf. `}
+                                {people > 0 && `It becomes ${stays} there, and their bottles and ratings move along.`}
+                            </li>
                         </ul>
                         <p className="mb-4 font-medium">This can't be undone.</p>
                         <Form

@@ -84,6 +84,7 @@ fn page(product: &Product, kept: &Product, plan: &Plan) -> Page {
             new_aliases => plan.new_aliases.clone(),
             moved_releases => moved,
             dropped_releases => dropped,
+            people => plan.people,
             problems => plan.problems.clone(),
         },
     )

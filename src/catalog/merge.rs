@@ -8,6 +8,7 @@ use laravel::time::Timestamp;
 use crate::catalog::label_rules::broken_rules;
 use crate::catalog::review;
 use crate::models::{Availability, Product, ProductStatus, Release};
+use crate::stash;
 
 /// What a merge will do, to show before it happens.
 pub struct Plan {
@@ -15,6 +16,8 @@ pub struct Plan {
     pub moved_releases: Vec<Move>,
     /// The kept entry already has these.
     pub dropped_releases: Vec<Release>,
+    /// How many people have the merged entry on their shelf. For them it becomes the kept one.
+    pub people: u64,
     /// Reasons it can't go ahead. Usually empty.
     pub problems: Vec<String>,
 }
@@ -78,6 +81,7 @@ pub async fn plan(from: &Product, kept: &Product) -> laravel::Result<Plan> {
         new_aliases: new_aliases(from, kept).await?,
         moved_releases,
         dropped_releases,
+        people: stash::merge::people_with(from).await?,
         problems,
     })
 }
@@ -103,7 +107,8 @@ async fn new_aliases(from: &Product, kept: &Product) -> laravel::Result<Vec<Stri
 }
 
 pub async fn merge(from: (u64, Option<Timestamp>), kept: (u64, Option<Timestamp>)) -> laravel::Result<Outcome> {
-    db::transaction(async |_| {
+    // It touches many people's shelves, so it can meet an account deletion halfway. Then one of the two starts over.
+    db::transaction_with_attempts(3, async |_| {
         // Both at once and always in the same order, so two merges can't wait for each other forever.
         Product::query()
             .filter(Product::id.is_in([from.0, kept.0]))
@@ -130,9 +135,6 @@ pub async fn merge(from: (u64, Option<Timestamp>), kept: (u64, Option<Timestamp>
 }
 
 async fn carry_out(plan: Plan, mut from: Product, mut kept: Product) -> laravel::Result<()> {
-    // Phase 4: move shelf entries (someone who has both keeps the stronger state), bottles and tastings here, before
-    // any release goes. Those on a dropped release move to the kept entry's release with the same label.
-
     from.aliases().delete().await?;
     for name in &plan.new_aliases {
         review::add_alias(&kept, name).await?;
@@ -150,6 +152,7 @@ async fn carry_out(plan: Plan, mut from: Product, mut kept: Product) -> laravel:
         })
         .await?;
     }
+    stash::merge::move_to_kept(&from, &kept).await?;
     from.releases().delete().await?;
 
     // Entries merged into this one earlier follow along, so an old link needs one step, not a chain.

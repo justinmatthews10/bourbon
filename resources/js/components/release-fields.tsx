@@ -6,17 +6,17 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
 import { releaseKinds } from '@/lib/bourbon';
-import type { Release } from '@/types';
+import type { EntryRelease } from '@/types/admin';
 
 interface ReleaseFieldsProps {
-    releases: Release[];
+    releases: EntryRelease[];
     errors: Record<string, string>;
     clearErrors: (...fields: string[]) => void;
 }
 
 interface Row {
     key: string;
-    release?: Release;
+    release?: EntryRelease;
 }
 
 /** Batches, years and barrel picks: any number of them, each with its own fields. */
@@ -81,19 +81,33 @@ export function ReleaseFields({ releases, errors, clearErrors }: ReleaseFieldsPr
                             empty="Same as the bourbon"
                             error={error('availability')}
                         />
-                        <Button
-                            type="button"
-                            variant="outline"
-                            size="touch"
-                            className="justify-self-start"
-                            aria-label={`Remove release ${index + 1}`}
-                            onClick={() => remove(key)}
-                        >
-                            Remove
-                        </Button>
+                        {release?.in_use ? (
+                            <p data-testid="release-in-use" className="text-sm text-muted-foreground">
+                                This release is on someone's shelf, so it can't be removed.
+                            </p>
+                        ) : (
+                            <Button
+                                type="button"
+                                variant="outline"
+                                size="touch"
+                                className="justify-self-start"
+                                aria-label={`Remove release ${index + 1}`}
+                                onClick={() => remove(key)}
+                            >
+                                Remove
+                            </Button>
+                        )}
                     </fieldset>
                 );
             })}
+            {/* Stays mounted so screen readers notice the message arriving. */}
+            <p
+                data-testid="releases-error"
+                aria-live="polite"
+                className="text-sm wrap-anywhere text-destructive empty:sr-only"
+            >
+                {errors.releases}
+            </p>
             <Button
                 ref={addButton}
                 type="button"

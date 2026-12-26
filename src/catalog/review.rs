@@ -31,7 +31,15 @@ pub async fn save(mut product: Product, form: &EntryForm, approve: bool) -> lara
     } else {
         product.status
     };
-    let problems = form.problems(status == ProductStatus::Approved);
+    let mut problems = form.problems(status == ProductStatus::Approved);
+    for label in used_but_removed(&product, form).await? {
+        problems.add(
+            "releases",
+            format!(
+                "Someone has “{label}” on their shelf now, so it can't be removed. Open this page again to get it back."
+            ),
+        );
+    }
     if !problems.is_empty() {
         return Err(problems.into());
     }
@@ -60,6 +68,14 @@ pub async fn save(mut product: Product, form: &EntryForm, approve: bool) -> lara
     }
     save_aliases(&product, &form.alias_names()).await?;
     save_releases(&product, &form.releases).await
+}
+
+/// Labels of the releases that are gone from the form while someone's bottle or tasting points at them.
+async fn used_but_removed(product: &Product, form: &EntryForm) -> laravel::Result<Vec<String>> {
+    let sent: Vec<_> = form.releases.iter().filter_map(|release| release.id).collect();
+    let removed = product.releases().filter(Release::id.is_not_in(sent));
+    let used = removed.filter(Release::is_in_use()).order_by(Release::id);
+    used.pluck(Release::label).await
 }
 
 /// Whether saving failed because another approved bourbon has this brand and name.

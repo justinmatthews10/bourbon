@@ -20,6 +20,7 @@ RUN mkdir -p src database/migrations database/schema && touch src/lib.rs && echo
     && cargo build --release --locked && rm -r src database
 COPY src ./src
 COPY database ./database
+COPY data/seed/flavor-tags.csv ./data/seed/
 COPY resources ./resources
 # touch: Cargo compares file times, and these files can be older than the empty app above.
 RUN touch src/lib.rs src/main.rs && cargo build --release --locked && cp target/release/bourbon /usr/local/bin/bourbon
