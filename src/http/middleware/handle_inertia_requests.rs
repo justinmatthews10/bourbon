@@ -2,7 +2,7 @@ use laravel::inertia::{self, Props, props};
 use laravel::prelude::*;
 use serde_json::json;
 
-use crate::models::User;
+use crate::models::{AdminPolicy, User};
 
 pub struct HandleInertiaRequests;
 
@@ -14,6 +14,8 @@ impl inertia::Middleware for HandleInertiaRequests {
             name => laravel::config().app.name.clone(),
             auth => json!({
                 "user": user.map(|user| json!({ "name": user.name, "email": user.email })),
+                // Only for showing the link. The admin routes check for themselves.
+                "admin": request.can(AdminPolicy::access, ()).await?,
             }),
             status => request.session().ok().and_then(|session| session.get::<String>("status")),
         })

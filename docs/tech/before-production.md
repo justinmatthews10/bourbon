@@ -15,3 +15,8 @@ None of it matters while production has no release and no data.
    (target: under 5 minutes).
 7. **Turn on Google login.** `bin/deploy` doesn't pass `GOOGLE_CLIENT_ID` or `GOOGLE_CLIENT_SECRET` yet, so staging and
    production hide the button. Run `bin/setup-secrets google`, then add both to `bin/deploy`.
+
+## After the first production deploy: make yourself the admin
+Log in on the live site **with Google** first. That proves the email is yours, and ends the access of anyone who signed up
+with it before you. Then run:
+`gcloud run jobs execute bourbon-migrate --project bourbon-app-517519 --region us-east5 --args=user:promote-admin,YOUR_EMAIL --wait`

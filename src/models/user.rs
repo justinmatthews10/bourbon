@@ -1,4 +1,4 @@
-use laravel::auth::{Authenticatable, RememberToken};
+use laravel::auth::{Authenticatable, RememberToken, policy};
 use laravel::hash::PasswordHash;
 use laravel::model::{Faker, IntoCreate, create, factory, model, update};
 use laravel::prelude::*;
@@ -54,6 +54,15 @@ impl User {
         })
         .await?;
         Ok(had_password)
+    }
+}
+
+pub struct AdminPolicy;
+
+#[policy]
+impl AdminPolicy {
+    pub fn access(user: &User) -> bool {
+        user.role == Role::Admin
     }
 }
 
