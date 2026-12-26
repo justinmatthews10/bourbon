@@ -1,18 +1,18 @@
 ---
 name: implement-phase
-description: Run one build phase of the bourbon app end to end - list its stories from the traceability table, order them by dependency, run each through the implement-story graph on a phase branch, then a phase-wide QA regression, the exit gate and one PR to main for the user to merge. Resumable from disk. Use when asked to "start phase N", "run phase N", "continue the phase" or "implement phase N". Phase 1 (scaffold) runs as a checklist instead of stories. Run it from the main session.
+description: Run one build phase of the bourbon app end to end - list its stories from the traceability table, order them by dependency, run each through the implement-story graph on a phase branch, then a phase-wide QA regression, the exit gate and a merge into develop. Resumable from disk. Use when asked to "start phase N", "run phase N", "continue the phase" or "implement phase N". Phase 1 (scaffold) runs as a checklist instead of stories. Run it from the main session.
 ---
 
 # Implement a phase
 
 ```
-P0 Load ─► P1 Plan + order (user confirms) ─► P2 Story loop ─► P3 Phase QA ─► P4 Exit gate ─► P5 PR to main (user merges) ─► P6 Report
+P0 Load ─► P1 Plan + order (user confirms) ─► P2 Story loop ─► P3 Phase QA ─► P4 Exit gate ─► P5 Merge into develop ─► P6 Report
                                                │  implement-story per story, on phase/<n>
                                                └─ escalation or user stop ─► pause (state saved)
 ```
 
 Rules that never bend:
-- You never merge to `main`. Each story is approved by the user at its N7. The phase reaches `main` only through one PR that the user merges.
+- You never merge to `main`. Each story is approved by the user at its N7. A finished phase goes into `develop`, which never deploys. `develop` goes to `main` once, when the whole app is done (user decision, 2026-12-26).
 - Deploys stay prompt-only. Merging to `main` deploys to staging (`deploy.yml`). Production needs the user's `v*` tag.
 - One story at a time. Each story's reviewers are subagents, and subagents can't start subagents, so stories can't run in parallel inside a phase.
 
@@ -30,8 +30,8 @@ Story statuses: pending, in_progress, approved, escalated, skipped (only if the 
 
 ## P0 Load
 1. Read the phase's paragraph in `docs/tech/harness.md` (section 6), the traceability table (section 6b, every row whose Phase column includes `<n>`), and the stories in `docs/product/story-map.md`.
-2. Check the previous phase is done: its PR is merged into `main`, and `main` is green in CI. If not, **stop and tell the user**.
-3. Create `phase/<n>` from an up-to-date `main`, or check it out if it exists.
+2. Check the previous phase is done: it is merged into `develop`, and `bin/check` was green there. If not, **stop and tell the user**.
+3. Create `phase/<n>` from an up-to-date `develop`, or check it out if it exists.
 
 ## P1 Plan and order → `.graph/phase-<n>/plan.md`
 1. **List the stories.** For a story split across phases (e.g. 2.1 "3 (search) / 4 (add to shelf)"), write down which part belongs to this phase.
@@ -54,30 +54,27 @@ For each story in order:
 ## P3 Phase QA (integration and regression)
 Stories were each tested alone. Now test them together. Spawn **`qa-tester`** once on `phase/<n>`, with:
 - story id `phase-<n>`, round 1;
-- `files.txt` = `git diff --name-only main...phase/<n>`;
+- `files.txt` = `git diff --name-only develop...phase/<n>`;
 - the plan = this phase's story list and its acceptance criteria;
 - the instruction: *"Phase-wide pass. Aim charters at how this phase's stories interact (e.g. adding bottles, then status changes, then search, filter, sort and analytics on the same shelf), and run every story's golden path across the full browser matrix. Re-run all earlier phases' e2e specs as the regression check."*
 
 Its blockers and majors go through the `review-gate` skill, then up to 2 fix rounds on a `fix/phase-<n>-<slug>` branch, merged into `phase/<n>` after user approval. Same rules as a story.
 
 ## P4 Exit gate (all must hold)
-1. Full `bin/check` green on `phase/<n>` locally, and in CI on the pushed branch.
+1. Full `bin/check` green on `phase/<n>` locally.
 2. **Traceability:** every story in this phase has every test name listed in section 6b, and each one exists and passes (`grep` the test names, then run them).
 3. **Nothing left behind:** no `review_probe` / `review-probe` / `qa-probe` files, no `todo!()`, no `test.skip`.
 4. The phase's own exit items from its harness paragraph are done (e.g. Phase 1's harness proofs, Phase 3's calibration pass).
 5. Time budgets: `hyperfine 'bin/check --fast'` is still under 90s. If not, flag it (don't fail the phase), with the number.
 
-## P5 PR to main
-Ask the user before pushing. Then push `phase/<n>` and open one PR to `main` with:
-- the stories and their acceptance-criteria tests;
-- the gate results;
-- the phase QA summary, including its **Not tested** list;
-- open minors;
-- the reminder that merging deploys to staging, and production needs a `v*` tag.
+## P5 Merge into develop
+All testing happens on the Mac: no CI run and no deploy per phase. After the exit gate passes and the user approves the phase:
+1. Merge `phase/<n>` into `develop` with `--no-ff`, run the full `bin/check` on the result, and push `develop` (the user allowed this push on 2026-12-26; nothing else is pushed without asking).
+2. Give the user the stories and their tests, the gate results, the phase QA summary with its **Not tested** list, and the open minors.
 
-**The user merges it.** After the merge, check that `deploy.yml` went green and that staging `/up` returns 200.
+**When every phase is done:** open one PR from `develop` to `main`. That runs CI, and merging it deploys to staging. The user merges it. Then check `deploy.yml` and staging `/up`. Production still needs the user's `v*` tag.
 
-## P6 Report → `docs/tech/phases/phase-<n>.md` (committed with the PR)
+## P6 Report → `docs/tech/phases/phase-<n>.md` (committed before the merge)
 - **Stories:** the order they ran in, and the rounds each took.
 - **Reviewer stats:** findings per reviewer (valid vs discarded), and any model step-ups (from `docs/tech/model-routing-log.md`).
 - **Open minors and follow-ups.**
