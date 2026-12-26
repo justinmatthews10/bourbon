@@ -35,6 +35,18 @@ async fn sec_suggesting_needs_a_login(app: Application) -> laravel::Result<()> {
 }
 
 #[laravel::test]
+async fn sec_a_suggestion_from_another_site_is_refused(app: Application) -> laravel::Result<()> {
+    app.post("/suggestions")
+        .form(&json!({ "name": "Zinc Heron", "brand": "Zinc", "distillery_name": "Zinc", "proof": "90" }))
+        .acting_as(&person().await?)
+        .header("sec-fetch-site", "cross-site")
+        .await
+        .assert_forbidden();
+    app.assert_database_count("products", 0).await;
+    Ok(())
+}
+
+#[laravel::test]
 async fn story_2_5_form_starts_with_the_text_searched_for(app: Application) -> laravel::Result<()> {
     let person = person().await?;
     for (path, name) in [

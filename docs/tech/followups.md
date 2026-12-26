@@ -49,6 +49,7 @@ Known open items the user accepted, so nothing gets forgotten. Delete a line whe
 - [ ] The text link style and the page-number controls are written out in several pages. (STD-8)
 - [ ] An impossibly large number typed into an admin page's address gives an error page instead of "not found". (BUG-3)
 - [ ] When two admins edit the same entry, the second one's typed text is replaced by the saved version. (QA question)
+- [ ] The limit of 20 waiting suggestions is per account, so someone who makes new accounts can fill the review queue. Nothing leaks. Look at it again when sign-up confirms emails, or if it happens. (SEC-4)
 - [ ] The number limits (proof, age, grains) are written in both the importer and the review form. (STD-2)
 
 **Good to know:** the server tests run each test inside one transaction, so they can't show what happens when two people act at
