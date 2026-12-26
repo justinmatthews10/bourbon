@@ -90,10 +90,7 @@ async fn sec_a_hidden_match_is_never_hinted_at(app: Application) -> laravel::Res
     let page = page.assert_ok().assert_inertia();
     page.component("Catalog/Show")
         .equals("product.id", products[1].id)
-        .equals(
-            "status",
-            "“Zinc Heron” is sent for review. Only you can see it until it's approved.",
-        )
+        .equals("status", "“Zinc Heron” is sent for review.")
         .missing_flash("matches");
     assert_eq!(stored(&hidden).await?.updated_at, hidden.updated_at);
     Ok(())
@@ -115,7 +112,7 @@ async fn story_2_5_sending_again_while_it_waits_adds_nothing(app: Application) -
             .assert_redirect_to(format!("/catalog/{first}"))
             .assert_session_has(
                 "status",
-                "You already sent this one, so nothing new was added. Only you can see it until it's approved.",
+                "You already sent this one, so nothing was added or changed. Your first version is the one we'll check.",
             );
     }
     app.assert_database_count("products", 1).await;

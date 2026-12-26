@@ -103,7 +103,10 @@ function Tooltip({ product }: { product: ProductDetails }) {
                 <dl className="mt-4 grid gap-1 border-t pt-4">
                     <Fact label="Brand">{product.brand}</Fact>
                     <Fact label="Distillery">{product.distillery}</Fact>
-                    <Fact label="Mashbill">{describeMashbill(product.mashbill)}</Fact>
+                    {/* Nobody asked for it yet while a suggestion waits, so "Undisclosed" would be a guess. */}
+                    {(product.mashbill || !product.review) && (
+                        <Fact label="Mashbill">{describeMashbill(product.mashbill)}</Fact>
+                    )}
                     {product.price_range && (
                         <Fact label="Price range">
                             <span aria-hidden="true">{product.price_range}</span>
@@ -163,7 +166,7 @@ function ReviewNotice({ product }: { product: ProductDetails }) {
             <ReviewBadge review={product.review} />
             <p className="mt-2">
                 {product.review === 'pending'
-                    ? 'Only you can see this bourbon until it has been checked.'
+                    ? "Only you can see this bourbon until it's approved."
                     : 'Only you can see this bourbon.'}
             </p>
             {product.rejection_reason && (

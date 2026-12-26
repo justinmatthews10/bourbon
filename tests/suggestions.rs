@@ -76,10 +76,7 @@ async fn story_2_5_sending_saves_a_draft_and_what_was_typed(app: Application) ->
         panic!("expected one bourbon, found {}", products.len());
     };
     sent.assert_redirect_to(format!("/catalog/{}", product.id))
-        .assert_session_has(
-            "status",
-            "“Zinc Heron” is sent for review. Only you can see it until it's approved.",
-        );
+        .assert_session_has("status", "“Zinc Heron” is sent for review.");
     assert_eq!(product.name, "Zinc Heron");
     assert_eq!(product.brand, "Zinc Heron");
     assert_eq!(product.distillery_name, "Made-Up Hollow");
@@ -146,7 +143,7 @@ async fn story_2_5_pending_404_for_others(app: Application) -> laravel::Result<(
 #[laravel::test]
 async fn story_2_5_mistakes_are_shown_next_to_the_field(app: Application) -> laravel::Result<()> {
     let person = person().await?;
-    let proof = "Enter a number above 0, up to 200, with at most 2 decimals.";
+    let proof = "Enter the proof, from 80 to 200, with at most 2 decimals.";
     for (changes, field, message) in [
         (json!({ "name": " " }), "name", "Enter the name."),
         (json!({ "name": "?!" }), "name", "Use at least one letter or number."),

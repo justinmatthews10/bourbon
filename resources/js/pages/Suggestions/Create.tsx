@@ -1,4 +1,4 @@
-import { Form, usePage } from '@inertiajs/react';
+import { Form, Link, usePage } from '@inertiajs/react';
 import { useEffect, useRef } from 'react';
 
 import { NameFields, StrengthFields } from '@/components/bourbon-fields';
@@ -63,6 +63,9 @@ export default function SuggestionsCreate({ name }: { name: string }) {
     return (
         <AppLayout title="Add a missing bourbon" tabBarAtEnd>
             <div className="mx-auto max-w-[480px]">
+                <Link href="/catalog" className="inline-flex min-h-11 items-center text-primary underline">
+                    Back to the catalog
+                </Link>
                 <h1 className="text-2xl font-medium">Add a missing bourbon</h1>
                 <p className="mt-2 mb-6 text-muted-foreground">
                     Copy what the label says. We check each one before everyone can see it.

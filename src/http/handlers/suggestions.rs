@@ -35,16 +35,12 @@ pub async fn store(user: Authenticated<User>, request: Request) -> laravel::Resu
     let answer: Answer = request.parse()?;
 
     Ok(match suggest::suggest(&user, &form, &answer.different_from).await? {
-        Outcome::Sent(product) => redirect!(catalog::show, product.id).with(
-            "status",
-            format!(
-                "“{}” is sent for review. Only you can see it until it's approved.",
-                product.name
-            ),
-        ),
+        Outcome::Sent(product) => {
+            redirect!(catalog::show, product.id).with("status", format!("“{}” is sent for review.", product.name))
+        }
         Outcome::AlreadySent(product) => redirect!(catalog::show, product.id).with(
             "status",
-            "You already sent this one, so nothing new was added. Only you can see it until it's approved.",
+            "You already sent this one, so nothing was added or changed. Your first version is the one we'll check.",
         ),
         Outcome::LooksLike(matches) => {
             inertia::flash("matches", matches.iter().map(summary).collect::<Vec<_>>())?;

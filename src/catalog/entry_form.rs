@@ -19,7 +19,7 @@ pub struct EntryForm {
     #[serde(default)]
     #[validate(distinct.message("Choose each style once."), invalid = "Choose styles from the list.")]
     pub styles: Vec<Style>,
-    #[validate(bail, decimal(0, 2).message("Enter a number above 0, up to 200, with at most 2 decimals."), between(0.01, 200).message("Enter a number above 0, up to 200, with at most 2 decimals."), invalid = "Enter a number above 0, up to 200, with at most 2 decimals.")]
+    #[validate(bail, decimal(0, 2).message("Enter the proof, from 80 to 200, with at most 2 decimals."), between(0.01, 200).message("Enter the proof, from 80 to 200, with at most 2 decimals."), invalid = "Enter the proof, from 80 to 200, with at most 2 decimals.")]
     pub proof: Decimal,
     #[validate(between(1, 50).message("Enter whole years from 1 to 50, or leave it empty."), invalid = "Enter whole years from 1 to 50, or leave it empty.")]
     pub age_years: Option<i16>,

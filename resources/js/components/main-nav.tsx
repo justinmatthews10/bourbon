@@ -21,6 +21,9 @@ export function useCurrent() {
     return (href: string) => {
         if (path === href) return 'page' as const;
 
+        // Adding a missing bourbon is reached from the catalog.
+        if (href === '/catalog' && path.startsWith('/suggestions/')) return 'true' as const;
+
         return path.startsWith(`${href}/`) ? ('true' as const) : undefined;
     };
 }

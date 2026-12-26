@@ -128,7 +128,8 @@ async fn story_a_1_save_can_empty_what_is_optional(app: Application) -> laravel:
 #[laravel::test]
 async fn story_a_1_mistakes_are_shown_next_to_the_field(app: Application) -> laravel::Result<()> {
     let product = draft().await?;
-    let proof = "Enter a number above 0, up to 200, with at most 2 decimals.";
+    let proof = "Enter the proof, from 80 to 200, with at most 2 decimals.";
+    let release_proof = "Enter a number above 0, up to 200, with at most 2 decimals.";
     let grains = "Fill in all four grains, or leave all four empty.";
     let percent = "Enter a whole number from 0 to 100.";
     let age = "Enter whole years from 1 to 50, or leave it empty.";
@@ -228,17 +229,17 @@ async fn story_a_1_mistakes_are_shown_next_to_the_field(app: Application) -> lar
         (
             json!({ "releases": release("year", "1", "0") }),
             "releases.0.proof",
-            proof,
+            release_proof,
         ),
         (
             json!({ "releases": release("year", "1", "200.5") }),
             "releases.0.proof",
-            proof,
+            release_proof,
         ),
         (
             json!({ "releases": release("year", "1", "9.999") }),
             "releases.0.proof",
-            proof,
+            release_proof,
         ),
         (
             json!({ "releases": [{ "kind": "year", "label": "Batch İ" }, { "kind": "year", "label": "batch i" }] }),
