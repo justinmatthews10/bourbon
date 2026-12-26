@@ -1,4 +1,5 @@
 mod catalog;
+mod review_queue;
 
 use laravel::db::seeder;
 use laravel::model::create;
@@ -31,5 +32,6 @@ pub async fn database() -> laravel::Result<()> {
     })
     .await?;
     catalog().await?;
+    review_queue::seed().await?;
     Ok(())
 }

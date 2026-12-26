@@ -66,6 +66,13 @@ pub fn routes(route: &mut Router) {
         .middleware((Authenticate, never_cached, require_admin))
         .group(|route| {
             route.get("/admin", admin::index);
+            route.get("/admin/catalog", admin::catalog::index);
+            route.get("/admin/catalog/{product}", admin::catalog::show);
+            route.put("/admin/catalog/{product}", admin::catalog::update);
+            route.post("/admin/catalog/{product}/rejection", admin::rejection::store);
+            route.get("/admin/catalog/{product}/merge", admin::merge::create);
+            route.get("/admin/catalog/{product}/merge/{kept}", admin::merge::show);
+            route.post("/admin/catalog/{product}/merge/{kept}", admin::merge::store);
         });
 
     route.post("/logout", session::destroy);

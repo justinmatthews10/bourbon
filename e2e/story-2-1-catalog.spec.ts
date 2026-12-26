@@ -104,7 +104,8 @@ test('story 2.1: more pages, no match, and a missing bourbon', async ({ page }) 
     const firstName = await results(page).first().innerText();
     await pages.getByRole('link', { name: 'Next' }).click();
     await expect(pages).toContainText('Page 2 of 2');
-    await expect(results(page)).toHaveCount(6);
+    // Not a count: the review tests approve bourbons while this runs. Theirs start with Z, after the last sample.
+    await expect(results(page).filter({ hasText: 'Tin Rooster Full Crow' })).toHaveCount(1);
     await page.goBack();
     await expect(pages).toContainText('Page 1 of 2');
     expect(await results(page).first().innerText()).toBe(firstName);

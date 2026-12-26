@@ -20,7 +20,7 @@ export default function ProfileShow({ logs_in_with: loginMethods }: { logs_in_wi
     const { user } = usePage().props.auth;
 
     return (
-        <AppLayout title="Your profile" hasForm>
+        <AppLayout title="Your profile" tabBarAtEnd>
             <div className="max-w-sm">
                 <h1 className="mb-5 text-2xl font-medium">Your profile</h1>
                 <AccountForm
