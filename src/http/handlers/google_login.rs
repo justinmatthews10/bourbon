@@ -4,7 +4,7 @@ use laravel::model::update;
 use laravel::prelude::*;
 
 use super::google_registration::{self, PendingSignUp};
-use super::{session, shelf};
+use super::{account_deletion, session, shelf};
 use crate::models::User;
 
 pub fn is_configured() -> bool {
@@ -34,7 +34,7 @@ pub async fn store(auth: Auth<User>, session: Session) -> laravel::Result<Redire
     };
 
     if let Some(user) = User::first_where(User::google_id.eq(&profile.id)).await? {
-        return log_in(&auth, &user).await;
+        return log_in(&auth, &session, &user).await;
     }
 
     // Google must vouch for the email, or anyone could claim someone else's account.
@@ -67,11 +67,12 @@ pub async fn store(auth: Auth<User>, session: Session) -> laravel::Result<Redire
         update!(user { google_id: profile.id }).await?;
     }
 
-    log_in(&auth, &user).await
+    log_in(&auth, &session, &user).await
 }
 
-async fn log_in(auth: &Auth<User>, user: &User) -> laravel::Result<Redirect> {
+async fn log_in(auth: &Auth<User>, session: &Session, user: &User) -> laravel::Result<Redirect> {
     auth.login(user).await?;
+    account_deletion::record_google_login(session);
 
     Ok(Redirect::intended(shelf::index, ()))
 }

@@ -2,7 +2,9 @@ use laravel::auth::{Authenticate, RedirectIfAuthenticated};
 use laravel::http::middleware::Throttle;
 use laravel::prelude::*;
 
-use crate::http::handlers::{google_login, google_registration, registration, session, shelf, welcome};
+use crate::http::handlers::{
+    account_deletion, google_login, google_registration, google_relogin, profile, registration, session, shelf, welcome,
+};
 use crate::http::middleware::never_cached;
 
 pub fn routes(route: &mut Router) {
@@ -30,6 +32,11 @@ pub fn routes(route: &mut Router) {
 
     route.middleware((Authenticate, never_cached)).group(|route| {
         route.get("/shelf", shelf::index);
+        route.get("/profile", profile::show);
+        route.put("/profile", profile::update);
+        route.get("/profile/delete", account_deletion::create);
+        route.post("/profile/delete", account_deletion::store);
+        route.post("/profile/delete/google-login", google_relogin::store);
     });
 
     route.post("/logout", session::destroy);

@@ -15,7 +15,7 @@ interface AuthFormProps {
 }
 
 /** An old message may not be the reason if the next submit fails, so it goes as soon as one starts. */
-function ClearOnSubmit({ processing, clearErrors }: { processing: boolean; clearErrors: () => void }) {
+export function ClearOnSubmit({ processing, clearErrors }: { processing: boolean; clearErrors: () => void }) {
     const clear = React.useEffectEvent(clearErrors);
 
     React.useEffect(() => {

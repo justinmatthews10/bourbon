@@ -5,7 +5,10 @@ import { RequestProblem } from '@/components/request-problem';
 import { Button } from '@/components/ui/button';
 
 export function AppLayout({ title, children }: { title: string; children: React.ReactNode }) {
-    const { user } = usePage().props.auth;
+    const {
+        auth: { user },
+        status,
+    } = usePage().props;
 
     return (
         <>
@@ -15,9 +18,14 @@ export function AppLayout({ title, children }: { title: string; children: React.
                     <Link href="/shelf" className="inline-flex min-h-11 items-center font-display text-lg font-medium">
                         Bourbon
                     </Link>
-                    <span data-testid="user-name" className="ml-auto min-w-0 truncate text-sm text-muted-foreground">
-                        {user?.name}
-                    </span>
+                    <Link
+                        href="/profile"
+                        aria-label={`${user?.name}, your profile`}
+                        data-testid="user-name"
+                        className="ml-auto inline-flex min-h-11 min-w-0 items-center text-sm text-muted-foreground underline"
+                    >
+                        <span className="truncate">{user?.name}</span>
+                    </Link>
                     <Form action="/logout" method="post">
                         {({ processing }) => (
                             <Button
@@ -35,6 +43,11 @@ export function AppLayout({ title, children }: { title: string; children: React.
             </header>
             <main className="mx-auto max-w-7xl p-4">
                 <RequestProblem />
+                {status && (
+                    <p role="status" data-testid="status" className="mb-4 rounded-md border p-3 text-sm">
+                        {status}
+                    </p>
+                )}
                 {children}
             </main>
         </>
