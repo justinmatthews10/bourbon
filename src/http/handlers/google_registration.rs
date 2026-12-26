@@ -8,6 +8,7 @@ use laravel::time::civil::Date;
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 
+use super::account_deletion;
 use super::google_login::{GOOGLE_LOGIN_EXPIRED, back_to_login};
 use super::registration::{self, EMAIL_TAKEN};
 use super::shelf;
@@ -120,6 +121,7 @@ pub async fn store(
 
     session.forget(SESSION_KEY);
     auth.login(&user).await?;
+    account_deletion::record_google_login(&session);
 
     Ok(redirect!(shelf::index))
 }

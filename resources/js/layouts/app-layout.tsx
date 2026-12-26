@@ -21,9 +21,14 @@ export function AppLayout({ title, children }: { title: string; children: React.
                             Admin
                         </Link>
                     )}
-                    <span data-testid="user-name" className="ml-auto min-w-0 truncate text-sm text-muted-foreground">
-                        {user?.name}
-                    </span>
+                    <Link
+                        href="/profile"
+                        aria-label={`${user?.name}, your profile`}
+                        data-testid="user-name"
+                        className="ml-auto inline-flex min-h-11 min-w-0 items-center text-sm text-muted-foreground underline"
+                    >
+                        <span className="truncate">{user?.name}</span>
+                    </Link>
                     <Form action="/logout" method="post">
                         {({ processing }) => (
                             <Button

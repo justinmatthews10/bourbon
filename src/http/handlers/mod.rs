@@ -1,6 +1,9 @@
+pub mod account_deletion;
 pub mod admin;
 pub mod google_login;
 pub mod google_registration;
+pub mod google_relogin;
+pub mod profile;
 pub mod registration;
 pub mod session;
 pub mod shelf;

@@ -33,6 +33,8 @@ export default defineConfig({
             DATABASE_URL: databaseUrl,
             SERVER_PORT: String(port),
             APP_ENV: 'testing',
+            // Fast password hashing, as in src/testing.rs. The real setting takes seconds in a debug build.
+            BCRYPT_ROUNDS: '4',
             // Shows the Google button. The tests never go to Google.
             GOOGLE_CLIENT_ID: 'e2e',
             GOOGLE_CLIENT_SECRET: 'e2e',

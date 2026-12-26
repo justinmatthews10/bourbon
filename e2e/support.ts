@@ -47,6 +47,9 @@ export async function expectAccessible(page: Page, errors: string[]) {
     // Before axe runs: it fetches stylesheets itself, which our security policy can block.
     expect(errors).toEqual([]);
 
+    // A color halfway through a fade isn't one anyone reads.
+    await page.evaluate(() => Promise.allSettled(document.getAnimations().map((animation) => animation.finished)));
+
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag22aa']).analyze();
     expect(results.violations).toEqual([]);
 }

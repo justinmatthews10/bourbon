@@ -23,3 +23,8 @@ Known open items the user accepted, so nothing gets forgotten. Delete a line whe
 - Is an email without a dot, like `a@b`, acceptable?
 
 **Check on real devices before friends join:** iPhone Safari (date picker, on-screen keyboard), a screen reader, and login limits behind the real proxy.
+
+## For later phases
+Deleting an account happens in one place: `src/actions/accounts.rs`. Anything new that belongs to a person is deleted there.
+- [ ] **Phase 3: keep approved submissions, with the submitter removed.** Test: `story_0_3_keeps_approved_submissions`.
+- [ ] **Phase 4: delete the person's bottles, tastings and photos, including the photo files in storage.** Test: `story_0_3_deletes_everything_incl_r2`.
