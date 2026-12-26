@@ -1,0 +1,8 @@
+# Model routing log
+Each time a reviewer ran on a different model than its default (`.claude/model-routing.md`), and why.
+
+| Date | Story | Round | Reviewer | Model | Why |
+|---|---|---|---|---|---|
+| 2026-12-26 | 0.1 | 1 | bug, qa | opus | story touches age |
+| 2026-12-26 | 0.1 | 1 | ux | opus | first real page layouts |
+| 2026-12-26 | 0.1 | 1 | standards | sonnet | diff over 400 lines |
