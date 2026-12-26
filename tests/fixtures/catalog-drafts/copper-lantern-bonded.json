@@ -1,0 +1,17 @@
+{
+    "name": "Copper Lantern Bonded",
+    "brand": "Copper Lantern",
+    "distillery": "Made-Up Hollow Distillery",
+    "styles": ["straight_bourbon", "bottled_in_bond", "high_rye"],
+    "proof": 100,
+    "age": 4,
+    "mashbill": { "corn": 60, "rye": 28, "wheat": 0, "barley": 12 },
+    "price_range": "$$",
+    "description": "A made-up bourbon for the tests. It has every field filled in.",
+    "aliases": ["Copper Lantern BiB", "CL Bonded"],
+    "releases": [
+        { "kind": "year", "label": "Spring 2025" },
+        { "kind": "pick", "label": "Corner Shop Barrel 7", "proof": 100 }
+    ],
+    "sources": ["https://copper-lantern.example/bonded", "https://registry.example/labels/1001"]
+}
