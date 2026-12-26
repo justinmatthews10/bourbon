@@ -4,6 +4,8 @@
 #   bin/check --fast   skips Playwright and the slower security scans (inner loop, pre-push)
 set -uo pipefail
 cd "$(dirname "$0")/.."
+# Copies made by bin/worktree have their own test databases and port.
+[[ -f .worktree.env ]] && source .worktree.env
 
 fast=0
 [[ "${1:-}" == "--fast" ]] && fast=1
