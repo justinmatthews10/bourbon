@@ -1,0 +1,113 @@
+import { Form } from '@inertiajs/react';
+import * as React from 'react';
+
+import { RequestProblem } from '@/components/request-problem';
+import { Button } from '@/components/ui/button';
+
+interface ConfirmRemoveProps {
+    /** Where the DELETE goes. */
+    action: string;
+    /** What the page showed, so the server can refuse if it changed since. */
+    shown?: Record<string, string | number>;
+    /** The button that asks. `name` is what a screen reader says, when there are several on the page. */
+    label?: string;
+    name?: string;
+    /** The question, such as "Remove this tasting?". */
+    title: string;
+    confirmLabel?: string;
+    /** What's lost. */
+    children: React.ReactNode;
+    'data-testid': string;
+}
+
+/** A button that asks before it removes something. */
+export function ConfirmRemove({
+    action,
+    shown = {},
+    label = 'Remove',
+    name,
+    title,
+    confirmLabel = 'Remove',
+    children,
+    'data-testid': testId,
+}: ConfirmRemoveProps) {
+    const id = React.useId();
+    const [open, setOpen] = React.useState(false);
+    const dialog = React.useRef<HTMLDialogElement>(null);
+
+    // The browser's own dialog: it keeps focus inside, closes on Esc and hands focus back to the button.
+    React.useEffect(() => {
+        if (open) dialog.current?.showModal();
+    }, [open]);
+
+    return (
+        <>
+            <Button
+                type="button"
+                variant="outline"
+                size="touch"
+                aria-label={name}
+                aria-haspopup="dialog"
+                data-testid={testId}
+                onClick={() => setOpen(true)}
+            >
+                {label}
+            </Button>
+            <dialog
+                ref={dialog}
+                role="alertdialog"
+                aria-labelledby={`${id}-title`}
+                aria-describedby={`${id}-text`}
+                data-testid={`${testId}-dialog`}
+                onClose={() => setOpen(false)}
+                className="m-auto w-[calc(100%-2rem)] max-w-md rounded-lg border-2 bg-panel p-5 text-foreground backdrop:bg-black/60"
+            >
+                {open && (
+                    <>
+                        <h2 id={`${id}-title`} className="text-lg font-medium wrap-anywhere">
+                            {title}
+                        </h2>
+                        <div id={`${id}-text`} className="mt-2 mb-5 wrap-anywhere">
+                            {children}
+                        </div>
+                        {/* The page behind can't be read while this is open, so a failed try is explained here too. */}
+                        <RequestProblem />
+                        <Form
+                            action={action}
+                            method="delete"
+                            options={{ preserveScroll: true }}
+                            onSuccess={() => dialog.current?.close()}
+                            className="flex flex-wrap gap-3"
+                        >
+                            {({ processing }) => (
+                                <>
+                                    {Object.entries(shown).map(([field, value]) => (
+                                        <input key={field} type="hidden" name={field} value={value} />
+                                    ))}
+                                    {/* First, so it has focus when the dialog opens. */}
+                                    <Button
+                                        type="button"
+                                        variant="outline"
+                                        size="touch"
+                                        onClick={() => dialog.current?.close()}
+                                    >
+                                        Keep it
+                                    </Button>
+                                    <Button
+                                        type="submit"
+                                        variant="destructive"
+                                        size="touch"
+                                        disabled={processing}
+                                        data-testid={`${testId}-confirm`}
+                                    >
+                                        {processing ? 'Removing…' : confirmLabel}
+                                    </Button>
+                                </>
+                            )}
+                        </Form>
+                    </>
+                )}
+            </dialog>
+        </>
+    );
+}
