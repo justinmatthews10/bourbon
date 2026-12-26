@@ -2,6 +2,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use app::models::{Product, ProductStatus, ReleaseKind, Style, Submission};
+use laravel::db;
 use laravel::model::update;
 use laravel::prelude::*;
 use laravel::testing::TestCommand;
@@ -355,6 +356,38 @@ async fn story_a_1_import_refuses_duplicates(app: Application) -> laravel::Resul
     // A refused file leaves nothing half-saved.
     assert_eq!(Product::query().count().await?, 1);
     assert_eq!(Submission::query().count().await?, 1);
+    Ok(())
+}
+
+#[laravel::test]
+async fn story_a_1_import_counts_every_grain(app: Application) -> laravel::Result<()> {
+    let drafts = Drafts::new("grains");
+    for (name, corn, rye, wheat, barley) in [("rye", 70, 31, 0, 0), ("wheat", 70, 0, 31, 0), ("barley", 70, 0, 0, 31)] {
+        let mashbill = json!({ "corn": corn, "rye": rye, "wheat": wheat, "barley": barley });
+        drafts.write(&format!("{name}.json"), draft(json!({ "mashbill": mashbill })));
+    }
+    let run = import(&app, &drafts.0).await;
+    for name in ["rye", "wheat", "barley"] {
+        run.assert_error_output_contains(&format!("{name}.json: mashbill: The grains add up to more than 100%."));
+    }
+    Ok(())
+}
+
+#[laravel::test]
+async fn story_a_1_import_stops_on_a_database_failure(app: Application) -> laravel::Result<()> {
+    db::query!("alter table releases add constraint refuse_all check (false)")
+        .statement()
+        .await?;
+    let run = import(&app, FIXTURES).await;
+    // Test databases are reused, so take it off again before anything can fail.
+    db::query!("alter table releases drop constraint refuse_all")
+        .statement()
+        .await?;
+
+    run.assert_failed()
+        .assert_error_output_contains("refuse_all")
+        .assert_error_output_missing("are the same");
+    assert_eq!(Product::query().count().await?, 0);
     Ok(())
 }
 
