@@ -6,3 +6,4 @@ pub mod merge;
 pub mod photo_license;
 pub mod review;
 pub mod search_text;
+pub mod suggest;

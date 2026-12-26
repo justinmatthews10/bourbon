@@ -72,3 +72,28 @@ pub async fn submit(app: &Application, admin: &User, method: &str, path: &str, f
         .body(form.to_string())
         .await
 }
+
+/// Sends the "Add a missing bourbon" form the way its page does: a valid made-up bourbon, with `changes` on top.
+pub async fn suggest(app: &Application, person: &User, changes: Value) -> TestResponse {
+    app.post("/suggestions")
+        .acting_as(person)
+        .from("/suggestions/create")
+        .header("x-inertia", "true")
+        .header("content-type", "application/json")
+        .body(suggestion(changes).to_string())
+        .await
+}
+
+pub fn suggestion(changes: Value) -> Value {
+    let mut form = serde_json::json!({
+        "name": "Zinc Heron",
+        "brand": "Zinc Heron",
+        "distillery_name": "Made-Up Hollow",
+        "proof": "95.5",
+        "age_years": "",
+    });
+    for (field, value) in changes.as_object().cloned().unwrap_or_default() {
+        form[field] = value;
+    }
+    form
+}
