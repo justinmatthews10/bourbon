@@ -13,3 +13,6 @@ Each time a reviewer ran on a different model than its default (`.claude/model-r
 | 2026-12-26 | 0.2, 0.3, 0.4, A.0 together | 1 | standards | sonnet | diff over 400 lines |
 | 2026-12-26 | 0.2, 0.3, 0.4, A.0 together | 2 | bug, qa | opus | account deletion, same as round 1 |
 | 2026-12-26 | 0.2, 0.3, 0.4, A.0 together | 2 | standards | sonnet | same as round 1 |
+| 2026-12-26 | 2.1, A.1 and the Phase 3 groundwork together | 1 | bug, qa | opus | merging and account deletion |
+| 2026-12-26 | 2.1, A.1 and the Phase 3 groundwork together | 1 | ux | opus | first catalog and review page layouts |
+| 2026-12-26 | 2.1, A.1 and the Phase 3 groundwork together | 1 | standards | sonnet | diff over 400 lines |
