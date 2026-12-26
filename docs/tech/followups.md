@@ -53,6 +53,10 @@ Known open items the user accepted, so nothing gets forgotten. Delete a line whe
 the same moment. Test that in the browser tests. "Two admins delete their accounts at once" was tried by hand on a running
 app (SEC-2): one always stayed, and both went once the lock was taken out.
 
+## Phase 4
+- **Back before a tab has loaded anything new** can still show the last person's page after the session ended or changed in another tab. The tab doesn't know yet. Closing it means tabs telling each other about logins and logouts (2026-12-26, found while fixing the Back button).
+- **Watch:** the typed-address test in `e2e/story-0-1-back-other-person.spec.ts` failed once in WebKit (a heading wasn't found) and then passed over 100 repeats. No cause found.
+
 ## For later phases
 Deleting an account happens in one place: `src/actions/accounts.rs`. Anything new that belongs to a person is deleted there.
 - [ ] **Not urgent: let an admin take an approved bourbon out of the catalog.** Asked for by the user on 2026-12-26. Decide first what people who have it on their shelf see (Phase 4 adds shelves). Hiding it, so it can come back, is safer than deleting. Rule 4 in `../product/catalog.md` changes with it.
