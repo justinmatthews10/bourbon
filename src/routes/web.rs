@@ -3,10 +3,10 @@ use laravel::http::middleware::Throttle;
 use laravel::prelude::*;
 
 use crate::http::handlers::{
-    account_deletion, admin, google_login, google_registration, google_relogin, profile, registration, session, shelf,
-    welcome,
+    account_deletion, admin, google_login, google_registration, google_relogin, password_reset, profile, registration,
+    reset_link, session, shelf, welcome,
 };
-use crate::http::middleware::{never_cached, require_admin};
+use crate::http::middleware::{never_cached, no_referrer, require_admin};
 
 pub fn routes(route: &mut Router) {
     route.middleware(RedirectIfAuthenticated).group(|route| {
@@ -28,6 +28,23 @@ pub fn routes(route: &mut Router) {
                 route.get("/auth/google/callback", google_login::store);
                 route.get("/register/google", google_registration::create);
                 route.post("/register/google", google_registration::store);
+            });
+
+        route.get("/forgot-password", reset_link::create);
+        // Per address. The handler also limits each email.
+        route
+            .post("/forgot-password", reset_link::store)
+            .middleware(Throttle::per_minute(20).bucket("forgot-password"));
+        // These addresses hold a secret, so nothing may keep or pass them on.
+        route
+            .middleware((
+                never_cached,
+                no_referrer,
+                Throttle::per_minute(30).bucket("reset-password"),
+            ))
+            .group(|route| {
+                route.get("/reset-password/{token}", password_reset::create);
+                route.post("/reset-password/{token}", password_reset::store);
             });
     });
 

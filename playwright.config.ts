@@ -38,6 +38,12 @@ export default defineConfig({
             // Shows the Google button. The tests never go to Google.
             GOOGLE_CLIENT_ID: 'e2e',
             GOOGLE_CLIENT_SECRET: 'e2e',
+            // Emails go to storage/logs, where the password reset test reads its link.
+            MAIL_MAILER: 'log',
+            QUEUE_CONNECTION: 'sync',
+            LOG_CHANNEL: 'stderr,daily',
+            LOG_LEVEL: 'info',
+            LOG_STDERR_LEVEL: 'warn',
         },
     },
 });

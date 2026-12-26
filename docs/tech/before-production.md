@@ -11,7 +11,15 @@ None of it matters while production has no release and no data.
 3. **Replace the production secrets** (app key, database password, R2 key), since they existed before steps 1 and 2.
 4. **Give the web app a database role that can't change tables.** Migrations keep the owner role; backups get a read-only one.
 5. **Turn on nightly backups** in `backup.yml`: `schedule: [{ cron: '17 8 * * *' }]` (3:17 am Eastern, 4:17 in summer).
-6. **After the release:** run `bin/setup-monitoring` (adds the uptime check) and `bin/restore-drill`, and time a rollback
+6. **Turn on email (story 0.4).** In `bin/deploy`: `MAIL_MAILER=resend`, `MAIL_FROM_ADDRESS` at a domain verified in Resend,
+   and `RESEND_API_KEY` from the `bourbon-resend-api-key` secret. Without them, reset emails are only written to the log.
+   Reset emails go out just after the page answers, and Cloud Run stops the processor at that moment. Add
+   `--no-cpu-throttling` to the service (check the cost first), or emails can be minutes late. A failed send isn't retried:
+   the person asks again.
+7. **Keep reset links out of the hosting logs.** Cloud Run logs every address, and a reset link's address is its secret for
+   up to an hour. Exclude `httpRequest.requestUrl:"/reset-password/"` from the `_Default` log sink. The app's own log
+   leaves addresses out in production, except on warnings and errors.
+8. **After the release:** run `bin/setup-monitoring` (adds the uptime check) and `bin/restore-drill`, and time a rollback
    (target: under 5 minutes).
 7. **Turn on Google login.** `bin/deploy` doesn't pass `GOOGLE_CLIENT_ID` or `GOOGLE_CLIENT_SECRET` yet, so staging and
    production hide the button. Run `bin/setup-secrets google`, then add both to `bin/deploy`.

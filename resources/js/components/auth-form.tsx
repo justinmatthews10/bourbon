@@ -7,7 +7,9 @@ import { RequestProblem } from '@/components/request-problem';
 import { Button } from '@/components/ui/button';
 
 interface AuthFormProps {
-    action: '/login' | '/register' | '/register/google';
+    action: '/login' | '/register' | '/register/google' | '/forgot-password' | `/reset-password/${string}`;
+    /** For test ids. Set it when the action holds a secret. */
+    name?: string;
     submitLabel: string;
     busyLabel: string;
     remember?: boolean;
@@ -25,9 +27,14 @@ export function ClearOnSubmit({ processing, clearErrors }: { processing: boolean
     return null;
 }
 
-export function AuthForm({ action, submitLabel, busyLabel, remember = true, children }: AuthFormProps) {
-    const name = action.slice(1).replace('/', '-');
-
+export function AuthForm({
+    action,
+    name = action.slice(1).replace('/', '-'),
+    submitLabel,
+    busyLabel,
+    remember = true,
+    children,
+}: AuthFormProps) {
     return (
         // noValidate: the server writes the messages, shown next to each field.
         <Form

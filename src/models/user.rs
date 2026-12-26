@@ -1,5 +1,6 @@
 use laravel::auth::{Authenticatable, RememberToken, policy};
 use laravel::hash::PasswordHash;
+use laravel::mail::Address;
 use laravel::model::{Faker, IntoCreate, create, factory, model, update};
 use laravel::prelude::*;
 use laravel::time::Timestamp;
@@ -63,6 +64,12 @@ pub struct AdminPolicy;
 impl AdminPolicy {
     pub fn access(user: &User) -> bool {
         user.role == Role::Admin
+    }
+}
+
+impl From<&User> for Address {
+    fn from(user: &User) -> Self {
+        Self::new(&user.email).with_name(&user.name)
     }
 }
 
