@@ -45,15 +45,18 @@ export function HeaderNav() {
     );
 }
 
-/** For phones and tablets. It sits after the page rather than on top of it, so it never hides the end of a page. */
-export function TabBar() {
+/** For phones and tablets. It comes after the page's content, so it never hides the end of a page. */
+export function TabBar({ floating }: { floating: boolean }) {
     const current = useCurrent();
 
     return (
         <nav
             aria-label="Main"
             data-testid="tab-bar"
-            className="sticky bottom-0 z-10 flex border-t-2 bg-panel pb-[env(safe-area-inset-bottom)] lg:hidden"
+            className={cn(
+                'flex border-t-2 bg-panel pb-[env(safe-area-inset-bottom)] lg:hidden',
+                floating && 'sticky bottom-0 z-10',
+            )}
         >
             {places.map(({ href, label, icon }) => (
                 <Link

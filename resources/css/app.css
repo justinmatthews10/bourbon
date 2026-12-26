@@ -46,7 +46,7 @@
     --bottle-high-rye: oklch(0.45 0.15 25);
     --bottle-small-batch: oklch(0.45 0.09 240);
     --bottle-single-barrel: oklch(0.42 0.1 310);
-    --bottle-cask-strength: oklch(0.25 0.02 60);
+    --bottle-cask-strength: oklch(0.62 0.02 250);
 }
 
 .dark {

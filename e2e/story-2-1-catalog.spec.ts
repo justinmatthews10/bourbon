@@ -196,6 +196,17 @@ test('story 2.1: the catalog is accessible in light and dark, and fits the narro
     await expectNoSidewaysScroll(page);
 });
 
+test('story 2.1: the tab bar stays in view on the catalog but never floats over a form', async ({ page }) => {
+    await logInAsDemo(page);
+    await page.setViewportSize({ width: 375, height: 400 });
+
+    await page.goto('/catalog');
+    await expect(page.getByTestId('tab-bar')).toBeInViewport();
+    await page.goto('/profile/delete');
+    await expect(page.getByTestId('delete-form')).toBeVisible();
+    await expect(page.getByTestId('tab-bar')).not.toBeInViewport();
+});
+
 test('story 2.1: the tab bar is for small screens and never covers a page', async ({ page }) => {
     await logInAsDemo(page);
     const tabs = page.getByTestId('tab-bar');

@@ -24,7 +24,16 @@ function PersonIcon() {
     );
 }
 
-export function AppLayout({ title, children }: { title: string; children: React.ReactNode }) {
+export function AppLayout({
+    title,
+    hasForm = false,
+    children,
+}: {
+    title: string;
+    /** Keeps the tab bar at the end of the page, so it never floats over a field or button. */
+    hasForm?: boolean;
+    children: React.ReactNode;
+}) {
     const { user, admin } = usePage().props.auth;
 
     return (
@@ -70,7 +79,7 @@ export function AppLayout({ title, children }: { title: string; children: React.
                 <StatusMessage />
                 {children}
             </main>
-            <TabBar />
+            <TabBar floating={!hasForm} />
         </div>
     );
 }
