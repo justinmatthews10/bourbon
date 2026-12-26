@@ -1,6 +1,6 @@
-export type Status = 'draft' | 'approved' | 'rejected';
+import type { Availability, PriceRange, Release, Style } from '@/types';
 
-export type ReleaseKind = 'batch' | 'year' | 'pick';
+export type Status = 'draft' | 'approved' | 'rejected';
 
 export interface Origin {
     kind: 'person' | 'draft_file' | 'deleted_account' | 'unknown';
@@ -20,22 +20,14 @@ export interface Summary {
     age_years: number | null;
 }
 
-export interface Release {
-    id: number;
-    kind: ReleaseKind;
-    label: string;
-    proof: string | null;
-    availability: string | null;
-}
-
 export interface Entry extends Summary {
-    styles: string[];
+    styles: Style[];
     corn_percent: number | null;
     rye_percent: number | null;
     wheat_percent: number | null;
     barley_percent: number | null;
-    price_range: string | null;
-    availability: string | null;
+    price_range: PriceRange | null;
+    availability: Availability | null;
     description: string | null;
     aliases: string[];
     releases: Release[];

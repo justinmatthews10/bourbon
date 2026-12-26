@@ -1,10 +1,4 @@
-import type { Origin, ReleaseKind, Summary } from '@/types/admin';
-
-export const releaseKinds: Record<ReleaseKind, string> = {
-    batch: 'Batch',
-    year: 'Year',
-    pick: 'Store or barrel pick',
-};
+import type { Origin, Summary } from '@/types/admin';
 
 export function describeOrigin({ kind, name }: Origin) {
     if (kind === 'person') return `Suggested by ${name}`;
@@ -14,10 +8,11 @@ export function describeOrigin({ kind, name }: Origin) {
     return 'No record of where it came from';
 }
 
-export function describeAge(years: number | null) {
+/** For the middle of a sentence. `describeAge` in lib/bourbon is for a list of facts. */
+export function ageInSentence(years: number | null) {
     if (years === null) return 'no age statement';
 
     return years === 1 ? '1 year old' : `${years} years old`;
 }
 
-export const describeStrength = ({ proof, age_years: age }: Summary) => `${proof} proof, ${describeAge(age)}`;
+export const describeStrength = ({ proof, age_years: age }: Summary) => `${proof} proof, ${ageInSentence(age)}`;

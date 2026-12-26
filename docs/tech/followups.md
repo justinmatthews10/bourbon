@@ -39,6 +39,20 @@ Known open items the user accepted, so nothing gets forgotten. Delete a line whe
 - Email people when their password is reset or Google is linked, so they notice if it wasn't them? (SEC-6)
 - Remove the Google login when a password is reset on an address Google doesn't run? It matters only if a work address passes to someone else. (SEC-7)
 
+## Phase 3: catalog (combined review, 2026-12-26)
+**Small**
+- [ ] On the review page, Reject, Merge and leaving the page drop unsaved edits without asking. The page only says so. (UX-3)
+- [ ] Approving with basic mistakes shows the missing style and rarity only after those are fixed. (UX-4)
+- [ ] Where an entry came from is loose text between server and page, not a fixed set of choices. (STD-4)
+- [ ] One catalog browser test waits a fixed 600ms. (STD-5)
+- [ ] A few functions and test files are over the size guides. (STD-7)
+- [ ] The text link style and the page-number controls are written out in several pages. (STD-8)
+- [ ] The number limits (proof, age, grains) are written in both the importer and the review form. (STD-2)
+
+**Good to know:** the server tests run each test inside one transaction, so they can't show what happens when two people act at
+the same moment. Test that in the browser tests. "Two admins delete their accounts at once" was tried by hand on a running
+app (SEC-2): one always stayed, and both went once the lock was taken out.
+
 ## For later phases
 Deleting an account happens in one place: `src/actions/accounts.rs`. Anything new that belongs to a person is deleted there.
 - [ ] **Phase 3: keep approved submissions, with the submitter removed.** Test: `story_0_3_keeps_approved_submissions`.

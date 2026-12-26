@@ -15,7 +15,7 @@ const places = [
     },
 ];
 
-function useCurrent() {
+export function useCurrent() {
     const path = usePage().url.split('?')[0];
 
     return (href: string) => {

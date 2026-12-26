@@ -180,24 +180,13 @@ pub async fn update(product: Product, request: Request) -> laravel::Result<Redir
             return Ok(None);
         };
         let form: EntryForm = request.validate().await?;
-        let status = if submitted.approve {
-            ProductStatus::Approved
-        } else {
-            entry.status
-        };
-        let problems = form.problems(status == ProductStatus::Approved);
-        if !problems.is_empty() {
-            return Err(problems.into());
-        }
-        review::save(entry, &form, status).await?;
+        review::save(entry, &form, submitted.approve).await?;
         Ok(Some(form.name))
     })
     .await;
 
     let saved = match saved {
-        Err(error)
-            if db::is_unique_violation(&error) && error.to_string().contains("products_approved_name_unique") =>
-        {
+        Err(error) if review::is_name_taken(&error) => {
             invalid!(name => "The catalog already has an approved bourbon with this brand and name. Merge the two, or change the name.");
         }
         saved => saved?,

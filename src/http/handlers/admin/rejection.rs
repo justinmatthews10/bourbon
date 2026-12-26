@@ -4,7 +4,7 @@ use laravel::time::Timestamp;
 
 use super::catalog;
 use crate::catalog::review;
-use crate::models::{Product, ProductStatus};
+use crate::models::Product;
 use crate::rules::SingleLine;
 
 #[laravel::input]
@@ -20,13 +20,10 @@ pub struct Rejection {
 
 pub async fn store(product: Product, Valid(form): Valid<Rejection>) -> laravel::Result<Redirect> {
     let rejected = db::transaction(async |_| {
-        let entry = review::unchanged(product.id, form.shown_version).await?;
-        // People may have an approved bourbon on their shelf, so it can't be taken away again.
-        let Some(entry) = entry.filter(|entry| entry.status != ProductStatus::Approved) else {
+        let Some(entry) = review::unchanged(product.id, form.shown_version).await? else {
             return Ok(false);
         };
-        review::reject(entry, form.reason.as_deref()).await?;
-        Ok(true)
+        review::reject(entry, form.reason.as_deref()).await
     })
     .await?;
 

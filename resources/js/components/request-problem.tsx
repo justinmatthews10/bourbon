@@ -8,7 +8,10 @@ function describe(status: number) {
     return 'Something went wrong on our side. Try again in a minute.';
 }
 
-/** Says why a submit got no answer (offline, too many tries, server error). The form keeps what was typed. */
+/**
+ * Says why a submit got no answer (offline, too many tries, server error). The form keeps what was typed.
+ * It sticks to the top of the screen, because the button can be far down a long form.
+ */
 export function RequestProblem() {
     const [problem, setProblem] = useState('');
 
@@ -29,7 +32,11 @@ export function RequestProblem() {
     }, []);
 
     return (
-        <p role="alert" data-testid="request-problem" className="text-sm text-destructive empty:sr-only">
+        <p
+            role="alert"
+            data-testid="request-problem"
+            className="sticky top-2 z-20 mb-4 rounded-md border border-destructive bg-panel p-3 text-sm text-destructive empty:sr-only"
+        >
             {problem}
         </p>
     );

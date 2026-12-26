@@ -1,7 +1,7 @@
 import { Form, Head, Link, usePage } from '@inertiajs/react';
 import * as React from 'react';
 
-import { HeaderNav, TabBar } from '@/components/main-nav';
+import { HeaderNav, TabBar, useCurrent } from '@/components/main-nav';
 import { RequestProblem } from '@/components/request-problem';
 import { StatusMessage } from '@/components/status-message';
 import { Button } from '@/components/ui/button';
@@ -35,6 +35,7 @@ export function AppLayout({
     children: React.ReactNode;
 }) {
     const { user, admin } = usePage().props.auth;
+    const current = useCurrent();
 
     return (
         <div className="flex min-h-svh flex-col">
@@ -46,7 +47,12 @@ export function AppLayout({
                     </Link>
                     <HeaderNav />
                     {admin && (
-                        <Link href="/admin" data-testid="admin-link" className="inline-flex min-h-11 items-center px-2">
+                        <Link
+                            href="/admin"
+                            aria-current={current('/admin')}
+                            data-testid="admin-link"
+                            className="inline-flex min-h-11 items-center border-b-2 border-transparent px-2 aria-[current]:border-trim aria-[current]:font-medium"
+                        >
                             Admin
                         </Link>
                     )}

@@ -16,6 +16,19 @@ export type Style =
 /** How hard a bourbon is to find. The app shows it as rarity. */
 export type Availability = 'everyday' | 'wide' | 'limited' | 'allocated' | 'discontinued';
 
+export type PriceRange = '$' | '$$' | '$$$' | '$$$$';
+
+export type ReleaseKind = 'batch' | 'year' | 'pick';
+
+export interface Release {
+    id: number;
+    kind: ReleaseKind;
+    label: string;
+    /** `null` means the same as the bourbon itself, and so for `availability`. */
+    proof: string | null;
+    availability: Availability | null;
+}
+
 /** A bourbon as search results show it. */
 export interface Product {
     id: number;

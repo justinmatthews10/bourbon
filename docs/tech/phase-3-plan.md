@@ -1,7 +1,7 @@
 # Phase 3 plan: the bourbon catalog
 
 **Built already (`phase-3/catalog-foundation`):** the tables and models, the label rules (`src/catalog/label_rules.rs`), the
-search query (`Product::matching`), the duplicate finder (`Product::duplicates_of`) and `catalog:import`. No pages yet.
+search query (`Product::matching`), the duplicate finder (`Product::duplicates_of`) and `catalog:import`. Then stories 2.1 and A.1.
 
 ## Stories, in order
 | # | Story | Needs | Notes |

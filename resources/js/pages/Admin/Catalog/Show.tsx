@@ -4,7 +4,7 @@ import { ProposedEntry, type Json } from '@/components/proposed-entry';
 import { RejectForm } from '@/components/reject-form';
 import { ReviewForm } from '@/components/review-form';
 import { AppLayout } from '@/layouts/app-layout';
-import { describeOrigin, describeStrength } from '@/lib/catalog';
+import { describeOrigin, describeStrength } from '@/lib/review';
 import type { Entry, Origin, Status, Summary } from '@/types/admin';
 
 const statuses: Record<Status, string> = {

@@ -4,6 +4,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
+import { styleNames } from '@/lib/bourbon';
+import type { Availability, PriceRange, Style } from '@/types';
 
 // Each part stands alone, so a shorter form can use only some of them.
 
@@ -11,15 +13,15 @@ export interface BourbonValues {
     name: string;
     brand: string;
     distillery_name: string;
-    styles: string[];
+    styles: Style[];
     proof: string;
     age_years: number | null;
     corn_percent: number | null;
     rye_percent: number | null;
     wheat_percent: number | null;
     barley_percent: number | null;
-    price_range: string | null;
-    availability: string | null;
+    price_range: PriceRange | null;
+    availability: Availability | null;
     description: string | null;
     aliases: string[];
 }
@@ -29,17 +31,6 @@ interface PartProps {
     errors: Record<string, string>;
 }
 
-const styles = {
-    bourbon: 'Bourbon',
-    straight_bourbon: 'Straight bourbon',
-    bottled_in_bond: 'Bottled-in-bond',
-    wheated: 'Wheated',
-    high_rye: 'High-rye',
-    small_batch: 'Small batch',
-    single_barrel: 'Single barrel',
-    cask_strength: 'Cask strength',
-};
-
 const grains = [
     ['corn_percent', 'Corn'],
     ['rye_percent', 'Rye'],
@@ -47,7 +38,7 @@ const grains = [
     ['barley_percent', 'Barley'],
 ] as const;
 
-const availabilities = {
+const availabilities: Record<Availability, string> = {
     everyday: 'Everyday: on most shelves, any time',
     wide: 'Wide: most good stores carry it',
     limited: 'Limited: small or seasonal releases',
@@ -83,13 +74,13 @@ export function StylesField({ values, errors }: PartProps) {
         <fieldset className="grid min-w-0 gap-1.5">
             <legend className="text-sm font-medium">Styles</legend>
             <div className="grid sm:grid-cols-2">
-                {Object.entries(styles).map(([style, label], index) => (
+                {Object.entries(styleNames).map(([style, label], index) => (
                     <div key={style} className="flex items-center gap-3">
                         <Checkbox
                             id={`style-${style}`}
                             name="styles[]"
                             value={style}
-                            defaultChecked={values?.styles?.includes(style)}
+                            defaultChecked={values?.styles?.includes(style as Style)}
                             // On the first box, so focus lands on it and its message is read out.
                             aria-invalid={index === 0 && !!error}
                             aria-describedby={index === 0 && error ? 'styles-error' : undefined}

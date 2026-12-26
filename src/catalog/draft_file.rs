@@ -8,6 +8,7 @@ use serde_json::{Map, Value};
 
 use crate::catalog::label_rules::broken_rules;
 use crate::models::{PriceRange, ReleaseKind, Style};
+use crate::rules::LabelText;
 
 const NAME_LENGTH: usize = 255;
 const DESCRIPTION_LENGTH: usize = 1000;
@@ -164,14 +165,8 @@ impl<'a> Fields<'a> {
         let Some(text) = value.as_str().map(str::trim) else {
             return self.problem(field, "This must be text.");
         };
-        if !text.chars().any(|c| c.is_ascii_alphanumeric()) {
-            return self.problem(field, "This needs at least one letter or number.");
-        }
-        if text.chars().any(char::is_control) {
-            return self.problem(field, "Keep this on one line, with no tabs.");
-        }
-        if text.chars().count() > longest {
-            return self.problem(field, format!("Keep this to {longest} characters."));
+        if let Some(problem) = LabelText::problem_within(text, longest) {
+            return self.problem(field, problem);
         }
         Some(text.to_owned())
     }

@@ -4,7 +4,7 @@ import { Field } from '@/components/field';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { AppLayout } from '@/layouts/app-layout';
-import { describeStrength } from '@/lib/catalog';
+import { describeStrength } from '@/lib/review';
 import type { Summary } from '@/types/admin';
 
 interface CatalogMergeProps {

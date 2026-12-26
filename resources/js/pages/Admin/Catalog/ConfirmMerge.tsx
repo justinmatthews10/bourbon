@@ -2,8 +2,10 @@ import { Form, Link } from '@inertiajs/react';
 
 import { Button } from '@/components/ui/button';
 import { AppLayout } from '@/layouts/app-layout';
-import { describeAge, releaseKinds } from '@/lib/catalog';
-import type { Release, Summary } from '@/types/admin';
+import { releaseKinds } from '@/lib/bourbon';
+import { ageInSentence } from '@/lib/review';
+import type { Release } from '@/types';
+import type { Summary } from '@/types/admin';
 
 type ReleaseLabel = Pick<Release, 'id' | 'kind' | 'label'>;
 
@@ -28,7 +30,7 @@ function Bourbon({ heading, bourbon, testId }: { heading: string; bourbon: Summa
                 <li>{bourbon.brand}</li>
                 <li>{bourbon.distillery_name}</li>
                 <li>{bourbon.proof} proof</li>
-                <li className="first-letter:uppercase">{describeAge(bourbon.age_years)}</li>
+                <li className="first-letter:uppercase">{ageInSentence(bourbon.age_years)}</li>
             </ul>
         </section>
     );

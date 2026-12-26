@@ -1,7 +1,7 @@
 import { Link } from '@inertiajs/react';
 
 import { AppLayout } from '@/layouts/app-layout';
-import { describeOrigin } from '@/lib/catalog';
+import { describeOrigin } from '@/lib/review';
 import type { Origin } from '@/types/admin';
 
 type Tab = 'waiting' | 'approved' | 'rejected';

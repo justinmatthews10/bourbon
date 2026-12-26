@@ -92,6 +92,9 @@ export default function ProfileDelete({ proof, only_admin: onlyAdmin }: ProfileD
                     <li>your stash and everything in it</li>
                     {admin && <li>your admin access</li>}
                 </ul>
+                <p className="mb-3" data-testid="delete-suggestions">
+                    Bourbons you suggested stay, without your name.
+                </p>
                 <p className="font-medium">This can't be undone.</p>
                 <p className="mt-1 mb-6 text-sm text-muted-foreground" data-testid="delete-backups">
                     Our backups keep a copy for about a month. Then it's gone from there too.

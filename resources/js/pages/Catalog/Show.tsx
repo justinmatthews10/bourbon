@@ -4,24 +4,15 @@ import { BottleImage } from '@/components/bottle-image';
 import { Rarity, rarityColor } from '@/components/rarity';
 import { ReviewBadge } from '@/components/review-badge';
 import { AppLayout } from '@/layouts/app-layout';
-import { describeAge, styleNames } from '@/lib/bourbon';
+import { describeAge, releaseKinds, styleNames } from '@/lib/bourbon';
 import { cn } from '@/lib/utils';
-import type { Availability, Product } from '@/types';
+import type { PriceRange, Product, Release } from '@/types';
 
 interface Mashbill {
     corn: number;
     rye: number;
     wheat: number;
     barley: number;
-}
-
-interface Release {
-    id: number;
-    kind: 'batch' | 'year' | 'pick';
-    label: string;
-    /** `null` means the same as the bourbon itself, and so for `availability`. */
-    proof: string | null;
-    availability: Availability | null;
 }
 
 interface PhotoCredit {
@@ -35,19 +26,13 @@ interface ProductDetails extends Product {
     distillery: string;
     /** `null` means undisclosed. */
     mashbill: Mashbill | null;
-    price_range: '$' | '$$' | '$$$' | '$$$$' | null;
+    price_range: PriceRange | null;
     description: string | null;
     aliases: string[];
     releases: Release[];
     photo_credit: PhotoCredit | null;
     rejection_reason: string | null;
 }
-
-const releaseKinds: Record<Release['kind'], string> = {
-    batch: 'Batch',
-    year: 'Year',
-    pick: 'Store or barrel pick',
-};
 
 const priceWords = { $: 'lowest', $$: 'second lowest', $$$: 'second highest', $$$$: 'highest' };
 

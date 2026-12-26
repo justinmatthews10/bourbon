@@ -82,6 +82,8 @@ test('story A.1: fix a draft, approve it, then merge its duplicate into it', asy
         await openEntry(page, other);
         await makeDuplicateOf(page, name, brand);
         await page.getByTestId('merge-link').click();
+        // The page before has a link with the same name.
+        await page.waitForURL(/\/merge$/);
         await page.getByRole('link', { name, exact: true }).click();
         await expect(page.getByTestId('merge-from')).toContainText(other);
         await expect(page.getByTestId('merge-kept')).toContainText(name);
@@ -176,4 +178,29 @@ test('story A.1: every page is accessible and fits a small phone', async ({ page
         await page.goto(address);
         await expectNoSidewaysScroll(page);
     }
+});
+
+test('story A.1 regression: a failed save and the field to fix can both be seen on a phone', async ({
+    page,
+    context,
+}) => {
+    const name = `Zinc Compass ${randomUUID().slice(0, 8)}`;
+    importDrafts([{ name, brand: name }]);
+    await logIn(page, 'admin@example.test');
+    await openEntry(page, name);
+
+    await context.setOffline(true);
+    await page.getByTestId('save').click();
+    await expect(page.getByTestId('request-problem')).toContainText('Check your connection');
+    await expect(page.getByTestId('request-problem')).toBeInViewport({ ratio: 1 });
+    await expect(page.getByTestId('save')).toBeInViewport();
+    await context.setOffline(false);
+
+    // The field with the mistake gets the same clear focus ring as any other field.
+    const ring = (label: string) => page.getByLabel(label).evaluate((field) => getComputedStyle(field).boxShadow);
+    await page.getByLabel('Price range').focus();
+    const normal = await ring('Price range');
+    await page.getByTestId('approve').click();
+    await expect(page.getByLabel('How hard it is to find')).toBeFocused();
+    expect(await ring('How hard it is to find')).toBe(normal);
 });

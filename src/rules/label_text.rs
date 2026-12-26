@@ -4,14 +4,18 @@ use laravel::validation::{Field, RuleError, ValidationRule};
 pub struct LabelText;
 
 impl LabelText {
-    pub fn problem(text: &str) -> Option<&'static str> {
-        if text.chars().count() > 255 {
-            Some("Use 255 characters or fewer.")
+    pub fn problem(text: &str) -> Option<String> {
+        Self::problem_within(text, 255)
+    }
+
+    pub fn problem_within(text: &str, longest: usize) -> Option<String> {
+        if text.chars().count() > longest {
+            Some(format!("Use {longest} characters or fewer."))
         } else if text.contains(char::is_control) {
-            Some("Keep this on one line, with no tabs.")
+            Some("Keep this on one line, with no tabs.".to_owned())
         } else if !text.contains(|c: char| c.is_ascii_alphanumeric()) {
             // The database compares names by their letters and digits, and refuses one without any.
-            Some("Use at least one letter or number.")
+            Some("Use at least one letter or number.".to_owned())
         } else {
             None
         }
