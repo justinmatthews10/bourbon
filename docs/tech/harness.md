@@ -165,9 +165,11 @@ Every MVP story, the tables it touches, its planned test names (HTTP unless mark
 | 2.4 Move between states | shelf_entries | `story_2_4_keeps_ratings` | 4 |
 | 2.6 Personal photo | photos, bottles | `story_2_6_only_owner_sees`, `sec_upload_rejects_non_image_signature`, `story_2_6_exif_stripped` | 4 |
 | 2.7 Bottle status | bottles, shelf_entries | unit: every move in `decisions.md` I; `story_2_7_open_a_sealed_bottle`, `story_2_7_finish_rejects_date_before_open`, `story_2_7_last_finished_moves_to_tasted`, `story_2_7_undo`, `story_2_7_other_user_404`; e2e open → finish → Undo | 4 |
+| 2.8 Fix a mistake | bottles, shelf_entries | `story_2_8_edit_keeps_date_rules`, `story_2_8_removing_the_last_bottle_restores_the_state`, `story_2_8_other_user_404` | 4 |
 | 3.1 Rate | tastings, shelf_entries | `story_3_1_rating_adds_tasted` | 4 |
 | 3.2 Review | tastings, tasting_flavor_tags, flavor_tags | `story_3_2_stars_only_ok` | 4 |
 | 3.3 Multiple tastings | tastings | `story_3_3_latest_on_shelf_average_on_page` | 4 |
+| 3.4 Fix a tasting | tastings | `story_3_4_removing_updates_rating_and_average`, `story_3_4_other_user_404` | 4 |
 | 6.1 Export | all user-owned | `story_6_1_json_shape` (unit), `story_6_1_includes_bottle_status_dates` | 5 |
 | 6.2 Coming-soon placeholder | none | `story_6_2_placeholder_in_nav` (e2e) | 5 |
 | 7.1 Summary tiles | bottles | `story_7_1_paid_counts_sealed_and_open_only`, `story_7_1_unpriced_not_counted_as_zero`, `story_7_1_cost_per_pour_uses_size`, `story_7_1_no_market_wording`, `story_7_1_only_my_bottles` | 6 |

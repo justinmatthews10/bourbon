@@ -78,6 +78,13 @@ Each record: the decision, why, and what it rules out. Date: 2026-12-12.
 | Finished the last one | entry moves to Tasted; bottle kept in history |
 | Store pick and the regular release, both owned | 2 bottles on the same product, each with its own release |
 
+## K. Mistakes, wishlist ratings and photos (2026-12-26)
+- **Mistakes can be fixed.** People can edit or remove their own bottles and tastings, and take a bourbon off their wishlist or shelf. Removing asks first and can't be undone.
+- **Removing isn't finishing.** When the last sealed or open bottle is removed, the bourbon goes back to how it was before it was Owned (Wishlist, Tasted, or not on the shelf). With a finished bottle or a tasting left, it's Tasted.
+- **Nothing disappears along with something else.** A bourbon with bottles or tastings can't be taken off the shelf in one go: those are removed one by one first. Taking one with that history off the wishlist makes it Tasted.
+- **Rating a bourbon on the wishlist keeps it there.** Tasting it doesn't mean the search is over. Adding a bottle takes it off.
+- **One photo per bottle** for now.
+
 ## J. Analytics: "value" means what you paid (2026-12-22)
 **Decision:** The analytics page (Job 7) reports only money you actually recorded, never what a bottle is worth today. F and `catalog.md` ("Not in the catalog") rule out market and resale prices, and the app has no source for them.
 - **Paid for what's on your shelf:** the sum of `price` over bottles that are Sealed or Open. Open bottles count at full price, because fill level isn't tracked (B).

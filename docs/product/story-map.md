@@ -76,6 +76,11 @@ Six jobs users hire the app for (numbers 4 and 5 are reserved for the parked map
   - AC: Given my only remaining unfinished bottle of a bourbon, when I finish it, then the shelf entry becomes Tasted, I see a notice with Undo, and the bottle stays in the bourbon page's history. Adding a new bottle makes it Owned again.
   - AC: the shelf shows per bourbon "2 sealed · 1 open"; status is changed in one tap from the shelf on a phone (44px targets).
   - AC (ownership): another user changing or viewing my bottle gets 404.
+- **2.8 Fix a mistake** (`decisions.md` K).
+  - AC: I can change a bottle's release, price, store, size and dates; the same date rules apply.
+  - AC: removing a bottle asks first; the bourbon then goes back to how it was before that bottle, or to Tasted if a finished bottle or tasting is left.
+  - AC: I can take a bourbon off my wishlist or shelf; one with bottles or tastings says to remove those first, except that leaving the wishlist makes it Tasted.
+  - AC (ownership): another user's bottle or entry gives 404.
 
 **Later**: barcode scan, CSV import.
 
@@ -91,6 +96,9 @@ Six jobs users hire the app for (numbers 4 and 5 are reserved for the parked map
   - AC: a rating can be saved with stars only.
 - **3.3 Multiple tastings** of the same bourbon over time, with dates.
   - AC: the bourbon page shows my tasting history; the shelf shows my **latest** rating; the bourbon page also shows my average.
+- **3.4 Fix a tasting**: change or remove it (`decisions.md` K).
+  - AC: removing asks first; the shelf and the average then use the tastings that are left.
+  - AC (ownership): another user's tasting gives 404.
 
 **Later**: blind tasting / flight mode.
 
