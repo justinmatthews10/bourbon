@@ -1,7 +1,7 @@
 mod common;
 
-use app::models::{Product, ProductAlias, ProductStatus, Release, ReleaseKind, Style, User};
-use laravel::model::create;
+use app::models::{Availability, Product, ProductAlias, ProductStatus, Release, ReleaseKind, Style, User};
+use laravel::model::{create, update};
 use laravel::numeric::Decimal;
 use laravel::prelude::*;
 use laravel::testing::TestResponse;
@@ -79,7 +79,7 @@ async fn story_a_1_merge_moves_names_and_releases(app: Application) -> laravel::
         .has_count("moved_releases", 2)
         .equals(
             "dropped_releases",
-            json!([{ "id": dropped.id, "kind": "year", "label": "FALL" }]),
+            json!([{ "id": dropped.id, "kind": "year", "label": "FALL", "proof": "99", "availability": null }]),
         )
         .equals("problems", json!([]));
     assert_eq!(stored(&from).await?.releases.len(), 3, "looking changes nothing");
@@ -125,6 +125,48 @@ async fn story_a_1_merge_leaves_a_shared_proof_alone(app: Application) -> larave
     merge(&app, &from, &kept).await?;
 
     assert_eq!(labels(&stored(&kept).await?), [(batch.id, "One".to_owned(), None)]);
+    Ok(())
+}
+
+#[laravel::test]
+async fn story_a_1_regression_merge_keeps_how_rare_a_release_is(app: Application) -> laravel::Result<()> {
+    let kept = Product::factory()
+        .approved()
+        .create()
+        .availability(Availability::Everyday)
+        .await?;
+    let from = Product::factory()
+        .approved()
+        .create()
+        .availability(Availability::Discontinued)
+        .await?;
+    release(&from, ReleaseKind::Year, "2009", None).await?;
+    let own = release(&from, ReleaseKind::Year, "2010", None).await?;
+    update!(Release::query().filter(Release::id.eq(own.id)) { availability: Availability::Limited }).await?;
+
+    merge(&app, &from, &kept).await?;
+
+    let mut releases = stored(&kept).await?.releases.to_vec();
+    releases.sort_by_key(|release| release.id);
+    let availability: Vec<_> = releases.iter().map(|release| release.availability).collect();
+    assert_eq!(
+        availability,
+        [Some(Availability::Discontinued), Some(Availability::Limited)]
+    );
+    Ok(())
+}
+
+#[laravel::test]
+async fn story_a_1_regression_merge_search_for_punctuation_is_no_search(app: Application) -> laravel::Result<()> {
+    let from = Product::factory().create().await?;
+    approved("Tin", "Unrelated").await?;
+
+    app.get(format!("/admin/catalog/{}/merge?q=%3F%21", from.id))
+        .acting_as(&admin().await?)
+        .await
+        .assert_inertia()
+        .equals("q", "")
+        .has_count("found", 0);
     Ok(())
 }
 

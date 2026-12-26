@@ -14,7 +14,7 @@ interface ConfirmMergeProps {
     kept: Summary;
     new_aliases: string[];
     moved_releases: ReleaseLabel[];
-    dropped_releases: ReleaseLabel[];
+    dropped_releases: Release[];
     /** Why it can't go ahead. Usually empty. */
     problems: string[];
 }
@@ -52,6 +52,14 @@ function Changes({ title, items }: { title: string; items: string[] }) {
 }
 
 const inWords = ({ kind, label }: ReleaseLabel) => `${label} (${releaseKinds[kind].toLowerCase()})`;
+
+/** A dropped release's own proof and rarity go with it, so they're spelled out. */
+function withOwnFacts(release: Release) {
+    const { proof, availability } = release;
+    const facts = [proof && `${proof} proof`, availability && `marked ${availability}`].filter(Boolean);
+
+    return [inWords(release), ...facts].join(', ');
+}
 
 export default function ConfirmMerge({
     entry,
@@ -92,7 +100,10 @@ export default function ConfirmMerge({
                             </li>
                             <Changes title={`New other names for ${kept.name}:`} items={names} />
                             <Changes title={`Releases that move to ${kept.name}:`} items={moved.map(inWords)} />
-                            <Changes title="Releases it already has, so these go away:" items={dropped.map(inWords)} />
+                            <Changes
+                                title={`Releases ${kept.name} already has. It keeps its own, and these go away:`}
+                                items={dropped.map(withOwnFacts)}
+                            />
                         </ul>
                         <p className="mb-4 font-medium">This can't be undone.</p>
                         <Form

@@ -241,6 +241,11 @@ async fn story_a_1_mistakes_are_shown_next_to_the_field(app: Application) -> lar
             proof,
         ),
         (
+            json!({ "releases": [{ "kind": "year", "label": "Batch İ" }, { "kind": "year", "label": "batch i" }] }),
+            "releases.1.label",
+            "This release is listed twice.",
+        ),
+        (
             json!({ "releases": [{ "kind": "year", "label": "Fall" }, { "kind": "year", "label": "FALL" }] }),
             "releases.1.label",
             "This release is listed twice.",

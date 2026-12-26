@@ -100,7 +100,7 @@ impl EntryForm {
     fn check_releases(&self, problems: &mut InvalidInput) {
         for (index, release) in self.releases.iter().enumerate() {
             let same = |other: &ReleaseForm| {
-                other.kind == release.kind && other.label.to_lowercase() == release.label.to_lowercase()
+                other.kind == release.kind && lowercase(&other.label) == lowercase(&release.label)
             };
             if self.releases.iter().take(index).any(same) {
                 problems.add(format!("releases.{index}.label"), "This release is listed twice.");
@@ -126,4 +126,9 @@ impl EntryForm {
             }
         }
     }
+}
+
+/// Letter by letter, as the database does it, so both agree on which labels are the same.
+fn lowercase(label: &str) -> String {
+    label.chars().filter_map(|c| c.to_lowercase().next()).collect()
 }

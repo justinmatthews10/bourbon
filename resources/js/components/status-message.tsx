@@ -18,7 +18,7 @@ export function StatusMessage() {
             role="status"
             tabIndex={-1}
             data-testid="status"
-            className="mb-4 rounded-md border p-3 text-sm outline-none"
+            className="mb-4 rounded-md border p-3 text-sm wrap-anywhere outline-none"
         >
             {status}
         </p>

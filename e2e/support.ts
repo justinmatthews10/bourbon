@@ -42,8 +42,9 @@ export const logInAsDemo = (page: Page) => logIn(page, 'demo2@example.test');
 
 /** Nothing may be wider than the screen, down to the narrowest phone. */
 export async function expectNoSidewaysScroll(page: Page) {
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-    expect(overflow).toBeLessThanOrEqual(0);
+    // Not window.innerWidth: a phone widens it to fit a page that's too wide.
+    const width = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(width).toBeLessThanOrEqual(page.viewportSize()!.width);
 }
 
 export function collectConsoleErrors(page: Page) {
@@ -92,4 +93,19 @@ export function importDrafts(drafts: { name: string; brand: string; [field: stri
     } finally {
         rmSync(folder, { recursive: true });
     }
+}
+
+/** Finds a waiting bourbon in the review queue and opens it. */
+export async function openEntry(page: Page, name: string) {
+    await page.goto('/admin/catalog');
+    const entry = page.getByRole('link', { name, exact: true });
+    // An entry can be on a later page, once enough tests have added theirs.
+    while (!(await entry.isVisible())) {
+        const next = page.getByRole('link', { name: 'Next', exact: true });
+        const address = await next.getAttribute('href');
+        await next.click();
+        await page.waitForURL(`**${address}`);
+    }
+    await entry.click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
 }

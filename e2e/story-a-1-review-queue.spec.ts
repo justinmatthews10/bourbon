@@ -1,22 +1,14 @@
 import { randomUUID } from 'node:crypto';
 import { expect, test, type Page } from '@playwright/test';
 
-import { collectConsoleErrors, expectAccessible, expectNoSidewaysScroll, importDrafts, logIn } from './support';
-
-/** Opens the newest entry with this name. The list is oldest first, and other tests add to it. */
-async function openEntry(page: Page, name: string) {
-    await page.goto('/admin/catalog');
-    const entry = page.getByRole('link', { name, exact: true });
-    // An entry can be on a later page, once enough tests have added theirs.
-    while (!(await entry.isVisible())) {
-        const next = page.getByRole('link', { name: 'Next', exact: true });
-        const address = await next.getAttribute('href');
-        await next.click();
-        await page.waitForURL(`**${address}`);
-    }
-    await entry.click();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
-}
+import {
+    collectConsoleErrors,
+    expectAccessible,
+    expectNoSidewaysScroll,
+    importDrafts,
+    logIn,
+    openEntry,
+} from './support';
 
 const status = (page: Page) => page.getByTestId('status');
 

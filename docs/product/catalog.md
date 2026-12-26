@@ -34,8 +34,8 @@ Entries that break a rule can't be approved without fixing.
 3. **User submissions** (story 2.5) go into the same queue. The submitter sees their entry right away; everyone else sees it after approval.
    A rejected one stays visible to its submitter only, marked "Not added to the catalog", with the admin's reason if there is one.
 4. **An approved entry can be edited or merged, not rejected**, because people may have it on their shelf.
-5. **Merging** keeps one approved entry. The other's names and releases move to it. A release without its own proof keeps
-   the proof it had. It can't be undone.
+5. **Merging** keeps one approved entry. The other's names and releases move to it. A release without its own proof or
+   availability keeps the one it had. It can't be undone.
 6. Descriptions are written fresh, never copied from producer or retailer marketing text.
 
 **Seed target:** ~300 popular, widely available bourbons, then grow from user submissions.

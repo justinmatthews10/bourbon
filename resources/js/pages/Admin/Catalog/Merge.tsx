@@ -29,7 +29,8 @@ export default function CatalogMerge({ entry, q, found, most_results: mostResult
                     Choose the approved bourbon to keep. You'll see both before anything happens.
                 </p>
                 <Form
-                    key={q}
+                    // Keeps the search box, and the keyboard focus in it.
+                    options={{ preserveState: true }}
                     action={`/admin/catalog/${entry.id}/merge`}
                     method="get"
                     className="flex flex-wrap items-end gap-3"
