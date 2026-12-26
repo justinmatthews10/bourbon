@@ -36,6 +36,12 @@ export async function logIn(page: Page, email: string, password = 'password') {
 /** Uses a seeded account, so it doesn't count against the sign-up limit. */
 export const logInAsDemo = (page: Page) => logIn(page, 'demo2@example.test');
 
+/** Nothing may be wider than the screen, down to the narrowest phone. */
+export async function expectNoSidewaysScroll(page: Page) {
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+}
+
 export function collectConsoleErrors(page: Page) {
     const errors: string[] = [];
     page.on('console', (msg) => {

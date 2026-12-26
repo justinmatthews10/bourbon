@@ -22,7 +22,10 @@ None of it matters while production has no release and no data.
 8. **Turn on Google login.** `bin/deploy` doesn't pass `GOOGLE_CLIENT_ID` or `GOOGLE_CLIENT_SECRET` yet, so staging and
    production hide the button. Run `bin/setup-secrets google`, then add both to `bin/deploy`.
 9. **Get the bourbon catalog onto the hosted site.** The container leaves out `data/`, so `catalog:import` can't run there yet.
-10. **After the release:** run `bin/setup-monitoring` (adds the uptime check) and `bin/restore-drill`, and time a rollback
+10. **Give stock photos a public home.** The bourbon page reads them from the `public` disk, which on Cloud Run is wiped with
+   the container. Before adding the first licensed photo, point that disk at `bourbon-public` and allow its address in
+   `img-src` (`src/http/middleware/browser_protections.rs`). Until then every bourbon shows our drawing.
+11. **After the release:** run `bin/setup-monitoring` (adds the uptime check) and `bin/restore-drill`, and time a rollback
    (target: under 5 minutes).
 
 ## After the first production deploy: make yourself the admin
