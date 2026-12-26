@@ -28,7 +28,10 @@ async fn story_0_3_profile_shows_name_email_and_logins(app: Application) -> lara
             .assert_dont_see("google-")
             .assert_inertia()
             .component("Profile/Show")
-            .equals("auth.user", json!({ "name": user.name, "email": user.email }))
+            .equals(
+                "auth.user",
+                json!({ "id": user.id, "name": user.name, "email": user.email }),
+            )
             .equals("logs_in_with", json!({ "password": password, "google": google }));
     }
     Ok(())

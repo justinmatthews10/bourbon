@@ -13,7 +13,7 @@ impl inertia::Middleware for HandleInertiaRequests {
         Ok(props! {
             name => laravel::config().app.name.clone(),
             auth => json!({
-                "user": user.map(|user| json!({ "name": user.name, "email": user.email })),
+                "user": user.map(|user| json!({ "id": user.id, "name": user.name, "email": user.email })),
                 // Only for showing the link. The admin routes check for themselves.
                 "admin": request.can(AdminPolicy::access, ()).await?,
             }),
@@ -21,7 +21,7 @@ impl inertia::Middleware for HandleInertiaRequests {
         })
     }
 
-    /// With `clear_history` at logout, the back button can't bring back a logged-out user's pages.
+    /// With `clear_history` at logout and on the login page, the back button can't bring back a logged-out user's pages.
     fn configure(&self, config: inertia::Config) -> inertia::Config {
         config.encrypt_history(true)
     }
