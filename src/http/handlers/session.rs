@@ -25,9 +25,11 @@ pub struct Login {
     remember: bool,
 }
 
+/// People land here when their session has ended without a logout in this tab: it expired, or another
+/// tab ended it. Clearing the history keeps Back from showing the pages they saw while logged in.
 #[laravel::auth::page(login)]
 pub async fn create() -> Page {
-    inertia::render("auth/Login", props! { google_login => google_login::is_configured() })
+    inertia::render("auth/Login", props! { google_login => google_login::is_configured() }).clear_history()
 }
 
 /// Every refusal reads the same whether or not the email has an account.

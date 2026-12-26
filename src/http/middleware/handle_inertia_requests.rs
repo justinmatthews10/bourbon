@@ -21,7 +21,7 @@ impl inertia::Middleware for HandleInertiaRequests {
         })
     }
 
-    /// With `clear_history` at logout, the back button can't bring back a logged-out user's pages.
+    /// With `clear_history` at logout and on the login page, the back button can't bring back a logged-out user's pages.
     fn configure(&self, config: inertia::Config) -> inertia::Config {
         config.encrypt_history(true)
     }

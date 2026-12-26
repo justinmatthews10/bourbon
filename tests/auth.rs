@@ -297,6 +297,31 @@ async fn sec_login_throttled(app: Application) -> laravel::Result<()> {
     Ok(())
 }
 
+/// Five tries a minute means a new one every 12 seconds.
+#[laravel::test]
+async fn sec_login_throttled_says_how_long_to_wait(app: Application) {
+    app.freeze_time();
+    let log_in = async || {
+        app.post("/login")
+            .form([("email", EMAIL), ("password", "not the password")])
+            .await
+    };
+
+    for _ in 0..5 {
+        log_in().await.assert_invalid_messages(&[("email", NO_MATCH)]);
+    }
+    log_in()
+        .await
+        .assert_invalid_messages(&[("email", "Too many tries. Try again in 12 seconds.")]);
+
+    app.travel(11.seconds());
+    log_in()
+        .await
+        .assert_invalid_messages(&[("email", "Too many tries. Try again in 1 second.")]);
+    app.travel(1.second());
+    log_in().await.assert_invalid_messages(&[("email", NO_MATCH)]);
+}
+
 /// Trying one password on many accounts gets past the per-account limit.
 #[laravel::test]
 async fn sec_login_throttled_across_accounts(app: Application) {
@@ -510,6 +535,12 @@ async fn sec_session_private_pages_are_not_kept(app: Application) -> laravel::Re
         .await
         .assert_see("\"clearHistory\":true");
     Ok(())
+}
+
+/// A session that expired or ended in another tab leads here, without a logout to clear the history.
+#[laravel::test]
+async fn sec_session_login_page_clears_history(app: Application) {
+    app.get("/login").await.assert_see("\"clearHistory\":true");
 }
 
 #[laravel::test]
