@@ -64,7 +64,7 @@ pub async fn save(mut product: Product, form: &EntryForm, approve: bool) -> lara
 
 /// Whether saving failed because another approved bourbon has this brand and name.
 pub fn is_name_taken(error: &laravel::Error) -> bool {
-    db::is_unique_violation(error) && error.to_string().contains("products_approved_name_unique")
+    error.to_string().contains("products_approved_name_unique")
 }
 
 /// Turns down a suggestion, or changes the reason given for one already turned down. Returns whether it did: people

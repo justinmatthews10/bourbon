@@ -117,14 +117,16 @@ async fn story_a_1_merge_moves_names_and_releases(app: Application) -> laravel::
 }
 
 #[laravel::test]
-async fn story_a_1_merge_leaves_a_shared_proof_alone(app: Application) -> laravel::Result<()> {
+async fn story_a_1_merge_leaves_a_shared_proof_and_availability_alone(app: Application) -> laravel::Result<()> {
     let kept = approved("Tin", "Weathervane").await?;
     let from = approved("Tin", "Weather Vane").await?;
-    let batch = release(&from, ReleaseKind::Batch, "One", None).await?;
+    assert!(from.availability.is_some() && from.availability == kept.availability);
+    release(&from, ReleaseKind::Batch, "One", None).await?;
 
     merge(&app, &from, &kept).await?;
 
-    assert_eq!(labels(&stored(&kept).await?), [(batch.id, "One".to_owned(), None)]);
+    let moved = &stored(&kept).await?.releases[0];
+    assert_eq!((&moved.proof, moved.availability), (&None, None));
     Ok(())
 }
 

@@ -47,3 +47,16 @@ test('story A.1 regression: searching on the merge page with the keyboard keeps 
     await expect(page.getByRole('link', { name: 'Paper Heron', exact: true })).toBeVisible();
     await expect(page.getByRole('searchbox')).toBeFocused();
 });
+
+test('story A.1 regression: the same message twice in a row takes focus both times', async ({ page }) => {
+    const name = `Zecho ${randomUUID().slice(0, 8)}`;
+    importDrafts([{ name, brand: name }]);
+    await logIn(page, 'admin@example.test');
+    await openEntry(page, name);
+    for (const description of ['Made up.', 'Made up again.']) {
+        await page.getByLabel('Description').fill(description);
+        await page.getByTestId('save').click();
+        await expect(page.getByTestId('status')).toHaveText('Your changes are saved.');
+        await expect(page.getByTestId('status')).toBeFocused();
+    }
+});
