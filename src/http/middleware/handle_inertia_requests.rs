@@ -13,7 +13,7 @@ impl inertia::Middleware for HandleInertiaRequests {
         Ok(props! {
             name => laravel::config().app.name.clone(),
             auth => json!({
-                "user": user.map(|user| json!({ "name": user.name, "email": user.email })),
+                "user": user.map(|user| json!({ "id": user.id, "name": user.name, "email": user.email })),
                 // Only for showing the link. The admin routes check for themselves.
                 "admin": request.can(AdminPolicy::access, ()).await?,
             }),
