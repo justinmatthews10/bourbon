@@ -36,6 +36,14 @@ export default defineConfig({
             // Shows the Google button. The tests never go to Google.
             GOOGLE_CLIENT_ID: 'e2e',
             GOOGLE_CLIENT_SECRET: 'e2e',
+            // As in the Rust tests: at full strength, a busy computer takes seconds per login.
+            BCRYPT_ROUNDS: '4',
+            // Emails go to storage/logs, where the password reset test reads its link.
+            MAIL_MAILER: 'log',
+            QUEUE_CONNECTION: 'sync',
+            LOG_CHANNEL: 'stderr,daily',
+            LOG_LEVEL: 'info',
+            LOG_STDERR_LEVEL: 'warn',
         },
     },
 });

@@ -61,7 +61,7 @@ Our additions: `e2e/` (Playwright), `docker/` (Dockerfile, compose), `bin/check`
 | Admin | catalog approval queue, merge | A.x |
 
 ## Data (Postgres tables)
-`users` (role, date_of_birth, google_id, shelf_sort), `password_resets`, `products` (incl. `distillery_name` text), `product_aliases`, `releases`, `images` (source_url, license, credit, kind), `shelf_entries` (unique user+product, state), `bottles` (one row per physical bottle: status `sealed`/`open`/`finished`, `opened_on`, `finished_on`, price, store, purchase_date, size_ml default 750; no quantity), `tastings`, `flavor_tags`, `tasting_flavor_tags`, `photos` (owner, R2 key; attached to a bottle), `submissions`, `api_tokens` (sha256 hash), plus sessions/cache tables.
+`users` (role, date_of_birth, google_id, shelf_sort), `products` (incl. `distillery_name` text), `product_aliases`, `releases`, `images` (source_url, license, credit, kind), `shelf_entries` (unique user+product, state), `bottles` (one row per physical bottle: status `sealed`/`open`/`finished`, `opened_on`, `finished_on`, price, store, purchase_date, size_ml default 750; no quantity), `tastings`, `flavor_tags`, `tasting_flavor_tags`, `photos` (owner, R2 key; attached to a bottle), `submissions`, `api_tokens` (sha256 hash), plus sessions/cache tables.
 Bottle status rules (allowed moves, date order, last-bottle-finished moves the shelf entry to Tasted) live in one Rust module, run in the same database transaction as the status change, with unit tests for every move in `decisions.md` I.
 Validation from 27 CFR Part 5 (BiB = 100 proof and 4+ years, etc.) lives in one Rust module used by both forms and the admin approval screen.
 
@@ -108,7 +108,7 @@ Each item has a named test (see `harness.md`):
 - Login: generic errors, rate limited per account and IP.
 - Sessions: `Secure`/`HttpOnly`/`SameSite=Lax` cookies, new session ID on login, logout invalidates. **Sessions must use the database or cookie driver, never files** (Cloud Run restarts).
 - CSRF on web routes (built in). Security headers middleware: CSP, `X-Content-Type-Options: nosniff`, `Referrer-Policy`.
-- Password reset: single-use, ≤1 hour, same response for unknown emails. Mail via Resend.
+- Password reset: single-use, ≤1 hour, same response for unknown emails. The framework keeps a hash of each link in the cache table, so clearing the cache cancels open links. Mail via Resend.
 - Every user-owned record is looked up **scoped to the current user** (another user's ID → 404). Admin routes return 403 for non-admins.
 - Uploads:
   - The pre-signed URL is limited to image content types.

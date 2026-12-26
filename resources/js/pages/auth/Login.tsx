@@ -23,7 +23,12 @@ export default function Login() {
                     </>
                 )}
             </AuthForm>
-            <p className="mt-4 flex flex-wrap items-center justify-center gap-x-2 text-sm">
+            <p className="mt-4 flex justify-center text-sm">
+                <Link href="/forgot-password" className="inline-flex min-h-11 items-center text-primary underline">
+                    Forgot your password?
+                </Link>
+            </p>
+            <p className="flex flex-wrap items-center justify-center gap-x-2 text-sm">
                 New here?
                 <Link href="/register" className="inline-flex min-h-11 items-center text-primary underline">
                     Sign up

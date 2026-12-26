@@ -26,10 +26,17 @@ pub async fn security_headers(request: Request, next: Next) -> Response {
     ]
     .join("; ");
 
-    next.run(request)
-        .await
-        .with_header("content-security-policy", policy)
-        .with_header("referrer-policy", "strict-origin-when-cross-origin")
+    let response = next.run(request).await.with_header("content-security-policy", policy);
+    if response.headers().contains_key("referrer-policy") {
+        return response;
+    }
+    response.with_header("referrer-policy", "strict-origin-when-cross-origin")
+}
+
+/// For pages whose address holds a secret: the browser never tells another page or site where it came from.
+#[middleware]
+pub async fn no_referrer(request: Request, next: Next) -> Response {
+    next.run(request).await.with_header("referrer-policy", "no-referrer")
 }
 
 /// For logged-in pages: after logging out, Back must not find a copy in the browser's cache.

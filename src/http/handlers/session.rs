@@ -33,8 +33,9 @@ pub async fn create() -> Page {
 pub async fn store(auth: Auth<User>, form: ValidRequest<Login>) -> laravel::Result<Redirect> {
     // The first limit slows one visitor. The second caps guesses at one account from many addresses.
     // In this order, a visitor who is already blocked can't use up the account's tries.
-    let visitor = format!("login:{}|{}", form.email, form.request().ip_network());
-    let account = format!("login-account:{}", form.email);
+    let network = form.request().ip_network();
+    let visitor = visitor_key(&form.email, &network);
+    let account = account_key(&form.email);
     for (key, limit) in [(&visitor, Limit::per_minute(5)), (&account, Limit::per_hour(100))] {
         if let Err(blocked) = rate_limit::attempt(key, limit).await? {
             let seconds = blocked.retry_after().as_secs() + 1;
@@ -46,8 +47,7 @@ pub async fn store(auth: Auth<User>, form: ValidRequest<Login>) -> laravel::Resu
         invalid!(email => "That email and password don't match an account.");
     };
 
-    rate_limit::clear(&visitor).await?;
-    rate_limit::clear(&account).await?;
+    clear_login_limits(&form.email, &network).await?;
     auth.login(&user).remember(form.remember).await?;
 
     Ok(Redirect::intended(shelf::index, ()))
@@ -60,4 +60,19 @@ pub async fn destroy(auth: Auth<User>, inertia: Inertia) -> laravel::Result<Redi
     inertia.clear_history();
 
     Ok(Redirect::to("/"))
+}
+
+/// For someone who has just proved the account is theirs.
+pub async fn clear_login_limits(email: &str, network: &str) -> laravel::Result<()> {
+    rate_limit::clear(&visitor_key(email, network)).await?;
+    rate_limit::clear(&account_key(email)).await?;
+    Ok(())
+}
+
+fn visitor_key(email: &str, network: &str) -> String {
+    format!("login:{email}|{network}")
+}
+
+fn account_key(email: &str) -> String {
+    format!("login-account:{email}")
 }

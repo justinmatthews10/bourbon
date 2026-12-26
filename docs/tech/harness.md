@@ -152,7 +152,7 @@ Every MVP story, the tables it touches, its planned test names (HTTP unless mark
 | 0.1 Sign up / log in | users, sessions | `story_0_1_*`, `sec_password_*`, `sec_login_*`, `sec_session_*`; e2e sign-up | 2 |
 | 0.2 Age gate | users | `story_0_2_under_21_rejected`, `story_0_2_google_asks_dob` | 2 |
 | 0.3 Delete account | users + all user-owned, photos (R2) | `story_0_3_deletes_everything_incl_r2`, `story_0_3_keeps_approved_submissions` | 2 |
-| 0.4 Reset password | password_resets | `story_0_4_link_single_use`, `sec_reset_same_response` | 2 |
+| 0.4 Reset password | users, cache | `story_0_4_*`, `sec_reset_*`; e2e reset | 2 |
 | A.0 Promote admin | users | `story_A_0_command_promotes`, `story_A_0_non_admin_403` | 2 |
 | 2.1 Search catalog and add | products, product_aliases, images, shelf_entries, bottles | `story_2_1_add_owned_in_3_taps` (e2e), `story_2_1_results_show_image_proof_age` | 3 (search) / 4 (add to shelf) |
 | 2.2 Pick a release | releases, bottles | `story_2_2_add_without_release` | 3 |
