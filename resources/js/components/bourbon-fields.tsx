@@ -67,7 +67,7 @@ export function NameFields({ values, errors }: PartProps) {
             <Field
                 name="distillery_name"
                 label="Distillery"
-                hint="If they buy it from someone else, write “sourced”, and who made it if you know."
+                hint="Who made the whiskey. If the brand bought it from someone else, write “sourced”, then the maker if you know it, like “sourced (Name)”."
                 error={errors.distillery_name}
             >
                 {(control) => <Input {...control} defaultValue={values?.distillery_name} required />}
