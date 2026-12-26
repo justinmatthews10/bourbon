@@ -1,7 +1,7 @@
 # Phase 3 report: the bourbon catalog
 
-Built 2026-12-26 on `phase/3`. Not merged into `develop` yet: that waits for approval. Not deployed: nothing is until the whole
-app is done.
+Finished 2026-12-26 on `phase/3`, approved and merged into `develop` the same day. Not deployed: nothing is until the whole app
+is done.
 
 ## Stories
 | Story | What it adds | How it was built |
