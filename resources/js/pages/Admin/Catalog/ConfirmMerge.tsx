@@ -2,7 +2,7 @@ import { Form, Link } from '@inertiajs/react';
 
 import { Button } from '@/components/ui/button';
 import { AppLayout } from '@/layouts/app-layout';
-import { releaseKinds } from '@/lib/bourbon';
+import { availabilityNames, releaseKinds } from '@/lib/bourbon';
 import { ageInSentence } from '@/lib/review';
 import type { Release } from '@/types';
 import type { Summary } from '@/types/admin';
@@ -56,7 +56,10 @@ const inWords = ({ kind, label }: ReleaseLabel) => `${label} (${releaseKinds[kin
 /** A dropped release's own proof and rarity go with it, so they're spelled out. */
 function withOwnFacts(release: Release) {
     const { proof, availability } = release;
-    const facts = [proof && `${proof} proof`, availability && `marked ${availability}`].filter(Boolean);
+    const facts = [
+        proof && `${proof} proof`,
+        availability && `availability: ${availabilityNames[availability].toLowerCase()}`,
+    ].filter(Boolean);
 
     return [inWords(release), ...facts].join(', ');
 }

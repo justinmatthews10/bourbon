@@ -104,19 +104,7 @@ pub async fn show(mut product: Product, session: Session) -> laravel::Result<Res
 }
 
 fn entry(product: &Product, aliases: &[String]) -> Value {
-    let releases: Vec<_> = product
-        .releases
-        .iter()
-        .map(|release| {
-            json!({
-                "id": release.id,
-                "kind": release.kind,
-                "label": release.label,
-                "proof": release.proof.as_ref().map(|proof| proof.normalized()),
-                "availability": release.availability,
-            })
-        })
-        .collect();
+    let releases: Vec<_> = product.releases.iter().map(release).collect();
 
     json!({
         "id": product.id,
@@ -137,6 +125,16 @@ fn entry(product: &Product, aliases: &[String]) -> Value {
         "description": product.description,
         "aliases": aliases,
         "releases": releases,
+    })
+}
+
+pub fn release(release: &Release) -> Value {
+    json!({
+        "id": release.id,
+        "kind": release.kind,
+        "label": release.label,
+        "proof": release.proof.as_ref().map(|proof| proof.normalized()),
+        "availability": release.availability,
     })
 }
 

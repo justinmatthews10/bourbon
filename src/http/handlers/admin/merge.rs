@@ -65,19 +65,7 @@ fn page(product: &Product, kept: &Product, plan: &Plan) -> Page {
     let label = |release: &Release| json!({ "id": release.id, "kind": release.kind, "label": release.label });
     let moved: Vec<_> = plan.moved_releases.iter().map(|moved| label(&moved.release)).collect();
     // With what's lost for good along with them.
-    let dropped: Vec<_> = plan
-        .dropped_releases
-        .iter()
-        .map(|release| {
-            json!({
-                "id": release.id,
-                "kind": release.kind,
-                "label": release.label,
-                "proof": release.proof.as_ref().map(|proof| proof.normalized()),
-                "availability": release.availability,
-            })
-        })
-        .collect();
+    let dropped: Vec<_> = plan.dropped_releases.iter().map(catalog::release).collect();
 
     inertia::render(
         "Admin/Catalog/ConfirmMerge",

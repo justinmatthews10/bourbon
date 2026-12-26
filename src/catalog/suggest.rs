@@ -3,9 +3,11 @@
 use laravel::db::{self, Builder};
 use laravel::model::create;
 use laravel::prelude::*;
+use laravel::validation::InvalidInput;
 use serde_json::json;
 
 use crate::catalog::entry_form::EntryForm;
+use crate::catalog::label_rules::broken_rules;
 use crate::models::{Product, ProductStatus, Submission, User};
 
 /// How many suggestions one person can have waiting, so nobody can flood the review queue.
@@ -20,8 +22,17 @@ pub enum Outcome {
     TooManyWaiting,
 }
 
-/// `different_from` holds the matches the page showed when the person said theirs is a different one.
+/// `different_from` holds the matches the page showed when the person said theirs is a different one. Fails with a
+/// message per field when the form breaks a label rule.
 pub async fn suggest(sender: &User, form: &EntryForm, different_from: &[u64]) -> laravel::Result<Outcome> {
+    let mut problems = InvalidInput::new();
+    for rule in broken_rules(&[], &form.proof, form.age_years, None) {
+        problems.add(rule.field(), rule.to_string());
+    }
+    if !problems.is_empty() {
+        return Err(problems.into());
+    }
+
     db::transaction(async |_| {
         // Locked, so two sends at the same moment take turns and the second one sees the first.
         User::query()

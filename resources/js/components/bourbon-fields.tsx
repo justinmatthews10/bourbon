@@ -4,7 +4,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import { styleNames } from '@/lib/bourbon';
+import { availabilityNames, styleNames } from '@/lib/bourbon';
 import type { Availability, PriceRange, Style } from '@/types';
 
 // Each part stands alone, so a shorter form can use only some of them.
@@ -38,13 +38,15 @@ const grains = [
     ['barley_percent', 'Barley'],
 ] as const;
 
-const availabilities: Record<Availability, string> = {
-    everyday: 'Everyday: on most shelves, any time',
-    wide: 'Wide: most good stores carry it',
-    limited: 'Limited: small or seasonal releases',
-    allocated: 'Allocated: lottery, waitlist or one per customer',
-    discontinued: 'Discontinued: no longer made, or made once',
+const availabilityMeanings: Record<Availability, string> = {
+    everyday: 'on most shelves, any time',
+    wide: 'most good stores carry it',
+    limited: 'small or seasonal releases',
+    allocated: 'lottery, waitlist or one per customer',
+    discontinued: 'no longer made, or made once',
 };
+
+const availabilities = Object.keys(availabilityMeanings) as Availability[];
 
 export function NameFields({ values, errors }: PartProps) {
     return (
@@ -194,9 +196,9 @@ export function AvailabilityField({ name, value, empty, hint, error }: Availabil
             {(control) => (
                 <Select {...control} defaultValue={value ?? ''}>
                     <option value="">{empty}</option>
-                    {Object.entries(availabilities).map(([availability, label]) => (
+                    {availabilities.map((availability) => (
                         <option key={availability} value={availability}>
-                            {label}
+                            {availabilityNames[availability]}: {availabilityMeanings[availability]}
                         </option>
                     ))}
                 </Select>

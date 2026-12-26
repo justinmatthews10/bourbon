@@ -1,4 +1,4 @@
-import type { ReleaseKind, Style } from '@/types';
+import type { Availability, ReleaseKind, Style } from '@/types';
 
 export const styleNames: Record<Style, string> = {
     bourbon: 'Bourbon',
@@ -15,6 +15,14 @@ export const releaseKinds: Record<ReleaseKind, string> = {
     batch: 'Batch',
     year: 'Year',
     pick: 'Store or barrel pick',
+};
+
+export const availabilityNames: Record<Availability, string> = {
+    everyday: 'Everyday',
+    wide: 'Wide',
+    limited: 'Limited',
+    allocated: 'Allocated',
+    discontinued: 'Discontinued',
 };
 
 export function describeAge(years: number | null) {
