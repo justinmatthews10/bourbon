@@ -26,7 +26,7 @@ step "clippy"             cargo clippy --quiet --all-targets -- -D warnings
 step "rust tests"         cargo nextest run --no-fail-fast
 step "frontend check"     npm run --silent check
 step "types"              npm run --silent types:check
-step "secrets (gitleaks)" gitleaks dir . --no-banner --redact --log-level error
+step "secrets (gitleaks)" gitleaks dir . --config .gitleaks.files.toml --no-banner --redact --log-level error
 
 if (( ! fast )); then
     step "secrets in git history" gitleaks git . --no-banner --redact --log-level error

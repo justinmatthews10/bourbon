@@ -2,7 +2,7 @@ use laravel::auth::{Authenticate, RedirectIfAuthenticated};
 use laravel::http::middleware::Throttle;
 use laravel::prelude::*;
 
-use crate::http::handlers::{registration, session, shelf, welcome};
+use crate::http::handlers::{google_login, google_registration, registration, session, shelf, welcome};
 use crate::http::middleware::never_cached;
 
 pub fn routes(route: &mut Router) {
@@ -17,6 +17,15 @@ pub fn routes(route: &mut Router) {
         route
             .post("/login", session::store)
             .middleware(Throttle::per_minute(30).bucket("login"));
+
+        route
+            .middleware((never_cached, Throttle::per_minute(30).bucket("google")))
+            .group(|route| {
+                route.get("/auth/google/redirect", google_login::create);
+                route.get("/auth/google/callback", google_login::store);
+                route.get("/register/google", google_registration::create);
+                route.post("/register/google", google_registration::store);
+            });
     });
 
     route.middleware((Authenticate, never_cached)).group(|route| {

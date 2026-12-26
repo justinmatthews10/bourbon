@@ -2,6 +2,7 @@ import { Link } from '@inertiajs/react';
 
 import { AuthForm } from '@/components/auth-form';
 import { Field } from '@/components/field';
+import { GoogleLogin } from '@/components/google-login';
 import { PasswordInput } from '@/components/password-input';
 import { Input } from '@/components/ui/input';
 import { AuthLayout } from '@/layouts/auth-layout';
@@ -9,6 +10,7 @@ import { AuthLayout } from '@/layouts/auth-layout';
 export default function Login() {
     return (
         <AuthLayout title="Log in">
+            <GoogleLogin />
             <AuthForm action="/login" submitLabel="Log in" busyLabel="Logging in…">
                 {(errors) => (
                     <>

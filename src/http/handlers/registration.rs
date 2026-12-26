@@ -7,11 +7,11 @@ use laravel::prelude::*;
 use laravel::time::civil::Date;
 use laravel::validation::invalid;
 
-use super::shelf;
+use super::{google_login, shelf};
 use crate::models::User;
 use crate::rules::{DateOfBirth, NotBreached, SingleLine};
 
-const EMAIL_TAKEN: &str = "That email is already registered. Log in instead.";
+pub const EMAIL_TAKEN: &str = "That email is already registered. Log in instead.";
 
 #[laravel::input]
 #[validate(anyone)]
@@ -35,7 +35,10 @@ pub struct Register {
 }
 
 pub async fn create() -> Page {
-    inertia::render("auth/Register", props! {})
+    inertia::render(
+        "auth/Register",
+        props! { google_login => google_login::is_configured() },
+    )
 }
 
 pub async fn store(auth: Auth<User>, Valid(form): Valid<Register>) -> laravel::Result<Redirect> {

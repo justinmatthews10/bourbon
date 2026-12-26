@@ -1,0 +1,8 @@
+# For scanning the folder. `.env` holds real keys on purpose and git ignores it.
+# The scan of git history uses .gitleaks.toml, so a committed .env is still caught.
+[extend]
+path = ".gitleaks.toml"
+
+[allowlist]
+description = "Local keys, never in git"
+paths = ['''(^|/)\.env$''']

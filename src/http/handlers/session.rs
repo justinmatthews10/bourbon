@@ -5,7 +5,7 @@ use laravel::prelude::*;
 use laravel::rate_limit::{self, Limit};
 use laravel::validation::{ValidRequest, invalid};
 
-use super::shelf;
+use super::{google_login, shelf};
 use crate::models::User;
 
 #[laravel::input]
@@ -26,7 +26,7 @@ pub struct Login {
 
 #[laravel::auth::page(login)]
 pub async fn create() -> Page {
-    inertia::render("auth/Login", props! {})
+    inertia::render("auth/Login", props! { google_login => google_login::is_configured() })
 }
 
 /// Every refusal reads the same whether or not the email has an account.

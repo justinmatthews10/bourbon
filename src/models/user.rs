@@ -25,8 +25,12 @@ pub struct User {
     #[serde(skip)]
     pub date_of_birth: Option<Date>,
     pub email_verified_at: Option<Timestamp>,
+    /// Empty for people who only log in with Google.
     #[serde(skip)]
-    pub password: PasswordHash,
+    pub password: Option<PasswordHash>,
+    /// Google's own number for the person. It stays the same when their email changes.
+    #[serde(skip)]
+    pub google_id: Option<String>,
     #[serde(skip)]
     pub remember_token: Option<RememberToken>,
     pub created_at: Timestamp,

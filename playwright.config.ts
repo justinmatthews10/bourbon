@@ -29,6 +29,13 @@ export default defineConfig({
         url: `${baseURL}/up`,
         reuseExistingServer: !process.env.CI,
         timeout: 300_000,
-        env: { DATABASE_URL: databaseUrl, SERVER_PORT: String(port), APP_ENV: 'testing' },
+        env: {
+            DATABASE_URL: databaseUrl,
+            SERVER_PORT: String(port),
+            APP_ENV: 'testing',
+            // Shows the Google button. The tests never go to Google.
+            GOOGLE_CLIENT_ID: 'e2e',
+            GOOGLE_CLIENT_SECRET: 'e2e',
+        },
     },
 });
