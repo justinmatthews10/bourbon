@@ -1,13 +1,21 @@
+mod bottle;
+mod flavor_tag;
 mod image;
 mod product;
 mod product_alias;
 mod release;
+mod shelf_entry;
 mod submission;
+mod tasting;
 mod user;
 
+pub use bottle::{Bottle, BottleFactory, BottleStatus};
+pub use flavor_tag::{FlavorFamily, FlavorTag};
 pub use image::{Image, ImageFactory, ImageKind};
 pub use product::{Availability, PriceRange, Product, ProductFactory, ProductStatus, Style};
 pub use product_alias::{ProductAlias, ProductAliasFactory};
 pub use release::{Release, ReleaseFactory, ReleaseKind};
+pub use shelf_entry::{ShelfEntry, ShelfEntryFactory, ShelfState};
 pub use submission::{Submission, SubmissionFactory};
-pub use user::{AdminPolicy, Role, User, UserFactory};
+pub use tasting::{Tasting, TastingFactory};
+pub use user::{AdminPolicy, Role, ShelfSort, User, UserFactory};

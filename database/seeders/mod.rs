@@ -1,5 +1,6 @@
 mod catalog;
 mod review_queue;
+mod stash;
 
 use laravel::db::seeder;
 use laravel::model::create;
@@ -17,7 +18,7 @@ pub async fn database() -> laravel::Result<()> {
         return Err(laravel::Error::msg("demo data is never seeded in production"));
     }
 
-    // `demo` owns the demo shelf (Phase 4). `demo2` is the second user for ownership checks.
+    // `demo` owns the demo shelf. `demo2` is the second user for ownership checks.
     // `admin` is the only admin.
     for (name, email) in [
         ("Demo User", "demo@example.test"),
@@ -33,5 +34,6 @@ pub async fn database() -> laravel::Result<()> {
     .await?;
     catalog().await?;
     review_queue::seed().await?;
+    stash::seed().await?;
     Ok(())
 }

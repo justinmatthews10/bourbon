@@ -1,10 +1,12 @@
 // Each test file compiles its own copy of this and uses only part of it.
 #![allow(dead_code)]
 
-use app::models::{Product, Release, Role, Submission, User};
+use app::models::{Bottle, Product, Release, Role, ShelfEntry, ShelfState, Submission, User};
+use app::stash::{NewBottles, bottles};
 use laravel::model::create;
 use laravel::prelude::*;
 use laravel::testing::{MakesHttpRequests, TestResponse};
+use laravel::validation::InvalidInput;
 use serde_json::Value;
 
 pub const PASSWORD: &str = "copper kettle on the porch";
@@ -96,4 +98,31 @@ pub fn suggestion(changes: Value) -> Value {
         form[field] = value;
     }
     form
+}
+
+/// Adds bottles the way the app does, and returns them.
+pub async fn add_bottles(person: &User, product: &Product, new: &NewBottles) -> laravel::Result<Vec<Bottle>> {
+    let added = bottles::add(person, product.id, new).await?;
+    Ok(added.map(|added| added.bottles).unwrap_or_default())
+}
+
+/// `None` if the bourbon isn't on the person's shelf.
+pub async fn shelf_state(person: &User, product: &Product) -> laravel::Result<Option<ShelfState>> {
+    let entries = person.shelf_entries().filter(ShelfEntry::product_id.eq(product.id));
+    Ok(entries.first().await?.map(|entry| entry.state))
+}
+
+/// Fails unless `result` was refused with exactly this message for this field.
+pub fn assert_refused<T>(result: laravel::Result<T>, field: &str, message: &str) {
+    let error = result.err();
+    let problems = error.as_ref().and_then(|error| error.downcast_ref::<InvalidInput>());
+    let expected = InvalidInput::new().with(field, message);
+    assert_eq!(problems.map(InvalidInput::errors), Some(expected.errors()), "{error:?}");
+}
+
+/// Fails unless `result` is the error that shows as a "not found" page.
+pub fn assert_not_found<T>(result: laravel::Result<T>) {
+    let error = result.err();
+    let status = error.as_ref().map(|error| error.status().as_u16());
+    assert_eq!(status, Some(404), "{error:?}");
 }

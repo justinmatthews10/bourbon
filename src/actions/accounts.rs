@@ -3,12 +3,13 @@ use laravel::db::{self, col};
 
 use crate::models::{Role, User};
 
-/// Deletes the account and everything that belongs to it. Whatever a later feature stores about a
-/// person has to be deleted here too.
+/// Deletes the account and everything that belongs to it. The database deletes the shelf, bottles and tastings along
+/// with the person's row. Whatever a later feature stores in another way, such as files, has to be deleted here too.
 ///
 /// Returns whether it was deleted: the only admin stays, or nobody could approve bourbons.
 pub async fn delete(user: User) -> laravel::Result<bool> {
-    db::transaction(async |_| {
+    // A merge can be moving this person's bottles at the same moment. Then one of the two starts over.
+    db::transaction_with_attempts(3, async |_| {
         // Locked, so two admins who delete at the same moment can't both go.
         let admins = User::query()
             .filter(User::role.eq(Role::Admin))
@@ -26,7 +27,7 @@ pub async fn delete(user: User) -> laravel::Result<bool> {
             .await?;
         // Where the framework keeps an unused password reset link.
         cache::forget(&format!("password_reset:web:{}", user.id)).await?;
-        user.delete().await?;
+        user.clone().delete().await?;
         Ok(true)
     })
     .await

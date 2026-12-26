@@ -88,11 +88,16 @@ pub async fn show(mut product: Product, session: Session) -> laravel::Result<Res
         .get()
         .await?;
     let submission = product.submission.as_ref();
+    let used_releases = product
+        .releases()
+        .filter(Release::is_in_use())
+        .pluck(Release::id)
+        .await?;
 
     Ok(inertia::render(
         "Admin/Catalog/Show",
         props! {
-            entry => entry(&product, &aliases),
+            entry => entry(&product, &aliases, &used_releases),
             origin => origin(&product),
             proposed => submission.map(|submission| submission.proposed.clone()),
             sources => submission.map(sources).unwrap_or_default(),
@@ -103,8 +108,16 @@ pub async fn show(mut product: Product, session: Session) -> laravel::Result<Res
     .into_response())
 }
 
-fn entry(product: &Product, aliases: &[String]) -> Value {
-    let releases: Vec<_> = product.releases.iter().map(release).collect();
+fn entry(product: &Product, aliases: &[String], used_releases: &[u64]) -> Value {
+    let releases: Vec<_> = product
+        .releases
+        .iter()
+        .map(|item| {
+            let mut fields = release(item);
+            fields["in_use"] = json!(used_releases.contains(&item.id));
+            fields
+        })
+        .collect();
 
     json!({
         "id": product.id,
