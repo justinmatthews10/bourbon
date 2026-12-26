@@ -27,6 +27,11 @@ Known open items the user accepted, so nothing gets forgotten. Delete a line whe
 - [ ] "Log out and continue" on the delete page lands on a login page that doesn't repeat what to do. (UX-5)
 - [ ] Leaving "Log out and continue" halfway sends the next login to the delete page, even if it's someone else. Nothing is deleted without the usual checks. (QA-4)
 - [ ] Saving a form after the session ended goes to the login page without saying why. (UX-7)
+- [ ] A reset form left open while another tab logs in: a typing mistake there can lead to another page without a message. Nothing changes. (BUG-5)
+- [ ] Saving an empty name from an old tab doesn't mention that the account changed. Nothing changes. (BUG-6)
+- [ ] On a 320px phone, the admin header is 30px too wide while "Logging out…" shows. (UX-19)
+- [ ] Saving your name twice in a row gives no second confirmation. (QA-10)
+- [ ] `tests/password_reset.rs` is over the 400-line guide. (STD-15)
 - [ ] The name and email rules are written out in more than one form. (STD-9)
 - [ ] Two rules for linking a Google login are in the handler, not in the `User` model. (STD-1)
 

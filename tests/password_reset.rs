@@ -19,6 +19,7 @@ use common::{PASSWORD, log_in, user_with_password};
 
 const EMAIL: &str = "sam@example.test";
 const NEW_PASSWORD: &str = "seven oak staves by the river";
+const ALREADY_LOGGED_IN: &str = "You're already logged in. To reset your password, log out first.";
 const STILL_LOGGED_IN: &str =
     "You're logged in, so your password wasn't changed. To use a reset link, log out and open it again.";
 const LINK_SENT: &str = "If that email has an account, we've sent it a link. It works for 1 hour. \
@@ -169,13 +170,13 @@ async fn story_0_4_guests_only(app: Application) -> laravel::Result<()> {
     let user = user_with_password(EMAIL).await?;
     let link = new_link(&app, &mail).await;
 
-    for page in ["/forgot-password", &link] {
+    for (page, status) in [("/forgot-password", ALREADY_LOGGED_IN), (&link, STILL_LOGGED_IN)] {
         for visit in [app.get(page), app.post(page).form([("password", NEW_PASSWORD)])] {
             visit
                 .acting_as(&user)
                 .await
                 .assert_redirect_to("/shelf")
-                .assert_session_has("status", STILL_LOGGED_IN);
+                .assert_session_has("status", status);
         }
     }
     assert_link_works(&app, &link, true).await;

@@ -12,8 +12,10 @@ url="postgres://bourbon:bourbon@127.0.0.1:5432/$db"
 
 git worktree add -b "$branch" "$copy" "$base"
 for database in "$db" "${db}_test" "${db}_e2e"; do
-    docker compose --project-directory "$main" exec -T postgres createdb -U bourbon "$database" ||
-        echo "Using the $database database that is already there."
+    exists="$(docker compose --project-directory "$main" exec -T postgres \
+        psql -U bourbon -Atc "select 1 from pg_database where datname = '$database'" </dev/null)"
+    [[ -n "$exists" ]] ||
+        docker compose --project-directory "$main" exec -T postgres createdb -U bourbon "$database" </dev/null
 done
 
 # Real Google keys stay in the main copy.

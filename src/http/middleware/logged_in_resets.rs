@@ -13,10 +13,10 @@ pub async fn no_reset_while_logged_in(request: Request, next: Next) -> laravel::
         return Ok(next.run(request).await);
     }
 
-    Ok(redirect!(shelf::index)
-        .with(
-            "status",
-            "You're logged in, so your password wasn't changed. To use a reset link, log out and open it again.",
-        )
-        .into_response())
+    let status = if request.uri().path().starts_with("/reset-password/") {
+        "You're logged in, so your password wasn't changed. To use a reset link, log out and open it again."
+    } else {
+        "You're already logged in. To reset your password, log out first."
+    };
+    Ok(redirect!(shelf::index).with("status", status).into_response())
 }
