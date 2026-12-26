@@ -1,7 +1,6 @@
 use app::catalog::label_rules::broken_rules;
 use app::models::Product;
 use laravel::prelude::*;
-use laravel::testing::prelude::*;
 
 #[laravel::test]
 async fn story_2_1_sample_bourbons_follow_the_label_rules(_app: Application) -> laravel::Result<()> {

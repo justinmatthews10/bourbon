@@ -34,6 +34,19 @@
     --r-rare: oklch(0.42 0.16 260);
     --r-epic: oklch(0.5 0.2 320);
     --r-legendary: oklch(0.55 0.14 60);
+
+    /* The drawn bottle, the same in light and dark. The band shows the style, which is always written out too. */
+    --bottle-glass: oklch(0.58 0.12 58);
+    --bottle-label: oklch(0.95 0.022 85);
+    --bottle-ink: oklch(0.27 0.03 55);
+    --bottle-bourbon: oklch(0.42 0.07 50);
+    --bottle-straight: oklch(0.42 0.11 35);
+    --bottle-bonded: oklch(0.45 0.1 150);
+    --bottle-wheated: oklch(0.72 0.12 85);
+    --bottle-high-rye: oklch(0.45 0.15 25);
+    --bottle-small-batch: oklch(0.45 0.09 240);
+    --bottle-single-barrel: oklch(0.42 0.1 310);
+    --bottle-cask-strength: oklch(0.25 0.02 60);
 }
 
 .dark {
@@ -124,6 +137,13 @@
 }
 
 @layer base {
+    /* Keeps whatever has keyboard focus above the tab bar at the bottom of small screens. */
+    @media (width < 64rem) {
+        html {
+            scroll-padding-bottom: 5rem;
+        }
+    }
+
     *,
     ::before,
     ::after {

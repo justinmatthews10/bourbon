@@ -1,0 +1,18 @@
+import type { Style } from '@/types';
+
+export const styleNames: Record<Style, string> = {
+    bourbon: 'Bourbon',
+    straight_bourbon: 'Straight bourbon',
+    bottled_in_bond: 'Bottled-in-bond',
+    wheated: 'Wheated',
+    high_rye: 'High-rye',
+    small_batch: 'Small batch',
+    single_barrel: 'Single barrel',
+    cask_strength: 'Cask strength',
+};
+
+export function describeAge(years: number | null) {
+    if (years === null) return 'NAS (no age statement)';
+
+    return years === 1 ? '1 year' : `${years} years`;
+}

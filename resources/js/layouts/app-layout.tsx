@@ -1,6 +1,7 @@
 import { Form, Head, Link, usePage } from '@inertiajs/react';
 import * as React from 'react';
 
+import { HeaderNav, TabBar } from '@/components/main-nav';
 import { RequestProblem } from '@/components/request-problem';
 import { StatusMessage } from '@/components/status-message';
 import { Button } from '@/components/ui/button';
@@ -27,13 +28,14 @@ export function AppLayout({ title, children }: { title: string; children: React.
     const { user, admin } = usePage().props.auth;
 
     return (
-        <>
+        <div className="flex min-h-svh flex-col">
             <Head title={`${title} - Bourbon`} />
             <header className="border-b bg-panel">
                 <div className="mx-auto flex max-w-7xl items-center gap-1 px-4 py-2 sm:gap-3">
                     <Link href="/shelf" className="inline-flex min-h-11 items-center font-display text-lg font-medium">
                         Bourbon
                     </Link>
+                    <HeaderNav />
                     {admin && (
                         <Link href="/admin" data-testid="admin-link" className="inline-flex min-h-11 items-center px-2">
                             Admin
@@ -63,11 +65,12 @@ export function AppLayout({ title, children }: { title: string; children: React.
                     </Form>
                 </div>
             </header>
-            <main className="mx-auto max-w-7xl p-4">
+            <main className="mx-auto w-full max-w-7xl flex-1 p-4">
                 <RequestProblem />
                 <StatusMessage />
                 {children}
             </main>
-        </>
+            <TabBar />
+        </div>
     );
 }
