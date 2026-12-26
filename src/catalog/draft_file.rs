@@ -349,7 +349,7 @@ impl<'a> Fields<'a> {
     }
 }
 
-fn is_web_address(text: &str) -> bool {
+pub fn is_web_address(text: &str) -> bool {
     text.strip_prefix("https://")
         .or_else(|| text.strip_prefix("http://"))
         .is_some_and(|rest| !rest.is_empty() && !text.chars().any(|c| c.is_whitespace() || c.is_control()))
