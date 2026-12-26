@@ -14,7 +14,7 @@ N0 Preflight ─► N1 Test plan ─► N2 Build ─► N3 Gate ─► N4 Route 
 ```
 
 Priority when concerns conflict: **security > bugs > UI/UX > coding standards > ease of development.**
-One story at a time. Never merge to `main` yourself.
+Inside a phase, independent stories are built side by side and reviewed together (`implement-phase` → Working in parallel). Never merge to `main` yourself.
 
 ## State
 Keep `.graph/<story-id>/state.json` (`.graph/` is git-ignored):

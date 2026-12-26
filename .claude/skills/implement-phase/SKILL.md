@@ -14,7 +14,7 @@ P0 Load ─► P1 Plan + order (user confirms) ─► P2 Story loop ─► P3 Ph
 Rules that never bend:
 - You never merge to `main`. Each story is approved by the user at its N7. A finished phase goes into `develop`, which never deploys. `develop` goes to `main` once, when the whole app is done (user decision, 2026-12-26).
 - Deploys stay prompt-only. Merging to `main` deploys to staging (`deploy.yml`). Production needs the user's `v*` tag.
-- One story at a time. Each story's reviewers are subagents, and subagents can't start subagents, so stories can't run in parallel inside a phase.
+- Stories that don't need each other's code are built at the same time (the user's choice, 2026-12-26). See "Working in parallel".
 
 ## State
 `.graph/phase-<n>/state.json` (git-ignored), updated at every step:
@@ -27,6 +27,15 @@ Rules that never bend:
 Story statuses: pending, in_progress, approved, escalated, skipped (only if the user says so).
 
 **Resuming:** when asked to "continue the phase" (in this session or a new one), read the state and the current story's `.graph/<id>/state.json`, then pick up exactly there. Start a fresh session between stories if the conversation is getting long. Everything needed is on disk.
+
+## Working in parallel
+1. In P1, group the ordered stories into batches: a batch holds stories that don't read tables, pages or code another story in it creates. Say which shared files they'd all touch.
+2. Make one copy per story with `bin/worktree <name> story/<id>-<slug> <port> phase/<n>`. Each gets its own databases and browser test port. At most 4 builders at once on this Mac.
+3. Start one builder subagent per copy in one message. Give each the shared brief (`.graph/phase-2/builder-brief.md` is the model) and its requirements. The main session makes every design decision that affects two stories, before they start.
+4. Merge finished stories into `phase/<n>` one at a time, in dependency order, with the full `bin/check` after the last merge at the latest. Then remove the copy.
+5. Review the batch once, together, with all reviewers in parallel (`implement-story` N4 to N6, round cap 2). They then also see how the stories interact, so P3 is only needed if the phase has more than one batch.
+6. The user approves the batch, not each story. Open decisions still go to the user as soon as they come up.
+7. Work for the next phase that needs nothing from this one (tables, importers, drafts) may start early on its own branch. It merges only after this phase is approved.
 
 ## P0 Load
 1. Read the phase's paragraph in `docs/tech/harness.md` (section 6), the traceability table (section 6b, every row whose Phase column includes `<n>`), and the stories in `docs/product/story-map.md`.
