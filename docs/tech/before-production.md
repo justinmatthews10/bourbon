@@ -19,12 +19,12 @@ None of it matters while production has no release and no data.
 7. **Keep reset links out of the hosting logs.** Cloud Run logs every address, and a reset link's address is its secret for
    up to an hour. Exclude `httpRequest.requestUrl:"/reset-password/"` from the `_Default` log sink. The app's own log
    leaves addresses out in production, except on warnings and errors.
-8. **After the release:** run `bin/setup-monitoring` (adds the uptime check) and `bin/restore-drill`, and time a rollback
-   (target: under 5 minutes).
-7. **Turn on Google login.** `bin/deploy` doesn't pass `GOOGLE_CLIENT_ID` or `GOOGLE_CLIENT_SECRET` yet, so staging and
+8. **Turn on Google login.** `bin/deploy` doesn't pass `GOOGLE_CLIENT_ID` or `GOOGLE_CLIENT_SECRET` yet, so staging and
    production hide the button. Run `bin/setup-secrets google`, then add both to `bin/deploy`.
+9. **After the release:** run `bin/setup-monitoring` (adds the uptime check) and `bin/restore-drill`, and time a rollback
+   (target: under 5 minutes).
 
 ## After the first production deploy: make yourself the admin
 Log in on the live site **with Google** first. That proves the email is yours, and ends the access of anyone who signed up
-with it before you. Then run:
+with it before you. The command refuses an email nobody has confirmed. Then run:
 `gcloud run jobs execute bourbon-migrate --project bourbon-app-517519 --region us-east5 --args=user:promote-admin,YOUR_EMAIL --wait`

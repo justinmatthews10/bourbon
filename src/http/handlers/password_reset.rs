@@ -25,13 +25,21 @@ pub struct ResetPassword {
     password: Password,
 }
 
+async fn link_works(passwords: &Passwords<User>, email: &str, token: &str) -> laravel::Result<bool> {
+    // No account has a NUL character in its email, and Postgres refuses to look one up.
+    if email.contains('\0') {
+        return Ok(false);
+    }
+    Ok(passwords.validate(email, token).await?.is_some())
+}
+
 #[laravel::auth::page(reset_password)]
 pub async fn create(
     passwords: Passwords<User>,
     Params(token): Params<String>,
     Query(ResetLink { email }): Query<ResetLink>,
 ) -> laravel::Result<Page> {
-    let works = passwords.validate(&email, &token).await?.is_some();
+    let works = link_works(&passwords, &email, &token).await?;
     let link = works.then(|| json!({ "token": token, "email": email }));
 
     Ok(inertia::render("auth/ResetPassword", props! { link }))
@@ -49,7 +57,7 @@ pub async fn store(
     let link = redirect!(create, token = &token, email = &email);
 
     // Checked first, so a made-up link can't use us to look up passwords in the breach list.
-    if passwords.validate(&email, &token).await?.is_none() {
+    if !link_works(&passwords, &email, &token).await? {
         return Ok(link.into_response());
     }
     let form: ResetPassword = match request.validate().await {

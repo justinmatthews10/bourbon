@@ -12,7 +12,8 @@ url="postgres://bourbon:bourbon@127.0.0.1:5432/$db"
 
 git worktree add -b "$branch" "$copy" "$base"
 for database in "$db" "${db}_test" "${db}_e2e"; do
-    docker compose --project-directory "$main" exec -T postgres createdb -U bourbon "$database"
+    docker compose --project-directory "$main" exec -T postgres createdb -U bourbon "$database" ||
+        echo "Using the $database database that is already there."
 done
 
 # Real Google keys stay in the main copy.
@@ -22,6 +23,11 @@ export TEST_DATABASE_URL=${url}_test
 export E2E_DATABASE_URL=${url}_e2e
 export E2E_PORT=$port
 ENV
+# The same for plain `cargo test` (playwright.config.ts reads .worktree.env itself).
+cat >> "$copy/.cargo/config.local.toml" <<TOML
+[env]
+TEST_DATABASE_URL = "${url}_test"
+TOML
 
 # On a Mac, -c shares the files on disk until one side changes them.
 for folder in node_modules target; do

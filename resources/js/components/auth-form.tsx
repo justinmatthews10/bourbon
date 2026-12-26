@@ -1,6 +1,7 @@
 import { Form } from '@inertiajs/react';
 import * as React from 'react';
 
+import { ClearOnSubmit } from '@/components/clear-on-submit';
 import { FocusFirstError } from '@/components/focus-first-error';
 import { RememberMe, withRememberFlag } from '@/components/remember-me';
 import { RequestProblem } from '@/components/request-problem';
@@ -14,17 +15,6 @@ interface AuthFormProps {
     busyLabel: string;
     remember?: boolean;
     children: (errors: Record<string, string>) => React.ReactNode;
-}
-
-/** An old message may not be the reason if the next submit fails, so it goes as soon as one starts. */
-export function ClearOnSubmit({ processing, clearErrors }: { processing: boolean; clearErrors: () => void }) {
-    const clear = React.useEffectEvent(clearErrors);
-
-    React.useEffect(() => {
-        if (processing) clear();
-    }, [processing]);
-
-    return null;
 }
 
 export function AuthForm({

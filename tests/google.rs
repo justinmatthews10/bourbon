@@ -1,3 +1,5 @@
+mod common;
+
 use app::models::User;
 use laravel::auth::social::{self, Provider};
 use laravel::hash::PasswordHash;
@@ -9,8 +11,9 @@ use laravel::testing::prelude::*;
 use laravel::time::civil::Date;
 use laravel::time::{Dates, ToSpan};
 
+use common::PASSWORD;
+
 const EMAIL: &str = "sam@gmail.com";
-const PASSWORD: &str = "copper kettle on the porch";
 const CALLBACK: &str = "/auth/google/callback";
 
 fn born(years_ago: i64) -> String {
@@ -184,7 +187,11 @@ async fn sec_google_link_clears_unverified_password(app: Application) -> laravel
     app.get(CALLBACK)
         .await
         .assert_redirect_to("/shelf")
-        .assert_authenticated_as(&user);
+        .assert_authenticated_as(&user)
+        .assert_session_has(
+            "status",
+            "You now log in with Google. We removed the old password, because we never checked who set it.",
+        );
 
     app.get("/shelf")
         .with_cookies_from(&earlier)
@@ -263,7 +270,7 @@ async fn sec_google_pending_sign_up_expires(app: Application) -> laravel::Result
     let _google = social::fake().with(Provider::GOOGLE, sam());
     let callback = app.get(CALLBACK).await;
 
-    app.travel(31.minutes());
+    app.travel(30.minutes());
     give_date_of_birth(&app, &callback, born(30))
         .await
         .assert_redirect_to("/register")

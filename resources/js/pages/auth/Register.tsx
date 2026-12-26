@@ -4,7 +4,7 @@ import { AuthForm } from '@/components/auth-form';
 import { DateOfBirthField } from '@/components/date-of-birth-field';
 import { Field } from '@/components/field';
 import { GoogleLogin } from '@/components/google-login';
-import { PasswordInput } from '@/components/password-input';
+import { NewPasswordField } from '@/components/new-password-field';
 import { Input } from '@/components/ui/input';
 import { AuthLayout } from '@/layouts/auth-layout';
 
@@ -22,16 +22,7 @@ export default function Register() {
                             {(control) => <Input {...control} type="email" autoComplete="email" required />}
                         </Field>
                         <DateOfBirthField error={errors.date_of_birth} />
-                        <Field
-                            name="password"
-                            label="Password"
-                            hint="At least 12 characters. A few random words work well."
-                            error={errors.password}
-                        >
-                            {(control) => (
-                                <PasswordInput {...control} autoComplete="new-password" minLength={12} required />
-                            )}
-                        </Field>
+                        <NewPasswordField label="Password" error={errors.password} />
                     </>
                 )}
             </AuthForm>

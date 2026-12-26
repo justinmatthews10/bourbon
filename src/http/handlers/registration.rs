@@ -16,7 +16,7 @@ pub const EMAIL_TAKEN: &str = "That email is already registered. Log in instead.
 #[laravel::input]
 #[validate(anyone)]
 pub struct Register {
-    #[validate(bail, required.message("Enter your name."), max_length(255), SingleLine)]
+    #[validate(bail, required.message("Enter your name."), max_length(255).message("Use 255 characters or fewer."), SingleLine)]
     name: String,
     #[transform(lowercase)]
     #[validate(

@@ -5,6 +5,24 @@ import { RequestProblem } from '@/components/request-problem';
 import { StatusMessage } from '@/components/status-message';
 import { Button } from '@/components/ui/button';
 
+/** Stands in for the name on phones, where there's no room for it. */
+function PersonIcon() {
+    return (
+        <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            className="size-6 sm:hidden"
+        >
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21a8 8 0 0 1 16 0" />
+        </svg>
+    );
+}
+
 export function AppLayout({ title, children }: { title: string; children: React.ReactNode }) {
     const { user, admin } = usePage().props.auth;
 
@@ -12,7 +30,7 @@ export function AppLayout({ title, children }: { title: string; children: React.
         <>
             <Head title={`${title} - Bourbon`} />
             <header className="border-b bg-panel">
-                <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-2">
+                <div className="mx-auto flex max-w-7xl items-center gap-1 px-4 py-2 sm:gap-3">
                     <Link href="/shelf" className="inline-flex min-h-11 items-center font-display text-lg font-medium">
                         Bourbon
                     </Link>
@@ -25,9 +43,10 @@ export function AppLayout({ title, children }: { title: string; children: React.
                         href="/profile"
                         aria-label={`${user?.name}, your profile`}
                         data-testid="user-name"
-                        className="ml-auto inline-flex min-h-11 min-w-0 items-center text-sm text-muted-foreground underline"
+                        className="ml-auto inline-flex min-h-11 min-w-11 items-center justify-center text-sm text-muted-foreground underline"
                     >
-                        <span className="truncate">{user?.name}</span>
+                        <PersonIcon />
+                        <span className="hidden truncate sm:inline">{user?.name}</span>
                     </Link>
                     <Form action="/logout" method="post">
                         {({ processing }) => (

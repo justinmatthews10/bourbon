@@ -1,6 +1,8 @@
+import { useEffect, useRef } from 'react';
+
 import { AuthForm } from '@/components/auth-form';
 import { Field } from '@/components/field';
-import { PasswordInput } from '@/components/password-input';
+import { NewPasswordField } from '@/components/new-password-field';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { AuthLayout } from '@/layouts/auth-layout';
@@ -10,19 +12,26 @@ interface ResetPasswordProps {
     link: { token: string; email: string } | null;
 }
 
+/** It takes focus so screen readers read it out, also when the link stops working on submit. */
+function DeadLink() {
+    const message = useRef<HTMLParagraphElement>(null);
+
+    useEffect(() => message.current?.focus(), []);
+
+    return (
+        <AuthLayout title="This link doesn't work" fullPageLoads>
+            <p ref={message} tabIndex={-1} className="mb-4 text-sm outline-none" data-testid="dead-link">
+                No password was changed. Links work once, for 1 hour, and a newer link replaces an older one.
+            </p>
+            <Button asChild size="touch" className="w-full">
+                <a href="/forgot-password">Get a new link</a>
+            </Button>
+        </AuthLayout>
+    );
+}
+
 export default function ResetPassword({ link }: ResetPasswordProps) {
-    if (!link) {
-        return (
-            <AuthLayout title="This link doesn't work" fullPageLoads>
-                <p className="mb-4 text-sm" data-testid="dead-link">
-                    Links work once, for 1 hour, and a newer link replaces an older one.
-                </p>
-                <Button asChild size="touch" className="w-full">
-                    <a href="/forgot-password">Get a new link</a>
-                </Button>
-            </AuthLayout>
-        );
-    }
+    if (!link) return <DeadLink />;
 
     return (
         <AuthLayout title="Choose a new password" fullPageLoads>
@@ -41,16 +50,7 @@ export default function ResetPassword({ link }: ResetPasswordProps) {
                                 <Input {...control} type="email" value={link.email} autoComplete="username" readOnly />
                             )}
                         </Field>
-                        <Field
-                            name="password"
-                            label="New password"
-                            hint="At least 12 characters. A few random words work well."
-                            error={errors.password}
-                        >
-                            {(control) => (
-                                <PasswordInput {...control} autoComplete="new-password" minLength={12} required />
-                            )}
-                        </Field>
+                        <NewPasswordField label="New password" error={errors.password} />
                     </>
                 )}
             </AuthForm>

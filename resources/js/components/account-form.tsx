@@ -1,7 +1,7 @@
-import { Form } from '@inertiajs/react';
+import { Form, usePage } from '@inertiajs/react';
 import * as React from 'react';
 
-import { ClearOnSubmit } from '@/components/auth-form';
+import { ClearOnSubmit } from '@/components/clear-on-submit';
 import { FocusFirstError } from '@/components/focus-first-error';
 import { Button } from '@/components/ui/button';
 
@@ -25,9 +25,13 @@ export function AccountForm({
     children,
     'data-testid': testId,
 }: AccountFormProps) {
+    const { user } = usePage().props.auth;
+
     return (
         // noValidate: the server writes the messages, shown next to each field.
+        // A new account starts the form afresh, so nothing typed for the last one can be sent.
         <Form
+            key={user?.email}
             action={action}
             method={method}
             noValidate
@@ -39,6 +43,8 @@ export function AccountForm({
                 <>
                     <ClearOnSubmit processing={processing} clearErrors={clearErrors} />
                     <FocusFirstError errors={errors} />
+                    {/* Another tab can switch accounts, so the server checks this is still the one shown. */}
+                    <input type="hidden" name="shown_email" value={user?.email} />
                     {children?.(errors)}
                     <Button
                         type="submit"

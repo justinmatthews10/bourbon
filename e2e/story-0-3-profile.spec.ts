@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-import { collectConsoleErrors, expectAccessible, newAccount, signUp } from './support';
+import { collectConsoleErrors, expectAccessible, logIn, newAccount, signUp } from './support';
 
 // Few tests with several steps each: sign-ups are limited to 20 a minute for all browser tests together.
 
@@ -53,6 +53,7 @@ test('story 0.3: rename, get the password wrong, delete, and nothing private is 
     await test.step('a wrong password deletes nothing', async () => {
         await page.getByTestId('profile-delete').click();
         await expect(page.getByText("This can't be undone.")).toBeVisible();
+        await expect(page.getByTestId('delete-email')).toHaveText(account.email);
         await password.fill('not the password');
         await page.getByTestId('delete-form-submit').click();
         await expect(page.getByTestId('password-error')).toHaveText("That's not your password.");
@@ -125,4 +126,21 @@ test('story 0.3: profile pages are accessible, and an old Google login is done a
     await page.getByTestId('google-login-again-submit').click();
     await expect(page).toHaveURL(/\/login$/);
     await expect(page.getByTestId('google-login')).toBeVisible();
+});
+
+test('story 0.3 regression: an old tab changes only the account it shows', async ({ page, context }) => {
+    await logIn(page, 'demo@example.test');
+    await page.goto('/profile');
+
+    const otherTab = await context.newPage();
+    await otherTab.goto('/shelf');
+    await otherTab.getByTestId('logout').click();
+    await expect(otherTab.getByTestId('welcome')).toBeVisible();
+    await logIn(otherTab, 'admin@example.test');
+
+    await page.getByLabel('Name', { exact: true }).fill('Wrong Person');
+    await page.getByTestId('profile-form-submit').click();
+    await expect(page.getByTestId('status')).toHaveText(/different account now, so nothing was changed/);
+    await expect(page.getByTestId('profile-email')).toHaveText('admin@example.test');
+    await expect(page.getByLabel('Name', { exact: true })).toHaveValue('Admin User');
 });

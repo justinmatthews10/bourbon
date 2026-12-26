@@ -1,14 +1,16 @@
+mod common;
+
 use app::models::User;
 use laravel::http::client;
-use laravel::model::create;
 use laravel::prelude::*;
 use laravel::testing::prelude::*;
 use laravel::time::civil::Date;
 use laravel::time::{Dates, ToSpan};
 use sha1::{Digest, Sha1};
 
+use common::{PASSWORD, user_with_password};
+
 const EMAIL: &str = "sam@example.test";
-const PASSWORD: &str = "copper kettle on the porch";
 const REGISTERED: &str = "That email is already registered. Log in instead.";
 const NO_MATCH: &str = "That email and password don't match an account.";
 
@@ -44,10 +46,6 @@ fn sha1_hex(password: &str) -> String {
         .iter()
         .map(|byte| format!("{byte:02X}"))
         .collect()
-}
-
-async fn user_with_password(email: &str) -> laravel::Result<User> {
-    create!(User::factory() { email: email, password: PASSWORD }).await
 }
 
 #[laravel::test]

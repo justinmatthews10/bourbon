@@ -7,8 +7,9 @@ use laravel::time::Timestamp;
 use laravel::validation::invalid;
 use serde::Serialize;
 
-use super::session;
+use super::{profile, session};
 use crate::actions::accounts;
+use crate::http::wait;
 use crate::models::User;
 
 const GOOGLE_LOGIN_AT: &str = "google_login_at";
@@ -45,6 +46,8 @@ pub fn record_google_login(session: &Session) {
 pub struct DeleteAccount {
     /// Empty for people who only log in with Google.
     password: Option<Password>,
+    /// The email the page showed. Only compared, never saved.
+    shown_email: Option<String>,
 }
 
 pub async fn create(user: Authenticated<User>, session: Session) -> Page {
@@ -58,6 +61,10 @@ pub async fn store(
     inertia: Inertia,
     Valid(form): Valid<DeleteAccount>,
 ) -> laravel::Result<Redirect> {
+    if !profile::is_account_shown(&user, form.shown_email.as_deref()) {
+        return Ok(redirect!(create).with("status", profile::OTHER_ACCOUNT));
+    }
+
     match Proof::of(&user, &session) {
         Proof::Password => check_password(&auth, &user, form.password).await?,
         Proof::RecentGoogleLogin => {}
@@ -79,8 +86,9 @@ async fn check_password(auth: &Auth<User>, user: &User, password: Option<Passwor
 
     // Per account, so someone on a borrowed phone can't keep guessing. One more try every 3 minutes.
     let tries = format!("delete-account:{}", user.id);
-    if rate_limit::attempt(&tries, Limit::per(5, 15.minutes())).await?.is_err() {
-        invalid!(password => "Too many tries. Wait a few minutes and try again.");
+    if let Err(blocked) = rate_limit::attempt(&tries, Limit::per(5, 15.minutes())).await? {
+        let wait = wait::in_words(*blocked.retry_after());
+        invalid!(password => format!("Too many tries. Try again in {wait}."));
     }
 
     if !auth.check_password(&password).await? {

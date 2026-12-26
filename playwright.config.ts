@@ -1,10 +1,16 @@
+import { existsSync } from 'node:fs';
 import { defineConfig, devices } from '@playwright/test';
+
+// Copies made by bin/worktree have their own database and port.
+if (existsSync('.worktree.env')) process.loadEnvFile('.worktree.env');
 
 // The app under test runs on its own port and database, so it never touches
 // local dev data (8000) or the QA tester's instance (8001).
 const port = Number(process.env.E2E_PORT ?? 8010);
 const baseURL = `http://127.0.0.1:${port}`;
 const databaseUrl = process.env.E2E_DATABASE_URL ?? 'postgres://bourbon:bourbon@127.0.0.1:5432/bourbon_e2e';
+// Each test process gets its own address. Otherwise all of them together trip the login and sign-up limits.
+const address = `10.${(process.pid >> 16) & 255}.${(process.pid >> 8) & 255}.${process.pid & 255}`;
 // Debug build in CI too: it reuses the test build, keeping CI under its 15-minute budget.
 const binary = 'cargo run --quiet --';
 
@@ -16,6 +22,7 @@ export default defineConfig({
     reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
     use: {
         baseURL,
+        extraHTTPHeaders: { 'x-forwarded-for': address },
         trace: 'retain-on-failure',
         screenshot: 'only-on-failure',
     },
@@ -33,6 +40,8 @@ export default defineConfig({
             DATABASE_URL: databaseUrl,
             SERVER_PORT: String(port),
             APP_ENV: 'testing',
+            // Believes the address above, as it does behind the real host.
+            TRUST_HOSTING_PROXY: 'true',
             // Fast password hashing, as in src/testing.rs. The real setting takes seconds in a debug build.
             BCRYPT_ROUNDS: '4',
             // Shows the Google button. The tests never go to Google.

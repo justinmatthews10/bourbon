@@ -1,19 +1,18 @@
-import { expect, type Page, test } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
-import { collectConsoleErrors, expectAccessible } from './support';
-
-async function logIn(page: Page, email: string) {
-    await page.goto('/login');
-    await page.getByLabel('Email', { exact: true }).fill(email);
-    await page.getByLabel('Password', { exact: true }).fill('password');
-    await page.getByTestId('login-submit').click();
-    await expect(page.getByTestId('user-name')).toBeVisible();
-}
+import { collectConsoleErrors, expectAccessible, logIn } from './support';
 
 test('story A.0: an admin reaches the admin page from the header', async ({ page }) => {
     const errors = collectConsoleErrors(page);
 
     await logIn(page, 'admin@example.test');
+    // The profile link stays big enough to tap, even next to the admin link on a small phone.
+    await page.setViewportSize({ width: 320, height: 640 });
+    const profile = await page.getByTestId('user-name').boundingBox();
+    expect(profile?.width).toBeGreaterThanOrEqual(44);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+
     await page.getByTestId('admin-link').click();
 
     await expect(page).toHaveURL(/\/admin$/);
