@@ -63,7 +63,7 @@ async fn story_a_1_merge_moves_names_and_releases(app: Application) -> laravel::
     let batch = release(&from, ReleaseKind::Batch, "Fall", None).await?;
     let pick = release(&from, ReleaseKind::Pick, "Barrel 7", Some(101)).await?;
 
-    app.get(&format!("/admin/catalog/{}/merge/{}", from.id, kept.id))
+    app.get(format!("/admin/catalog/{}/merge/{}", from.id, kept.id))
         .acting_as(&admin().await?)
         .await
         .assert_ok()
@@ -86,7 +86,7 @@ async fn story_a_1_merge_moves_names_and_releases(app: Application) -> laravel::
 
     merge(&app, &from, &kept)
         .await?
-        .assert_redirect_to(&format!("/admin/catalog/{}", kept.id))
+        .assert_redirect_to(format!("/admin/catalog/{}", kept.id))
         .assert_session_has("status", "“Weather Vane” is merged into “Weathervane”.");
 
     let (from, kept, before) = (stored(&from).await?, stored(&kept).await?, kept);
@@ -140,10 +140,10 @@ async fn story_a_1_merge_keeps_old_links_one_step_long(app: Application) -> lara
 
     for merged in [&first, &second] {
         assert_eq!(stored(merged).await?.merged_into_id, Some(third.id));
-        app.get(&format!("/admin/catalog/{}", merged.id))
+        app.get(format!("/admin/catalog/{}", merged.id))
             .acting_as(&admin().await?)
             .await
-            .assert_redirect_to(&format!("/admin/catalog/{}", third.id))
+            .assert_redirect_to(format!("/admin/catalog/{}", third.id))
             .assert_session_has("status", format!("“{}” was merged into this entry.", merged.name));
     }
     assert_eq!(alias_names(&stored(&third).await?), ["One", "Two"]);
@@ -193,7 +193,7 @@ async fn story_a_1_merge_refuses_a_changed_entry(app: Application) -> laravel::R
 
             merge_shown(&app, from, kept, &shown)
                 .await?
-                .assert_redirect_to(&format!("/admin/catalog/{}", from.id))
+                .assert_redirect_to(format!("/admin/catalog/{}", from.id))
                 .assert_session_has(
                     "status",
                     "One of the two entries changed after you opened the page, so nothing was merged.",
@@ -217,7 +217,7 @@ async fn story_a_1_merge_only_into_another_approved_entry(app: Application) -> l
     let choose = format!("/admin/catalog/{}/merge", from.id);
 
     for wrong in [&from, &draft, &rejected, &merged] {
-        app.get(&format!("{choose}/{}", wrong.id))
+        app.get(format!("{choose}/{}", wrong.id))
             .acting_as(&admin().await?)
             .await
             .assert_redirect_to(&choose)
@@ -241,9 +241,9 @@ async fn story_a_1_merge_only_into_another_approved_entry(app: Application) -> l
         .acting_as(&admin().await?)
         .with_session(json!({ "status": "Nothing was saved." }))
         .await
-        .assert_redirect_to(&format!("/admin/catalog/{}", kept.id))
+        .assert_redirect_to(format!("/admin/catalog/{}", kept.id))
         .assert_session_has("status", "Nothing was saved.");
-    app.get(&format!("{path}/merge"))
+    app.get(format!("{path}/merge"))
         .acting_as(&admin().await?)
         .await
         .assert_redirect_to(&path);
@@ -259,7 +259,7 @@ async fn story_a_1_merge_finds_the_entry_to_keep(app: Application) -> laravel::R
     let other = approved("Moth", "Ember").await?;
     create!(Product::factory() { brand: "Tin", name: "Weathervane" }).await?;
     let found = async |query: &str, ids: Value| {
-        app.get(&format!("/admin/catalog/{}/merge{query}", from.id))
+        app.get(format!("/admin/catalog/{}/merge{query}", from.id))
             .acting_as(&admin)
             .await
             .assert_ok()
@@ -275,7 +275,7 @@ async fn story_a_1_merge_finds_the_entry_to_keep(app: Application) -> laravel::R
     found("?q=weathervane", json!([])).await;
     found("?q=em%00ber", json!([other.id])).await;
     found("?q=100%25", json!([])).await;
-    app.get(&format!("/admin/catalog/{}/merge?q={}", from.id, "x".repeat(101)))
+    app.get(format!("/admin/catalog/{}/merge?q={}", from.id, "x".repeat(101)))
         .acting_as(&admin)
         .await
         .assert_inertia()
@@ -284,7 +284,7 @@ async fn story_a_1_merge_finds_the_entry_to_keep(app: Application) -> laravel::R
     for number in 0..20 {
         approved("Crowd", &format!("Number {number}")).await?;
     }
-    app.get(&format!("/admin/catalog/{}/merge?q=crowd", from.id))
+    app.get(format!("/admin/catalog/{}/merge?q=crowd", from.id))
         .acting_as(&admin)
         .await
         .assert_inertia()

@@ -41,7 +41,7 @@ src/
   models/                #[model] structs
   actions/               changes across several tables (accounts.rs: delete an account)
   rules/                 our own validation rules (age 21+, breached passwords)
-  catalog/               bourbon label rules (27 CFR Part 5) and the draft file format
+  catalog/               bourbon label rules (27 CFR Part 5), the draft file format, and reviewing and merging entries
   config/                database.rs, services.rs (Google OAuth), filesystems.rs (R2)
   console/               our commands: catalog:import
 database/migrations/     forward-only Rust migrations
@@ -67,6 +67,7 @@ Our additions: `e2e/` (Playwright), `docker/` (Dockerfile, compose), `bin/check`
 Bottle status rules (allowed moves, date order, last-bottle-finished moves the shelf entry to Tasted) live in one Rust module, run in the same database transaction as the status change, with unit tests for every move in `decisions.md` I.
 Validation from 27 CFR Part 5 (BiB = 100 proof and 4+ years, etc.) lives in one Rust module (`src/catalog/label_rules.rs`) used by the importer, both forms and the admin approval screen.
 A submission's review status is its product's `status`, not a second column, so the two can't disagree. Catalog search compares `search_key(...)`, a database function that ignores case and punctuation.
+A product's `updated_at` is its version in the review queue: anything that changes a product, its aliases or its releases must set it, so a form left open in an old tab is refused (`src/catalog/review.rs`).
 
 ## Auth
 - **Web:** built-in session auth. Google login through the built-in OAuth support. Registration requires a date of birth showing age 21+.

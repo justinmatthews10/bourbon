@@ -64,7 +64,7 @@ async fn story_a_1_save_keeps_every_field_without_approving(app: Application) ->
         }),
     )
     .await?
-    .assert_redirect_to(&format!("/admin/catalog/{}", product.id))
+    .assert_redirect_to(format!("/admin/catalog/{}", product.id))
     .assert_session_has("status", "Your changes are saved.");
 
     let saved = stored(&product).await?;
@@ -309,6 +309,36 @@ async fn story_a_1_releases_are_changed_in_place(app: Application) -> laravel::R
         .assert_not_found();
     assert_eq!(label_and_proof(&stored(&product).await?), saved);
     assert_ne!(elsewhere.fresh().await?.unwrap().label, "Mine");
+    Ok(())
+}
+
+#[laravel::test]
+async fn story_a_1_releases_can_swap_kinds(app: Application) -> laravel::Result<()> {
+    let product = draft().await?;
+    let mut ids = Vec::new();
+    for kind in [ReleaseKind::Batch, ReleaseKind::Year] {
+        ids.push(
+            create!(Release::factory() { product: &product, kind: kind, label: "Fall" })
+                .await?
+                .id,
+        );
+    }
+
+    let releases = json!([
+        { "id": ids[0], "kind": "year", "label": "Fall" },
+        { "id": ids[1], "kind": "batch", "label": "Fall" },
+    ]);
+    send(&app, &product, json!({ "releases": releases }))
+        .await?
+        .assert_session_has("status", "Your changes are saved.");
+
+    let saved = stored(&product).await?;
+    let kinds: Vec<_> = saved
+        .releases
+        .iter()
+        .map(|release| (release.id, release.kind))
+        .collect();
+    assert_eq!(kinds, [(ids[0], ReleaseKind::Year), (ids[1], ReleaseKind::Batch)]);
     Ok(())
 }
 

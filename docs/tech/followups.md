@@ -44,3 +44,5 @@ Deleting an account happens in one place: `src/actions/accounts.rs`. Anything ne
 - [ ] **Phase 3: keep approved submissions, with the submitter removed.** Test: `story_0_3_keeps_approved_submissions`.
 - [ ] **Phase 4: name the wishlist, tastings and photos on the delete page.** (UX-8)
 - [ ] **Phase 4: delete the person's bottles, tastings and photos, including the photo files in storage.** Test: `story_0_3_deletes_everything_incl_r2`.
+- [ ] **Phase 4: merging moves shelf entries, bottles and tastings too.** The place is marked in `src/catalog/merge.rs`. Removing a release on the review page must also handle the bottles that point at it.
+- [ ] **When photos arrive: merging leaves the merged entry's image behind.** Decide whether the kept one takes it when it has none.

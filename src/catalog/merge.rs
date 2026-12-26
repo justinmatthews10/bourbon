@@ -99,14 +99,15 @@ async fn new_aliases(from: &Product, kept: &Product) -> laravel::Result<Vec<Stri
 
 pub async fn merge(from: (u64, Option<Timestamp>), kept: (u64, Option<Timestamp>)) -> laravel::Result<Outcome> {
     db::transaction(async |_| {
-        // Always in the same order, so two merges at once can't wait for each other forever.
-        let (from, kept) = if from.0 < kept.0 {
-            let first = review::unchanged(from.0, from.1).await?;
-            (first, review::unchanged(kept.0, kept.1).await?)
-        } else {
-            let first = review::unchanged(kept.0, kept.1).await?;
-            (review::unchanged(from.0, from.1).await?, first)
-        };
+        // Both at once and always in the same order, so two merges can't wait for each other forever.
+        Product::query()
+            .filter(Product::id.is_in([from.0, kept.0]))
+            .order_by(Product::id)
+            .lock_for_update()
+            .get()
+            .await?;
+        let from = review::unchanged(from.0, from.1).await?;
+        let kept = review::unchanged(kept.0, kept.1).await?;
         let (Some(from), Some(kept)) = (from, kept) else {
             return Ok(Outcome::Changed);
         };

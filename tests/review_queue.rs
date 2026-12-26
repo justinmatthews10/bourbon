@@ -155,7 +155,7 @@ async fn story_a_1_list_says_where_each_came_from(app: Application) -> laravel::
         list.assert_inertia()
             .equals(&format!("entries.data.{index}.origin"), &origin);
         let page = app
-            .get(&format!("/admin/catalog/{}", product.id))
+            .get(format!("/admin/catalog/{}", product.id))
             .acting_as(&admin)
             .await;
         page.assert_inertia().equals("origin", &origin);
@@ -186,7 +186,7 @@ async fn story_a_1_review_page_shows_everything(app: Application) -> laravel::Re
     })
     .await?;
 
-    app.get(&format!("/admin/catalog/{}", product.id))
+    app.get(format!("/admin/catalog/{}", product.id))
         .acting_as(&admin)
         .await
         .assert_ok()
@@ -231,7 +231,7 @@ async fn story_a_1_review_page_lists_likely_duplicates(app: Application) -> lara
     let same_as_alias = entry("Old Six", ProductStatus::Draft).await?;
     entry("Seven Year", ProductStatus::Approved).await?;
 
-    app.get(&format!("/admin/catalog/{}", product.id))
+    app.get(format!("/admin/catalog/{}", product.id))
         .acting_as(&admin)
         .await
         .assert_inertia()
