@@ -57,6 +57,7 @@ app (SEC-2): one always stayed, and both went once the lock was taken out.
 
 ## For later phases
 Deleting an account happens in one place: `src/actions/accounts.rs`. Anything new that belongs to a person is deleted there.
+- [ ] **Not urgent: let an admin take an approved bourbon out of the catalog.** Asked for by the user on 2026-12-26. Decide first what people who have it on their shelf see (Phase 4 adds shelves). Hiding it, so it can come back, is safer than deleting. Rule 4 in `../product/catalog.md` changes with it.
 - [ ] **Phase 4: name the wishlist, tastings and photos on the delete page.** (UX-8)
 - [ ] **Phase 4: delete the person's bottles, tastings and photos, including the photo files in storage.** Test: `story_0_3_deletes_everything_incl_r2`.
 - [ ] **Phase 4: merging moves shelf entries, bottles and tastings too.** The place is marked in `src/catalog/merge.rs`. Removing a release on the review page must also handle the bottles that point at it.
