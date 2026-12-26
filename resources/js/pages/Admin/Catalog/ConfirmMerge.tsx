@@ -2,8 +2,10 @@ import { Form, Link } from '@inertiajs/react';
 
 import { Button } from '@/components/ui/button';
 import { AppLayout } from '@/layouts/app-layout';
-import { describeAge, releaseKinds } from '@/lib/catalog';
-import type { Release, Summary } from '@/types/admin';
+import { availabilityNames, releaseKinds } from '@/lib/bourbon';
+import { ageInSentence } from '@/lib/review';
+import type { Release } from '@/types';
+import type { Summary } from '@/types/admin';
 
 type ReleaseLabel = Pick<Release, 'id' | 'kind' | 'label'>;
 
@@ -12,7 +14,7 @@ interface ConfirmMergeProps {
     kept: Summary;
     new_aliases: string[];
     moved_releases: ReleaseLabel[];
-    dropped_releases: ReleaseLabel[];
+    dropped_releases: Release[];
     /** Why it can't go ahead. Usually empty. */
     problems: string[];
 }
@@ -28,7 +30,7 @@ function Bourbon({ heading, bourbon, testId }: { heading: string; bourbon: Summa
                 <li>{bourbon.brand}</li>
                 <li>{bourbon.distillery_name}</li>
                 <li>{bourbon.proof} proof</li>
-                <li className="first-letter:uppercase">{describeAge(bourbon.age_years)}</li>
+                <li className="first-letter:uppercase">{ageInSentence(bourbon.age_years)}</li>
             </ul>
         </section>
     );
@@ -51,6 +53,17 @@ function Changes({ title, items }: { title: string; items: string[] }) {
 
 const inWords = ({ kind, label }: ReleaseLabel) => `${label} (${releaseKinds[kind].toLowerCase()})`;
 
+/** A dropped release takes its proof and availability with it, so they're spelled out. */
+function withFacts(release: Release) {
+    const { proof, availability } = release;
+    const facts = [
+        proof && `${proof} proof`,
+        availability && `availability: ${availabilityNames[availability].toLowerCase()}`,
+    ].filter(Boolean);
+
+    return [inWords(release), ...facts].join(', ');
+}
+
 export default function ConfirmMerge({
     entry,
     kept,
@@ -59,6 +72,11 @@ export default function ConfirmMerge({
     dropped_releases: dropped,
     problems,
 }: ConfirmMergeProps) {
+    // With the same name on both, the name alone doesn't say which one is meant.
+    const sameName = entry.name === kept.name;
+    const goes = sameName ? 'the one that goes away' : entry.name;
+    const stays = sameName ? 'the one that stays' : kept.name;
+
     return (
         <AppLayout title={`Merge ${entry.name}`} tabBarAtEnd>
             <div className="max-w-2xl">
@@ -71,7 +89,7 @@ export default function ConfirmMerge({
                     <div data-testid="merge-problems" className="mt-6">
                         <p className="font-medium text-destructive">These can't be merged yet.</p>
                         <p className="mt-1 wrap-anywhere">
-                            Releases of {entry.name} would break a label rule on {kept.name}:
+                            Releases of {goes} would break a label rule on {stays}:
                         </p>
                         <ul className="my-3 list-disc pl-6 wrap-anywhere">
                             {problems.map((problem) => (
@@ -85,12 +103,15 @@ export default function ConfirmMerge({
                         <h2 className="mt-6 text-lg font-medium">What happens</h2>
                         <ul data-testid="merge-plan" className="my-3 list-disc pl-6 wrap-anywhere">
                             <li>
-                                {entry.name} leaves the catalog. Only its names and its releases carry over, not its
-                                proof, age or description.
+                                {sameName ? 'The one that goes away' : entry.name} leaves the catalog. Only its names
+                                and its releases carry over, not its proof, age or description.
                             </li>
-                            <Changes title={`New other names for ${kept.name}:`} items={names} />
-                            <Changes title={`Releases that move to ${kept.name}:`} items={moved.map(inWords)} />
-                            <Changes title="Releases it already has, so these go away:" items={dropped.map(inWords)} />
+                            <Changes title={`New other names for ${stays}:`} items={names} />
+                            <Changes title={`Releases that move to ${stays}:`} items={moved.map(inWords)} />
+                            <Changes
+                                title={`Releases ${stays} already has. It keeps its own, and these go away:`}
+                                items={dropped.map(withFacts)}
+                            />
                         </ul>
                         <p className="mb-4 font-medium">This can't be undone.</p>
                         <Form

@@ -15,11 +15,14 @@ const places = [
     },
 ];
 
-function useCurrent() {
+export function useCurrent() {
     const path = usePage().url.split('?')[0];
 
     return (href: string) => {
         if (path === href) return 'page' as const;
+
+        // Adding a missing bourbon is reached from the catalog.
+        if (href === '/catalog' && path.startsWith('/suggestions/')) return 'true' as const;
 
         return path.startsWith(`${href}/`) ? ('true' as const) : undefined;
     };

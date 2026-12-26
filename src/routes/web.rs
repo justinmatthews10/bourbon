@@ -4,7 +4,7 @@ use laravel::prelude::*;
 
 use crate::http::handlers::{
     account_deletion, admin, catalog, google_login, google_registration, google_relogin, password_reset, profile,
-    registration, reset_link, session, shelf, welcome,
+    registration, reset_link, session, shelf, suggestions, welcome,
 };
 use crate::http::middleware::{never_cached, no_referrer, no_reset_while_logged_in, require_admin};
 
@@ -54,6 +54,8 @@ pub fn routes(route: &mut Router) {
         route.get("/shelf", shelf::index);
         route.get("/catalog", catalog::index);
         route.get("/catalog/{product}", catalog::show);
+        route.get("/suggestions/create", suggestions::create);
+        route.post("/suggestions", suggestions::store);
         route.get("/profile", profile::show);
         route.put("/profile", profile::update);
         route.get("/profile/delete", account_deletion::create);

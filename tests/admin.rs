@@ -3,6 +3,7 @@ mod common;
 use app::models::{Role, User};
 use laravel::model::{create, update};
 use laravel::prelude::*;
+use laravel::testing::TestRequest;
 use laravel::testing::prelude::*;
 use serde_json::Value;
 
@@ -37,6 +38,16 @@ async fn admin_routes(app: &Application) -> laravel::Result<Vec<(String, String)
                 .map(move |method| (method, uri.to_owned()))
         })
         .collect())
+}
+
+fn send(app: &Application, method: &str, path: &str) -> TestRequest {
+    match method {
+        "GET" => app.get(path),
+        "POST" => app.post(path),
+        "PUT" => app.put(path),
+        "PATCH" => app.patch(path),
+        _ => app.delete(path),
+    }
 }
 
 /// `{product}` and friends become 1: access is refused before anything is looked up.
@@ -114,16 +125,30 @@ async fn story_a_0_non_admin_403(app: Application) -> laravel::Result<()> {
 
     for (method, uri) in routes {
         let path = concrete(&uri);
-        let request = |path: &str| match method.as_str() {
-            "GET" => app.get(path),
-            "POST" => app.post(path),
-            "PUT" => app.put(path),
-            "PATCH" => app.patch(path),
-            _ => app.delete(path),
-        };
 
-        request(&path).with_cookies_from(&login).await.assert_forbidden();
-        request(&path).await.assert_redirect_to("/login");
+        send(&app, &method, &path)
+            .with_cookies_from(&login)
+            .await
+            .assert_forbidden();
+        send(&app, &method, &path).await.assert_redirect_to("/login");
+    }
+    Ok(())
+}
+
+#[laravel::test]
+async fn sec_admin_actions_from_another_site_are_refused(app: Application) -> laravel::Result<()> {
+    person(EMAIL, Role::Admin).await?;
+    let login = log_in(&app, EMAIL, "password").await;
+    let routes = admin_routes(&app).await?;
+    let actions: Vec<_> = routes.iter().filter(|(method, _)| method != "GET").collect();
+    assert!(actions.len() >= 3, "{actions:?}");
+
+    for (method, uri) in actions {
+        send(&app, method, &concrete(uri))
+            .with_cookies_from(&login)
+            .header("sec-fetch-site", "cross-site")
+            .await
+            .assert_forbidden();
     }
     Ok(())
 }

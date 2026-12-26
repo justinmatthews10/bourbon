@@ -4,24 +4,15 @@ import { BottleImage } from '@/components/bottle-image';
 import { Rarity, rarityColor } from '@/components/rarity';
 import { ReviewBadge } from '@/components/review-badge';
 import { AppLayout } from '@/layouts/app-layout';
-import { describeAge, styleNames } from '@/lib/bourbon';
+import { describeAge, releaseKinds, styleNames } from '@/lib/bourbon';
 import { cn } from '@/lib/utils';
-import type { Availability, Product } from '@/types';
+import type { PriceRange, Product, Release } from '@/types';
 
 interface Mashbill {
     corn: number;
     rye: number;
     wheat: number;
     barley: number;
-}
-
-interface Release {
-    id: number;
-    kind: 'batch' | 'year' | 'pick';
-    label: string;
-    /** `null` means the same as the bourbon itself, and so for `availability`. */
-    proof: string | null;
-    availability: Availability | null;
 }
 
 interface PhotoCredit {
@@ -35,19 +26,13 @@ interface ProductDetails extends Product {
     distillery: string;
     /** `null` means undisclosed. */
     mashbill: Mashbill | null;
-    price_range: '$' | '$$' | '$$$' | '$$$$' | null;
+    price_range: PriceRange | null;
     description: string | null;
     aliases: string[];
     releases: Release[];
     photo_credit: PhotoCredit | null;
     rejection_reason: string | null;
 }
-
-const releaseKinds: Record<Release['kind'], string> = {
-    batch: 'Batch',
-    year: 'Year',
-    pick: 'Store or barrel pick',
-};
 
 const priceWords = { $: 'lowest', $$: 'second lowest', $$$: 'second highest', $$$$: 'highest' };
 
@@ -118,7 +103,10 @@ function Tooltip({ product }: { product: ProductDetails }) {
                 <dl className="mt-4 grid gap-1 border-t pt-4">
                     <Fact label="Brand">{product.brand}</Fact>
                     <Fact label="Distillery">{product.distillery}</Fact>
-                    <Fact label="Mashbill">{describeMashbill(product.mashbill)}</Fact>
+                    {/* Nobody asked for it yet while a suggestion waits, so "Undisclosed" would be a guess. */}
+                    {(product.mashbill || !product.review) && (
+                        <Fact label="Mashbill">{describeMashbill(product.mashbill)}</Fact>
+                    )}
                     {product.price_range && (
                         <Fact label="Price range">
                             <span aria-hidden="true">{product.price_range}</span>
@@ -178,7 +166,7 @@ function ReviewNotice({ product }: { product: ProductDetails }) {
             <ReviewBadge review={product.review} />
             <p className="mt-2">
                 {product.review === 'pending'
-                    ? 'Only you can see this bourbon until it has been checked.'
+                    ? "Only you can see this bourbon until it's approved."
                     : 'Only you can see this bourbon.'}
             </p>
             {product.rejection_reason && (

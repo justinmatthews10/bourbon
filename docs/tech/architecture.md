@@ -41,7 +41,7 @@ src/
   models/                #[model] structs
   actions/               changes across several tables (accounts.rs: delete an account)
   rules/                 our own validation rules (age 21+, breached passwords)
-  catalog/               bourbon label rules (27 CFR Part 5), the draft file format, search text cleanup, reviewing and merging entries, following merges
+  catalog/               bourbon label rules (27 CFR Part 5), the draft file format, search text cleanup, adding a suggestion, reviewing and merging entries, following merges
   config/                database.rs, services.rs (Google OAuth), filesystems.rs (R2)
   console/               our commands: catalog:import
 database/migrations/     forward-only Rust migrations

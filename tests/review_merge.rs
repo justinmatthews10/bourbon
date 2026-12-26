@@ -1,7 +1,7 @@
 mod common;
 
-use app::models::{Product, ProductAlias, ProductStatus, Release, ReleaseKind, Style, User};
-use laravel::model::create;
+use app::models::{Availability, Product, ProductAlias, ProductStatus, Release, ReleaseKind, Style, User};
+use laravel::model::{create, update};
 use laravel::numeric::Decimal;
 use laravel::prelude::*;
 use laravel::testing::TestResponse;
@@ -79,7 +79,7 @@ async fn story_a_1_merge_moves_names_and_releases(app: Application) -> laravel::
         .has_count("moved_releases", 2)
         .equals(
             "dropped_releases",
-            json!([{ "id": dropped.id, "kind": "year", "label": "FALL" }]),
+            json!([{ "id": dropped.id, "kind": "year", "label": "FALL", "proof": "99", "availability": null }]),
         )
         .equals("problems", json!([]));
     assert_eq!(stored(&from).await?.releases.len(), 3, "looking changes nothing");
@@ -117,14 +117,81 @@ async fn story_a_1_merge_moves_names_and_releases(app: Application) -> laravel::
 }
 
 #[laravel::test]
-async fn story_a_1_merge_leaves_a_shared_proof_alone(app: Application) -> laravel::Result<()> {
+async fn story_a_1_merge_leaves_a_shared_proof_and_availability_alone(app: Application) -> laravel::Result<()> {
     let kept = approved("Tin", "Weathervane").await?;
     let from = approved("Tin", "Weather Vane").await?;
-    let batch = release(&from, ReleaseKind::Batch, "One", None).await?;
+    assert!(from.availability.is_some() && from.availability == kept.availability);
+    release(&from, ReleaseKind::Batch, "One", None).await?;
 
     merge(&app, &from, &kept).await?;
 
-    assert_eq!(labels(&stored(&kept).await?), [(batch.id, "One".to_owned(), None)]);
+    let moved = &stored(&kept).await?.releases[0];
+    assert_eq!((&moved.proof, moved.availability), (&None, None));
+    Ok(())
+}
+
+#[laravel::test]
+async fn story_a_1_regression_merge_keeps_how_rare_a_release_is(app: Application) -> laravel::Result<()> {
+    let kept = Product::factory()
+        .approved()
+        .create()
+        .availability(Availability::Everyday)
+        .await?;
+    let from = Product::factory()
+        .approved()
+        .create()
+        .availability(Availability::Discontinued)
+        .await?;
+    release(&from, ReleaseKind::Year, "2009", None).await?;
+    let own = release(&from, ReleaseKind::Year, "2010", None).await?;
+    update!(Release::query().filter(Release::id.eq(own.id)) { availability: Availability::Limited }).await?;
+
+    merge(&app, &from, &kept).await?;
+
+    let mut releases = stored(&kept).await?.releases.to_vec();
+    releases.sort_by_key(|release| release.id);
+    let availability: Vec<_> = releases.iter().map(|release| release.availability).collect();
+    assert_eq!(
+        availability,
+        [Some(Availability::Discontinued), Some(Availability::Limited)]
+    );
+    Ok(())
+}
+
+#[laravel::test]
+async fn story_a_1_regression_merge_search_for_punctuation_is_no_search(app: Application) -> laravel::Result<()> {
+    let from = Product::factory().create().await?;
+    approved("Tin", "Unrelated").await?;
+
+    app.get(format!("/admin/catalog/{}/merge?q=%3F%21", from.id))
+        .acting_as(&admin().await?)
+        .await
+        .assert_inertia()
+        .equals("q", "")
+        .has_count("found", 0);
+    Ok(())
+}
+
+#[laravel::test]
+async fn story_a_1_regression_merge_shows_what_a_dropped_release_had_from_its_bourbon(
+    app: Application,
+) -> laravel::Result<()> {
+    let kept = approved("Tin", "Weathervane").await?;
+    let from = Product::factory()
+        .approved()
+        .create()
+        .proof(Decimal::from(100))
+        .availability(Availability::Discontinued)
+        .await?;
+    release(&kept, ReleaseKind::Batch, "B-1", None).await?;
+    release(&from, ReleaseKind::Batch, "B-1", None).await?;
+
+    app.get(format!("/admin/catalog/{}/merge/{}", from.id, kept.id))
+        .acting_as(&admin().await?)
+        .await
+        .assert_inertia()
+        .equals("dropped_releases.0.proof", "100")
+        .equals("dropped_releases.0.availability", "discontinued");
     Ok(())
 }
 

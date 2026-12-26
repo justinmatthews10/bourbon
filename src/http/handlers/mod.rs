@@ -10,4 +10,5 @@ pub mod registration;
 pub mod reset_link;
 pub mod session;
 pub mod shelf;
+pub mod suggestions;
 pub mod welcome;

@@ -26,6 +26,9 @@ const address = (q: string, page = 1) => {
     return query ? `/catalog?${query}` : '/catalog';
 };
 
+/** What was searched for becomes the name on the form. */
+const addAddress = (q: string) => `/suggestions/create${q && `?${new URLSearchParams({ name: q })}`}`;
+
 function SearchBox({ q }: { q: string }) {
     const [typed, setTyped] = useState(q);
     const pause = useRef<number>(undefined);
@@ -157,12 +160,25 @@ export default function CatalogIndex({ q, products }: { q: string; products: Res
                 {products.total === 0 && q && (
                     <div data-testid="no-results" className="mt-3 rounded-lg border-2 bg-panel p-6">
                         <p>Check the spelling, or try fewer words.</p>
-                        <Button asChild variant="outline" size="touch" className="mt-4">
-                            <Link href="/catalog">Show all bourbons</Link>
-                        </Button>
+                        <div className="mt-4 flex flex-wrap gap-3">
+                            <Button asChild size="touch">
+                                <Link href={addAddress(q)}>Add this bourbon</Link>
+                            </Button>
+                            <Button asChild variant="outline" size="touch">
+                                <Link href="/catalog">Show all bourbons</Link>
+                            </Button>
+                        </div>
                     </div>
                 )}
                 <Pages q={q} results={products} />
+                {(products.total > 0 || !q) && (
+                    <p className="mt-4 text-sm text-muted-foreground">
+                        Can't find it?{' '}
+                        <Link href={addAddress(q)} className="inline-flex min-h-11 items-center underline">
+                            Add a missing bourbon
+                        </Link>
+                    </p>
+                )}
             </div>
         </AppLayout>
     );

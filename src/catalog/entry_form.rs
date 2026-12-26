@@ -19,7 +19,7 @@ pub struct EntryForm {
     #[serde(default)]
     #[validate(distinct.message("Choose each style once."), invalid = "Choose styles from the list.")]
     pub styles: Vec<Style>,
-    #[validate(bail, decimal(0, 2).message("Enter a number above 0, up to 200, with at most 2 decimals."), between(0.01, 200).message("Enter a number above 0, up to 200, with at most 2 decimals."), invalid = "Enter a number above 0, up to 200, with at most 2 decimals.")]
+    #[validate(bail, decimal(0, 2).message("Enter the proof, from 80 to 200, with at most 2 decimals."), between(0.01, 200).message("Enter the proof, from 80 to 200, with at most 2 decimals."), invalid = "Enter the proof, from 80 to 200, with at most 2 decimals.")]
     pub proof: Decimal,
     #[validate(between(1, 50).message("Enter whole years from 1 to 50, or leave it empty."), invalid = "Enter whole years from 1 to 50, or leave it empty.")]
     pub age_years: Option<i16>,
@@ -100,7 +100,7 @@ impl EntryForm {
     fn check_releases(&self, problems: &mut InvalidInput) {
         for (index, release) in self.releases.iter().enumerate() {
             let same = |other: &ReleaseForm| {
-                other.kind == release.kind && other.label.to_lowercase() == release.label.to_lowercase()
+                other.kind == release.kind && lowercase(&other.label) == lowercase(&release.label)
             };
             if self.releases.iter().take(index).any(same) {
                 problems.add(format!("releases.{index}.label"), "This release is listed twice.");
@@ -126,4 +126,9 @@ impl EntryForm {
             }
         }
     }
+}
+
+/// Letter by letter, as the database does it, so both agree on which labels are the same.
+fn lowercase(label: &str) -> String {
+    label.chars().filter_map(|c| c.to_lowercase().next()).collect()
 }

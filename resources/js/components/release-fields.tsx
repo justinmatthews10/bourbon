@@ -5,8 +5,8 @@ import { Field } from '@/components/field';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
-import { releaseKinds } from '@/lib/catalog';
-import type { Release } from '@/types/admin';
+import { releaseKinds } from '@/lib/bourbon';
+import type { Release } from '@/types';
 
 interface ReleaseFieldsProps {
     releases: Release[];

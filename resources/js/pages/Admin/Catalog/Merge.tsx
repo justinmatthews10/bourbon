@@ -4,7 +4,7 @@ import { Field } from '@/components/field';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { AppLayout } from '@/layouts/app-layout';
-import { describeStrength } from '@/lib/catalog';
+import { describeStrength } from '@/lib/review';
 import type { Summary } from '@/types/admin';
 
 interface CatalogMergeProps {
@@ -29,7 +29,8 @@ export default function CatalogMerge({ entry, q, found, most_results: mostResult
                     Choose the approved bourbon to keep. You'll see both before anything happens.
                 </p>
                 <Form
-                    key={q}
+                    // Keeps the search box, and the keyboard focus in it.
+                    options={{ preserveState: true }}
                     action={`/admin/catalog/${entry.id}/merge`}
                     method="get"
                     className="flex flex-wrap items-end gap-3"

@@ -1,22 +1,14 @@
 import { randomUUID } from 'node:crypto';
 import { expect, test, type Page } from '@playwright/test';
 
-import { collectConsoleErrors, expectAccessible, expectNoSidewaysScroll, importDrafts, logIn } from './support';
-
-/** Opens the newest entry with this name. The list is oldest first, and other tests add to it. */
-async function openEntry(page: Page, name: string) {
-    await page.goto('/admin/catalog');
-    const entry = page.getByRole('link', { name, exact: true });
-    // An entry can be on a later page, once enough tests have added theirs.
-    while (!(await entry.isVisible())) {
-        const next = page.getByRole('link', { name: 'Next', exact: true });
-        const address = await next.getAttribute('href');
-        await next.click();
-        await page.waitForURL(`**${address}`);
-    }
-    await entry.click();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
-}
+import {
+    collectConsoleErrors,
+    expectAccessible,
+    expectNoSidewaysScroll,
+    importDrafts,
+    logIn,
+    openEntry,
+} from './support';
 
 const status = (page: Page) => page.getByTestId('status');
 
@@ -82,6 +74,8 @@ test('story A.1: fix a draft, approve it, then merge its duplicate into it', asy
         await openEntry(page, other);
         await makeDuplicateOf(page, name, brand);
         await page.getByTestId('merge-link').click();
+        // The page before has a link with the same name.
+        await page.waitForURL(/\/merge$/);
         await page.getByRole('link', { name, exact: true }).click();
         await expect(page.getByTestId('merge-from')).toContainText(other);
         await expect(page.getByTestId('merge-kept')).toContainText(name);
@@ -168,7 +162,7 @@ test('story A.1: every page is accessible and fits a small phone', async ({ page
     await page.getByLabel('Proof', { exact: true }).fill('');
     await page.getByLabel('Bourbon', { exact: true }).click();
     await page.getByTestId('approve').click();
-    await expect(page.getByTestId('proof-error')).toContainText('Enter a number');
+    await expect(page.getByTestId('proof-error')).toContainText('Enter the proof');
     await expectAccessible(page, errors);
 
     await page.setViewportSize({ width: 320, height: 640 });
@@ -176,4 +170,29 @@ test('story A.1: every page is accessible and fits a small phone', async ({ page
         await page.goto(address);
         await expectNoSidewaysScroll(page);
     }
+});
+
+test('story A.1 regression: a failed save and the field to fix can both be seen on a phone', async ({
+    page,
+    context,
+}) => {
+    const name = `Zinc Compass ${randomUUID().slice(0, 8)}`;
+    importDrafts([{ name, brand: name }]);
+    await logIn(page, 'admin@example.test');
+    await openEntry(page, name);
+
+    await context.setOffline(true);
+    await page.getByTestId('save').click();
+    await expect(page.getByTestId('request-problem')).toContainText('Check your connection');
+    await expect(page.getByTestId('request-problem')).toBeInViewport({ ratio: 1 });
+    await expect(page.getByTestId('save')).toBeInViewport();
+    await context.setOffline(false);
+
+    // The field with the mistake gets the same clear focus ring as any other field.
+    const ring = (label: string) => page.getByLabel(label).evaluate((field) => getComputedStyle(field).boxShadow);
+    await page.getByLabel('Price range').focus();
+    const normal = await ring('Price range');
+    await page.getByTestId('approve').click();
+    await expect(page.getByLabel('How hard it is to find')).toBeFocused();
+    expect(await ring('How hard it is to find')).toBe(normal);
 });

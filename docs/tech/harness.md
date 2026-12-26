@@ -155,7 +155,7 @@ Every MVP story, the tables it touches, its planned test names (HTTP unless mark
 | 0.4 Reset password | users, cache | `story_0_4_*`, `sec_reset_*`; e2e reset | 2 |
 | A.0 Promote admin | users | `story_a_0_command_promotes`, `story_a_0_non_admin_403` (lowercase `a`: Rust warns on capitals), `sec_demoted_admin_loses_access_at_once` | 2 |
 | 2.1 Search catalog and add | products, product_aliases, images, shelf_entries, bottles | `story_2_1_add_owned_in_3_taps` (e2e), `story_2_1_results_show_image_proof_age` | 3 (search) / 4 (add to shelf) |
-| 2.2 Pick a release | releases, bottles | `story_2_2_add_without_release` | 3 |
+| 2.2 Pick a release | releases, bottles | `story_2_2_page_lists_batches_years_and_picks`, `story_2_2_add_without_release` | 3 (list on the bourbon page) / 4 (pick one while adding a bottle) |
 | 2.5 Add a missing bourbon | submissions, products | `story_2_5_pending_404_for_others` | 3 |
 | A.1 Approve / merge | submissions, products, shelf_entries, bottles, tastings | `story_A_1_merge_keeps_stronger_state`, `story_A_1_merge_moves_bottles`, `story_A_1_nothing_public_unapproved` | 3 |
 | 1.1 Search my shelf | shelf_entries, bottles, tastings | `story_1_1_shows_state_rating_bottle_counts` | 4 |

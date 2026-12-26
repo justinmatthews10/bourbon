@@ -7,7 +7,7 @@ use laravel::time::Timestamp;
 
 use crate::catalog::label_rules::broken_rules;
 use crate::catalog::review;
-use crate::models::{Product, ProductStatus, Release};
+use crate::models::{Availability, Product, ProductStatus, Release};
 
 /// What a merge will do, to show before it happens.
 pub struct Plan {
@@ -21,8 +21,9 @@ pub struct Plan {
 
 pub struct Move {
     pub release: Release,
-    /// Its proof once it's moved.
+    /// Its proof and availability once it's moved.
     pub proof: Option<Decimal>,
+    pub availability: Option<Availability>,
 }
 
 pub enum Outcome {
@@ -52,17 +53,21 @@ pub async fn plan(from: &Product, kept: &Product) -> laravel::Result<Plan> {
         .into_iter()
         .filter(|release| dropped_releases.iter().all(|dropped| dropped.id != release.id))
         .map(|release| Move {
-            // No proof of its own means "the bourbon's proof", which must not change along with the bourbon.
+            // None of its own means "the bourbon's", which must not change along with the bourbon.
             proof: match &release.proof {
                 None if from.proof != kept.proof => Some(from.proof.clone()),
                 proof => proof.clone(),
+            },
+            availability: match release.availability {
+                None if from.availability != kept.availability => from.availability,
+                availability => availability,
             },
             release,
         })
         .collect();
 
     let mut problems = Vec::new();
-    for Move { release, proof } in &moved_releases {
+    for Move { release, proof, .. } in &moved_releases {
         let Some(proof) = proof else { continue };
         for rule in broken_rules(&kept.styles, proof, None, None) {
             problems.push(format!("{} is {} proof. {rule}", release.label, proof.normalized()));
@@ -132,10 +137,16 @@ async fn carry_out(plan: Plan, mut from: Product, mut kept: Product) -> laravel:
     for name in &plan.new_aliases {
         review::add_alias(&kept, name).await?;
     }
-    for Move { mut release, proof } in plan.moved_releases {
+    for Move {
+        mut release,
+        proof,
+        availability,
+    } in plan.moved_releases
+    {
         update!(release {
             product: &kept,
-            proof: proof
+            proof: proof,
+            availability: availability
         })
         .await?;
     }

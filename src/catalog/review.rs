@@ -23,8 +23,19 @@ pub async fn unchanged(id: u64, shown_version: Option<Timestamp>) -> laravel::Re
     Ok(product.filter(|product| shown_version == Some(product.updated_at)))
 }
 
-/// Saves the whole form. `status` is the entry's own, or approved.
-pub async fn save(mut product: Product, form: &EntryForm, status: ProductStatus) -> laravel::Result<()> {
+/// Saves the whole form, and approves the entry if asked. Fails with a message per field when the form breaks a rule.
+/// Call it inside a transaction.
+pub async fn save(mut product: Product, form: &EntryForm, approve: bool) -> laravel::Result<()> {
+    let status = if approve {
+        ProductStatus::Approved
+    } else {
+        product.status
+    };
+    let problems = form.problems(status == ProductStatus::Approved);
+    if !problems.is_empty() {
+        return Err(problems.into());
+    }
+
     update!(product {
         name: &form.name,
         brand: &form.brand,
@@ -51,14 +62,24 @@ pub async fn save(mut product: Product, form: &EntryForm, status: ProductStatus)
     save_releases(&product, &form.releases).await
 }
 
-/// Turns down a suggestion, or changes the reason given for one already turned down.
-pub async fn reject(mut product: Product, reason: Option<&str>) -> laravel::Result<()> {
+/// Whether saving failed because another approved bourbon has this brand and name.
+pub fn is_name_taken(error: &laravel::Error) -> bool {
+    error.to_string().contains("products_approved_name_unique")
+}
+
+/// Turns down a suggestion, or changes the reason given for one already turned down. Returns whether it did: people
+/// may have an approved bourbon on their shelf, so that one can't be taken away again.
+pub async fn reject(mut product: Product, reason: Option<&str>) -> laravel::Result<bool> {
+    if product.status == ProductStatus::Approved {
+        return Ok(false);
+    }
     update!(product {
         status: ProductStatus::Rejected,
         updated_at: laravel::now()
     })
     .await?;
-    set_rejection_reason(&product, reason).await
+    set_rejection_reason(&product, reason).await?;
+    Ok(true)
 }
 
 async fn set_rejection_reason(product: &Product, reason: Option<&str>) -> laravel::Result<()> {
