@@ -14,13 +14,15 @@ RUN npm run build
 FROM rust:1.100-bookworm AS server
 WORKDIR /app
 ENV CARGO_BUILD_BUILD_DIR=/app/target CARGO_INCREMENTAL=0
-COPY Cargo.toml Cargo.lock build.rs rustfmt.toml ./
+# Libraries first, against an empty app: this slow layer is reused until Cargo.lock changes.
+COPY Cargo.toml Cargo.lock build.rs ./
+RUN mkdir -p src database/migrations database/schema && touch src/lib.rs && echo 'fn main() {}' > src/main.rs \
+    && cargo build --release --locked && rm -r src database
 COPY src ./src
 COPY database ./database
 COPY resources ./resources
-RUN --mount=type=cache,target=/usr/local/cargo/registry \
-    --mount=type=cache,target=/app/target \
-    cargo build --release --locked && cp target/release/bourbon /usr/local/bin/bourbon
+# touch: Cargo compares file times, and these files can be older than the empty app above.
+RUN touch src/lib.rs src/main.rs && cargo build --release --locked && cp target/release/bourbon /usr/local/bin/bourbon
 
 FROM debian:bookworm-slim AS runtime
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates tini \
