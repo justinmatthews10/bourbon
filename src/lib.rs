@@ -3,6 +3,7 @@ pub mod config;
 pub mod http;
 pub mod models;
 pub mod routes;
+mod rules;
 #[path = "../database/seeders/mod.rs"]
 pub mod seeders;
 pub mod testing;

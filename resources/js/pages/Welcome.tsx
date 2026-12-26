@@ -1,4 +1,4 @@
-import { Head } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 
 import { Button } from '@/components/ui/button';
 
@@ -12,10 +12,19 @@ export default function Welcome() {
                     className="w-full max-w-md rounded-lg border-2 border-trim bg-panel p-8 text-center shadow-sm"
                 >
                     <h1 className="font-display text-3xl font-medium tracking-wide">Bourbon</h1>
-                    <p className="mt-3 text-muted-foreground">Your shelf, in your pocket. Coming soon.</p>
-                    <Button className="mt-6" disabled>
-                        Open my stash
-                    </Button>
+                    <p className="mt-3 text-muted-foreground">Your shelf, in your pocket.</p>
+                    <div className="mt-6 flex flex-wrap justify-center gap-3">
+                        <Button asChild className="h-11 px-6">
+                            <Link href="/register" data-testid="welcome-register">
+                                Sign up
+                            </Link>
+                        </Button>
+                        <Button asChild variant="outline" className="h-11 px-6">
+                            <Link href="/login" data-testid="welcome-login">
+                                Log in
+                            </Link>
+                        </Button>
+                    </div>
                 </section>
             </main>
         </>

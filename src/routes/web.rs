@@ -1,9 +1,27 @@
+use laravel::auth::{Authenticate, RedirectIfAuthenticated};
+use laravel::http::middleware::Throttle;
 use laravel::prelude::*;
 
-use crate::http::handlers::welcome;
+use crate::http::handlers::{registration, session, shelf, welcome};
 
 pub fn routes(route: &mut Router) {
-    route.get("/", welcome::show);
+    route.middleware(RedirectIfAuthenticated).group(|route| {
+        route.get("/", welcome::show);
+        route.get("/register", registration::create);
+        route
+            .post("/register", registration::store)
+            .middleware(Throttle::per_minute(20).bucket("register"));
+        route.get("/login", session::create);
+        // Per address, across accounts. The handler also limits each account.
+        route
+            .post("/login", session::store)
+            .middleware(Throttle::per_minute(30).bucket("login"));
+    });
+
+    route.middleware(Authenticate).group(|route| {
+        route.get("/shelf", shelf::index);
+        route.post("/logout", session::destroy);
+    });
 
     route.fallback(async || laravel::abort(404));
 }

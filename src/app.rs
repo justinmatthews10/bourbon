@@ -1,4 +1,5 @@
 use laravel::foundation::ApplicationBuilder;
+use laravel::validation::PasswordRule;
 use laravel::{Application, inertia, model};
 
 use crate::config::proxy::Proxy;
@@ -12,6 +13,10 @@ pub fn configure() -> ApplicationBuilder {
     Application::configure()
         .with_migrations(migrations())
         .with_schema(laravel::db::schema!("database/schema"))
+        .with_services(|app| {
+            // Length only: composition rules push people to predictable passwords (NIST SP 800-63B).
+            app.instance(PasswordRule::min(12));
+        })
         .with_auth(|auth, _| {
             auth.session::<model::Users<User>>();
         })

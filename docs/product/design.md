@@ -98,6 +98,7 @@ Store and barrel picks inherit the product's rarity unless the admin sets the re
 | `--gold-text` | oklch(0.47 0.09 70) #7b5117 | oklch(0.8 0.11 82) #e1b767 |
 | `--primary` (one main button per screen) | oklch(0.43 0.11 45) #7f3812 | oklch(0.78 0.12 72) #e7aa5b |
 | `--on-primary` | oklch(0.985 0.012 85) #fefaf1 | oklch(0.17 0.012 60) #130e0a |
+| `--destructive` (error text and borders) | oklch(0.5 0.19 27) | oklch(0.72 0.17 27) |
 | `--tip-bg` (tooltip is dark in both modes) | oklch(0.2 0.025 280) #141521 | oklch(0.13 0.02 280) #06060f |
 | `--tip-ink` | oklch(0.93 0.015 85) #ece7dd | same |
 | `--tip-gold` | oklch(0.82 0.12 85) #e8be62 | same |
