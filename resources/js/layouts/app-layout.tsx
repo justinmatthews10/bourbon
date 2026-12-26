@@ -1,6 +1,7 @@
 import { Form, Head, Link, usePage } from '@inertiajs/react';
 import * as React from 'react';
 
+import { RequestProblem } from '@/components/request-problem';
 import { Button } from '@/components/ui/button';
 
 export function AppLayout({ title, children }: { title: string; children: React.ReactNode }) {
@@ -22,7 +23,7 @@ export function AppLayout({ title, children }: { title: string; children: React.
                             <Button
                                 type="submit"
                                 variant="outline"
-                                className="h-11"
+                                size="touch"
                                 disabled={processing}
                                 data-testid="logout"
                             >
@@ -32,7 +33,10 @@ export function AppLayout({ title, children }: { title: string; children: React.
                     </Form>
                 </div>
             </header>
-            <main className="mx-auto max-w-7xl p-4">{children}</main>
+            <main className="mx-auto max-w-7xl p-4">
+                <RequestProblem />
+                {children}
+            </main>
         </>
     );
 }

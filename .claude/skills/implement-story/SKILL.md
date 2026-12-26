@@ -25,7 +25,7 @@ Keep `.graph/<story-id>/state.json` (`.graph/` is git-ignored):
 Update it as you enter each node. If a session restarts, resume from `node`.
 
 ## N0 Preflight
-1. Working tree is clean. Create the branch `story/<id>-<slug>` from an up-to-date **base**: `main` when run on its own, or `phase/<n>` when run by the `implement-phase` skill. Record it as `base` in the state file.
+1. Working tree is clean. Create the branch `story/<id>-<slug>` from an up-to-date **base**: `develop` when run on its own, or `phase/<n>` when run by the `implement-phase` skill. Record it as `base` in the state file.
 2. Read the story and its acceptance criteria (AC) in `docs/product/story-map.md`, the rules at its top, the relevant parts of `docs/product/decisions.md`, `docs/product/entities.md`, `docs/tech/architecture.md`, and for any story with a screen, `docs/product/design.md` (its principles, the theme level for that screen in section 2, and the word list in section 6).
 3. **Stop and ask the user** if the story depends on an open decision, contradicts a decision, or needs a story that isn't built yet. Don't guess.
 
@@ -84,4 +84,4 @@ Report to the user:
 - The QA report (`.graph/<id>/round-<n>/qa/report.md`): AC results, browser/device coverage, and its **Not tested** list and questions, quoted as written.
 - `bin/check` result and duration.
 
-Then ask for approval. **On its own:** commit, push and open a PR to `main`. **Inside `implement-phase`:** commit and merge the story branch into `phase/<n>` with `--no-ff` (no push or PR; the phase PR comes later). Delete any leftover `review_probe` / `review-probe` / `qa-probe` files first.
+Then ask for approval. **On its own:** commit and merge into `develop` with `--no-ff`. **Inside `implement-phase`:** commit and merge the story branch into `phase/<n>` with `--no-ff` (no push or PR; the phase PR comes later). Delete any leftover `review_probe` / `review-probe` / `qa-probe` files first.

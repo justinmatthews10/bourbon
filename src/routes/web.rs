@@ -3,6 +3,7 @@ use laravel::http::middleware::Throttle;
 use laravel::prelude::*;
 
 use crate::http::handlers::{registration, session, shelf, welcome};
+use crate::http::middleware::never_cached;
 
 pub fn routes(route: &mut Router) {
     route.middleware(RedirectIfAuthenticated).group(|route| {
@@ -18,10 +19,11 @@ pub fn routes(route: &mut Router) {
             .middleware(Throttle::per_minute(30).bucket("login"));
     });
 
-    route.middleware(Authenticate).group(|route| {
+    route.middleware((Authenticate, never_cached)).group(|route| {
         route.get("/shelf", shelf::index);
-        route.post("/logout", session::destroy);
     });
+
+    route.post("/logout", session::destroy);
 
     route.fallback(async || laravel::abort(404));
 }

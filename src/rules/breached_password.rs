@@ -36,6 +36,8 @@ async fn is_breached(password: &str) -> laravel::Result<bool> {
     let response = client::get(format!("https://api.pwnedpasswords.com/range/{prefix}"))
         // Hides from the network how many matches came back. Padding rows have a count of 0.
         .header("Add-Padding", "true")
+        // The hash prefix is part of the address, and failures are logged.
+        .redact_url()
         .timeout(3.seconds())
         .await?;
     if !response.successful() {

@@ -18,7 +18,8 @@ export function PasswordInput(props: Omit<React.ComponentProps<typeof Input>, 't
             <Button
                 type="button"
                 variant="outline"
-                className="h-11 min-w-16"
+                size="touch"
+                className="min-w-16"
                 aria-label={visible ? 'Hide password' : 'Show password'}
                 aria-controls={props.id}
                 data-testid="password-toggle"

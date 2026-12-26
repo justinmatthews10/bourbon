@@ -9,19 +9,26 @@ use laravel::validation::invalid;
 
 use super::shelf;
 use crate::models::User;
-use crate::rules::{DateOfBirth, NotBreached};
+use crate::rules::{DateOfBirth, NotBreached, SingleLine};
+
+const EMAIL_TAKEN: &str = "That email is already registered. Log in instead.";
 
 #[laravel::input]
 #[validate(anyone)]
 pub struct Register {
-    #[validate(required, max_length(255))]
+    #[validate(bail, required.message("Enter your name."), max_length(255), SingleLine)]
     name: String,
     #[transform(lowercase)]
-    #[validate(bail, required, email, max_length(255), unique(User::email).message("That email is already registered. Log in instead."))]
+    #[validate(
+        bail,
+        required.message("Enter your email."),
+        email.message("Enter a full email address, like sam@example.com."),
+        max_length(255)
+    )]
     email: String,
-    #[validate(bail, required, DateOfBirth)]
+    #[validate(bail, required.message("Enter your date of birth."), DateOfBirth)]
     date_of_birth: Date,
-    #[validate(bail, required, password, NotBreached)]
+    #[validate(bail, required.message("Enter a password."), password, NotBreached)]
     password: Password,
     #[serde(default)]
     remember: bool,
@@ -41,9 +48,9 @@ pub async fn store(auth: Auth<User>, Valid(form): Valid<Register>) -> laravel::R
     .await;
 
     let user = match created {
-        // Two sign-ups with one email at the same moment both pass the `unique` rule.
+        // The database decides, so two sign-ups at the same moment can't both win.
         Err(error) if db::is_unique_violation(&error) => {
-            invalid!(email => "That email is already registered. Log in instead.")
+            invalid!(email => EMAIL_TAKEN)
         }
         created => created?,
     };

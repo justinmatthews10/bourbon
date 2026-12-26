@@ -73,7 +73,7 @@ Rule: **every MVP story gets at least one HTTP test named after it** (e.g. `stor
 - **Permissions**: allow `cargo`, `npm`, `npx playwright`, `laravel`, `docker compose`, and `bin/check` without prompts. Deploys and anything touching production stay prompt-only.
 
 ## 4b. Review graph (how stories get built)
-A whole phase runs through the `implement-phase` skill: stories ordered by dependency, each through `implement-story` on a `phase/<n>` branch, then a phase-wide QA regression pass, the exit gate, and one PR to `main` that you merge. It saves state in `.graph/phase-<n>/` so it can resume in a new session.
+A whole phase runs through the `implement-phase` skill: stories ordered by dependency, each through `implement-story` on a `phase/<n>` branch, then a phase-wide QA regression pass, the exit gate, and a merge into `develop`, which never deploys. `develop` goes to `main` in one PR when the whole app is done. It saves state in `.graph/phase-<n>/` so it can resume in a new session.
 
 Every story runs through the `implement-story` skill (`.claude/skills/implement-story/`):
 1. preflight
@@ -112,7 +112,7 @@ Priority: security > bugs > UI/UX > standards > ease of development.
 - Branch protection needs GitHub Pro (or a public repo), so on the free plan GitHub won't block a red merge. `deploy.yml` runs every check itself, so a red `main` can't reach staging or production.
 
 ## 6. Build phases
-Each phase ends with `bin/check` green in CI and a deploy.
+Each phase ends with `bin/check` green on the Mac and a merge into `develop`. CI and the staging deploy run once, when the whole app is done.
 
 **Phase 0: Accounts and tools (you, ~1 hour, guided)**
 - Install: Rust 1.99+ (rustup), Node LTS, Docker Desktop, the Laravel CLI (`curl -fsSL https://laravel.com/install.sh | sh`), GitHub CLI.

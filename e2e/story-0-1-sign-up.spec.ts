@@ -1,42 +1,6 @@
-import { randomUUID } from 'node:crypto';
-import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
-// Mid-January, so the age is unambiguous whatever today's date or time zone is.
-const birthDate = (yearsAgo: number) => `${new Date().getUTCFullYear() - yearsAgo}-01-15`;
-
-function newAccount() {
-    const id = randomUUID();
-
-    return { name: 'Sam Taster', email: `e2e-${id}@example.com`, password: `quiet barrel river lantern ${id}` };
-}
-
-async function signUp(page: Page, account: ReturnType<typeof newAccount>, dateOfBirth = birthDate(30)) {
-    await page.goto('/register');
-    await page.getByLabel('Name', { exact: true }).fill(account.name);
-    await page.getByLabel('Email', { exact: true }).fill(account.email);
-    await page.getByLabel('Date of birth').fill(dateOfBirth);
-    await page.getByLabel('Password', { exact: true }).fill(account.password);
-    await page.getByTestId('register-submit').click();
-}
-
-function collectConsoleErrors(page: Page) {
-    const errors: string[] = [];
-    page.on('console', (msg) => {
-        if (msg.type() === 'error') errors.push(msg.text());
-    });
-
-    return errors;
-}
-
-async function expectAccessible(page: Page, errors: string[]) {
-    await page.waitForLoadState('networkidle');
-    // Before axe runs: it fetches the font stylesheet itself, which our security policy rightly blocks.
-    expect(errors).toEqual([]);
-
-    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag22aa']).analyze();
-    expect(results.violations).toEqual([]);
-}
+import { birthDate, collectConsoleErrors, expectAccessible, newAccount, signUp } from './support';
 
 test('story 0.1: sign up, log out, log in', async ({ page }) => {
     const account = newAccount();

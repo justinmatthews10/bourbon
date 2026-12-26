@@ -14,12 +14,12 @@ export default function Welcome() {
                     <h1 className="font-display text-3xl font-medium tracking-wide">Bourbon</h1>
                     <p className="mt-3 text-muted-foreground">Your shelf, in your pocket.</p>
                     <div className="mt-6 flex flex-wrap justify-center gap-3">
-                        <Button asChild className="h-11 px-6">
+                        <Button asChild size="touch" className="px-6">
                             <Link href="/register" data-testid="welcome-register">
                                 Sign up
                             </Link>
                         </Button>
-                        <Button asChild variant="outline" className="h-11 px-6">
+                        <Button asChild variant="outline" size="touch" className="px-6">
                             <Link href="/login" data-testid="welcome-login">
                                 Log in
                             </Link>

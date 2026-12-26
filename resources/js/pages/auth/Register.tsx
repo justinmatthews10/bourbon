@@ -1,29 +1,17 @@
-import { Form, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 
+import { AuthForm } from '@/components/auth-form';
 import { Field } from '@/components/field';
-import { FocusFirstError } from '@/components/focus-first-error';
 import { PasswordInput } from '@/components/password-input';
-import { RememberMe, withRememberFlag } from '@/components/remember-me';
-import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { AuthLayout } from '@/layouts/auth-layout';
 
 export default function Register() {
     return (
         <AuthLayout title="Sign up">
-            {/* noValidate: the server writes the messages, shown next to each field. */}
-            <Form
-                action="/register"
-                method="post"
-                noValidate
-                transform={withRememberFlag}
-                resetOnError={['password']}
-                className="grid gap-4"
-                data-testid="register-form"
-            >
-                {({ errors, processing }) => (
+            <AuthForm action="/register" submitLabel="Sign up" busyLabel="Signing up…">
+                {(errors) => (
                     <>
-                        <FocusFirstError errors={errors} />
                         <Field name="name" label="Name" error={errors.name}>
                             {(control) => <Input {...control} autoComplete="name" required />}
                         </Field>
@@ -33,7 +21,7 @@ export default function Register() {
                         <Field
                             name="date_of_birth"
                             label="Date of birth"
-                            hint="You must be 21 or older."
+                            hint="We ask because Bourbon is for people 21 and older."
                             error={errors.date_of_birth}
                         >
                             {(control) => <Input {...control} type="date" autoComplete="bday" required />}
@@ -41,20 +29,16 @@ export default function Register() {
                         <Field
                             name="password"
                             label="Password"
-                            hint="At least 12 characters. A few random words works well."
+                            hint="At least 12 characters. A few random words work well."
                             error={errors.password}
                         >
                             {(control) => (
                                 <PasswordInput {...control} autoComplete="new-password" minLength={12} required />
                             )}
                         </Field>
-                        <RememberMe />
-                        <Button type="submit" className="h-11" disabled={processing} data-testid="register-submit">
-                            {processing ? 'Signing up…' : 'Sign up'}
-                        </Button>
                     </>
                 )}
-            </Form>
+            </AuthForm>
             <p className="mt-4 flex flex-wrap items-center justify-center gap-x-2 text-sm">
                 Already have an account?
                 <Link href="/login" className="inline-flex min-h-11 items-center text-primary underline">

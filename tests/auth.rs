@@ -10,7 +10,7 @@ use sha1::{Digest, Sha1};
 const EMAIL: &str = "sam@example.test";
 const PASSWORD: &str = "copper kettle on the porch";
 const REGISTERED: &str = "That email is already registered. Log in instead.";
-const NO_MATCH: &str = "These credentials do not match our records.";
+const NO_MATCH: &str = "That email and password don't match an account.";
 
 /// Today where the 21+ rule is judged: US Eastern.
 fn today() -> Date {
@@ -30,6 +30,15 @@ fn adult_form() -> Vec<(&'static str, String)> {
     sign_up_form(today().minus(30.years()), PASSWORD)
 }
 
+fn with(mut form: Vec<(&'static str, String)>, name: &str, value: &str) -> Vec<(&'static str, String)> {
+    for (field, current) in &mut form {
+        if *field == name {
+            *current = value.to_owned();
+        }
+    }
+    form
+}
+
 fn sha1_hex(password: &str) -> String {
     Sha1::digest(password)
         .iter()
@@ -44,8 +53,7 @@ async fn user_with_password(email: &str) -> laravel::Result<User> {
 #[laravel::test]
 async fn story_0_1_sign_up_lands_on_empty_shelf(app: Application) -> laravel::Result<()> {
     let _http = client::fake();
-    let mut form = adult_form();
-    form[1].1 = "Sam@Example.TEST".to_owned();
+    let form = with(adult_form(), "email", "Sam@Example.TEST");
 
     let response = app.post("/register").form(form).await;
     let user = User::query().filter(User::email.eq(EMAIL)).first_or_fail().await?;
@@ -132,6 +140,7 @@ async fn story_0_1_date_of_birth_typos_get_a_plain_message(app: Application) {
 
     for (born, message) in [
         (today().plus(1.day()), "That date's in the future."),
+        (today(), "You must be 21 or older"),
         (today().minus(121.years()), "Check the year"),
     ] {
         app.post("/register")
@@ -199,9 +208,9 @@ async fn sec_password_too_long_is_a_field_error(app: Application) {
     let _http = client::fake();
 
     app.post("/register")
-        .form(sign_up_form(today().minus(30.years()), &"a".repeat(73)))
+        .form(sign_up_form(today().minus(30.years()), &"a".repeat(65)))
         .await
-        .assert_invalid(&["password"]);
+        .assert_invalid_messages(&[("password", "64 characters")]);
 }
 
 #[laravel::test]
@@ -242,8 +251,7 @@ async fn sec_password_check_outage_allows_sign_up(app: Application) -> laravel::
     );
 
     for email in ["one@example.test", "two@example.test"] {
-        let mut form = adult_form();
-        form[1].1 = email.to_owned();
+        let form = with(adult_form(), "email", email);
         app.post("/register").form(form).await.assert_redirect_to("/shelf");
     }
     assert_eq!(User::query().count().await?, 2);
@@ -366,4 +374,200 @@ async fn sec_register_ignores_role(app: Application) -> laravel::Result<()> {
     let user = User::query().first_or_fail().await?;
     assert_eq!(user.role, app::models::Role::User);
     Ok(())
+}
+
+#[laravel::test]
+async fn sec_password_missing_from_breach_list_allowed(app: Application) {
+    let others = "0018A45C4D1DEF81644B54AB7F969B88D65:3\r\n011053FD0102E94D6AE2F8B83D76FAF94F6:9\r\n";
+    let _http = client::fake().with("api.pwnedpasswords.com/range/*", others);
+
+    app.post("/register")
+        .form(adult_form())
+        .await
+        .assert_redirect_to("/shelf");
+}
+
+/// One account can't be guessed at without end from many addresses.
+#[laravel::test]
+async fn sec_login_throttled_per_account_across_addresses(app: Application) -> laravel::Result<()> {
+    user_with_password(EMAIL).await?;
+    let log_in = async |address: u8, password: &'static str| {
+        app.post("/login")
+            .with_ip([203, 0, 113, address])
+            .form([("email", EMAIL), ("password", password)])
+            .await
+    };
+
+    for guess in 0..100 {
+        log_in(guess / 4, "not the password")
+            .await
+            .assert_invalid_messages(&[("email", NO_MATCH)]);
+    }
+    log_in(200, PASSWORD)
+        .await
+        .assert_invalid_messages(&[("email", "Too many tries")])
+        .assert_guest();
+    Ok(())
+}
+
+/// A visitor who is already blocked doesn't use up the owner's tries.
+#[laravel::test]
+async fn sec_login_blocked_visitor_cannot_lock_the_owner_out(app: Application) -> laravel::Result<()> {
+    user_with_password(EMAIL).await?;
+
+    for _ in 0..29 {
+        app.post("/login")
+            .with_ip([203, 0, 113, 1])
+            .form([("email", EMAIL), ("password", "not the password")])
+            .await
+            .assert_guest();
+    }
+    let key = format!("login-account:{EMAIL}");
+    let quota = laravel::rate_limit::check(&key, laravel::rate_limit::Limit::per_hour(100)).await?;
+    assert_eq!(quota.unwrap().remaining(), 95);
+    Ok(())
+}
+
+#[laravel::test]
+async fn sec_session_logout_invalidates_remember_cookie(app: Application) -> laravel::Result<()> {
+    user_with_password(EMAIL).await?;
+    let remembered = [("email", EMAIL), ("password", PASSWORD), ("remember", "true")];
+    let login = app.post("/login").form(remembered).await;
+
+    // Past the session's lifetime, only the remember cookie can keep them logged in.
+    app.travel(5.hours());
+    app.get("/shelf").with_cookies_from(&login).await.assert_ok();
+
+    app.post("/logout")
+        .with_cookies_from(&login)
+        .await
+        .assert_redirect_to("/");
+    app.get("/shelf")
+        .with_cookies_from(&login)
+        .await
+        .assert_redirect_to("/login");
+    Ok(())
+}
+
+#[laravel::test]
+async fn sec_session_remembered_for_30_days(app: Application) -> laravel::Result<()> {
+    user_with_password(EMAIL).await?;
+    let remembered = [("email", EMAIL), ("password", PASSWORD), ("remember", "true")];
+    let login = app.post("/login").form(remembered).await;
+
+    app.travel(29.days());
+    app.get("/shelf").with_cookies_from(&login).await.assert_ok();
+    app.travel(2.days());
+    app.get("/shelf")
+        .with_cookies_from(&login)
+        .await
+        .assert_redirect_to("/login");
+    Ok(())
+}
+
+/// The test client marks its requests as our own, so this one says it comes from another site.
+#[laravel::test]
+async fn sec_csrf_cross_site_posts_rejected(app: Application) -> laravel::Result<()> {
+    let _http = client::fake();
+    user_with_password("owner@example.test").await?;
+    let owner = [("email", "owner@example.test"), ("password", PASSWORD)];
+    let login = app.post("/login").form(owner).await;
+
+    app.post("/register")
+        .header("sec-fetch-site", "cross-site")
+        .form(adult_form())
+        .await
+        .assert_status(403);
+    app.post("/login")
+        .header("sec-fetch-site", "cross-site")
+        .form(owner)
+        .await
+        .assert_status(403)
+        .assert_guest();
+    app.post("/logout")
+        .header("sec-fetch-site", "cross-site")
+        .with_cookies_from(&login)
+        .await
+        .assert_status(403);
+
+    assert_eq!(User::query().count().await?, 1);
+    app.get("/shelf").with_cookies_from(&login).await.assert_ok();
+    Ok(())
+}
+
+/// Back after logging out must not show the last user's page, from history or from the browser's cache.
+#[laravel::test]
+async fn sec_session_private_pages_are_not_kept(app: Application) -> laravel::Result<()> {
+    let user = user_with_password(EMAIL).await?;
+
+    let shelf = app.get("/shelf").acting_as(&user).await;
+    assert_eq!(shelf.header("cache-control"), Some("no-store"));
+    shelf.assert_see("\"encryptHistory\":true");
+
+    // Also when the session has already ended.
+    let logout = app.post("/logout").await;
+    logout.assert_redirect_to("/");
+    app.get("/")
+        .with_cookies_from(&logout)
+        .await
+        .assert_see("\"clearHistory\":true");
+    Ok(())
+}
+
+#[laravel::test]
+async fn story_0_1_regression_control_characters_in_name(app: Application) {
+    let _http = client::fake();
+    app.post("/register")
+        .form(with(adult_form(), "name", "S\0m"))
+        .await
+        .assert_invalid(&["name"]);
+}
+
+#[laravel::test]
+async fn story_0_1_regression_simultaneous_sign_ups(app: Application) -> laravel::Result<()> {
+    let _http = client::fake();
+    let sign_up = async || app.post("/register").form(adult_form()).await;
+    let (a, b, c) = laravel::task::join!(sign_up(), sign_up(), sign_up());
+
+    let mut created = 0;
+    for response in [a, b, c] {
+        if response.header("location").is_some_and(|url| url.ends_with("/shelf")) {
+            created += 1;
+        } else {
+            response.assert_invalid_messages(&[("email", REGISTERED)]);
+        }
+    }
+    assert_eq!(created, 1);
+    assert_eq!(User::query().count().await?, 1);
+    Ok(())
+}
+
+/// Only a taken email may say so. Anything else that goes wrong is our error.
+#[laravel::test]
+async fn story_0_1_regression_other_database_errors_are_not_a_taken_email(app: Application) -> laravel::Result<()> {
+    let _http = client::fake();
+    laravel::db::query!("ALTER TABLE users ADD CONSTRAINT nobody_fits CHECK (name = '')")
+        .statement()
+        .await?;
+
+    app.post("/register").form(adult_form()).await.assert_status(500);
+    Ok(())
+}
+
+/// A failed submit must not replace the form, or everything typed is lost.
+#[laravel::test]
+async fn story_0_1_regression_failed_submit_keeps_the_form(app: Application) {
+    for _ in 0..20 {
+        app.post("/register").await.assert_redirect();
+    }
+
+    let submit = app.post("/register").header("x-inertia", "true").await;
+    submit.assert_status(429);
+    assert_eq!(submit.header("x-inertia"), None);
+
+    // Without JavaScript there is no form to keep, so the error page shows.
+    app.post("/register")
+        .await
+        .assert_status(429)
+        .assert_see("\"component\":\"Error\"");
 }
