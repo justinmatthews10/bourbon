@@ -53,8 +53,8 @@ function Changes({ title, items }: { title: string; items: string[] }) {
 
 const inWords = ({ kind, label }: ReleaseLabel) => `${label} (${releaseKinds[kind].toLowerCase()})`;
 
-/** A dropped release's own proof and rarity go with it, so they're spelled out. */
-function withOwnFacts(release: Release) {
+/** A dropped release takes its proof and availability with it, so they're spelled out. */
+function withFacts(release: Release) {
     const { proof, availability } = release;
     const facts = [
         proof && `${proof} proof`,
@@ -110,7 +110,7 @@ export default function ConfirmMerge({
                             <Changes title={`Releases that move to ${stays}:`} items={moved.map(inWords)} />
                             <Changes
                                 title={`Releases ${stays} already has. It keeps its own, and these go away:`}
-                                items={dropped.map(withOwnFacts)}
+                                items={dropped.map(withFacts)}
                             />
                         </ul>
                         <p className="mb-4 font-medium">This can't be undone.</p>

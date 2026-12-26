@@ -64,8 +64,17 @@ pub async fn show(product: Product, request: Request) -> laravel::Result<Respons
 fn page(product: &Product, kept: &Product, plan: &Plan) -> Page {
     let label = |release: &Release| json!({ "id": release.id, "kind": release.kind, "label": release.label });
     let moved: Vec<_> = plan.moved_releases.iter().map(|moved| label(&moved.release)).collect();
-    // With what's lost for good along with them.
-    let dropped: Vec<_> = plan.dropped_releases.iter().map(catalog::release).collect();
+    // With the proof and availability that are lost for good, its bourbon's included.
+    let dropped: Vec<_> = plan
+        .dropped_releases
+        .iter()
+        .map(|release| {
+            let mut lost = catalog::release(release);
+            lost["proof"] = json!(release.proof.as_ref().unwrap_or(&product.proof).normalized());
+            lost["availability"] = json!(release.availability.or(product.availability));
+            lost
+        })
+        .collect();
 
     inertia::render(
         "Admin/Catalog/ConfirmMerge",

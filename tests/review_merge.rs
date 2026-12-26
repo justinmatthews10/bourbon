@@ -173,6 +173,29 @@ async fn story_a_1_regression_merge_search_for_punctuation_is_no_search(app: App
 }
 
 #[laravel::test]
+async fn story_a_1_regression_merge_shows_what_a_dropped_release_had_from_its_bourbon(
+    app: Application,
+) -> laravel::Result<()> {
+    let kept = approved("Tin", "Weathervane").await?;
+    let from = Product::factory()
+        .approved()
+        .create()
+        .proof(Decimal::from(100))
+        .availability(Availability::Discontinued)
+        .await?;
+    release(&kept, ReleaseKind::Batch, "B-1", None).await?;
+    release(&from, ReleaseKind::Batch, "B-1", None).await?;
+
+    app.get(format!("/admin/catalog/{}/merge/{}", from.id, kept.id))
+        .acting_as(&admin().await?)
+        .await
+        .assert_inertia()
+        .equals("dropped_releases.0.proof", "100")
+        .equals("dropped_releases.0.availability", "discontinued");
+    Ok(())
+}
+
+#[laravel::test]
 async fn story_a_1_merge_keeps_old_links_one_step_long(app: Application) -> laravel::Result<()> {
     let (first, second, third) = (
         approved("Tin", "One").await?,

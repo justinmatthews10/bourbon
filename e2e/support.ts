@@ -97,15 +97,16 @@ export function importDrafts(drafts: { name: string; brand: string; [field: stri
 
 /** Finds a waiting bourbon in the review queue and opens it. */
 export async function openEntry(page: Page, name: string) {
-    await page.goto('/admin/catalog');
     const entry = page.getByRole('link', { name, exact: true });
-    // An entry can be on a later page, once enough tests have added theirs.
-    while (!(await entry.isVisible())) {
-        const next = page.getByRole('link', { name: 'Next', exact: true });
-        const address = await next.getAttribute('href');
-        await next.click();
-        await page.waitForURL(`**${address}`);
-    }
+    // It can be on a later page, and the pages shift while other tests add and approve entries. So start over if missed.
+    await expect(async () => {
+        for (let number = 1; ; number++) {
+            await page.goto(`/admin/catalog?page=${number}`);
+            await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+            if (await entry.isVisible()) return;
+            expect(await page.getByRole('link', { name: 'Next', exact: true }).isVisible()).toBe(true);
+        }
+    }).toPass();
     await entry.click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
 }
