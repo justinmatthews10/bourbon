@@ -393,7 +393,7 @@ async fn story_2_1_best_matches_come_first(_app: Application) -> laravel::Result
 }
 
 #[laravel::test]
-async fn story_2_5_only_the_submitter_finds_a_pending_bourbon(_app: Application) -> laravel::Result<()> {
+async fn story_2_5_only_the_submitter_finds_an_unapproved_bourbon(_app: Application) -> laravel::Result<()> {
     let submitter = User::factory().create().await?;
     let other = User::factory().create().await?;
     let mut product = create!(Product::factory() { name: "Hidden Hollow" }).await?;
@@ -407,7 +407,8 @@ async fn story_2_5_only_the_submitter_finds_a_pending_bourbon(_app: Application)
         status: ProductStatus::Rejected
     })
     .await?;
-    assert_eq!(found("hidden", &submitter).await?, [""; 0]);
+    assert_eq!(found("hidden", &submitter).await?, ["Hidden Hollow"]);
+    assert_eq!(found("hidden", &other).await?, [""; 0]);
 
     update!(product {
         status: ProductStatus::Approved,

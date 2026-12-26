@@ -94,10 +94,10 @@ pub struct Product {
 }
 
 impl Product {
-    /// Approved bourbons, plus the person's own suggestions that are still waiting for review.
+    /// Approved bourbons, plus the person's own suggestions, whether they wait for review or were turned down.
     pub fn visible_to(user: &User) -> Condition {
         Product::status.eq(ProductStatus::Approved)
-            | (Product::status.eq(ProductStatus::Draft)
+            | (Product::status.is_in([ProductStatus::Draft, ProductStatus::Rejected])
                 & Product::submission.exists_where(Submission::submitter_id.eq(user.id)))
     }
 

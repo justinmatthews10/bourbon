@@ -18,6 +18,8 @@ pub struct Submission {
     pub proposed: Value,
     #[default]
     pub sources: Json<Vec<String>>,
+    /// Why the admin turned it down, in words meant for the person who sent it.
+    pub rejection_reason: Option<String>,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
 

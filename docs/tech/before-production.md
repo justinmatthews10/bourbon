@@ -21,7 +21,8 @@ None of it matters while production has no release and no data.
    leaves addresses out in production, except on warnings and errors.
 8. **Turn on Google login.** `bin/deploy` doesn't pass `GOOGLE_CLIENT_ID` or `GOOGLE_CLIENT_SECRET` yet, so staging and
    production hide the button. Run `bin/setup-secrets google`, then add both to `bin/deploy`.
-9. **After the release:** run `bin/setup-monitoring` (adds the uptime check) and `bin/restore-drill`, and time a rollback
+9. **Get the bourbon catalog onto the hosted site.** The container leaves out `data/`, so `catalog:import` can't run there yet.
+10. **After the release:** run `bin/setup-monitoring` (adds the uptime check) and `bin/restore-drill`, and time a rollback
    (target: under 5 minutes).
 
 ## After the first production deploy: make yourself the admin

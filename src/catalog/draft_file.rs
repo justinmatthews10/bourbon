@@ -96,13 +96,19 @@ impl DraftFile {
     }
 
     fn check_label(&self, problems: &mut Vec<String>) {
-        let broken = broken_rules(&self.styles, &self.proof, self.age_years);
+        let corn = self.mashbill.as_ref().map(|mashbill| mashbill.corn);
+        let broken = broken_rules(&self.styles, &self.proof, self.age_years, corn);
         for rule in &broken {
-            problems.push(format!("{}: {rule}", rule.field().trim_end_matches("_years")));
+            let field = match rule.field() {
+                "age_years" => "age",
+                "corn_percent" => "mashbill.corn",
+                field => field,
+            };
+            problems.push(format!("{field}: {rule}"));
         }
         for (index, release) in self.releases.iter().enumerate() {
             let Some(proof) = &release.proof else { continue };
-            for rule in broken_rules(&self.styles, proof, self.age_years) {
+            for rule in broken_rules(&self.styles, proof, self.age_years, corn) {
                 if rule.field() == "proof" {
                     problems.push(format!("releases[{index}].proof: {rule}"));
                 }

@@ -10,14 +10,13 @@ search query (`Product::matching`), the duplicate finder (`Product::duplicates_o
 | 2 | **A.1** Review queue: approve, edit, reject, merge | foundation, A.0 | Before approving, run `broken_rules` on the product and on each release with its own proof. The database refuses approval without availability and a style |
 | 3 | **2.5** Add a missing bourbon | 1 | Saves a draft `Product` and a `Submission` in one transaction. Reuses A.1's form fields |
 | 4 | **2.2** Show releases on the bourbon page | 1 | Picking one while adding a bottle is Phase 4 |
-| 5 | Photo upload straight to storage | 3 | Settles open question 1 in `harness.md`. Read `before-production.md` step 1 first |
 
 **Waits for Phase 4**, because the shelf, bottle and tasting tables come then: 2.5's "on my shelf immediately", and A.1's merge
 moving shelf entries, bottles and tastings (`story_A_1_merge_keeps_stronger_state`, `story_A_1_merge_moves_bottles`).
 In Phase 3, merge moves aliases and releases.
 
 ## What can be built at the same time
-- **First:** 1 and A.1. **Then:** 2.5 and 2.2. **Last:** photo upload.
+- **First:** 1 and A.1. **Then:** 2.5 and 2.2.
 - **Any time:** drafting real entries into `data/seed/catalog-drafts/`. It touches no code.
 
 | Shared file | Who touches it | How to avoid a clash |
@@ -30,13 +29,11 @@ In Phase 3, merge moves aliases and releases.
 | `database/seeders/mod.rs` (sample bourbons for browser tests) | 1, A.1 | 1 adds made-up approved ones, A.1 adds made-up drafts |
 | Bourbon page | 1, 2.2, 2.5 | 2.2 and 2.5 start after 1 is merged |
 
-## Questions for you
-1. **No age on the label.** A straight or bottled-in-bond bourbon with no age statement passes the age rules, since an unstated
-   age is unknown, not too young. Right?
-2. **Corn.** The federal rules also say bourbon is at least 51% corn, but `catalog.md` doesn't list it, so it isn't checked. Add it?
-3. **Deleted accounts.** Approved bourbons stay without the person's name. Suggestions still waiting also stay in your queue
-   without a name. Or should those be deleted?
-4. **Rejected suggestions.** What should the person who sent it see? For now it leaves their search, and only you see it.
-5. **2.5's photo.** Is it the person's own photo, or a stock image for everyone? Everyone would need a license and credit for it.
-6. **Whole numbers.** Ages are whole years (1 to 50) and grains whole percentages. Is that precise enough?
-7. **Import on the hosted site.** The app's container leaves out `data/`, so `catalog:import` works only locally until we add it.
+## Settled (2026-12-26)
+- **Rejected suggestions** stay visible to the person who sent them, marked "Not added to the catalog", with the reason if given
+  (`submissions.rejection_reason`, `Product::visible_to`).
+- **A photo sent with a suggestion** is private to that person. It's a personal photo (2.6), so photo upload moves to Phase 4.
+- **Pending suggestions of a deleted account** stay in the queue without a name.
+- **Label rules:** no age statement passes. At least 51% corn is checked when the mashbill is known.
+- **Precision:** whole years and whole percentages.
+- **Importing** runs locally only for now. The hosted site needs it before launch: see `before-production.md`.

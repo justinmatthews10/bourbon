@@ -403,3 +403,19 @@ async fn story_a_1_import_needs_the_folder(app: Application) {
 async fn story_a_1_import_reads_the_seed_folder_by_default(app: Application) {
     app.command("catalog:import").await.assert_successful();
 }
+
+#[laravel::test]
+async fn story_a_1_import_refuses_too_little_corn(app: Application) -> laravel::Result<()> {
+    let drafts = Drafts::new("corn");
+    let mashbill = |corn: i16| json!({ "mashbill": { "corn": corn, "rye": 30, "wheat": 0, "barley": 10 } });
+    drafts
+        .write("low.json", draft(mashbill(50)))
+        .write("enough.json", draft(mashbill(51)));
+
+    import(&app, &drafts.0)
+        .await
+        .assert_exit_code(1)
+        .assert_output_contains("Imported 1 as drafts. Already there: 0. With problems: 1.")
+        .assert_error_output_contains("low.json: mashbill.corn: Bourbon is made from at least 51% corn.");
+    Ok(())
+}
