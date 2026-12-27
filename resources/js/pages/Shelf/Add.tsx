@@ -7,6 +7,7 @@ import { Field } from '@/components/field';
 import { FocusFirstError } from '@/components/focus-first-error';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { WholeFormError } from '@/components/whole-form-error';
 import { AppLayout } from '@/layouts/app-layout';
 import { stateNames } from '@/lib/shelf';
 import type { Release } from '@/types';
@@ -132,6 +133,7 @@ export default function ShelfAdd({ product, releases, shown, shown_newest: newes
                         <>
                             <ClearOnSubmit processing={processing} clearErrors={clearErrors} />
                             <FocusFirstError errors={errors} />
+                            <WholeFormError errors={errors} />
                             <input type="hidden" name="shown" value={shown ?? ''} />
                             <input type="hidden" name="shown_newest" value={newest} />
                             {owned ? (

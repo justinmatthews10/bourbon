@@ -1,10 +1,12 @@
+import { usePage } from '@inertiajs/react';
 import * as React from 'react';
 
 import { BottleImage } from '@/components/bottle-image';
-import { MyBottles, ShelfBar } from '@/components/my-bottles';
+import { MyBottles } from '@/components/my-bottles';
 import { MyTastings } from '@/components/my-tastings';
 import { Rarity, rarityColor } from '@/components/rarity';
 import { ReviewBadge } from '@/components/review-badge';
+import { ShelfBar } from '@/components/shelf-bar';
 import { AppLayout } from '@/layouts/app-layout';
 import { describeAge, releaseKinds, styleNames } from '@/lib/bourbon';
 import { cn } from '@/lib/utils';
@@ -93,7 +95,7 @@ function Tooltip({ product }: { product: ProductDetails }) {
             <div data-testid="bourbon" className="dark p-4 text-tip-ink">
                 <h1
                     className={cn(
-                        'font-display text-xl font-medium wrap-anywhere',
+                        'font-display text-xl font-medium wrap-anywhere max-lg:hidden',
                         availability && rarityColor(availability),
                     )}
                 >
@@ -166,7 +168,7 @@ function ReviewNotice({ product }: { product: ProductDetails }) {
     if (!product.review) return null;
 
     return (
-        <section data-testid="review-notice" className="mb-4 rounded-lg border bg-panel p-4">
+        <section data-testid="review-notice" className="rounded-lg border bg-panel p-4">
             <ReviewBadge review={product.review} />
             <p className="mt-2">
                 {product.review === 'pending'
@@ -186,25 +188,93 @@ interface ShowProps {
     tastings: TastingHistory;
 }
 
+/** On phones the page starts with this. The item panel, with the name on it, comes further down. */
+function NameAndPicture({ product }: { product: ProductDetails }) {
+    return (
+        <header className="flex items-center gap-3 lg:hidden">
+            <BottleImage product={product} small className="h-20 w-12 shrink-0" />
+            <div className="min-w-0">
+                <h1 className="font-display text-xl font-medium wrap-anywhere">{product.name}</h1>
+                {product.brand !== product.name && (
+                    <p className="text-sm wrap-anywhere text-muted-foreground">{product.brand}</p>
+                )}
+            </div>
+        </header>
+    );
+}
+
+function Facts({ product }: { product: ProductDetails }) {
+    return (
+        <div className="grid gap-4 lg:order-first lg:grid-cols-[18rem_minmax(0,1fr)] lg:items-start lg:gap-8">
+            <Tooltip product={product} />
+            <div className="min-w-0 text-center text-sm text-muted-foreground lg:order-first">
+                {/* A phone shows our drawing beside the name already. A photo is worth seeing in full. */}
+                <BottleImage
+                    product={product}
+                    className={cn('mx-auto h-56 w-full lg:h-96', !product.photo_url && 'max-lg:hidden')}
+                />
+                {product.photo_credit ? (
+                    <Credit photo={product.photo_credit} />
+                ) : (
+                    <p className="lg:mt-2">Our drawing, not the real bottle.</p>
+                )}
+            </div>
+        </div>
+    );
+}
+
+/** Turning pages in one list leaves the other where it is. */
+const pageAddress = (product: number, bottles: number, tastings: number) => {
+    const query = new URLSearchParams({
+        ...(bottles > 1 && { bottles: String(bottles) }),
+        ...(tastings > 1 && { tastings: String(tastings) }),
+    }).toString();
+
+    return `/catalog/${product}${query && `?${query}`}`;
+};
+
 export default function CatalogShow({ product, mine, tastings }: ShowProps) {
+    const { url } = usePage();
+    const [rating, setRating] = React.useState(() => new URLSearchParams(url.split('?')[1]).get('rate') === 'true');
+    const cameToRate = React.useRef(rating);
+    const tastingsHeading = React.useRef<HTMLHeadingElement>(null);
+
+    React.useEffect(() => {
+        if (cameToRate.current) tastingsHeading.current?.focus();
+    }, []);
+
+    const rate = () => {
+        setRating(true);
+        tastingsHeading.current?.focus();
+    };
+    const facts = <Facts key="facts" product={product} />;
+
     return (
         <AppLayout title={product.name} tabBarAtEnd>
-            <div className="mx-auto max-w-[720px] lg:max-w-4xl">
+            <div className="mx-auto grid max-w-[720px] gap-4 lg:max-w-4xl">
+                <NameAndPicture product={product} />
                 <ReviewNotice product={product} />
-                <ShelfBar product={product} mine={mine} />
-                <div className="grid gap-4 lg:grid-cols-[18rem_minmax(0,1fr)] lg:items-start lg:gap-8">
-                    <div className="min-w-0 text-center text-sm text-muted-foreground">
-                        <BottleImage product={product} className="mx-auto h-56 w-full lg:h-96" />
-                        {product.photo_credit ? (
-                            <Credit photo={product.photo_credit} />
-                        ) : (
-                            <p className="mt-2">Our drawing, not the real bottle.</p>
-                        )}
-                    </div>
-                    <Tooltip product={product} />
+                <ShelfBar product={product} mine={mine} onRate={rate} />
+                <div className="grid gap-4">
+                    {/* Their own things come first on a phone. On a wide screen the facts always do. */}
+                    {!mine.state && facts}
+                    <MyBottles mine={mine} address={(page) => pageAddress(product.id, page, tastings.page)} />
+                    <MyTastings
+                        product={product}
+                        tastings={tastings}
+                        rating={rating}
+                        onRate={rate}
+                        onStop={() => setRating(false)}
+                        heading={tastingsHeading}
+                        address={(page) => pageAddress(product.id, mine.page, page)}
+                    />
+                    {mine.has_history && mine.state !== 'wishlist' && (
+                        <p className="text-sm text-muted-foreground">
+                            To take it off your shelf, remove its bottles and tastings first.
+                        </p>
+                    )}
+                    {mine.state && facts}
                 </div>
-                <MyBottles mine={mine} />
-                <MyTastings product={product} tastings={tastings} />
             </div>
         </AppLayout>
     );

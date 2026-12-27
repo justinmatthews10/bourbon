@@ -9,8 +9,8 @@ use laravel::time::Timestamp;
 use laravel::time::civil::Date;
 use laravel::validation::{InvalidInput, Validate};
 
-use crate::models::{Bottle, BottleStatus, Product, Release, ShelfState, User};
-use crate::stash::{NewBottles, dates, lock, shelf};
+use crate::models::{Bottle, BottleStatus, ShelfState, User};
+use crate::stash::{NewBottles, dates, lock, releases, shelf};
 
 pub struct Added {
     pub bottles: Vec<Bottle>,
@@ -58,7 +58,7 @@ pub async fn add(user: &User, product_id: u64, new: &NewBottles) -> laravel::Res
         {
             return Ok(None);
         }
-        check_release(&product, new.release_id).await?;
+        releases::check(product_id, new.release_id).await?;
 
         let state_before = shelf::entry(user, product_id).await?.map(|entry| entry.state);
         let mut bottles = Vec::new();
@@ -113,8 +113,7 @@ pub async fn change(
             return Ok(is_same(&bottle, &changed).then_some(bottle));
         }
 
-        let product = Product::find_or_fail(bottle.product_id).await?;
-        check_release(&product, changed.release_id).await?;
+        releases::check(bottle.product_id, changed.release_id).await?;
         check_dates(&changed)?;
 
         update!(bottle {
@@ -255,18 +254,6 @@ fn finishing_problem(bottle: &Bottle, finished_on: Date) -> Option<&'static str>
             None
         }
     })
-}
-
-async fn check_release(product: &Product, release_id: Option<u64>) -> laravel::Result<()> {
-    let Some(release_id) = release_id else {
-        return Ok(());
-    };
-    let own = product.releases().filter(Release::id.eq(release_id));
-    if own.exists().await? {
-        Ok(())
-    } else {
-        Err(invalid("release_id", "Choose a release from the list, or none."))
-    }
 }
 
 /// The rules for a bottle's dates all at once, with a message for every field that breaks one.

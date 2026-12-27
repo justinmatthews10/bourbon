@@ -1,57 +1,47 @@
 use std::collections::HashMap;
 
+use laravel::db;
 use serde::Serialize;
 
-use crate::models::{Bottle, BottleStatus, ShelfEntry, ShelfState, User};
+use crate::models::{ShelfState, User};
 
 /// What lists of bourbons say about one that's on the person's shelf.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, db::FromRow)]
 pub struct ShelfLine {
+    #[serde(skip)]
+    pub product_id: u64,
     pub state: ShelfState,
-    pub sealed: usize,
-    pub open: usize,
-    pub finished: usize,
-    /// The sealed bottle they've had the longest.
+    pub sealed: i64,
+    pub open: i64,
+    pub finished: i64,
+    /// The sealed bottle they've had the longest. One without a purchase date comes last: nobody knows how long.
     pub next_to_open: Option<u64>,
     /// The bottle that has been open the longest.
     pub next_to_finish: Option<u64>,
 }
 
-impl ShelfLine {
-    fn new(state: ShelfState, bottles: &[&Bottle]) -> Self {
-        let with = |status| bottles.iter().filter(move |bottle| bottle.status == status);
-        // A bottle without a purchase date comes last: nobody knows how long they've had it.
-        let first_bought = |bottle: &&&Bottle| (bottle.purchase_date.is_none(), bottle.purchase_date, bottle.id);
-
-        Self {
-            state,
-            sealed: with(BottleStatus::Sealed).count(),
-            open: with(BottleStatus::Open).count(),
-            finished: with(BottleStatus::Finished).count(),
-            next_to_open: with(BottleStatus::Sealed)
-                .min_by_key(first_bought)
-                .map(|bottle| bottle.id),
-            next_to_finish: with(BottleStatus::Open)
-                .min_by_key(|bottle| (bottle.opened_on, bottle.id))
-                .map(|bottle| bottle.id),
-        }
-    }
-}
-
-/// By product id, for those of `product_ids` that are on the person's shelf.
+/// By product id, for those of `product_ids` that are on the person's shelf. The database counts, so it doesn't matter
+/// how many bottles there are.
 pub async fn shelf_lines(user: &User, product_ids: &[u64]) -> laravel::Result<HashMap<u64, ShelfLine>> {
-    let ids = || product_ids.iter().copied();
-    let entries = user.shelf_entries().filter(ShelfEntry::product_id.is_in(ids()));
-    let entries = entries.get().await?;
-    let bottles = user.bottles().filter(Bottle::product_id.is_in(ids())).get().await?;
-
-    let mut by_product: HashMap<u64, Vec<&Bottle>> = HashMap::new();
-    for bottle in &bottles {
-        by_product.entry(bottle.product_id).or_default().push(bottle);
+    if product_ids.is_empty() {
+        return Ok(HashMap::new());
     }
-    let line = |entry: &ShelfEntry| {
-        let bottles = by_product.get(&entry.product_id).map_or(&[][..], Vec::as_slice);
-        ShelfLine::new(entry.state, bottles)
-    };
-    Ok(entries.iter().map(|entry| (entry.product_id, line(entry))).collect())
+    let user_id = user.id;
+    let lines = db::query!(
+        "select entries.product_id, entries.state,
+            count(*) filter (where bottles.status = 'sealed') as sealed,
+            count(*) filter (where bottles.status = 'open') as open,
+            count(*) filter (where bottles.status = 'finished') as finished,
+            (array_agg(bottles.id order by bottles.purchase_date nulls last, bottles.id)
+                filter (where bottles.status = 'sealed'))[1] as next_to_open,
+            (array_agg(bottles.id order by bottles.opened_on, bottles.id)
+                filter (where bottles.status = 'open'))[1] as next_to_finish
+        from shelf_entries as entries
+        left join bottles on bottles.user_id = entries.user_id and bottles.product_id = entries.product_id
+        where entries.user_id = {user_id} and entries.product_id in ({...product_ids})
+        group by entries.id"
+    )
+    .select_as::<ShelfLine>()
+    .await?;
+    Ok(lines.into_iter().map(|line| (line.product_id, line)).collect())
 }

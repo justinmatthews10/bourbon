@@ -2,47 +2,17 @@ mod common;
 
 use app::models::BottleStatus::{Finished, Open, Sealed};
 use app::models::ShelfState::{Owned, Tasted, Wishlist};
-use app::models::{Bottle, Product, Release, ShelfState, Tasting, User};
+use app::models::{Bottle, Release, Tasting, User};
 use app::stash::bottles::{self, Changes};
-use app::stash::shelf::{self, TakenOff};
-use app::stash::tastings::{self, TastingForm};
-use app::stash::{NewBottles, dates};
+use app::stash::{NewBottles, dates, shelf};
 use laravel::model::create;
 use laravel::prelude::*;
 use laravel::time::civil::{Date, date};
 use laravel::validation::InvalidInput;
 
-use common::{add_bottles, assert_not_found, assert_refused, shelf_state};
+use common::{add_one, assert_not_found, assert_refused, person_and_bourbon, put_on_shelf, remove, shelf_state};
 
 const DAY: Date = date(2026, 4, 2);
-
-async fn person_and_bourbon() -> laravel::Result<(User, Product)> {
-    let person = User::factory().create().await?;
-    let product = Product::factory().approved().create().await?;
-    Ok((person, product))
-}
-
-async fn put_on_shelf(person: &User, product: &Product, state: Option<ShelfState>) -> laravel::Result<()> {
-    match state {
-        Some(Wishlist) => shelf::put_on_wishlist(person, product.id, None).await.map(drop),
-        Some(Tasted) => shelf::mark_tasted(person, product.id, None).await.map(drop),
-        Some(Owned) => add_one(person, product).await.map(drop),
-        None => Ok(()),
-    }
-}
-
-async fn add_one(person: &User, product: &Product) -> laravel::Result<Bottle> {
-    Ok(add_bottles(person, product, &NewBottles::default()).await?.remove(0))
-}
-
-/// Removes the bottle from a page that shows it as it is now.
-async fn remove(person: &User, bottle: &Bottle) -> laravel::Result<Option<ShelfState>> {
-    let shown = Bottle::find_or_fail(bottle.id).await?.updated_at;
-    let removed = bottles::remove(person, bottle.id, Some(shown)).await?;
-    let removed = removed.ok_or_else(|| laravel::Error::msg("nothing was removed"))?;
-    assert_eq!(removed.product_id, bottle.product_id);
-    Ok(removed.state)
-}
 
 fn unchanged(bottle: &Bottle) -> Changes {
     Changes {
@@ -114,6 +84,35 @@ async fn story_2_8_a_finished_bottle_or_tasting_that_is_left_makes_it_tasted(_ap
     tasting.delete().await?;
     let bottle = add_one(&person, &product).await?;
     assert_eq!(remove(&person, &bottle).await?, Some(Tasted));
+    Ok(())
+}
+
+/// Rating a bourbon doesn't end the search for it, so a bottle added by mistake doesn't either.
+#[laravel::test]
+async fn story_2_8_a_rated_bourbon_goes_back_to_the_wishlist(_app: Application) -> laravel::Result<()> {
+    for rated_first in [true, false] {
+        let (person, product) = person_and_bourbon().await?;
+        put_on_shelf(&person, &product, Some(Wishlist)).await?;
+        let rate = async || create!(Tasting::factory() { user: &person, product: &product }).await;
+        if rated_first {
+            rate().await?;
+        }
+        let mistake = add_one(&person, &product).await?;
+        let finished = add_one(&person, &product).await?;
+        if !rated_first {
+            rate().await?;
+        }
+        bottles::finish(&person, finished.id, Sealed, DAY).await?;
+
+        assert_eq!(
+            remove(&person, &mistake).await?,
+            Some(Tasted),
+            "a finished bottle is left"
+        );
+        assert_eq!(remove(&person, &finished).await?, Some(Wishlist));
+        assert_eq!(shelf_state(&person, &product).await?, Some(Wishlist));
+        assert_eq!(person.tastings().count().await?, 1);
+    }
     Ok(())
 }
 
@@ -289,114 +288,6 @@ async fn story_2_8_edit_says_everything_that_is_wrong_at_once(_app: Application)
         .with("purchase_date", "Check the year of that date.")
         .with("finished_on", "Enter the day you finished it.");
     assert_eq!(problems.map(InvalidInput::errors), Some(expected.errors()));
-    Ok(())
-}
-
-#[laravel::test]
-async fn story_2_8_take_a_bourbon_off_the_shelf(_app: Application) -> laravel::Result<()> {
-    for state in [Tasted, Wishlist] {
-        let (person, product) = person_and_bourbon().await?;
-        put_on_shelf(&person, &product, Some(state)).await?;
-        let friend = User::factory().create().await?;
-        put_on_shelf(&friend, &product, Some(state)).await?;
-
-        for wrong in [Owned, if state == Tasted { Wishlist } else { Tasted }] {
-            assert_eq!(shelf::take_off(&person, product.id, wrong).await?, TakenOff::Changed);
-        }
-        // The second time is a double tap.
-        for _ in 0..2 {
-            assert_eq!(shelf::take_off(&person, product.id, state).await?, TakenOff::Gone);
-            assert_eq!(shelf_state(&person, &product).await?, None);
-        }
-        assert_eq!(shelf_state(&friend, &product).await?, Some(state));
-    }
-    Ok(())
-}
-
-#[laravel::test]
-async fn story_2_8_bottles_and_tastings_are_never_taken_off_along_with_it(_app: Application) -> laravel::Result<()> {
-    let (person, product) = person_and_bourbon().await?;
-    let bottle = add_one(&person, &product).await?;
-    assert_eq!(shelf::take_off(&person, product.id, Owned).await?, TakenOff::HasHistory);
-    bottles::finish(&person, bottle.id, Sealed, DAY).await?;
-    assert_eq!(
-        shelf::take_off(&person, product.id, Tasted).await?,
-        TakenOff::HasHistory
-    );
-    shelf::put_on_wishlist(&person, product.id, Some(Tasted)).await?;
-    for _ in 0..2 {
-        assert_eq!(
-            shelf::take_off(&person, product.id, Wishlist).await?,
-            TakenOff::NowTasted
-        );
-        assert_eq!(shelf_state(&person, &product).await?, Some(Tasted));
-    }
-    assert_eq!(person.bottles().count().await?, 1);
-
-    let (person, product) = person_and_bourbon().await?;
-    create!(Tasting::factory() { user: &person, product: &product }).await?;
-    shelf::settle(&person, product.id).await?;
-    assert_eq!(
-        shelf::take_off(&person, product.id, Tasted).await?,
-        TakenOff::HasHistory
-    );
-    shelf::put_on_wishlist(&person, product.id, Some(Tasted)).await?;
-    assert_eq!(
-        shelf::take_off(&person, product.id, Wishlist).await?,
-        TakenOff::NowTasted
-    );
-    assert_eq!(person.tastings().count().await?, 1);
-    Ok(())
-}
-
-/// A bottle and a rating of the same bourbon, both added by mistake.
-#[laravel::test]
-async fn stories_2_8_and_3_4_removing_the_bottle_and_then_the_tasting(_app: Application) -> laravel::Result<()> {
-    let (person, product) = person_and_bourbon().await?;
-    let bottle = add_one(&person, &product).await?;
-    let form = TastingForm {
-        stars: "3.5".parse()?,
-        tasted_on: DAY,
-        release_id: None,
-        nose: None,
-        palate: None,
-        finish: None,
-        flavor_tags: Vec::new(),
-    };
-    tastings::rate(&person, product.id, &form, 0).await?;
-    let tasting = person.tastings().first_or_fail().await?;
-
-    assert_eq!(remove(&person, &bottle).await?, Some(Tasted));
-    assert_eq!(
-        shelf::take_off(&person, product.id, Tasted).await?,
-        TakenOff::HasHistory
-    );
-
-    tastings::remove(&person, tasting.id, Some(tasting.updated_at)).await?;
-    assert_eq!(person.tastings().count().await?, 0);
-    assert_eq!(shelf_state(&person, &product).await?, Some(Tasted));
-    assert_eq!(shelf::take_off(&person, product.id, Tasted).await?, TakenOff::Gone);
-    assert_eq!(shelf_state(&person, &product).await?, None);
-    Ok(())
-}
-
-#[laravel::test]
-async fn story_2_1_the_same_form_sent_twice_adds_its_bottles_once(_app: Application) -> laravel::Result<()> {
-    let (person, product) = person_and_bourbon().await?;
-    add_one(&User::factory().create().await?, &product).await?;
-    let mut form = NewBottles {
-        count: 2,
-        shown_newest: Some(bottles::newest(&person, product.id).await?),
-        ..NewBottles::default()
-    };
-    assert_eq!(form.shown_newest, Some(0));
-
-    assert_eq!(add_bottles(&person, &product, &form).await?.len(), 2);
-    assert_eq!(add_bottles(&person, &product, &form).await?.len(), 0);
-    assert_eq!(person.bottles().count().await?, 2);
-
-    form.shown_newest = Some(bottles::newest(&person, product.id).await?);
-    assert_eq!(add_bottles(&person, &product, &form).await?.len(), 2);
     Ok(())
 }
 

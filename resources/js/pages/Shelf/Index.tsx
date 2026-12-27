@@ -1,6 +1,7 @@
-import { Form, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 
 import { MoveButton } from '@/components/bottle-moves';
+import { ChooseState } from '@/components/choose-state';
 import { PageLinks } from '@/components/page-links';
 import { describeStars } from '@/components/stars';
 import { Button } from '@/components/ui/button';
@@ -68,32 +69,9 @@ function Empty({ tab }: { tab: ShelfState }) {
             <h2 className="text-lg font-medium">{title}</h2>
             <p className="mt-2">{text}</p>
             <Button asChild size="touch" className="mt-4">
-                <Link href="/catalog">{button}</Link>
+                <Link href={tab === 'tasted' ? '/catalog?rate=true' : '/catalog'}>{button}</Link>
             </Button>
         </section>
-    );
-}
-
-function MarkTasted({ bourbon }: { bourbon: Bourbon }) {
-    return (
-        <Form action={`/catalog/${bourbon.id}/shelf`} method="post" options={{ preserveScroll: true }}>
-            {({ processing }) => (
-                <>
-                    <input type="hidden" name="shown" value={bourbon.state} />
-                    <input type="hidden" name="state" value="tasted" />
-                    <input type="hidden" name="stay" value="true" />
-                    <Button
-                        type="submit"
-                        variant="outline"
-                        size="touch"
-                        disabled={processing}
-                        aria-label={`Mark as tasted: ${bourbon.name}`}
-                    >
-                        Mark as tasted
-                    </Button>
-                </>
-            )}
-        </Form>
     );
 }
 
@@ -148,7 +126,7 @@ function Row({ bourbon }: { bourbon: Bourbon }) {
                         </Link>
                     </Button>
                 )}
-                {state === 'wishlist' && <MarkTasted bourbon={bourbon} />}
+                {state === 'wishlist' && <ChooseState product={bourbon} shown={state} state="tasted" stay />}
             </div>
         </li>
     );

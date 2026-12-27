@@ -3,14 +3,17 @@ use std::collections::HashMap;
 use laravel::inertia::{self, Page, props};
 use laravel::prelude::*;
 use laravel::time::Timestamp;
+use laravel::time::civil::Date;
 use laravel::validation::{InvalidInput, invalid};
 use serde::Serialize;
-use serde_json::{Value, json};
+use serde_json::json;
 
 use super::catalog;
+use super::shelf::stay_put;
 use crate::catalog::kept_product;
-use crate::models::{FlavorTag, Product, Release, Tasting, User};
-use crate::stash::tastings::{self, Outcome, Rated, TastingForm};
+use crate::http::Id;
+use crate::models::{FlavorTag, Product, Tasting, User};
+use crate::stash::tastings::{self, Rated, TastingForm};
 
 const PER_PAGE: u64 = 10;
 
@@ -21,10 +24,31 @@ pub struct History {
     average: Option<String>,
     total: i64,
     /// Sent back with a new rating, so the same form sent twice is saved once.
-    newest_id: u64,
-    items: Vec<Value>,
+    shown_newest: u64,
+    items: Vec<TastingLine>,
     page: u64,
     last_page: u64,
+    flavor_tags: Vec<FlavorTag>,
+}
+
+#[derive(Serialize)]
+struct TastedRelease {
+    id: u64,
+    label: String,
+}
+
+/// One tasting, in the history and on its own page.
+#[derive(Serialize)]
+struct TastingLine {
+    id: u64,
+    version: Timestamp,
+    /// "0.5" to "5".
+    stars: String,
+    tasted_on: Date,
+    release: Option<TastedRelease>,
+    nose: Option<String>,
+    palate: Option<String>,
+    finish: Option<String>,
     flavor_tags: Vec<FlavorTag>,
 }
 
@@ -44,14 +68,13 @@ pub async fn history(user: &User, product_id: u64) -> laravel::Result<History> {
         found = newest_first().page(found.last_page()).await?;
     }
     let rating = tastings::ratings(user, &[product_id]).await?.remove(&product_id);
-    let newest_id = tastings::of_bourbon(user, product_id).max(Tasting::id).await?;
 
     Ok(History {
         latest: rating.as_ref().map(|rating| rating.latest.normalized().to_string()),
         average: rating.as_ref().map(|rating| rating.average.normalized().to_string()),
         total: rating.map_or(0, |rating| rating.tastings),
-        newest_id: newest_id.unwrap_or(0),
-        items: found.items().iter().map(details).collect(),
+        shown_newest: tastings::newest(user, product_id).await?,
+        items: found.items().iter().map(line).collect(),
         page: found.current_page(),
         last_page: found.last_page(),
         flavor_tags: flavor_tags().await?,
@@ -70,39 +93,43 @@ async fn flavor_tags() -> laravel::Result<Vec<FlavorTag>> {
     FlavorTag::query().order_by(FlavorTag::id).get().await
 }
 
-fn details(tasting: &Tasting) -> Value {
-    let mut tags: Vec<_> = tasting.flavor_tags.iter().collect();
-    tags.sort_by_key(|tag| tag.id);
+/// The tasting's release and flavors have to be loaded.
+fn line(tasting: &Tasting) -> TastingLine {
+    let mut flavor_tags: Vec<_> = tasting.flavor_tags.iter().cloned().collect();
+    flavor_tags.sort_by_key(|tag| tag.id);
 
-    json!({
-        "id": tasting.id,
-        "version": tasting.updated_at,
-        "stars": tasting.stars.normalized().to_string(),
-        "tasted_on": tasting.tasted_on,
-        "release": tasting.release.as_ref().map(|release| json!({ "id": release.id, "label": release.label })),
-        "nose": tasting.nose,
-        "palate": tasting.palate,
-        "finish": tasting.finish,
-        "flavor_tags": tags,
-    })
+    TastingLine {
+        id: tasting.id,
+        version: tasting.updated_at,
+        stars: tasting.stars.normalized().to_string(),
+        tasted_on: tasting.tasted_on,
+        release: tasting.release.as_ref().map(|release| TastedRelease {
+            id: release.id,
+            label: release.label.clone(),
+        }),
+        nose: tasting.nose.clone(),
+        palate: tasting.palate.clone(),
+        finish: tasting.finish.clone(),
+        flavor_tags,
+    }
 }
 
 #[laravel::input]
 #[validate(authenticated)]
 pub struct Shown {
-    newest_shown: Option<u64>,
+    shown_newest: Option<u64>,
     shown_version: Option<Timestamp>,
 }
 
 pub async fn store(
     user: Authenticated<User>,
-    Params(product_id): Params<u64>,
+    Params(Id(product_id)): Params<Id>,
     request: Request,
 ) -> laravel::Result<Redirect> {
     let form: TastingForm = request.validate().await?;
     let shown: Shown = request.validate().await?;
 
-    let rated = tastings::rate(&user, product_id, &form, shown.newest_shown.unwrap_or(0)).await?;
+    let rated = tastings::rate(&user, product_id, &form, shown.shown_newest.unwrap_or(0)).await?;
 
     let status = match rated {
         Rated::Saved { put_on_shelf: true } => "Rating saved. This bourbon is on your shelf as Tasted now.",
@@ -123,36 +150,34 @@ pub async fn store(
     Ok(redirect!(catalog::show, product_id).with("status", status))
 }
 
-pub async fn edit(user: Authenticated<User>, Params(id): Params<u64>) -> laravel::Result<Page> {
+pub async fn edit(user: Authenticated<User>, Params(Id(id)): Params<Id>) -> laravel::Result<Page> {
     let own = user.tastings().with((Tasting::release, Tasting::flavor_tags));
     let tasting = own.find_or_fail(id).await?;
-    let product = Product::query()
-        .with(Product::releases.query(|releases| releases.order_by(Release::label).order_by(Release::id)))
-        .find_or_fail(tasting.product_id)
-        .await?;
-    let releases: Vec<_> = product
-        .releases
-        .iter()
-        .map(|release| json!({ "id": release.id, "kind": release.kind, "label": release.label }))
-        .collect();
+    let mut product = Product::find_or_fail(tasting.product_id).await?;
+    product.load_releases().await?;
 
     Ok(inertia::render(
         "Tastings/Edit",
         props! {
-            product => json!({ "id": product.id, "name": product.name, "releases": releases }),
-            tasting => details(&tasting),
+            product => json!({ "id": product.id, "name": product.name }),
+            releases => catalog::release_lines(&product),
+            tasting => line(&tasting),
             flavor_tags => flavor_tags().await?,
         },
     ))
 }
 
-pub async fn update(user: Authenticated<User>, Params(id): Params<u64>, request: Request) -> laravel::Result<Redirect> {
+pub async fn update(
+    user: Authenticated<User>,
+    Params(Id(id)): Params<Id>,
+    request: Request,
+) -> laravel::Result<Redirect> {
     let form: TastingForm = request.validate().await?;
     let shown: Shown = request.validate().await?;
 
     match tastings::change(&user, id, shown.shown_version, &form).await? {
-        Outcome::Done(tasting) => Ok(redirect!(catalog::show, tasting.product_id).with("status", "Tasting saved.")),
-        Outcome::Changed(_) => {
+        Some(tasting) => Ok(redirect!(catalog::show, tasting.product_id).with("status", "Tasting saved.")),
+        None => {
             invalid!(form => "This tasting changed after you opened the page, so nothing was saved. What you entered is \
                               still here. Save again to replace the newer version.")
         }
@@ -161,17 +186,12 @@ pub async fn update(user: Authenticated<User>, Params(id): Params<u64>, request:
 
 pub async fn destroy(
     user: Authenticated<User>,
-    Params(id): Params<u64>,
+    Params(Id(id)): Params<Id>,
     Valid(shown): Valid<Shown>,
 ) -> laravel::Result<Redirect> {
-    let outcome = tastings::remove(&user, id, shown.shown_version).await?;
-
-    let status = match outcome {
-        Outcome::Done(_) => "Tasting removed.",
-        Outcome::Changed(_) => {
-            "This tasting changed after you opened the page, so it wasn't removed. This is how it looks now."
-        }
-    };
     // Back to the same page of the history.
-    Ok(Redirect::back().with("status", status))
+    stay_put(match tastings::remove(&user, id, shown.shown_version).await? {
+        Some(_) => "Tasting removed.",
+        None => "This tasting changed after you opened the page, so it wasn't removed. This is how it looks now.",
+    })
 }

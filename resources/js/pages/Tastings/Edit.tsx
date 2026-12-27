@@ -3,15 +3,17 @@ import { Link } from '@inertiajs/react';
 import { TastingForm } from '@/components/tasting-form';
 import { Button } from '@/components/ui/button';
 import { AppLayout } from '@/layouts/app-layout';
-import type { FlavorTag, ReleaseChoice, Tasting } from '@/types/tasting';
+import type { Release } from '@/types';
+import type { FlavorTag, Tasting } from '@/types/tasting';
 
 interface EditProps {
-    product: { id: number; name: string; releases: ReleaseChoice[] };
+    product: { id: number; name: string };
+    releases: Release[];
     tasting: Tasting;
     flavor_tags: FlavorTag[];
 }
 
-export default function TastingsEdit({ product, tasting, flavor_tags: flavorTags }: EditProps) {
+export default function TastingsEdit({ product, releases, tasting, flavor_tags: flavorTags }: EditProps) {
     const back = `/catalog/${product.id}`;
 
     return (
@@ -24,9 +26,10 @@ export default function TastingsEdit({ product, tasting, flavor_tags: flavorTags
                     method="put"
                     shown={{ shown_version: tasting.version }}
                     tasting={tasting}
-                    releases={product.releases}
+                    releases={releases}
                     flavorTags={flavorTags}
                     submitLabel="Save changes"
+                    headingLevel="h2"
                     cancel={
                         <Button asChild variant="outline" size="touch">
                             <Link href={back}>Cancel</Link>

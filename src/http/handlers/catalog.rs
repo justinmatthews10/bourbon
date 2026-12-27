@@ -9,7 +9,7 @@ use super::{bottles, tastings};
 use crate::catalog::photo_license::license_url;
 use crate::catalog::{kept_product, search_text};
 use crate::models::{
-    Availability, Image, ImageKind, PriceRange, Product, ProductAlias, ProductStatus, Release, ReleaseKind, Style, User,
+    Availability, Image, ImageKind, PriceRange, Product, ProductAlias, ProductStatus, ReleaseKind, Style, User,
 };
 use crate::stash::shelf_lines;
 
@@ -19,6 +19,9 @@ const PER_PAGE: u64 = 20;
 pub struct Search {
     #[default]
     q: String,
+    /// To rate one instead of adding one.
+    #[default]
+    rate: bool,
 }
 
 /// Where a suggestion stands. Only the person who sent it ever sees one that isn't approved.
@@ -133,6 +136,7 @@ pub async fn index(user: Authenticated<User>, Query(search): Query<Search>) -> l
         .paginate(PER_PAGE)
         .await?
         .appends([("q", &q)]);
+    let rate = search.rate;
 
     // The list can shrink after a page was bookmarked or left open.
     if products.current_page() > products.last_page() {
@@ -153,7 +157,7 @@ pub async fn index(user: Authenticated<User>, Query(search): Query<Search>) -> l
         ProductSummary::new(&product, photo_url)
     });
 
-    Ok(inertia::render("Catalog/Index", props! { q, products, mine, my_ratings }).into_response())
+    Ok(inertia::render("Catalog/Index", props! { q, rate, products, mine, my_ratings }).into_response())
 }
 
 pub async fn show(user: Authenticated<User>, Params(id): Params<i64>) -> laravel::Result<Response> {
@@ -166,15 +170,15 @@ pub async fn show(user: Authenticated<User>, Params(id): Params<i64>) -> laravel
             .into_response());
     }
 
-    let product = visible
+    let mut product = visible
         .with((
             Product::image,
             Product::submission,
             Product::aliases.query(|aliases| aliases.order_by(ProductAlias::name)),
-            Product::releases.query(|releases| releases.order_by(Release::label).order_by(Release::id)),
         ))
         .find_or_fail(id)
         .await?;
+    product.load_releases().await?;
     let photo_url = photo_url(&product).await?;
 
     Ok(inertia::render(

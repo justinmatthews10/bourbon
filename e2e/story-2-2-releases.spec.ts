@@ -1,12 +1,6 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
-import { logInAsDemo } from './support';
-
-async function openBourbon(page: Page, name: string) {
-    await page.goto(`/catalog?q=${encodeURIComponent(name)}`);
-    await page.getByTestId('result').first().click();
-    await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
-}
+import { logInAsDemo, openBourbon } from './support';
 
 test('story 2.2: the bourbon page lists its releases, and says nothing when there are none', async ({ page }) => {
     await logInAsDemo(page);
