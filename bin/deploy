@@ -26,7 +26,7 @@ settings=(
     "APP_NAME=Bourbon" "APP_URL=$url"
     "DB_CONNECTION=postgres" "DB_MAX_CONNECTIONS=5"
     "TRUST_HOSTING_PROXY=true"
-    "CACHE_STORE=database" "QUEUE_CONNECTION=sync"
+    "SESSION_DRIVER=database" "CACHE_STORE=database" "QUEUE_CONNECTION=sync"
 )
 secret_settings=("APP_KEY=$secrets-app-key:latest" "DATABASE_URL=$secrets-database-url:latest")
 
