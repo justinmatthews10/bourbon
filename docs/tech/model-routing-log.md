@@ -25,3 +25,4 @@ Each time a reviewer ran on a different model than its default (`.claude/model-r
 | 2026-12-27 | Phase 4 round 1 fixes, 2.6 and 1.1 to 1.3 together | 2 | bug, qa | opus | deleting files, and typed text that was lost |
 | 2026-12-27 | Phase 4 round 1 fixes, 2.6 and 1.1 to 1.3 together | 2 | ux | opus | first grid and desktop layout |
 | 2026-12-27 | Phase 4 round 1 fixes, 2.6 and 1.1 to 1.3 together | 2 | standards | sonnet | diff over 400 lines |
+| 2026-12-27 | Phase 4 round 2 fixes only | 3 | bug, qa | opus | extra round approved by the user; saving and Back changed |
