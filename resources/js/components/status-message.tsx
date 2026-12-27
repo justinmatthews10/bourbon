@@ -11,7 +11,10 @@ export const STATUS_ID = 'status-message';
 
 export const openButtonId = (bottle: number) => `open-${bottle}`;
 
-/** A one-time message from the page before. It takes focus so screen readers read it out. */
+/** Fields someone can be filling in while an earlier tap, or a photo, is still being saved. */
+const TYPING = 'textarea, select, input:not([type=file])';
+
+/** A one-time message from the page before. It takes focus so screen readers read it out, but not from someone typing. */
 export function StatusMessage() {
     const { props, flash } = usePage();
     const { undo, added, rate, gone } = flash;
@@ -28,7 +31,7 @@ export function StatusMessage() {
         if (open) {
             open.scrollIntoView({ block: 'nearest' });
             open.focus({ preventScroll: true });
-        } else {
+        } else if (!(sticks && document.activeElement?.matches(TYPING))) {
             message.current?.focus({ preventScroll: sticks });
         }
         // On `props`, not `status`: the same message twice in a row is read out twice.
