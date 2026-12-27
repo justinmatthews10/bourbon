@@ -61,14 +61,13 @@ pub fn routes(route: &mut Router) {
         route.get("/bottles/{bottle}/edit", bottles::edit);
         route.get("/tastings/{tasting}/edit", tastings::edit);
         route.get("/suggestions/create", suggestions::create);
-        route.post("/suggestions", suggestions::store);
         route.get("/profile", profile::show);
         route.put("/profile", profile::update);
         route.get("/profile/delete", account_deletion::create);
         route.post("/profile/delete", account_deletion::store);
         route.post("/profile/delete/google-login", google_relogin::store);
 
-        // Everything that changes someone's own shelf, bottles or tastings goes in this group.
+        // Everything that changes someone's own shelf, bottles, tastings or suggestions goes in this group.
         route.middleware(only_the_person_shown).group(|route| {
             // Per person. Typing in a whole collection in one evening never gets near it.
             route
@@ -77,6 +76,7 @@ pub fn routes(route: &mut Router) {
                     route.post("/catalog/{product}/shelf", shelf_entries::store);
                     route.post("/catalog/{product}/tastings", tastings::store);
                 });
+            route.post("/suggestions", suggestions::store);
             route.delete("/catalog/{product}/shelf", shelf_entries::destroy);
             route.put("/bottles/{bottle}", bottles::update);
             route.delete("/bottles/{bottle}", bottles::destroy);

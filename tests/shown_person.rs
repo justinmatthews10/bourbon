@@ -4,13 +4,13 @@ mod common;
 
 use app::http::middleware::SHOWN_PERSON;
 use app::models::ShelfState::{Owned, Wishlist};
-use app::models::{Bottle, BottleStatus, Product, User};
+use app::models::{Bottle, BottleStatus, Product, Submission, User};
 use app::stash::{NewBottles, shelf};
 use laravel::prelude::*;
 use laravel::testing::prelude::*;
 use serde_json::{Value, json};
 
-use common::{add_bottles, person_and_bourbon, shelf_state};
+use common::{add_bottles, person_and_bourbon, shelf_state, suggestion};
 
 const OTHER_ACCOUNT: &str =
     "You're logged in to a different account now, so nothing was changed. Check that this is the right one.";
@@ -113,5 +113,20 @@ async fn sec_a_page_of_someone_else_changes_nothing(app: Application) -> laravel
     assert_eq!((now.status, now.store), (BottleStatus::Sealed, None));
     assert_eq!(shelf_state(&sam, &product).await?, Some(Owned));
     assert_eq!(shelf_state(&sam, &wanted).await?, Some(Wishlist));
+    Ok(())
+}
+
+#[laravel::test]
+async fn sec_a_page_of_someone_else_suggests_nothing(app: Application) -> laravel::Result<()> {
+    let alex = User::factory().create().await?;
+    let sam = User::factory().create().await?;
+    for shown in wrong_people(&alex) {
+        // One that would be saved, and one with a mistake: what Alex typed must not come back to Sam with a message.
+        for changes in [json!({}), json!({ "proof": "lots" })] {
+            let request = ("POST", "/suggestions", suggestion(changes));
+            send_shown(&app, &sam, shown.as_deref(), request).await;
+        }
+    }
+    assert_eq!(Submission::query().count().await?, 0);
     Ok(())
 }
