@@ -1,0 +1,48 @@
+{
+    "name": "Stagg",
+    "brand": "Stagg",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon", "cask_strength"],
+    "proof": 122.1,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "An uncut and unfiltered Kentucky straight bourbon from Buffalo Trace, formerly sold as Stagg Jr. It is released in batches, each bottled at its own proof.",
+    "aliases": ["Stagg Jr", "Stagg Junior", "Stagg Bourbon"],
+    "releases": [
+        {
+            "kind": "batch",
+            "label": "26A",
+            "proof": 129.3
+        },
+        {
+            "kind": "batch",
+            "label": "26C",
+            "proof": 124.6
+        },
+        {
+            "kind": "batch",
+            "label": "26D",
+            "proof": 122.1
+        },
+        {
+            "kind": "batch",
+            "label": "26E",
+            "proof": 125.9
+        },
+        {
+            "kind": "batch",
+            "label": "26F",
+            "proof": 122.1
+        }
+    ],
+    "sources": [
+        "https://www.buffalotracedistillery.com/our-brands/george-t-stagg/stagg-bourbon/",
+        "https://www.buffalotracedistillery.com/our-brands/stagg.html",
+        "https://bourboneur.com/stagg-bourbon-prices/",
+        "https://bourbon-whiskey-and-rye.com/stagg-jr-release-dates-and-proofs/",
+        "https://www.amongstthewhiskey.com/post/the-stagg-hub-everything-you-need-to-know-about-all-the-stagg-junior-batches-and-george-t-stagg-re",
+        "https://www.breakingbourbon.com/review/stagg-bourbon-batch-25b",
+        "https://abc2.nc.gov/Pricing/PriceList"
+    ]
+}

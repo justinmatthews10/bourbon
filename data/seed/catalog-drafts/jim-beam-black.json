@@ -1,0 +1,22 @@
+{
+    "name": "Jim Beam Black",
+    "brand": "Jim Beam",
+    "distillery": "Jim Beam",
+    "styles": ["straight_bourbon"],
+    "proof": 90,
+    "age": 7,
+    "mashbill": {
+        "corn": 77,
+        "rye": 13,
+        "wheat": 0,
+        "barley": 10
+    },
+    "price_range": "$",
+    "description": "A longer-aged, higher-proof companion to Jim Beam's flagship bourbon. It spends seven years in the barrel and is bottled at 90 proof.",
+    "aliases": ["Jim Beam Black Label", "Jim Beam Black 7 Year", "Jim Beam Black Extra Aged"],
+    "sources": [
+        "https://www.jimbeam.com/en-us/bourbons/jim-beam-black",
+        "https://www.jimbeam.com/faqs",
+        "https://abcfws.com/jim-beam-black-7-year-straight-bourbon-whiskey/509805"
+    ]
+}

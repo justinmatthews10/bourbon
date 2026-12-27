@@ -1,0 +1,17 @@
+{
+    "name": "Blanton's Original Single Barrel",
+    "brand": "Blanton's",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon", "single_barrel"],
+    "proof": 93,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A single barrel Kentucky straight bourbon made at Buffalo Trace and bottled at 93 proof. The producer presents it as the first bourbon bottled from single barrels, and it uses the distillery's Mash Bill #2.",
+    "aliases": ["Blanton's", "Blanton's Single Barrel", "Blanton's Original"],
+    "sources": [
+        "https://www.buffalotracedistillery.com/our-brands/blantons-single-barrel/blantons-original-single-barrel/",
+        "https://www.blantonsbourbon.com/pages/our-bourbon",
+        "https://www.breakingbourbon.com/review/blantons-original-single-barrel-bourbon-2021"
+    ]
+}

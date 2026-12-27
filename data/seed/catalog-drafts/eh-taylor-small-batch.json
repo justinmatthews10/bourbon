@@ -1,0 +1,17 @@
+{
+    "name": "E.H. Taylor Small Batch",
+    "brand": "E.H. Taylor",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon", "bottled_in_bond", "small_batch"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A bottled-in-bond Kentucky straight bourbon from Buffalo Trace, made in small batches and bottled at 100 proof. It is named for Colonel E.H. Taylor, Jr., who built the warehouses it ages in.",
+    "aliases": ["Colonel E.H. Taylor Small Batch", "EHT Small Batch"],
+    "sources": [
+        "https://www.buffalotracedistillery.com/our-brands/e-h-taylor-jr/e-h-taylor-jr-small-batch/",
+        "https://breakingbourbon.com/review/e-h-taylor-small-batch",
+        "https://abc2.nc.gov/Pricing/PriceList"
+    ]
+}

@@ -1,0 +1,17 @@
+{
+    "name": "1792 Full Proof",
+    "brand": "1792",
+    "distillery": "Barton 1792 Distillery",
+    "styles": ["straight_bourbon"],
+    "proof": 125,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Kentucky straight bourbon from Barton 1792 Distillery bottled at 125 proof, the same strength at which it went into the barrel. It is bottled without chill filtration.",
+    "aliases": ["1792 Full Proof Bourbon", "Barton 1792 Full Proof"],
+    "sources": [
+        "https://1792bourbon.com/full-proof/",
+        "https://www.breakingbourbon.com/review/1792-full-proof",
+        "https://abc2.nc.gov/Pricing/PriceList"
+    ]
+}

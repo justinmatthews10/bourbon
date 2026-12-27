@@ -1,0 +1,55 @@
+{
+    "name": "George T. Stagg",
+    "brand": "Stagg",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon", "cask_strength"],
+    "proof": 130.9,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The older, limited Stagg bourbon, part of the yearly Buffalo Trace Antique Collection. It is aged at least 15 years and bottled uncut and unfiltered, so the proof changes with each year's release.",
+    "aliases": ["GTS", "George Stagg"],
+    "releases": [
+        {
+            "kind": "year",
+            "label": "2019",
+            "proof": 116.9
+        },
+        {
+            "kind": "year",
+            "label": "2022",
+            "proof": 138.7
+        },
+        {
+            "kind": "year",
+            "label": "2023",
+            "proof": 135
+        },
+        {
+            "kind": "year",
+            "label": "2024",
+            "proof": 136.1
+        },
+        {
+            "kind": "year",
+            "label": "2025",
+            "proof": 142.8
+        },
+        {
+            "kind": "year",
+            "label": "2026",
+            "proof": 130.9
+        }
+    ],
+    "sources": [
+        "https://www.buffalotracedistillery.com/our-brands/george-t-stagg/george-t-stagg-bourbon/",
+        "https://cms.buffalotracedistillery.com/wp-content/uploads/2026/11/Stagg-2026.pdf",
+        "https://cms.buffalotracedistillery.com/wp-content/uploads/2026/10/Stagg-2025.pdf",
+        "https://cms.buffalotracedistillery.com/wp-content/uploads/2026/06/BTAC-Letters-2024-gts.pdf",
+        "https://cms.buffalotracedistillery.com/wp-content/uploads/2026/06/2023-George-T.-Stagg-BTAC-Letter.pdf",
+        "https://cms.buffalotracedistillery.com/wp-content/uploads/2026/06/Scanned-GTS-2022.pdf",
+        "https://cms.buffalotracedistillery.com/wp-content/uploads/2026/06/2019-George-T-Stagg.pdf",
+        "https://thebourbonculture.com/whiskey-news/buffalo-trace-antique-collection-2026/",
+        "https://abc2.nc.gov/Pricing/PriceList"
+    ]
+}
