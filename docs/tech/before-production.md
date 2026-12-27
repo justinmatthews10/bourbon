@@ -35,6 +35,12 @@ None of it matters while production has no release and no data.
      `AWS_USE_PATH_STYLE_ENDPOINT=true`. From secrets: `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`.
    - On each bucket, a CORS rule (which websites may send files there): only that site's own address, method `PUT`, header
      `content-type`.
+   - On each bucket, a lifecycle rule (storage deletes files by itself) for everything under `photo-uploads/`, after 1 day. If
+     `AWS_PREFIX` is set, it goes in front: `<prefix>/photo-uploads/`. Never for `photos/`, which has the ones people keep. A
+     file that finishes arriving after the app stopped waiting for it would otherwise stay for good, even after its owner
+     deleted their account.
+   - Check by hand on staging what R2 does with a slow upload: start one, and let it finish more than 15 minutes after its
+     address was made. If R2 accepts it, look the next day whether the rule deleted it.
    - Check by hand on staging: add, replace and remove a photo, and that R2 refuses a file of another size than announced.
      Locally the stand-in refuses it. The server checks the size limit again either way.
    - Deleting files happens just after the page answers. Without `--no-cpu-throttling` (step 6) it can wait for the next visit.
