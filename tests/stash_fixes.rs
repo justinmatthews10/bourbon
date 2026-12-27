@@ -12,24 +12,9 @@ use laravel::prelude::*;
 use laravel::time::civil::{Date, date};
 use laravel::validation::InvalidInput;
 
-use common::{add_bottles, assert_not_found, assert_refused, shelf_state};
+use common::{add_bottles, assert_not_found, assert_refused, person_and_bourbon, put_on_shelf, shelf_state};
 
 const DAY: Date = date(2026, 4, 2);
-
-async fn person_and_bourbon() -> laravel::Result<(User, Product)> {
-    let person = User::factory().create().await?;
-    let product = Product::factory().approved().create().await?;
-    Ok((person, product))
-}
-
-async fn put_on_shelf(person: &User, product: &Product, state: Option<ShelfState>) -> laravel::Result<()> {
-    match state {
-        Some(Wishlist) => shelf::put_on_wishlist(person, product.id, None).await.map(drop),
-        Some(Tasted) => shelf::mark_tasted(person, product.id, None).await.map(drop),
-        Some(Owned) => add_one(person, product).await.map(drop),
-        None => Ok(()),
-    }
-}
 
 async fn add_one(person: &User, product: &Product) -> laravel::Result<Bottle> {
     Ok(add_bottles(person, product, &NewBottles::default()).await?.remove(0))

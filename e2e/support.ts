@@ -116,8 +116,8 @@ export async function openEntry(page: Page, name: string) {
 }
 
 /** A new person each time, so no other test's shelf gets in the way. */
-export async function signUpNew(page: Page) {
-    await signUp(page, newAccount());
+export async function signUpNew(page: Page, account = newAccount()) {
+    await signUp(page, account);
     await expect(page.getByTestId('user-name')).toBeVisible();
 }
 

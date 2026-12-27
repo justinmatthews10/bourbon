@@ -8,13 +8,7 @@ use laravel::numeric::Decimal;
 use laravel::prelude::*;
 use laravel::time::civil::date;
 
-use common::{add_bottles, assert_not_found, assert_refused, shelf_state, suggested_by};
-
-async fn person_and_bourbon() -> laravel::Result<(User, Product)> {
-    let person = User::factory().create().await?;
-    let product = Product::factory().approved().create().await?;
-    Ok((person, product))
-}
+use common::{add_bottles, assert_not_found, assert_refused, person_and_bourbon, shelf_state, suggested_by};
 
 #[laravel::test]
 async fn story_2_3_adding_three_makes_three_sealed_bottles_that_share_the_details(

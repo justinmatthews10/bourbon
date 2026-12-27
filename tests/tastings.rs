@@ -9,13 +9,7 @@ use laravel::testing::prelude::*;
 use laravel::time::civil::date;
 use serde_json::{Value, json};
 
-use common::{add_bottles, send_rating, shelf_state, shown_tastings, suggested_by};
-
-async fn person_and_bourbon() -> laravel::Result<(User, Product)> {
-    let person = User::factory().create().await?;
-    let product = Product::factory().approved().create().await?;
-    Ok((person, product))
-}
+use common::{add_bottles, person_and_bourbon, send_rating, shelf_state, shown_tastings, suggested_by};
 
 fn rate_path(product: &Product) -> String {
     format!("/catalog/{}/tastings", product.id)

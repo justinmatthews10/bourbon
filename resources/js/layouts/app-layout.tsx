@@ -38,7 +38,8 @@ export function AppLayout({
     const current = useCurrent();
 
     return (
-        <div className="flex min-h-svh flex-col">
+        // A new person starts the page afresh, so what the last one typed is never shown to them or sent as theirs.
+        <div key={user?.id} className="flex min-h-svh flex-col">
             <Head title={`${title} - Bourbon`} />
             <header className="border-b bg-panel">
                 <div className="mx-auto flex max-w-7xl items-center gap-1 px-4 py-2 sm:gap-3">

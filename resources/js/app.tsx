@@ -2,8 +2,12 @@ import '../css/app.css';
 import { createInertiaApp, router } from '@inertiajs/react';
 
 import { forgetOtherPersonsHistory } from '@/lib/other-persons-history';
+import { sendShownPerson } from '@/lib/shown-person';
 
-if (typeof document !== 'undefined') forgetOtherPersonsHistory();
+if (typeof document !== 'undefined') {
+    forgetOtherPersonsHistory();
+    sendShownPerson();
+}
 
 void createInertiaApp({
     serverHead: true,

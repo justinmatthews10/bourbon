@@ -6,7 +6,9 @@ use crate::http::handlers::{
     account_deletion, admin, bottle_status, bottles, catalog, google_login, google_registration, google_relogin,
     password_reset, profile, registration, reset_link, session, shelf, shelf_entries, suggestions, tastings, welcome,
 };
-use crate::http::middleware::{never_cached, no_referrer, no_reset_while_logged_in, require_admin};
+use crate::http::middleware::{
+    never_cached, no_referrer, no_reset_while_logged_in, only_the_person_shown, require_admin,
+};
 
 pub fn routes(route: &mut Router) {
     route.middleware(RedirectIfAuthenticated).group(|route| {
@@ -55,17 +57,8 @@ pub fn routes(route: &mut Router) {
         route.get("/catalog", catalog::index);
         route.get("/catalog/{product}", catalog::show);
         route.get("/catalog/{product}/shelf/create", shelf_entries::create);
-        route.post("/catalog/{product}/shelf", shelf_entries::store);
-        route.delete("/catalog/{product}/shelf", shelf_entries::destroy);
         route.get("/bottles/{bottle}/edit", bottles::edit);
-        route.put("/bottles/{bottle}", bottles::update);
-        route.delete("/bottles/{bottle}", bottles::destroy);
-        route.put("/bottles/{bottle}/status", bottle_status::update);
-        route.delete("/bottles/{bottle}/status", bottle_status::destroy);
-        route.post("/catalog/{product}/tastings", tastings::store);
         route.get("/tastings/{tasting}/edit", tastings::edit);
-        route.put("/tastings/{tasting}", tastings::update);
-        route.delete("/tastings/{tasting}", tastings::destroy);
         route.get("/suggestions/create", suggestions::create);
         route.post("/suggestions", suggestions::store);
         route.get("/profile", profile::show);
@@ -73,6 +66,19 @@ pub fn routes(route: &mut Router) {
         route.get("/profile/delete", account_deletion::create);
         route.post("/profile/delete", account_deletion::store);
         route.post("/profile/delete/google-login", google_relogin::store);
+
+        // Everything that changes someone's own shelf, bottles or tastings goes in this group.
+        route.middleware(only_the_person_shown).group(|route| {
+            route.post("/catalog/{product}/shelf", shelf_entries::store);
+            route.delete("/catalog/{product}/shelf", shelf_entries::destroy);
+            route.put("/bottles/{bottle}", bottles::update);
+            route.delete("/bottles/{bottle}", bottles::destroy);
+            route.put("/bottles/{bottle}/status", bottle_status::update);
+            route.delete("/bottles/{bottle}/status", bottle_status::destroy);
+            route.post("/catalog/{product}/tastings", tastings::store);
+            route.put("/tastings/{tasting}", tastings::update);
+            route.delete("/tastings/{tasting}", tastings::destroy);
+        });
     });
 
     // Every admin page and action goes in this group.

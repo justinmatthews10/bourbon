@@ -97,7 +97,9 @@ test('story 2.1: the same form sent several times at once adds one bottle', asyn
 
     const statuses = await page.evaluate(async (address) => {
         const body = JSON.stringify({ state: 'owned', shown: null, shown_newest: 0 });
-        const post = () => fetch(address, { method: 'POST', headers: { 'content-type': 'application/json' }, body });
+        const person = sessionStorage.getItem('lastPersonId')!;
+        const headers = { 'content-type': 'application/json', 'x-shown-person': person };
+        const post = () => fetch(address, { method: 'POST', headers, body });
 
         return (await Promise.all(Array.from({ length: 6 }, post))).map((response) => response.status);
     }, address);
