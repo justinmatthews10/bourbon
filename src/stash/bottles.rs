@@ -10,6 +10,7 @@ use laravel::time::civil::Date;
 use laravel::validation::{InvalidInput, Validate};
 
 use crate::models::{Bottle, BottleStatus, Product, Release, ShelfState, User};
+use crate::photos;
 use crate::stash::{NewBottles, dates, lock, shelf};
 
 pub struct Added {
@@ -135,7 +136,7 @@ pub async fn change(
 /// Deletes a bottle for good, and puts the bourbon back to how it was before it. `None` if the bottle isn't how the
 /// page showed it any more: `shown` is the `updated_at` it had.
 pub async fn remove(user: &User, bottle_id: u64, shown: Option<Timestamp>) -> laravel::Result<Option<Removed>> {
-    db::transaction(async |_| {
+    let removed = db::transaction(async |_| {
         let bottle = lock::bottle(user, bottle_id).await?;
         if shown != Some(bottle.updated_at) {
             return Ok(None);
@@ -146,7 +147,10 @@ pub async fn remove(user: &User, bottle_id: u64, shown: Option<Timestamp>) -> la
         let state = shelf::settle_removal(user, product_id).await?;
         Ok(Some(Removed { product_id, state }))
     })
-    .await
+    .await?;
+    // The bottle's photo is nobody's now.
+    photos::clean_up_soon();
+    Ok(removed)
 }
 
 /// Opens a sealed bottle. `None` if it isn't sealed any more, unless a double tap opened it on that same day already.

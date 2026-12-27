@@ -2,6 +2,8 @@ use laravel::http::{Next, middleware};
 use laravel::prelude::*;
 use laravel::view;
 
+use crate::photos;
+
 /// Tells browsers to run only our own scripts and load styles and fonts only from us.
 /// Off in local development, where Vite serves scripts from another port.
 #[middleware]
@@ -13,12 +15,16 @@ pub async fn security_headers(request: Request, next: Next) -> Response {
     let nonce = laravel::str::random(32);
     view::use_csp_nonce(&nonce);
 
+    // Photos go straight from the browser to storage and back.
+    let photo_storage = photos::allowed_source().unwrap_or_default();
+
     let policy = [
         "default-src 'self'",
         &format!("script-src 'nonce-{nonce}' 'strict-dynamic'"),
         &format!("style-src 'self' 'nonce-{nonce}'"),
         "font-src 'self'",
-        "img-src 'self' data: blob:",
+        &format!("img-src 'self' data: blob: {photo_storage}"),
+        &format!("connect-src 'self' {photo_storage}"),
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",
