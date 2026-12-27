@@ -170,3 +170,40 @@ test('story 2.7 regression: Back without a connection still shows the page', asy
     await expect(row(page)).toBeVisible();
     await expect(page.getByTestId('request-problem')).toBeEmpty();
 });
+
+test('story 2.8 regression: a question opened right after Back stays, and removes only what it was about', async ({
+    page,
+    context,
+}) => {
+    await signUpNew(page);
+    await openBourbon(page, NAME);
+    await rate(page, 4, '2026-02-01');
+    const bourbon = new URL(page.url()).pathname;
+    await page.getByRole('link', { name: /^Edit the tasting/ }).click();
+    await expect(page.getByTestId('tasting-form')).toBeVisible();
+    const edit = page.url();
+    const other = await context.newPage();
+    await other.goto(edit);
+    await other.getByLabel('Date tasted').fill('2026-02-02');
+    await other.getByTestId('tasting-submit').click();
+    await expect(other.getByTestId('status')).toHaveText('Tasting saved.');
+
+    const release = await holdRefresh(page, bourbon);
+    await page.goBack();
+    const question = page.getByTestId('remove-tasting-dialog');
+    await page.getByTestId('remove-tasting').click();
+    await expect(question).toBeVisible();
+    await release();
+    await expect(page.getByTestId('tasting')).toContainText('Feb 2, 2026');
+    await expect(question).toBeVisible();
+
+    // It was asked about the rating as it was before the other tab's change.
+    await page.getByTestId('remove-tasting-confirm').click();
+    await expect(question).toBeHidden();
+    await expect(page.getByTestId('status')).toContainText("so it wasn't removed");
+    await expect(page.getByTestId('status')).toBeFocused();
+    await expect(page.getByTestId('tasting')).toHaveCount(1);
+    await page.getByTestId('remove-tasting').click();
+    await page.getByTestId('remove-tasting-confirm').click();
+    await expect(page.getByTestId('status')).toContainText('Tasting removed.');
+});

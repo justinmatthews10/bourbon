@@ -1,6 +1,6 @@
 # Phase 4 report: your stash
 
-Built 2026-12-26 and 2026-12-27 on `phase/4`. Waiting for the user's approval; not merged into `develop`, not pushed, not deployed.
+Built 2026-12-26 and 2026-12-27 on `phase/4`, approved and merged into `develop` on 2026-12-27. Not deployed.
 
 ## Stories
 | Story | What it adds | How it was built |
@@ -30,11 +30,14 @@ The ones that mattered in round 2: on a computer the grid could change the wrong
 Deliberately breaking the code to see if the tests notice was done on the risky parts only: 123 of 125 caught in round 1; 104 of the
 108 that compiled in round 2. Three of those four are now caught or the dead code is gone; a browser test covers the fourth.
 
-**The round 2 fixes have not been looked at by an independent reviewer** (two rounds is the limit). The user was asked whether to
-have them rechecked.
+Round 3 was an extra, short round on only the round 2 fixes, approved by the user on 2026-12-27. Bugs and browser QA confirmed the
+round 2 findings they rechecked as fixed, and found three new majors, all fixed: after two refusals in a row a form could never be saved; a bottle button
+threw away a search or filter that was still loading; a missing photo test.
+
+**The round 3 fixes have not been looked at by an independent reviewer.** The reviewers' own failing tests were run again on them.
 
 ## Checks
-388 server tests and 507 browser tests pass, with every other step of `bin/check`. Every test named in `../harness.md` 6b exists.
+389 server tests and 555 browser tests pass, with every other step of `bin/check`. Every test named in `../harness.md` 6b exists.
 With 500 bourbons on a development build, a search took 0.44 seconds from typing to the result.
 
 ## Decided for now, not by the user
@@ -60,4 +63,7 @@ Also a default until the user says otherwise: taking away the only rating of a b
 - `../followups.md`, section "Phase 4".
 - Questions for the user: should searching "weller" find a name spelled "Wéller" (today it doesn't; no bourbon in the catalog has such a name),
   and should Save wait for a photo that is still being sent (today it asks "Leave anyway?").
+- Another question for the user: text typed in a bottle form or a new rating is gone after leaving the page, without a warning. Should the
+  app ask first? (Suggested: yes, after this phase.)
+- "Open first" puts bourbons with both an open and a sealed bottle before those with only an open one. Nobody decided that.
 - `calibrate-reviewers` still hasn't been run; the user was told it's postponed.

@@ -21,12 +21,20 @@ interface ConfirmRemoveProps {
 }
 
 type AnswersProps = Pick<ConfirmRemoveProps, 'action' | 'shown' | 'confirmLabel' | 'data-testid'> & {
+    onSending: (sending: boolean) => void;
     onKeep: () => void;
 };
 
-function Answers({ action, shown = {}, confirmLabel, onKeep, 'data-testid': testId }: AnswersProps) {
+function Answers({ action, shown = {}, confirmLabel, onSending, onKeep, 'data-testid': testId }: AnswersProps) {
     return (
-        <Form action={action} method="delete" options={{ preserveScroll: true }} className="flex flex-wrap gap-3">
+        <Form
+            action={action}
+            method="delete"
+            options={{ preserveScroll: true }}
+            onStart={() => onSending(true)}
+            onFinish={() => onSending(false)}
+            className="flex flex-wrap gap-3"
+        >
             {({ processing }) => (
                 <>
                     {Object.entries(shown).map(([field, value]) => (
@@ -58,8 +66,11 @@ export function ConfirmRemove({
 }: ConfirmRemoveProps) {
     const id = React.useId();
     const [open, setOpen] = React.useState(false);
+    /** What the page showed when they were asked. It can get newer behind the question, which isn't about that. */
+    const [askedAbout, setAskedAbout] = React.useState(shown);
     const dialog = React.useRef<HTMLDialogElement>(null);
     const opener = React.useRef<HTMLButtonElement>(null);
+    const sending = React.useRef(false);
     const answered = React.useRef(false);
     const { props } = usePage();
 
@@ -68,8 +79,9 @@ export function ConfirmRemove({
         if (open) dialog.current?.showModal();
     }, [open]);
 
-    // An answer came back. A layout effect, so the dialog is out of the way when the page's message takes focus.
+    // Its answer came back, not something else the page asked for. A layout effect, so the dialog is out of the way when the page's message takes focus.
     React.useLayoutEffect(() => {
+        if (!sending.current) return;
         answered.current = !!dialog.current?.open;
         dialog.current?.close();
     }, [props]);
@@ -91,7 +103,10 @@ export function ConfirmRemove({
                 aria-label={name}
                 aria-haspopup="dialog"
                 data-testid={testId}
-                onClick={() => setOpen(true)}
+                onClick={() => {
+                    setAskedAbout(shown);
+                    setOpen(true);
+                }}
             >
                 {label}
             </Button>
@@ -116,8 +131,9 @@ export function ConfirmRemove({
                         <RequestProblem />
                         <Answers
                             action={action}
-                            shown={shown}
+                            shown={askedAbout}
                             confirmLabel={confirmLabel}
+                            onSending={(now) => (sending.current = now)}
                             onKeep={() => dialog.current?.close()}
                             data-testid={`${testId}-confirm`}
                         />
