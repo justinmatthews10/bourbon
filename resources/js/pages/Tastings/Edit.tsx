@@ -3,6 +3,7 @@ import { Link } from '@inertiajs/react';
 import { TastingForm } from '@/components/tasting-form';
 import { Button } from '@/components/ui/button';
 import { AppLayout } from '@/layouts/app-layout';
+import { useFilledFrom } from '@/lib/filled-from';
 import type { Release } from '@/types';
 import type { FlavorTag, Tasting } from '@/types/tasting';
 
@@ -15,6 +16,7 @@ interface EditProps {
 
 export default function TastingsEdit({ product, releases, tasting, flavor_tags: flavorTags }: EditProps) {
     const back = `/catalog/${product.id}`;
+    const version = useFilledFrom(tasting.version);
 
     return (
         <AppLayout title="Change a tasting" tabBarAtEnd>
@@ -24,7 +26,7 @@ export default function TastingsEdit({ product, releases, tasting, flavor_tags: 
                 <TastingForm
                     action={`/tastings/${tasting.id}`}
                     method="put"
-                    shown={{ shown_version: tasting.version }}
+                    shown={{ shown_version: version }}
                     tasting={tasting}
                     releases={releases}
                     flavorTags={flavorTags}
