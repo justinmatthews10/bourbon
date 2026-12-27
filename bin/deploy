@@ -32,11 +32,14 @@ secret_settings=("APP_KEY=$secrets-app-key:latest" "DATABASE_URL=$secrets-databa
 
 # Google login and email are off until their GitHub variable is set, because a deploy fails when a secret it names is missing.
 # So first bin/setup-secrets, then the variable.
+# A comma in one would add settings of its own, so both are checked.
 if [[ -n "${GOOGLE_CLIENT_ID:-}" ]]; then
+    [[ "$GOOGLE_CLIENT_ID" =~ ^[A-Za-z0-9.-]+$ ]] || { echo "GOOGLE_CLIENT_ID doesn't look like a client ID" >&2; exit 1; }
     settings+=("GOOGLE_CLIENT_ID=$GOOGLE_CLIENT_ID")
     secret_settings+=("GOOGLE_CLIENT_SECRET=$secrets-google-client-secret:latest")
 fi
 if [[ -n "${MAIL_FROM_ADDRESS:-}" ]]; then
+    [[ "$MAIL_FROM_ADDRESS" =~ ^[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+$ ]] || { echo "MAIL_FROM_ADDRESS isn't an email address" >&2; exit 1; }
     settings+=("MAIL_MAILER=resend" "MAIL_FROM_NAME=Bourbon" "MAIL_FROM_ADDRESS=$MAIL_FROM_ADDRESS")
     secret_settings+=("RESEND_API_KEY=bourbon-resend-api-key:latest")
 fi

@@ -37,7 +37,7 @@ policy "Bourbon: server errors" \
     'The app answered with a 5xx error. Look at the Cloud Run logs for that service around this time.'
 policy "Bourbon: a job failed" \
     'resource.type = "cloud_run_job" AND metric.type = "run.googleapis.com/job/completed_execution_count" AND metric.labels.result = "failed"' \
-    'A migration or the nightly backup failed. Open the job in Cloud Run and read its logs.'
+    'A migration, loading the catalog or the nightly backup failed. Open the job in Cloud Run and read its logs.'
 
 if ! curl -fsS --max-time 20 -o /dev/null "https://$host/up" 2>/dev/null; then
     echo "• Production isn't live yet. Run this again after the first release to add its uptime check."

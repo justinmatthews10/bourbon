@@ -9,6 +9,7 @@ None of it matters while production has no release and no data.
 2. **Separate the staging and production deployers.** Two Google service accounts: production's usable only from `main` and
    `v*` tags, staging's only from `main` and `staging/**`. Today any branch can sign in as the one deployer.
 3. **Replace the production secrets** (app key, database password, R2 key), since they existed before steps 1 and 2.
+   Give production its own Resend key too: staging and production share one today.
 4. **Give the web app a database role that can't change tables.** Migrations keep the owner role; backups get a read-only one.
 5. **Turn on nightly backups** in `backup.yml`: `schedule: [{ cron: '17 8 * * *' }]` (3:17 am Eastern, 4:17 in summer).
 6. **Turn on email (story 0.4).** Set the GitHub variable `MAIL_FROM_ADDRESS_PRODUCTION` to an address at a domain verified in

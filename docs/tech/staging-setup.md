@@ -16,8 +16,11 @@ A deploy to staging also loads the approved bourbons (`catalog:import`, then `ca
 
 Do step 3 before step 4: a deploy fails if the ID is set and the secret isn't there. Without both, the Google button is hidden.
 
+A new GitHub variable counts from the next deploy. To start one: GitHub → **Actions → deploy →** the latest run on `main` →
+**Re-run all jobs**.
+
 ## Reset emails (optional on staging)
-The key is stored already. Emails start once the sender address is set: `gh variable set MAIL_FROM_ADDRESS_STAGING`. The address
+The key is stored already. Emails start with the first deploy after the sender address is set: `gh variable set MAIL_FROM_ADDRESS_STAGING`. The address
 must be at a domain verified in Resend. Check in Resend what its own test address may send to if there is no domain yet.
 Until then, reset emails are only written to the log, so a forgotten password on staging can't be reset by its owner.
 Emails can be minutes late: `before-production.md`, step 6. Before turning them on, read step 7 there too, about reset links in logs.
