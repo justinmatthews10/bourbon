@@ -59,20 +59,66 @@ for (const slowPage of [false, true]) {
     });
 }
 
-test('story 2.6 regression: a photo for a bottle that was removed in another tab', async ({ page, context }) => {
-    const other = await context.newPage();
-    await other.goto(page.url());
-    await other.getByTestId('remove-bottle').click();
-    await other.getByTestId('remove-bottle-confirm').click();
-    await expect(other.getByTestId('status')).toContainText('The bottle is removed');
+const GONE = 'That was removed already, so nothing was changed.';
 
+async function remove(page: Page) {
+    await page.getByTestId('remove-bottle').click();
+    await page.getByTestId('remove-bottle-confirm').click();
+    await expect(page.getByTestId('status')).toContainText('The bottle is removed');
+}
+
+async function removeInAnotherTab(page: Page) {
+    const other = await page.context().newPage();
+    await other.goto(page.url());
+    await remove(other);
+}
+
+/** On the bourbon's page, without having been asked anything. */
+async function expectGone(page: Page) {
+    await expect(page.getByTestId('status')).toHaveText(GONE);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Lantern Moth Barrel');
+    await expect(page.getByRole('button', { name: 'Try again' })).toHaveCount(0);
+}
+
+test('story 2.6 regression: a photo for a bottle that was removed in another tab', async ({ page }) => {
+    await removeInAnotherTab(page);
+    // Without a listener, Playwright would answer the question itself.
     const questions: string[] = [];
     page.on('dialog', (dialog) => {
         questions.push(dialog.message());
         void dialog.dismiss();
     });
     await choose(page);
-    await expect(page.getByTestId('status')).toHaveText('That was removed already, so nothing was changed.');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Lantern Moth Barrel');
+    await expectGone(page);
     expect(questions).toEqual([]);
+});
+
+test('story 2.6 regression: Back to a bottle that was removed, then a photo', async ({ page }) => {
+    await remove(page);
+    await page.goBack();
+    await expect(page.getByRole('heading', { name: 'Your photo' })).toBeVisible();
+    await expect(page.getByTestId('request-problem')).toBeEmpty();
+    await choose(page);
+    await expectGone(page);
+});
+
+test('story 2.6 regression: the bottle is removed while its photo is sent', async ({ page }) => {
+    await page.route('http://127.0.0.1:8333/**', async (route) => {
+        if (route.request().method() === 'PUT') await removeInAnotherTab(page);
+        await route.continue();
+    });
+    await choose(page);
+    await expectGone(page);
+});
+
+test('story 2.6 regression: after a lost answer, Try again says the photo is saved', async ({ page }) => {
+    const loseAnswer = async (route: Route) => {
+        await route.fetch({ maxRedirects: 0 });
+        await route.abort();
+    };
+    await page.route('**/photo', loseAnswer, { times: 1 });
+    await choose(page);
+    await page.getByRole('button', { name: 'Try again' }).click();
+    await expect(page.getByTestId('status')).toHaveText('Your photo is saved.');
+    await expect(page.getByTestId('my-photo')).toBeVisible();
 });

@@ -15,6 +15,8 @@ interface Attempt {
     photo: Blob;
     /** The photo the page showed when they chose this one. */
     shown: number | null;
+    /** Set once the photo is in storage. */
+    upload?: number;
 }
 
 /**
@@ -79,11 +81,13 @@ export function usePhotoUpload(bottle: number, shown: number | null) {
         }
     }
 
-    function save(upload: number, shownPhoto: number | null) {
+    function save(next: Attempt) {
+        setAttempt(next);
+        setProblem('');
         setStep('Saving your photo…');
         router.put(
             address,
-            { upload, shown_photo: shownPhoto },
+            { upload: next.upload, shown_photo: next.shown },
             {
                 ...stay,
                 onHttpException: () => void (refused.current = true),
@@ -113,7 +117,7 @@ export function usePhotoUpload(bottle: number, shown: number | null) {
                     sent = true;
                     void sendFile(upload, next.photo, controller).then((arrived) => {
                         if (controller.signal.reason === LEFT) return;
-                        if (arrived) save(upload.id, next.shown);
+                        if (arrived) save({ ...next, upload: upload.id });
                         else stop("Couldn't send your photo. Check your connection and try again.");
                     });
                 },
@@ -142,5 +146,12 @@ export function usePhotoUpload(bottle: number, shown: number | null) {
         }
     }
 
-    return { step, problem, choose, retry: attempt && step === null ? () => send(attempt, start()) : null };
+    function retry(attempt: Attempt) {
+        const controller = start();
+        // The same upload again: if only the answer got lost, the server says it's saved.
+        if (attempt.upload) save(attempt);
+        else send(attempt, controller);
+    }
+
+    return { step, problem, choose, retry: attempt && step === null ? () => retry(attempt) : null };
 }
