@@ -160,7 +160,7 @@ Every MVP story, the tables it touches, its planned test names (HTTP unless mark
 | A.1 Approve / merge | submissions, products, shelf_entries, bottles, tastings | `story_A_1_merge_keeps_stronger_state`, `story_A_1_merge_moves_bottles`, `story_A_1_nothing_public_unapproved` | 3 |
 | 1.1 Search my shelf | shelf_entries, bottles, tastings | `story_1_1_shows_state_rating_bottle_counts`, `story_1_1_a_big_stash_takes_no_more_queries` | 4 |
 | 1.2 Filter my shelf | shelf_entries, bottles, products | `story_1_2_filters_combine`, `story_1_2_killed_matches_finished` | 4 |
-| 1.3 Sort my shelf | shelf_entries, bottles, tastings, products, users | `story_1_3_sort_applies_to_grid_and_list`, `story_1_3_unrated_and_undated_go_last`, `story_1_3_choice_remembered`, `story_1_3_search_keeps_relevance_order` | 4 |
+| 1.3 Sort my shelf | shelf_entries, bottles, tastings, products, users | `story_1_3_sort_applies_to_grid_and_list`, `story_1_3_unrated_go_last`, `story_1_3_recently_added_goes_by_when_it_was_added`, `story_1_3_moving_to_tasted_is_not_adding`, `story_1_3_choice_remembered`, `story_1_3_search_keeps_relevance_order` | 4 |
 | 2.3 Owned details | bottles | `story_2_3_how_many_creates_n_sealed` | 4 |
 | 2.4 Move between states | shelf_entries | `story_2_4_keeps_ratings` | 4 |
 | 2.6 Personal photo | photos, bottles | `story_2_6_only_owner_sees`, `sec_upload_rejects_non_image_signature`, `story_2_6_exif_stripped` | 4 |

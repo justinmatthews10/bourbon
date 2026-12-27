@@ -85,6 +85,8 @@ Each record: the decision, why, and what it rules out. Date: 2026-12-12.
 - **Rating a bourbon on the wishlist keeps it there.** Tasting it doesn't mean the search is over. Adding a bottle takes it off.
 - **One photo per bottle** for now.
 - **Photos aren't in the nightly backups** (2026-12-27): one lost from storage is gone. Backing them up would also keep photos people deleted.
+- **"Recently added" goes by when it was added to the app,** not by the purchase date: the later of when the bourbon went on the shelf and when its newest bottle was added. Otherwise a bottle added without a date lands at the end. To turn it around: `sorted` in `src/stash/listing.rs`. Provisional default chosen by the project coordinator on 2026-12-27, not the user's answer. The user's answer wins.
+- **No "/" shortcut to the search box.** Accessibility guidelines (WCAG 2.1.4) want a way to turn off shortcuts of a single key, because voice control can set them off by accident. To turn it around: `resources/js/components/search-box.tsx`. Provisional default chosen by the project coordinator on 2026-12-27, not the user's answer. The user's answer wins.
 
 ## J. Analytics: "value" means what you paid (2026-12-22)
 **Decision:** The analytics page (Job 7) reports only money you actually recorded, never what a bottle is worth today. F and `catalog.md` ("Not in the catalog") rule out market and resale prices, and the app has no source for them.

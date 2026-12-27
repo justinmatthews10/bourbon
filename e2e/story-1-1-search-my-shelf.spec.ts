@@ -67,14 +67,12 @@ test('story 1.1: what is not on my shelf can be looked up in the catalog', async
     await expect(page.getByTestId('result')).toHaveCount(2);
 });
 
-test('story 1.1: the search returns to the tab it started from, and "/" jumps to it', async ({ page }) => {
+test('story 1.1: the search returns to the tab it started from', async ({ page }) => {
     await openDemoStash(page);
     await page.getByRole('link', { name: /^Wishlist/ }).click();
     await expect(page).toHaveURL(/tab=wishlist$/);
-    await page.keyboard.press('/');
-    await expect(search(page)).toBeFocused();
-    await page.keyboard.type('a/b');
-    await expect(search(page)).toHaveValue('a/b');
+    await search(page).fill('moth');
+    await expect(page.getByTestId('shelf-result')).toHaveCount(1);
     await search(page).fill('');
     await expect(page.getByRole('link', { name: /^Wishlist/ })).toHaveAttribute('aria-current', 'page');
 });

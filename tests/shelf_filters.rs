@@ -5,7 +5,7 @@ mod common;
 use app::models::BottleStatus::{Finished, Open, Sealed};
 use app::models::ShelfState::{Owned, Tasted, Wishlist};
 use app::models::Style::{BottledInBond, StraightBourbon, Wheated};
-use app::models::{BottleStatus, Product, Style, Tasting, User};
+use app::models::{BottleStatus, Product, ShelfSort, Style, Tasting, User};
 use app::stash::bottles;
 use laravel::model::create;
 use laravel::prelude::*;
@@ -40,9 +40,9 @@ async fn rated(person: &User, product: &Product, day: i8, stars: &str) -> larave
     Ok(())
 }
 
-/// Someone with four bourbons they own, one they tasted and one they want.
+/// Someone with four bourbons they own, one they tasted and one they want, sorted by name.
 async fn collector() -> laravel::Result<User> {
-    let person = User::factory().create().await?;
+    let person = create!(User::factory() { shelf_sort: ShelfSort::Name }).await?;
     let soft = styled("Amber Soft", &[StraightBourbon, Wheated], "Made-Up Hollow").await?;
     bottle_that_is(&person, &soft, Open).await?;
     bottle_that_is(&person, &soft, Sealed).await?;

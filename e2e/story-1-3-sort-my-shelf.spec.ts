@@ -23,7 +23,8 @@ async function fillShelf(page: Page, account: Account) {
         if (name === 'Velvet Plough') await rate(page, 4);
     }
     await page.goto('/shelf');
-    await expect(names(page)).toHaveText(['Ninth Fence', 'Tin Rooster Full Crow', 'Velvet Plough']);
+    // The one added last comes first.
+    await expect(names(page)).toHaveText(['Tin Rooster Full Crow', 'Ninth Fence', 'Velvet Plough']);
 }
 
 test('story 1.3: the order I choose is the same next time and on another device', async ({

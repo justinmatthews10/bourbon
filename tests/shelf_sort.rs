@@ -4,11 +4,12 @@ mod common;
 
 use app::models::Availability::{Allocated, Discontinued, Everyday, Limited, Wide};
 use app::models::ShelfState::{Tasted, Wishlist};
-use app::models::{Product, ProductStatus, ShelfSort, Tasting, User};
+use app::models::{BottleStatus, Product, ProductStatus, ShelfSort, Tasting, User};
 use app::stash::{NewBottles, bottles, shelf};
 use laravel::model::{create, update};
 use laravel::prelude::*;
 use laravel::testing::prelude::*;
+use laravel::time::ToSpan;
 use laravel::time::civil::date;
 use serde_json::json;
 
@@ -70,34 +71,83 @@ async fn story_1_3_sort_applies_to_grid_and_list(app: Application) -> laravel::R
 }
 
 #[laravel::test]
-async fn story_1_3_unrated_and_undated_go_last(app: Application) -> laravel::Result<()> {
+async fn story_1_3_unrated_go_last(app: Application) -> laravel::Result<()> {
     let person = User::factory().create().await?;
-    let bought = |day| NewBottles {
-        purchase_date: day,
-        ..NewBottles::default()
-    };
-    for (name, days, ratings) in [
-        ("Amber", &[None][..], &[][..]),
-        ("Birch", &[Some(1), Some(8)], &[(1, "5"), (2, "2")]),
-        ("Cedar", &[Some(5), None], &[]),
-        ("Dune", &[None], &[(1, "0.5"), (2, "4")]),
-        ("Elm", &[Some(8)], &[(1, "4")]),
+    for (name, ratings) in [
+        ("Amber", &[][..]),
+        ("Birch", &[(1, "5"), (2, "2")]),
+        ("Cedar", &[]),
+        ("Dune", &[(1, "0.5"), (2, "4")]),
+        ("Elm", &[(1, "4")]),
     ] {
         let product = bourbon(name).await?;
-        for day in days {
-            add_bottles(&person, &product, &bought(day.map(|day| date(2026, 3, day)))).await?;
-        }
+        add_one(&person, &product).await?;
         for (day, stars) in ratings {
             rated(&person, &product, *day, stars).await?;
         }
     }
-    // By the newest purchase date.
-    let recent = ["Birch", "Elm", "Cedar", "Amber", "Dune"];
-    assert_eq!(shown_names(&app, &person, "/shelf").await, recent, "without choosing");
-    assert_eq!(sorted(&app, &person, "recently_added").await?, recent);
     // By the latest rating.
     let rating = ["Dune", "Elm", "Birch", "Amber", "Cedar"];
     assert_eq!(sorted(&app, &person, "my_rating").await?, rating);
+    Ok(())
+}
+
+#[laravel::test]
+async fn story_1_3_recently_added_goes_by_when_it_was_added(app: Application) -> laravel::Result<()> {
+    app.freeze_time();
+    let person = User::factory().create().await?;
+    let bought_last_week = NewBottles {
+        purchase_date: Some(date(2026, 3, 8)),
+        ..NewBottles::default()
+    };
+    let amber = bourbon("Amber").await?;
+    let first = add_one(&person, &amber).await?;
+    app.travel(1.minutes());
+    // Two at the same moment go by name.
+    for name in ["Cedar", "Birch"] {
+        add_bottles(&person, &bourbon(name).await?, &bought_last_week).await?;
+    }
+    assert_eq!(shown_names(&app, &person, "/shelf").await, ["Birch", "Cedar", "Amber"]);
+
+    // On the shelf before, and the new bottle has no purchase date.
+    app.travel(1.minutes());
+    let second = add_one(&person, &amber).await?;
+    let newest_first = ["Amber", "Birch", "Cedar"];
+    assert_eq!(
+        shown_names(&app, &person, "/shelf").await,
+        newest_first,
+        "without choosing"
+    );
+    assert_eq!(sorted(&app, &person, "recently_added").await?, newest_first);
+
+    app.travel(1.minutes());
+    add_one(&person, &bourbon("Dune").await?).await?;
+    let newest_first = ["Dune", "Amber", "Birch", "Cedar"];
+    assert_eq!(shown_names(&app, &person, "/shelf").await, newest_first);
+
+    // Opening, finishing and rating add nothing.
+    app.travel(1.minutes());
+    bottles::open(&person, first.id, date(2026, 4, 1)).await?;
+    bottles::finish(&person, second.id, BottleStatus::Sealed, date(2026, 4, 1)).await?;
+    rated(&person, &amber, 1, "4").await?;
+    assert_eq!(shown_names(&app, &person, "/shelf").await, newest_first);
+    Ok(())
+}
+
+#[laravel::test]
+async fn story_1_3_moving_to_tasted_is_not_adding(app: Application) -> laravel::Result<()> {
+    app.freeze_time();
+    let person = User::factory().create().await?;
+    let amber = bourbon("Amber").await?;
+    put_on_shelf(&person, &amber, Some(Wishlist)).await?;
+    app.travel(1.minutes());
+    put_on_shelf(&person, &bourbon("Birch").await?, Some(Tasted)).await?;
+    app.travel(1.minutes());
+    shelf::mark_tasted(&person, amber.id, Some(Wishlist)).await?;
+    assert_eq!(
+        shown_names(&app, &person, "/shelf?tab=tasted").await,
+        ["Birch", "Amber"]
+    );
     Ok(())
 }
 

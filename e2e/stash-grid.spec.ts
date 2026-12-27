@@ -45,7 +45,7 @@ async function openOwnGrid(page: Page, size: typeof PHONE, names: string[], bott
 test('story_1_3_sort_applies_to_grid_and_list', async ({ page }) => {
     await openOwnGrid(page, PHONE, ['Velvet Plough', 'Ninth Fence', 'Tin Rooster Full Crow']);
     const inGrid = () => slots(page).evaluateAll((all) => all.map((one) => one.ariaLabel!.split(',')[0]));
-    await expect.poll(inGrid).toEqual(['Ninth Fence', 'Tin Rooster Full Crow', 'Velvet Plough']);
+    await expect.poll(inGrid).toEqual(['Tin Rooster Full Crow', 'Ninth Fence', 'Velvet Plough']);
     await page.getByLabel('Sort', { exact: true }).selectOption({ label: 'Proof' });
     const byProof = ['Tin Rooster Full Crow', 'Velvet Plough', 'Ninth Fence'];
     await expect.poll(inGrid).toEqual(byProof);
@@ -161,7 +161,7 @@ test('stash grid: everything works with the keyboard', async ({ page }) => {
     await view(page, 'List').focus();
     await page.keyboard.press(tab());
     await expect(slots(page).nth(0)).toBeFocused();
-    await expect(details(page).getByRole('heading')).toHaveText(MOTH);
+    await expect(details(page).getByRole('heading')).toHaveText('Ninth Fence');
     await page.keyboard.press('ArrowRight');
     await expect(slots(page).nth(1)).toBeFocused();
     await expect(details(page).getByRole('heading')).toHaveText('Paper Heron');
@@ -173,9 +173,9 @@ test('stash grid: everything works with the keyboard', async ({ page }) => {
     await expect(slots(page).nth(0)).toBeFocused();
 
     await page.keyboard.press('Enter');
-    await expect(details(page).getByRole('group', { name: MOTH })).toBeFocused();
+    await expect(details(page).getByRole('group', { name: 'Ninth Fence' })).toBeFocused();
     await page.keyboard.press(tab());
-    await expect(details(page).getByRole('button', { name: `Open one: ${MOTH}` })).toBeFocused();
+    await expect(details(page).getByRole('button', { name: 'Open: Ninth Fence' })).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(slots(page).nth(0)).toBeFocused();
     await expect(slots(page).nth(0)).toHaveAttribute('aria-pressed', 'false');

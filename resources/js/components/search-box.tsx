@@ -6,20 +6,16 @@ import { Label } from '@/components/ui/label';
 
 const TYPING_PAUSE_MS = 250;
 
-const isTyping = (target: EventTarget | null) =>
-    target instanceof HTMLElement && (target.isContentEditable || !!target.closest('input, select, textarea, dialog'));
-
 interface SearchBoxProps {
     label: string;
     q: string;
     address: (q: string) => string;
 }
 
-/** Searches while the person types. On a page with a keyboard, "/" jumps to it. */
+/** Searches while the person types. */
 export function SearchBox({ label, q, address }: SearchBoxProps) {
     const [typed, setTyped] = useState(q);
     const pause = useRef<number>(undefined);
-    const box = useRef<HTMLInputElement>(null);
 
     useEffect(() => {
         const stop = () => window.clearTimeout(pause.current);
@@ -30,17 +26,6 @@ export function SearchBox({ label, q, address }: SearchBoxProps) {
             stop();
             stopListening();
         };
-    }, []);
-
-    useEffect(() => {
-        const jump = (event: KeyboardEvent) => {
-            if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey || isTyping(event.target)) return;
-            event.preventDefault();
-            box.current?.focus();
-        };
-        document.addEventListener('keydown', jump);
-
-        return () => document.removeEventListener('keydown', jump);
     }, []);
 
     // Replaces the address, so Back leaves the search instead of undoing it letter by letter.
@@ -58,7 +43,6 @@ export function SearchBox({ label, q, address }: SearchBoxProps) {
         >
             <Label htmlFor="q">{label}</Label>
             <Input
-                ref={box}
                 id="q"
                 name="q"
                 type="search"

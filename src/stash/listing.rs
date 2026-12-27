@@ -121,10 +121,12 @@ fn sorted(query: Builder<Product>, user: &User) -> Builder<Product> {
     let user_id = user.id;
     let query = match user.shelf_sort {
         ShelfSort::Name => query,
+        // A new bottle of a bourbon that was there already counts too. What the purchase date says doesn't.
         ShelfSort::RecentlyAdded => query.order_by(
             db::raw!(
-                "coalesce((select max(purchase_date) from bottles
-                    where user_id = {user_id} and product_id = products.id), '-infinity')"
+                "greatest(
+                    (select created_at from shelf_entries where user_id = {user_id} and product_id = products.id),
+                    (select max(created_at) from bottles where user_id = {user_id} and product_id = products.id))"
             )
             .desc(),
         ),

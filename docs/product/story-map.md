@@ -40,7 +40,8 @@ Six jobs users hire the app for (numbers 4 and 5 are reserved for the parked map
   - AC: searching "killed" matches Finished.
 - **1.3 Sort my shelf**: Recently added (default), Name A–Z, My rating, Rarity, Proof, Open first.
   - AC: Given my stash, when I choose a sort, then the grid and the list both use it, and it combines with any filter.
-  - AC: ties sort by name; bourbons I haven't rated (for My rating) or with no purchase date (for Recently added) go last, never first.
+  - AC: ties sort by name; bourbons I haven't rated go last for My rating, never first.
+  - AC: Recently added goes by when I put the bourbon on my shelf or added its newest bottle, whichever is later. The purchase date doesn't matter, and moving, opening or finishing a bottle isn't adding (provisional, `decisions.md` K).
   - AC: my choice is remembered on this device and in my profile, so it's the same next time and on another device.
   - AC: search results keep relevance order (exact and starts-with matches first), not the chosen sort, so the store lookup isn't slowed (`design.md` principle 1).
 
