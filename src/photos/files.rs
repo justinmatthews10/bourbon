@@ -33,9 +33,9 @@ fn settings() -> Option<(S3Disk, S3Credentials)> {
     let Some(DiskConfig::S3(disk)) = config.filesystems.disks.get("s3") else {
         return None;
     };
+    // The framework leaves both keys out if either is missing or empty.
     let keys = disk.credentials.clone()?;
-    let missing = disk.bucket.is_empty() || keys.access_key.is_empty() || keys.secret_key.is_empty();
-    (!missing).then(|| (disk.clone(), keys))
+    (!disk.bucket.is_empty()).then(|| (disk.clone(), keys))
 }
 
 pub fn enabled() -> bool {

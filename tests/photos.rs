@@ -5,6 +5,7 @@ mod common;
 use app::models::{Photo, User};
 use app::photos::{self, Attached, Flaw};
 use laravel::http::client;
+use laravel::model::create;
 use laravel::prelude::*;
 use laravel::testing::prelude::*;
 use serde_json::{Value, json};
@@ -323,26 +324,40 @@ async fn sec_photo_uploads_are_limited(app: Application) -> laravel::Result<()> 
     Ok(())
 }
 
-fn app_without_storage() -> Application {
+fn app_without_bucket() -> Application {
     app::testing::configure().with_env("AWS_BUCKET", "").create()
 }
 
-/// As on staging, which has no storage settings yet.
-#[laravel::test(app = app_without_storage)]
-async fn story_2_6_works_without_storage(app: Application) -> laravel::Result<()> {
+fn app_without_key() -> Application {
+    app::testing::configure().with_env("AWS_ACCESS_KEY_ID", "").create()
+}
+
+fn app_without_secret() -> Application {
+    app::testing::configure().with_env("AWS_SECRET_ACCESS_KEY", "").create()
+}
+
+/// A setting can also go missing later, so there's a photo already.
+async fn assert_works_without_storage(app: Application) -> laravel::Result<()> {
     let (person, product) = person_and_bourbon().await?;
     let bottle = add_one(&person, &product).await?;
-    for page in [
-        format!("/catalog/{}", product.id),
-        format!("/bottles/{}/edit", bottle.id),
-        "/shelf".to_owned(),
+    create!(Photo {
+        user_id: person.id,
+        bottle_id: bottle.id,
+        name: "from-before",
+    })
+    .await?;
+    for (page, its_photo) in [
+        (format!("/catalog/{}", product.id), "mine.bottles.0.photo"),
+        (format!("/bottles/{}/edit", bottle.id), "bottle.photo"),
+        ("/shelf".to_owned(), "bourbons.data.0.my_photo_url"),
     ] {
         app.get(page)
             .acting_as(&person)
             .await
             .assert_ok()
             .assert_inertia()
-            .equals("photos", Value::Null);
+            .equals("photos", Value::Null)
+            .equals(its_photo, Value::Null);
     }
     let path = format!("/bottles/{}/photo/uploads", bottle.id);
     send(&app, &person, ("POST", &path), "/shelf", json!({ "size": 1000 }))
@@ -351,4 +366,20 @@ async fn story_2_6_works_without_storage(app: Application) -> laravel::Result<()
     common::remove(&person, &bottle).await?;
     photos::clean_up().await?;
     Ok(())
+}
+
+/// As on staging, which has no storage settings yet.
+#[laravel::test(app = app_without_bucket)]
+async fn story_2_6_works_without_storage(app: Application) -> laravel::Result<()> {
+    assert_works_without_storage(app).await
+}
+
+#[laravel::test(app = app_without_key)]
+async fn story_2_6_works_without_a_storage_key(app: Application) -> laravel::Result<()> {
+    assert_works_without_storage(app).await
+}
+
+#[laravel::test(app = app_without_secret)]
+async fn story_2_6_works_without_a_storage_secret(app: Application) -> laravel::Result<()> {
+    assert_works_without_storage(app).await
 }
