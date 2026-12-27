@@ -13,7 +13,7 @@ const PER_HOUR: u32 = 100;
 #[laravel::input]
 #[validate(authenticated)]
 pub struct File {
-    /// The most is `photos::MOST_BYTES`.
+    /// Must match `photos::MOST_BYTES`.
     #[validate(between(1, 2_000_000).message("That photo is too big. Try another one."))]
     size: i64,
 }

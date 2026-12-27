@@ -56,11 +56,15 @@ declare module '@inertiajs/core' {
             auth: { user: User | null; admin: boolean };
             /** A one-time message from the page before, such as why Google login didn't work. */
             status: string | null;
+            /** Whether there's a place to keep people's own photos. */
+            photos: boolean;
         };
         /** What goes with that message. */
         flashDataType: {
             /** The bottle whose last move can be undone. */
             undo?: { bottle: number; shown: BottleStatus };
+            /** Where to send a photo (components/bottle-photo.tsx). */
+            upload?: { id: number; url: string; type: string };
             /** The page stays where it was scrolled to. */
             stays?: boolean;
             /** The id of a bottle that was just added. */

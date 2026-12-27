@@ -1,6 +1,7 @@
 import { Link } from '@inertiajs/react';
 
 import { MoveButton } from '@/components/bottle-moves';
+import { BottlePhoto } from '@/components/bottle-photo';
 import { ChooseState } from '@/components/choose-state';
 import { PageLinks } from '@/components/page-links';
 import { describeStars } from '@/components/stars';
@@ -85,7 +86,8 @@ function Row({ bourbon }: { bourbon: Bourbon }) {
             data-testid="shelf-row"
             className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b p-4 last:border-b-0"
         >
-            <div className="min-w-0 grow basis-60">
+            {bourbon.my_photo_url && <BottlePhoto photo={{ url: bourbon.my_photo_url }} small />}
+            <div className="min-w-0 grow basis-40">
                 <Link
                     href={`/catalog/${id}`}
                     className="inline-flex min-h-11 max-w-full items-center font-medium underline"

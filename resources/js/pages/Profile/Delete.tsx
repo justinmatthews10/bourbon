@@ -89,7 +89,9 @@ export default function ProfileDelete({ proof, only_admin: onlyAdmin }: ProfileD
                 <ul className="my-3 list-disc pl-6">
                     <li>your name, email and date of birth</li>
                     <li>how you log in</li>
-                    <li>your stash and everything in it</li>
+                    <li>your stash and wishlist, with every bottle</li>
+                    <li>your ratings and notes</li>
+                    <li>your photos</li>
                     {admin && <li>your admin access</li>}
                 </ul>
                 <p className="mb-3" data-testid="delete-suggestions">

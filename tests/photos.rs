@@ -46,7 +46,7 @@ async fn story_2_6_only_owner_sees(app: Application) -> laravel::Result<()> {
         .acting_as(&person)
         .await
         .assert_inertia()
-        .satisfies("bourbons.data.0.photo_url", |url: String| url.contains(&photo.name));
+        .satisfies("bourbons.data.0.my_photo_url", |url: String| url.contains(&photo.name));
 
     let shown = client::get(&link).await?;
     assert_eq!((shown.status().as_u16(), shown.bytes().as_ref()), (200, PICTURE));
@@ -69,7 +69,7 @@ async fn story_2_6_only_owner_sees(app: Application) -> laravel::Result<()> {
         .acting_as(&friend)
         .await
         .assert_inertia()
-        .equals("bourbons.data.0.photo_url", Value::Null);
+        .equals("bourbons.data.0.my_photo_url", Value::Null);
     app.get(&edit).acting_as(&friend).await.assert_not_found();
     Ok(())
 }
