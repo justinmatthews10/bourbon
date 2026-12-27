@@ -10,6 +10,7 @@ pub mod lock;
 pub mod merge;
 mod new_bottles;
 pub mod shelf;
+pub mod tastings;
 
 pub use lines::{ShelfLine, shelf_lines};
 pub use new_bottles::NewBottles;

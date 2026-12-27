@@ -2,11 +2,6 @@
 Known open items the user accepted, so nothing gets forgotten. Delete a line when it's fixed.
 
 ## Story 0.1 (accepted 2026-12-26, merged after review round 2)
-**Serious**
-- [ ] **Back shows the last page after a session ends.** If the session expires or is ended in another tab, this tab's next click goes to `/login`, and Back then shows the stash page with the user's name. Fix before Phase 4, when that page holds the collection. Fix: `.clear_history()` on the login page in `src/http/handlers/session.rs` (tried by the reviewer, works). Add as e2e regression tests: shelf open, session cookie cleared or logged out in another tab, click the app name, land on `/login`, Back. (BUG-7)
-- [ ] **Missing test: the wait time in "Too many tries".** Freeze time, fail 5 logins, expect "Try again in 12 seconds" on the sixth. (BUG-8)
-- [ ] **Missing test: `keep_form_on_failure` leaves other responses alone.** With `x-inertia: true`: a page visit still returns a page, a good and a bad submit still redirect, a database error returns a bare 500, a failing GET keeps its error page. (BUG-9)
-
 **Small**
 - [ ] One visitor guessing for about 29 minutes can use up an account's 100 tries an hour and keep its owner from logging in on a new device. Fix: an hourly limit per visitor and account (about 20), checked first. (SEC-6)
 - [ ] "Couldn't reach Bourbon" can be above the visible area on short or zoomed screens. Fix: put it directly above the submit button. (UX-7, QA-7)
@@ -57,6 +52,10 @@ Known open items the user accepted, so nothing gets forgotten. Delete a line whe
 **Good to know:** the server tests run each test inside one transaction, so they can't show what happens when two people act at
 the same moment. Test that in the browser tests. "Two admins delete their accounts at once" was tried by hand on a running
 app (SEC-2): one always stayed, and both went once the lock was taken out.
+
+## Phase 4
+- **Back before a tab has loaded anything new** can still show the last person's page after the session ended or changed in another tab. The tab doesn't know yet. Closing it means tabs telling each other about logins and logouts (2026-12-26, found while fixing the Back button).
+- **Watch:** the typed-address test in `e2e/story-0-1-back-other-person.spec.ts` failed once in WebKit (a heading wasn't found) and then passed over 100 repeats. No cause found.
 
 ## For later phases
 Deleting an account happens in one place: `src/actions/accounts.rs`. Anything new that belongs to a person is deleted there.

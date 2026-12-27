@@ -2,6 +2,7 @@ import { Form, Link } from '@inertiajs/react';
 
 import { MoveButton } from '@/components/bottle-moves';
 import { PageLinks } from '@/components/page-links';
+import { describeStars } from '@/components/stars';
 import { Button } from '@/components/ui/button';
 import { AppLayout } from '@/layouts/app-layout';
 import { addAddress, describeBottles, stateNames } from '@/lib/shelf';
@@ -11,6 +12,8 @@ interface Bourbon extends ShelfLine {
     id: number;
     name: string;
     brand: string;
+    /** Their latest. `null` without one. */
+    my_rating: string | null;
 }
 
 interface ShelfProps {
@@ -95,7 +98,7 @@ function MarkTasted({ bourbon }: { bourbon: Bourbon }) {
 }
 
 function Row({ bourbon }: { bourbon: Bourbon }) {
-    const { id, name, brand, state, next_to_open: toOpen, next_to_finish: toFinish } = bourbon;
+    const { id, name, brand, state, my_rating: rating, next_to_open: toOpen, next_to_finish: toFinish } = bourbon;
     const bottles = describeBottles(bourbon);
     const addLabel = state === 'wishlist' ? 'Found it' : 'Add bottle';
 
@@ -113,6 +116,11 @@ function Row({ bourbon }: { bourbon: Bourbon }) {
                 </Link>
                 {brand !== name && <p className="text-sm wrap-anywhere text-muted-foreground">{brand}</p>}
                 {bottles && <p data-testid="bottle-counts">{bottles}</p>}
+                {rating && (
+                    <p data-testid="my-rating" className="text-sm">
+                        Your rating: {describeStars(rating)}
+                    </p>
+                )}
             </div>
             <div className="flex flex-wrap gap-2">
                 {toOpen && (

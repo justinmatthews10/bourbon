@@ -5,6 +5,7 @@ import { BottleImage } from '@/components/bottle-image';
 import { PageLinks } from '@/components/page-links';
 import { Rarity } from '@/components/rarity';
 import { ReviewBadge } from '@/components/review-badge';
+import { describeStars } from '@/components/stars';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -88,7 +89,13 @@ function describeShelf(line: ShelfLine) {
         .join(' · ');
 }
 
-function Result({ product, mine }: { product: Product; mine?: ShelfLine }) {
+interface ResultProps {
+    product: Product;
+    mine?: ShelfLine;
+    myRating?: string;
+}
+
+function Result({ product, mine, myRating }: ResultProps) {
     return (
         <li className="flex items-center border-b last:border-b-0">
             <Link
@@ -107,6 +114,11 @@ function Result({ product, mine }: { product: Product; mine?: ShelfLine }) {
                     {mine && (
                         <span data-testid="on-shelf" className="text-sm font-medium">
                             {describeShelf(mine)}
+                        </span>
+                    )}
+                    {myRating && (
+                        <span data-testid="my-rating" className="text-sm">
+                            Your rating: {describeStars(myRating)}
                         </span>
                     )}
                     {product.review && (
@@ -138,9 +150,11 @@ interface CatalogProps {
     products: Results;
     /** By product id, only those on the person's shelf. */
     mine: Record<number, ShelfLine | undefined>;
+    /** The person's latest rating, by bourbon id. */
+    my_ratings: Record<number, string>;
 }
 
-export default function CatalogIndex({ q, products, mine }: CatalogProps) {
+export default function CatalogIndex({ q, products, mine, my_ratings: myRatings }: CatalogProps) {
     return (
         <AppLayout title="Catalog">
             <div className="mx-auto max-w-[720px]">
@@ -156,7 +170,12 @@ export default function CatalogIndex({ q, products, mine }: CatalogProps) {
                 {products.total > 0 && (
                     <ul data-testid="results" className="mt-3 rounded-lg border-2 bg-panel">
                         {products.data.map((product) => (
-                            <Result key={product.id} product={product} mine={mine[product.id]} />
+                            <Result
+                                key={product.id}
+                                product={product}
+                                mine={mine[product.id]}
+                                myRating={myRatings[product.id]}
+                            />
                         ))}
                     </ul>
                 )}

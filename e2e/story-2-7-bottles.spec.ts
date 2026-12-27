@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 import { collectConsoleErrors, expectAccessible, expectNoSidewaysScroll, openBourbon, signUpNew } from './support';
 
-const NAME = 'Hollow Drum';
+const NAME = 'Velvet Plough Bonded';
 
 const status = (page: Page) => page.getByTestId('status');
 const shelfState = (page: Page) => page.getByTestId('shelf-state');

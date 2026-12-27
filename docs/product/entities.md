@@ -29,6 +29,7 @@ Product ──1 Image (stock)      Bottle ──< Photo (user's own)
 - Rating a product not on the shelf creates a Tasted entry.
 - Shelves, bottles and tastings are visible only to their owner (until a social phase).
 - A ShelfEntry is Owned while at least one of its bottles is Sealed or Open; finishing the last one moves it to Tasted (`decisions.md` I).
+- Removing the last bottle (added by mistake) puts the entry back where it was before that bottle: off the shelf, Tasted or Wishlist. If a rating or a finished bottle remains, it becomes Tasted.
 - Bottle status moves and dates follow the rules in `decisions.md` I.
 - Deleting a user deletes their ShelfEntries, Bottles, Tastings and photos.
 - Distillery and Visit are parked (`optional-features.md` → Parked); a product's distillery is a text field for now.

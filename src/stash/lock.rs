@@ -3,7 +3,7 @@
 //!
 //! The person's row stands in for their whole shelf: a bourbon that isn't on it yet has no row of its own to lock.
 
-use crate::models::{Bottle, Product, ProductStatus, User};
+use crate::models::{Bottle, Product, ProductStatus, Tasting, User};
 
 /// A bourbon the person is about to add, rate or put on their wishlist. `None` if it was merged into another one.
 /// A 404 if they can't see it.
@@ -29,6 +29,21 @@ pub(super) async fn bottle(user: &User, bottle_id: u64) -> laravel::Result<Bottl
         let still_there = user.bottles().filter(Bottle::product_id.eq(bottle.product_id));
         if let Some(bottle) = still_there.find(bottle_id).await? {
             return Ok(bottle);
+        }
+    }
+}
+
+/// The person's own tasting, or a 404.
+pub(super) async fn tasting(user: &User, tasting_id: u64) -> laravel::Result<Tasting> {
+    person(user).await?;
+    loop {
+        let tasting = user.tastings().find_or_fail(tasting_id).await?;
+        unmoving(tasting.product_id).await?;
+
+        // As for a bottle: a merge that finished just now moved it.
+        let still_there = user.tastings().filter(Tasting::product_id.eq(tasting.product_id));
+        if let Some(tasting) = still_there.with(Tasting::flavor_tags).find(tasting_id).await? {
+            return Ok(tasting);
         }
     }
 }

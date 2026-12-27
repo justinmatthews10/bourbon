@@ -5,7 +5,7 @@ use laravel::prelude::*;
 use laravel::storage;
 use serde::Serialize;
 
-use super::bottles;
+use super::{bottles, tastings};
 use crate::catalog::photo_license::license_url;
 use crate::catalog::{kept_product, search_text};
 use crate::models::{
@@ -141,6 +141,7 @@ pub async fn index(user: Authenticated<User>, Query(search): Query<Search>) -> l
 
     let ids: Vec<_> = products.items().iter().map(|product| product.id).collect();
     let mine = shelf_lines(&user, &ids).await?;
+    let my_ratings = tastings::latest(&user, &ids).await?;
     let mut photo_urls = HashMap::new();
     for product in products.items() {
         if let Some(url) = photo_url(product).await? {
@@ -152,7 +153,7 @@ pub async fn index(user: Authenticated<User>, Query(search): Query<Search>) -> l
         ProductSummary::new(&product, photo_url)
     });
 
-    Ok(inertia::render("Catalog/Index", props! { q, products, mine }).into_response())
+    Ok(inertia::render("Catalog/Index", props! { q, products, mine, my_ratings }).into_response())
 }
 
 pub async fn show(user: Authenticated<User>, Params(id): Params<i64>) -> laravel::Result<Response> {
@@ -181,6 +182,7 @@ pub async fn show(user: Authenticated<User>, Params(id): Params<i64>) -> laravel
         props! {
             product => details(&product, photo_url),
             mine => bottles::on_shelf(&user, &product).await?,
+            tastings => tastings::history(&user, product.id).await?,
         },
     )
     .into_response())

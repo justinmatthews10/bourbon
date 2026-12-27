@@ -1,4 +1,6 @@
 export interface User {
+    /** Tells people apart. Names and emails can change. */
+    id: number;
     name: string;
     email: string;
 }

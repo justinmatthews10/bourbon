@@ -24,7 +24,7 @@ export function StatusMessage() {
         <div
             className={cn(
                 'mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-md border p-3',
-                undo && 'sticky top-2 z-10 bg-panel',
+                undo && 'sticky top-2 z-10 border-2 border-primary bg-panel',
             )}
         >
             <p

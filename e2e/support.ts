@@ -64,6 +64,10 @@ export async function expectAccessible(page: Page, errors: string[]) {
     // A color halfway through a fade isn't one anyone reads.
     await page.evaluate(() => Promise.allSettled(document.getAnimations().map((animation) => animation.finished)));
 
+    // On its way down, the tab bar at the bottom of small screens covers part of whatever is behind it. At the end of the
+    // page it covers nothing, so there every button counts at its full size.
+    await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag22aa']).analyze();
     expect(results.violations).toEqual([]);
 }

@@ -2,6 +2,7 @@ import * as React from 'react';
 
 import { BottleImage } from '@/components/bottle-image';
 import { MyBottles, ShelfBar } from '@/components/my-bottles';
+import { MyTastings } from '@/components/my-tastings';
 import { Rarity, rarityColor } from '@/components/rarity';
 import { ReviewBadge } from '@/components/review-badge';
 import { AppLayout } from '@/layouts/app-layout';
@@ -9,6 +10,7 @@ import { describeAge, releaseKinds, styleNames } from '@/lib/bourbon';
 import { cn } from '@/lib/utils';
 import type { PriceRange, Product, Release } from '@/types';
 import type { OnShelf } from '@/types/shelf';
+import type { TastingHistory } from '@/types/tasting';
 
 interface Mashbill {
     corn: number;
@@ -178,9 +180,15 @@ function ReviewNotice({ product }: { product: ProductDetails }) {
     );
 }
 
-export default function CatalogShow({ product, mine }: { product: ProductDetails; mine: OnShelf }) {
+interface ShowProps {
+    product: ProductDetails;
+    mine: OnShelf;
+    tastings: TastingHistory;
+}
+
+export default function CatalogShow({ product, mine, tastings }: ShowProps) {
     return (
-        <AppLayout title={product.name}>
+        <AppLayout title={product.name} tabBarAtEnd>
             <div className="mx-auto max-w-[720px] lg:max-w-4xl">
                 <ReviewNotice product={product} />
                 <ShelfBar product={product} mine={mine} />
@@ -196,6 +204,7 @@ export default function CatalogShow({ product, mine }: { product: ProductDetails
                     <Tooltip product={product} />
                 </div>
                 <MyBottles mine={mine} />
+                <MyTastings product={product} tastings={tastings} />
             </div>
         </AppLayout>
     );

@@ -1,5 +1,5 @@
 import { Form, Link } from '@inertiajs/react';
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 
 import { useBottleMoves } from '@/components/bottle-moves';
 import { ConfirmRemove } from '@/components/confirm-remove';
@@ -92,14 +92,25 @@ export function ShelfBar({ product, mine }: { product: Bourbon; mine: OnShelf })
     );
 }
 
-function describeDays({ purchase_date: bought, opened_on: opened, finished_on: finished }: Bottle) {
-    return [
-        bought && `Bought ${describeDay(bought)}`,
-        opened && `Opened ${describeDay(opened)}`,
-        finished && `Finished ${describeDay(finished)}`,
-    ]
-        .filter(Boolean)
-        .join(' · ');
+/** Every date stays in one piece when the line is too long. */
+function Days({ bottle }: { bottle: Bottle }) {
+    const days = [
+        { word: 'Bought', day: bottle.purchase_date },
+        { word: 'Opened', day: bottle.opened_on },
+        { word: 'Finished', day: bottle.finished_on },
+    ].flatMap(({ word, day }) => (day ? [`${word} ${describeDay(day)}`] : []));
+    if (days.length === 0) return null;
+
+    return (
+        <p className="text-sm text-muted-foreground">
+            {days.map((day, index) => (
+                <Fragment key={day}>
+                    {index > 0 && ' · '}
+                    <span className="whitespace-nowrap">{day}</span>
+                </Fragment>
+            ))}
+        </p>
+    );
 }
 
 function BottleRow({ bottle }: { bottle: Bottle }) {
@@ -117,19 +128,18 @@ function BottleRow({ bottle }: { bottle: Bottle }) {
     }, [picking]);
 
     const facts = [`${bottle.size_ml} ml`, bottle.price && `$${bottle.price}`, bottle.store].filter(Boolean);
-    const days = describeDays(bottle);
     // For screen readers, which hear the buttons without the lines above them.
     const which = [statusNames[status].toLowerCase(), 'bottle', bottle.release].filter(Boolean).join(' ');
     const button = { type: 'button', variant: 'outline', size: 'touch', disabled: processing } as const;
 
     return (
-        <li data-testid="bottle" className="border-b p-4 last:border-b-0">
+        <li data-testid="bottle" className="border-t py-4 last:pb-0">
             <p className="wrap-anywhere">
                 <span className="font-medium">{statusNames[status]}</span>
                 {bottle.release && ` · ${bottle.release}`}
             </p>
             <p className="text-sm wrap-anywhere text-muted-foreground">{facts.join(' · ')}</p>
-            {days && <p className="text-sm text-muted-foreground">{days}</p>}
+            <Days bottle={bottle} />
             {picking && (
                 <div ref={dayBox} className="mt-3 max-w-60">
                     <TodayField
@@ -151,11 +161,6 @@ function BottleRow({ bottle }: { bottle: Bottle }) {
                         Finish
                     </Button>
                 )}
-                {status !== 'finished' && !picking && (
-                    <Button {...button} aria-label={`Another day, for this ${which}`} onClick={pickDay}>
-                        Another day
-                    </Button>
-                )}
                 {status !== 'sealed' && (
                     <Button
                         {...button}
@@ -165,10 +170,22 @@ function BottleRow({ bottle }: { bottle: Bottle }) {
                         Undo
                     </Button>
                 )}
+            </div>
+            <div className="mt-1 flex flex-wrap gap-x-5">
+                {status !== 'finished' && !picking && (
+                    <button
+                        type="button"
+                        aria-label={`Another day, for this ${which}`}
+                        className="inline-flex min-h-11 items-center text-sm underline"
+                        onClick={pickDay}
+                    >
+                        Another day
+                    </button>
+                )}
                 <Link
                     href={`/bottles/${bottle.id}/edit`}
                     aria-label={`Change or remove this ${which}`}
-                    className="inline-flex min-h-11 items-center px-2 text-sm underline"
+                    className="inline-flex min-h-11 items-center text-sm underline"
                 >
                     Change or remove
                 </Link>
@@ -185,11 +202,11 @@ export function MyBottles({ mine }: { mine: OnShelf }) {
     const shown = showAll ? bottles : bottles.slice(0, MOST_SHOWN);
 
     return (
-        <section aria-labelledby="my-bottles" className="mt-6">
+        <section aria-labelledby="my-bottles" className="mt-4 min-w-0 rounded-lg border-2 bg-panel p-4">
             <h2 id="my-bottles" className="text-lg font-medium">
                 Your bottles
             </h2>
-            <ul className="mt-2 rounded-lg border-2 bg-panel">
+            <ul className="mt-3">
                 {shown.map((bottle) => (
                     // A new status starts the row afresh, without a day that was picked for the last one.
                     <BottleRow key={`${bottle.id}-${bottle.status}`} bottle={bottle} />

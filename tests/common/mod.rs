@@ -65,14 +65,7 @@ pub async fn review_form(product: &Product, changes: Value) -> laravel::Result<V
 
 /// Sends JSON the way the pages do: a mistake redirects back to the page it was made on.
 pub async fn submit(app: &Application, admin: &User, method: &str, path: &str, form: &Value) -> TestResponse {
-    let request = if method == "PUT" { app.put(path) } else { app.post(path) };
-    request
-        .acting_as(admin)
-        .from("/admin/catalog")
-        .header("x-inertia", "true")
-        .header("content-type", "application/json")
-        .body(form.to_string())
-        .await
+    send(app, admin, (method, path), "/admin/catalog", form.clone()).await
 }
 
 /// Sends the "Add a missing bourbon" form the way its page does: a valid made-up bourbon, with `changes` on top.
@@ -147,4 +140,28 @@ pub async fn send(
         .header("content-type", "application/json")
         .body(form.to_string())
         .await
+}
+
+/// Sends the rating form the way its page does, with 3.5 stars on a day in the past and `changes` on top.
+pub async fn send_rating(app: &Application, person: &User, method: &str, path: &str, changes: Value) -> TestResponse {
+    let mut form = serde_json::json!({ "stars": "3.5", "tasted_on": "2026-03-07" });
+    for (field, value) in changes.as_object().cloned().unwrap_or_default() {
+        form[field] = value;
+    }
+    submit(app, person, method, path, &form).await
+}
+
+/// Someone's tastings of a bourbon as its page lists them.
+pub async fn shown_tastings(app: &Application, person: &User, product: &Product) -> Value {
+    let mut tastings = Value::Null;
+    app.get(format!("/catalog/{}", product.id))
+        .acting_as(person)
+        .await
+        .assert_ok()
+        .assert_inertia()
+        .satisfies("tastings", |shown: Value| {
+            tastings = shown;
+            true
+        });
+    tastings
 }

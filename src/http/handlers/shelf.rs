@@ -3,6 +3,7 @@ use laravel::inertia::{self, Page, props};
 use laravel::prelude::*;
 use serde::Serialize;
 
+use super::tastings;
 use crate::models::{ShelfEntry, ShelfState, User};
 use crate::stash::{ShelfLine, shelf_lines};
 
@@ -20,6 +21,8 @@ struct Row {
     id: u64,
     name: String,
     brand: String,
+    /// The person's latest rating, 0.5 to 5. `None` without one.
+    my_rating: Option<String>,
     #[serde(flatten)]
     line: Option<ShelfLine>,
 }
@@ -49,10 +52,12 @@ pub async fn index(user: Authenticated<User>, Query(filters): Query<Filters>) ->
 
     let ids: Vec<_> = page.items().iter().map(|entry| entry.product_id).collect();
     let mut lines = shelf_lines(&user, &ids).await?;
+    let mut ratings = tastings::latest(&user, &ids).await?;
     let bourbons = page.map(|entry| Row {
         id: entry.product.id,
         name: entry.product.name.clone(),
         brand: entry.product.brand.clone(),
+        my_rating: ratings.remove(&entry.product_id),
         line: lines.remove(&entry.product_id),
     });
 

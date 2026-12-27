@@ -14,4 +14,5 @@ pub mod session;
 pub mod shelf;
 pub mod shelf_entries;
 pub mod suggestions;
+pub mod tastings;
 pub mod welcome;
