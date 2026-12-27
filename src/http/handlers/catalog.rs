@@ -5,6 +5,7 @@ use laravel::prelude::*;
 use laravel::storage;
 use serde::Serialize;
 
+use super::tastings;
 use crate::catalog::photo_license::license_url;
 use crate::catalog::{kept_product, search_text};
 use crate::models::{
@@ -143,12 +144,14 @@ pub async fn index(user: Authenticated<User>, Query(search): Query<Search>) -> l
             photo_urls.insert(product.id, url);
         }
     }
+    let ids: Vec<_> = products.items().iter().map(|product| product.id).collect();
+    let my_ratings = tastings::latest(&user, &ids).await?;
     let products = products.map(|product| {
         let photo_url = photo_urls.remove(&product.id);
         ProductSummary::new(&product, photo_url)
     });
 
-    Ok(inertia::render("Catalog/Index", props! { q, products }).into_response())
+    Ok(inertia::render("Catalog/Index", props! { q, products, my_ratings }).into_response())
 }
 
 pub async fn show(user: Authenticated<User>, Params(id): Params<i64>) -> laravel::Result<Response> {
@@ -172,7 +175,14 @@ pub async fn show(user: Authenticated<User>, Params(id): Params<i64>) -> laravel
         .await?;
     let photo_url = photo_url(&product).await?;
 
-    Ok(inertia::render("Catalog/Show", props! { product => details(&product, photo_url) }).into_response())
+    Ok(inertia::render(
+        "Catalog/Show",
+        props! {
+            product => details(&product, photo_url),
+            tastings => tastings::history(&user, product.id).await?,
+        },
+    )
+    .into_response())
 }
 
 fn details(product: &Product, photo_url: Option<String>) -> ProductDetails {
