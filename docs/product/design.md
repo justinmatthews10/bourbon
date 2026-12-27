@@ -175,7 +175,8 @@ Built with Tailwind's `sm` / `lg` breakpoints (640 / 1024). The `ux-reviewer` ta
 **Errors (plain)**
 - "That date's in the future. Pick today or earlier."
 - "The finished date can't be before the opened date."
-- "Photos must be images under 5 MB."
+- "This browser can't open that file as a photo. Choose a JPEG or PNG."
+- "Couldn't send your photo. Check your connection and try again."
 - "Couldn't save the bottle. Check your connection and try again."
 - "That email is already registered. Log in instead."
 

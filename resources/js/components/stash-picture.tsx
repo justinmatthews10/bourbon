@@ -1,7 +1,24 @@
 import { BottleImage } from '@/components/bottle-image';
+import { BottlePhoto } from '@/components/bottle-photo';
 import type { StashBourbon } from '@/lib/stash';
+import { cn } from '@/lib/utils';
 
-/** The picture of a bourbon in someone's own stash, in the list, the grid and the details. Their own photo goes here. */
-export function StashPicture({ bourbon, className }: { bourbon: StashBourbon; className?: string }) {
-    return <BottleImage product={bourbon} small className={className} />;
+interface StashPictureProps {
+    bourbon: StashBourbon;
+    className?: string;
+}
+
+/** A bourbon in someone's own stash: their photo of a bottle if there's one that loads, otherwise the drawing. */
+export function StashPicture({ bourbon, className }: StashPictureProps) {
+    const drawing = <BottleImage product={bourbon} small className={className} />;
+    if (!bourbon.my_photo_url) return drawing;
+
+    return (
+        <BottlePhoto
+            photo={{ url: bourbon.my_photo_url }}
+            small
+            fallback={drawing}
+            className={cn('rounded-sm', className)}
+        />
+    );
 }

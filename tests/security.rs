@@ -37,3 +37,37 @@ async fn sec_session_cookie_flags() {
         assert!(cookie.contains(flag), "{flag} missing from {cookie}");
     }
 }
+
+/// Photos go straight between the browser and our own bucket. Nothing else outside the app is allowed.
+#[laravel::test]
+async fn sec_policy_allows_only_our_photo_storage() {
+    let policy_with = async |settings: [(&'static str, &'static str); 3]| {
+        let app = app::testing::configure().with_envs(settings).create();
+        let response = app.get("/").await;
+        let policy = response
+            .header("content-security-policy")
+            .unwrap_or_default()
+            .to_owned();
+        policy
+            .split("; ")
+            .filter(|rule| rule.contains("://"))
+            .collect::<Vec<_>>()
+            .join("; ")
+    };
+    let bucket = |name, path_style| {
+        [
+            ("AWS_BUCKET", name),
+            ("AWS_ENDPOINT", "https://made-up.example"),
+            ("AWS_USE_PATH_STYLE_ENDPOINT", path_style),
+        ]
+    };
+
+    for (settings, allowed) in [
+        (bucket("bottles", "true"), "https://made-up.example/bottles/"),
+        (bucket("bottles", "false"), "https://bottles.made-up.example/"),
+    ] {
+        let expected = format!("img-src 'self' data: blob: {allowed}; connect-src 'self' {allowed}");
+        assert_eq!(policy_with(settings).await, expected);
+    }
+    assert_eq!(policy_with(bucket("", "true")).await, "");
+}

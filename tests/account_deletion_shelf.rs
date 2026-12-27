@@ -9,7 +9,7 @@ use laravel::testing::prelude::*;
 
 use common::{PASSWORD, add_bottles, user_with_password};
 
-/// Photos and their files join this with story 2.6 (`story_0_3_deletes_everything_incl_r2`).
+/// Photos and their files: `story_0_3_deletes_everything_incl_r2` in tests/photo_files.rs.
 #[laravel::test]
 async fn story_0_3_deletes_shelf_bottles_and_tastings(app: Application) -> laravel::Result<()> {
     let person = user_with_password("sam@example.test").await?;

@@ -41,6 +41,14 @@ export default defineConfig({
             DATABASE_URL: databaseUrl,
             SERVER_PORT: String(port),
             APP_ENV: 'testing',
+            // The storage stand-in from compose.yaml, whatever `.env` says, so no test can reach real storage.
+            AWS_ACCESS_KEY_ID: 'local-test-key',
+            AWS_SECRET_ACCESS_KEY: 'local-test-secret',
+            AWS_DEFAULT_REGION: 'auto',
+            AWS_BUCKET: 'bourbon-private',
+            AWS_ENDPOINT: 'http://127.0.0.1:8333',
+            AWS_USE_PATH_STYLE_ENDPOINT: 'true',
+            AWS_PREFIX: 'e2e',
             // Believes the address above, as it does behind the real host.
             TRUST_HOSTING_PROXY: 'true',
             // Fast password hashing, as in src/testing.rs. The real setting takes seconds in a debug build.

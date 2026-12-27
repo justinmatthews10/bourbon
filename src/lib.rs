@@ -5,6 +5,7 @@ pub mod config;
 mod console;
 pub mod http;
 pub mod models;
+pub mod photos;
 pub mod routes;
 mod rules;
 #[path = "../database/seeders/mod.rs"]

@@ -6,7 +6,7 @@ use laravel::{inertia, model};
 use crate::config::proxy::Proxy;
 use crate::http::middleware::{HandleInertiaRequests, keep_form_on_failure, security_headers};
 use crate::models::User;
-use crate::routes;
+use crate::{photos, routes};
 
 laravel::db::migrations!(fn migrations = "database/migrations");
 
@@ -23,6 +23,13 @@ pub fn configure() -> ApplicationBuilder {
         })
         .with_routing(|routing, _| {
             routing.web(routes::web::routes).health("/up");
+        })
+        .with_ticks(|ticks, _| {
+            ticks
+                .every(5.minutes(), photos::clean_up)
+                .name("clean-up-photos")
+                .when(|host| host.is_server())
+                .immediately();
         })
         .with_middleware(|middleware, config| {
             if config.section::<Proxy>().trust_hosting_proxy.unwrap_or(false) {

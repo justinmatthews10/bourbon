@@ -1,6 +1,8 @@
 // Each test file compiles its own copy of this and uses only part of it.
 #![allow(dead_code)]
 
+pub mod photos;
+
 use app::http::middleware::SHOWN_PERSON;
 use app::models::{Bottle, Product, Release, Role, ShelfEntry, ShelfState, Submission, User};
 use app::stash::{NewBottles, bottles, shelf};

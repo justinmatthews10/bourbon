@@ -148,7 +148,7 @@ export default function ShelfIndex({ tab, q, filters, sort, choices, totals, bou
                         address={(page) => stashAddress(asked, page)}
                     />
                 </div>
-                {browsing && <DockedDetails details={details} withActions={inGrid} />}
+                {browsing && wide && <DockedDetails details={details} withActions={inGrid} />}
                 {inGrid && !wide && details.kept && (
                     <DetailsSheet key={details.kept.id} bourbon={details.kept} onClose={details.close} />
                 )}

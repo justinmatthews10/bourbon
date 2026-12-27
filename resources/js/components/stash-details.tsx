@@ -28,7 +28,7 @@ function Facts({ bourbon, withActions, headingId }: FactsProps) {
     return (
         <>
             <div className="flex items-start gap-3">
-                <StashPicture bourbon={bourbon} className="h-24 w-14 shrink-0" />
+                <StashPicture bourbon={bourbon} className="h-24 w-18 shrink-0" />
                 <div className="min-w-0">
                     <h2
                         id={headingId}
@@ -84,7 +84,7 @@ export function DockedDetails({ details, withActions }: { details: StashDetails;
     const { shown } = details;
 
     return (
-        <aside aria-label="Details" className="max-lg:hidden">
+        <aside aria-label="Details">
             <div
                 data-details
                 data-testid="details"

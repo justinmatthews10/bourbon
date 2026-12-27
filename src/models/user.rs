@@ -7,7 +7,7 @@ use laravel::time::Timestamp;
 use laravel::time::civil::Date;
 use serde::{Deserialize, Serialize};
 
-use crate::models::{Bottle, ShelfEntry, Tasting};
+use crate::models::{Bottle, Photo, ShelfEntry, Tasting};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Enum)]
 #[serde(rename_all = "snake_case")]
@@ -59,6 +59,8 @@ pub struct User {
     pub bottles: HasMany<Bottle>,
     #[has_many]
     pub tastings: HasMany<Tasting>,
+    #[has_many]
+    pub photos: HasMany<Photo>,
 }
 
 impl User {

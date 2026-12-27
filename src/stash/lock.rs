@@ -19,7 +19,7 @@ pub async fn bourbon(user: &User, product_id: u64) -> laravel::Result<Option<Pro
 }
 
 /// The person's own bottle, or a 404.
-pub(super) async fn bottle(user: &User, bottle_id: u64) -> laravel::Result<Bottle> {
+pub(crate) async fn bottle(user: &User, bottle_id: u64) -> laravel::Result<Bottle> {
     person(user).await?;
     loop {
         let bottle = user.bottles().find_or_fail(bottle_id).await?;

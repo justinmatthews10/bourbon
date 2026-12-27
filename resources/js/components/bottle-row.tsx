@@ -2,6 +2,7 @@ import { Link, usePage } from '@inertiajs/react';
 import { Fragment, useEffect, useRef, useState } from 'react';
 
 import { useBottleMoves } from '@/components/bottle-moves';
+import { BottlePhoto } from '@/components/bottle-photo';
 import { openButtonId, STATUS_ID } from '@/components/status-message';
 import { TodayField } from '@/components/today-field';
 import { Button } from '@/components/ui/button';
@@ -82,7 +83,9 @@ function Actions({ bottle }: { bottle: Bottle }) {
     const pickDay = () => setDay((picked) => picked ?? localToday());
     const { move, undo, processing, error, clearError } = useBottleMoves(id, status, pickDay);
     const dayButton = useRef<HTMLButtonElement>(null);
-    const justAdded = usePage().flash.added === id;
+    const { flash, props } = usePage();
+    const justAdded = flash.added === id;
+    const { photos } = props;
 
     // For screen readers, which hear the buttons without the lines above them.
     const which = [statusNames[status].toLowerCase(), 'bottle', bottle.release].filter(Boolean).join(' ');
@@ -150,6 +153,15 @@ function Actions({ bottle }: { bottle: Bottle }) {
                 <Link href={`/bottles/${id}/edit`} aria-label={`Change or remove this ${which}`} className={quiet}>
                     Change or remove
                 </Link>
+                {photos && !bottle.photo && (
+                    <Link
+                        href={`/bottles/${id}/edit#photo`}
+                        aria-label={`Add a photo of this ${which}`}
+                        className={quiet}
+                    >
+                        Add a photo
+                    </Link>
+                )}
             </div>
         </>
     );
@@ -159,6 +171,7 @@ export function BottleRow({ bottle }: { bottle: Bottle }) {
     return (
         <li data-testid="bottle" className="border-t py-4 last:pb-0">
             <Facts bottle={bottle} />
+            {bottle.photo && <BottlePhoto photo={bottle.photo} className="mt-3 h-44" />}
             <Actions key={bottle.status} bottle={bottle} />
         </li>
     );

@@ -56,7 +56,7 @@ function Slot({ bourbon, details }: { bourbon: StashBourbon; details: StashDetai
                 availability ? rarityColor(availability) : 'text-trim',
             )}
         >
-            <StashPicture bourbon={bourbon} className="h-9 w-6" />
+            <StashPicture bourbon={bourbon} className="h-9 w-10" />
             {availability && (
                 <span className="text-[8px] leading-[10px] tracking-[-1px]">
                     <Pips availability={availability} />

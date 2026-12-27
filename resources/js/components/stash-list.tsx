@@ -24,7 +24,7 @@ function Row({ bourbon, alwaysFinished, onPreview }: RowProps) {
             className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b p-4 last:border-b-0"
         >
             <div className="flex min-w-0 grow basis-60 items-center gap-3">
-                <StashPicture bourbon={bourbon} className="h-16 w-10 shrink-0" />
+                <StashPicture bourbon={bourbon} className="h-16 w-12 shrink-0" />
                 <div className="min-w-0">
                     <Link
                         href={`/catalog/${id}`}

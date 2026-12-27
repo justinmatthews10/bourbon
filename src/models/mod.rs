@@ -1,6 +1,7 @@
 mod bottle;
 mod flavor_tag;
 mod image;
+mod photo;
 mod product;
 mod product_alias;
 mod release;
@@ -12,6 +13,7 @@ mod user;
 pub use bottle::{Bottle, BottleFactory, BottleStatus};
 pub use flavor_tag::{FlavorFamily, FlavorTag};
 pub use image::{Image, ImageFactory, ImageKind};
+pub use photo::Photo;
 pub use product::{Availability, PriceRange, Product, ProductFactory, ProductStatus, Style};
 pub use product_alias::{ProductAlias, ProductAliasFactory};
 pub use release::{Release, ReleaseFactory, ReleaseKind};
