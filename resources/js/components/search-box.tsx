@@ -20,10 +20,12 @@ interface SearchBoxProps {
     q: string;
     address: (q: string) => string;
     onType?: (text: string) => void;
+    /** Whether a search is a step of its own for Back. */
+    addsStep?: boolean;
 }
 
 /** Searches while the person types. */
-export function SearchBox({ label, q, address, onType }: SearchBoxProps) {
+export function SearchBox({ label, q, address, onType, addsStep = false }: SearchBoxProps) {
     const [typed, setTyped] = useState(q);
     const pause = useRef<number>(undefined);
     /** A search that's taking long, or got no answer at all. */
@@ -48,7 +50,7 @@ export function SearchBox({ label, q, address, onType }: SearchBoxProps) {
         };
     }, []);
 
-    // Replaces the address, so Back leaves the search instead of undoing it letter by letter.
+    // Usually replaces the address, so Back leaves the search instead of undoing it letter by letter.
     const search = (text: string) => {
         window.clearTimeout(lateTimer.current);
         lateTimer.current = window.setTimeout(() => setLate(text.trim()), LATE_MS);
@@ -56,7 +58,7 @@ export function SearchBox({ label, q, address, onType }: SearchBoxProps) {
             address(text.trim()),
             {},
             {
-                replace: true,
+                replace: !addsStep,
                 preserveState: true,
                 preserveScroll: true,
             },

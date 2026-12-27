@@ -17,6 +17,7 @@ import { stateNames } from '@/lib/shelf';
 import { countFilters, stashAddress, type Asked, type Choices, type Sort, type StashBourbon } from '@/lib/stash';
 import { Wishlist } from '@/components/wishlist';
 import { useStashDetails } from '@/lib/stash-details';
+import { useWanted } from '@/lib/stash-wanted';
 import { useStashView, type StashView } from '@/lib/stash-view';
 import { useWide } from '@/lib/wide';
 import type { ShelfState } from '@/types/shelf';
@@ -40,13 +41,13 @@ const emptyWords: Record<ShelfState, { title: string; text: string; button: stri
     },
 };
 
-function Tabs({ asked, totals }: { asked: Asked; totals: ShelfProps['totals'] }) {
+function Tabs({ asked, wanted, totals }: { asked: Asked; wanted: Asked; totals: ShelfProps['totals'] }) {
     return (
         <nav aria-label="Your shelf" className="mt-4 flex border-b">
             {states.map((state) => (
                 <Link
                     key={state}
-                    href={stashAddress({ ...asked, tab: state })}
+                    href={stashAddress({ ...wanted, tab: state })}
                     aria-current={state === asked.tab ? 'page' : undefined}
                     className="flex min-h-11 flex-1 items-center justify-center gap-1 border-b-4 border-transparent px-1 text-sm focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring aria-[current]:border-trim aria-[current]:font-medium sm:flex-none sm:px-4 sm:text-base"
                 >
@@ -82,8 +83,7 @@ function NoneLeft() {
 export default function ShelfIndex({ tab, q, filters, sort, choices, totals, bourbons }: ShelfProps) {
     const asked = { tab, q, filters };
     const [typed, setTyped] = useState(q);
-    /** With the search that may still be loading. What's chosen meanwhile has to keep it. */
-    const wanted = { ...asked, q: typed.trim() };
+    const { wanted, sort: nextSort, addsStep } = useWanted(asked, typed);
     const filtered = countFilters(filters) > 0;
     const isEmpty = states.every((state) => totals[state] === 0);
     const found = bourbons.data;
@@ -121,11 +121,12 @@ export default function ShelfIndex({ tab, q, filters, sort, choices, totals, bou
                         <SearchBox
                             label="Search your shelf"
                             q={q}
-                            address={(q) => stashAddress({ ...asked, q })}
+                            address={(q) => stashAddress({ ...wanted, q })}
                             onType={setTyped}
+                            addsStep={addsStep}
                         />
                     )}
-                    {!q && <Tabs asked={asked} totals={totals} />}
+                    {!q && <Tabs asked={asked} wanted={wanted} totals={totals} />}
                     {(q || filtered || found.length > 0) && (
                         <StashFilters
                             asked={wanted}
@@ -135,7 +136,7 @@ export default function ShelfIndex({ tab, q, filters, sort, choices, totals, bou
                             {/* A search is always a plain list with the best match first. */}
                             {!q && (
                                 <>
-                                    <StashSort asked={wanted} sort={sort} />
+                                    <StashSort asked={wanted} sort={nextSort ?? sort} />
                                     {!onWishlist && <StashViewSwitch view={view} onChoose={chooseView} />}
                                 </>
                             )}
@@ -162,7 +163,7 @@ export default function ShelfIndex({ tab, q, filters, sort, choices, totals, bou
                         label="Pages of your shelf"
                         page={bourbons.current_page}
                         last={bourbons.last_page}
-                        address={(page) => stashAddress(asked, page)}
+                        address={(page) => stashAddress(wanted, page)}
                     />
                 </div>
                 {browsing && wide && <DockedDetails details={details} withActions={inGrid} />}
