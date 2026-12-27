@@ -90,3 +90,18 @@ test('story 2.8 regression: their own mistake and photo do not get in the way of
     await save(page);
     await expectSaved(page);
 });
+
+test('story 2.8 regression: after any number of newer changes, saving again still works', async ({ page, context }) => {
+    const other = await context.newPage();
+    await price(page).fill('45');
+    for (const ml of ['1750', '1000', '375']) {
+        await changeSize(other, page.url(), ml);
+        const answered = page.waitForResponse((response) => response.request().method() === 'GET');
+        await save(page);
+        await (await answered).finished();
+        await expectRefused(page);
+        await expect(page.getByTestId('bottle-submit')).toBeEnabled();
+    }
+    await save(page);
+    await expectSaved(page);
+});
