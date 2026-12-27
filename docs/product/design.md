@@ -128,6 +128,8 @@ Designed for the phone first; bigger screens get more room, never different feat
 | Tablet, 640–1023px | One column, content up to 720px; grid 8 wide | Bottom sheet | Bottom tab bar |
 | Desktop, 1024px and up | Sidebar, content and a docked details panel (like a character pane beside your bags); max width 1280px | Docked panel on the right. **Hovering** or focusing a slot previews it there, and a click keeps it | Left sidebar with labels |
 
+The stash opens as a list. The Grid/List switch beside Sort is remembered on that device. Search results and the wishlist are always lists. In a list, the docked panel shows the facts without buttons, because the rows have them.
+
 Desktop-only extras, all optional, since every action also works by click and touch:
 - Hover previews follow WCAG 2.2 SC 1.4.13: they appear on focus too, stay while hovered, and close with Esc.
 - Keyboard: `/` jumps to search, arrow keys move between slots, Enter opens a bottle, Esc closes it.
