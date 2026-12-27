@@ -178,14 +178,18 @@ pub async fn index(user: Authenticated<User>, Query(search): Query<Search>) -> l
     Ok(inertia::render("Catalog/Index", props! { q, rate, products, mine, my_ratings }).into_response())
 }
 
-pub async fn show(user: Authenticated<User>, Params(id): Params<i64>) -> laravel::Result<Response> {
+pub async fn show(user: Authenticated<User>, Params(id): Params<i64>, session: Session) -> laravel::Result<Response> {
     let visible = Product::query().filter(Product::visible_to(&user));
 
     if let Some(kept_id) = kept_product::kept_id(id).await? {
         let kept = visible.find_or_fail(kept_id).await?;
-        return Ok(redirect!(show, kept.id)
-            .with("status", "That one was a duplicate. This is the one we kept.")
-            .into_response());
+        let duplicate = "That one was a duplicate. This is the one we kept.";
+        // After a change on the old page, it says first what came of that.
+        let status = match session.get::<String>("status") {
+            Some(outcome) => format!("{outcome} {duplicate}"),
+            None => duplicate.to_owned(),
+        };
+        return Ok(redirect!(show, kept.id).with("status", status).into_response());
     }
 
     let mut product = visible
