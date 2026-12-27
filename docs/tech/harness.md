@@ -22,7 +22,8 @@ npx playwright test        # browser end-to-end (not built into Laravel Rust; we
 |---|---|
 | End of each Claude turn (Stop hook) | `cargo check` + `npm run types:check`, only if files changed |
 | Before `git push` (pre-push hook) | `bin/check --fast` |
-| CI | full `bin/check` incl. Playwright + security scans |
+| CI | everything in `bin/check` but the browser tests |
+| Before a merge to `main` or a `v*` tag | full `bin/check` on the Mac, on exactly that version: GitHub doesn't run the browser tests |
 
 ## 2. Test layers
 | Layer | Tool | What it covers |
@@ -73,7 +74,7 @@ Rule: **every MVP story gets at least one HTTP test named after it** (e.g. `stor
 - **Permissions**: allow `cargo`, `npm`, `npx playwright`, `laravel`, `docker compose`, and `bin/check` without prompts. Deploys and anything touching production stay prompt-only.
 
 ## 4b. Review graph (how stories get built)
-A whole phase runs through the `implement-phase` skill: stories ordered by dependency, each through `implement-story` on a `phase/<n>` branch, then a phase-wide QA regression pass, the exit gate, and one PR to `main` that you merge. It saves state in `.graph/phase-<n>/` so it can resume in a new session.
+A whole phase runs through the `implement-phase` skill: stories ordered by dependency, each through `implement-story` on a `phase/<n>` branch, then a phase-wide QA regression pass, the exit gate, and a merge into `develop`, which never deploys. `develop` goes to `main` in one PR when the whole app is done. It saves state in `.graph/phase-<n>/` so it can resume in a new session.
 
 Every story runs through the `implement-story` skill (`.claude/skills/implement-story/`):
 1. preflight
@@ -103,16 +104,16 @@ Priority: security > bugs > UI/UX > standards > ease of development.
 ## 5. CI/CD: GitHub Actions
 | Workflow | When | Steps |
 |---|---|---|
-| `check.yml` | every `phase/`, `story/`, `fix/` push and every PR; also called by `deploy.yml` | Postgres + SeaweedFS services → Rust cache → `bin/check` (Playwright runs against a debug build with a seeded DB, reusing the test build). Upload Playwright traces on failure. |
-| `deploy.yml` | push to `main` (or a `staging/<name>` branch, to try something before merging) | `check.yml` first, then build the image → Artifact Registry → `bin/deploy staging`: migrate Job → new version with no traffic → `bin/smoke` on its `candidate---` address → switch traffic → smoke again. A failure leaves visitors on the old version. On `main`, tags the image `staging-ok-<sha>` |
+| `check.yml` | every `phase/`, `story/`, `fix/` push and every PR; also called by `deploy.yml` | With Postgres + SeaweedFS: `bin/check --no-browser`. Browser tests are off here for now; with the GitHub variable `BROWSER_TESTS` set to `on`, four more computers run a quarter each. Upload Playwright traces on failure. |
+| `deploy.yml` | push to `main` (or a `staging/<name>` branch, to try something before merging) | `check.yml` first, unless a merged commit with exactly the same files passed it already, then build the image → Artifact Registry → `bin/deploy staging`: migrate Job → new version with no traffic → `bin/smoke` on its `candidate---` address → switch traffic → smoke again. A failure leaves visitors on the old version. On `main`, tags the image `staging-ok-<sha>` |
 | `release.yml` | git tag `v*` | takes the image marked `staging-ok-<sha>` (refuses if there is none) → `bin/deploy production`, same steps. Rollback: shift traffic to the previous revision |
 | `backup.yml` | by hand, from `main` only. The nightly schedule gets switched on with the first production release | `bin/backup-job`: a Cloud Run job dumps production → R2 `bourbon-private/backups/`, then downloads the copy, restores it into an empty Postgres and compares every table's row count. Bucket rules lock backups for 30 days and delete them after 31 |
 
 - GitHub signs in to Google Cloud via Workload Identity Federation (no stored service-account keys).
-- Branch protection needs GitHub Pro (or a public repo), so on the free plan GitHub won't block a red merge. `deploy.yml` runs every check itself, so a red `main` can't reach staging or production.
+- Branch protection needs GitHub Pro (or a public repo), so on the free plan GitHub won't block a red merge. `deploy.yml` runs every check itself unless the same files passed before, so a red `main` can't reach staging or production.
 
 ## 6. Build phases
-Each phase ends with `bin/check` green in CI and a deploy.
+Each phase ends with `bin/check` green on the Mac and a merge into `develop`. CI and the staging deploy run once, when the whole app is done.
 
 **Phase 0: Accounts and tools (you, ~1 hour, guided)**
 - Install: Rust 1.99+ (rustup), Node LTS, Docker Desktop, the Laravel CLI (`curl -fsSL https://laravel.com/install.sh | sh`), GitHub CLI.
@@ -152,22 +153,24 @@ Every MVP story, the tables it touches, its planned test names (HTTP unless mark
 | 0.1 Sign up / log in | users, sessions | `story_0_1_*`, `sec_password_*`, `sec_login_*`, `sec_session_*`; e2e sign-up | 2 |
 | 0.2 Age gate | users | `story_0_2_under_21_rejected`, `story_0_2_google_asks_dob` | 2 |
 | 0.3 Delete account | users + all user-owned, photos (R2) | `story_0_3_deletes_everything_incl_r2`, `story_0_3_keeps_approved_submissions` | 2 |
-| 0.4 Reset password | password_resets | `story_0_4_link_single_use`, `sec_reset_same_response` | 2 |
-| A.0 Promote admin | users | `story_A_0_command_promotes`, `story_A_0_non_admin_403` | 2 |
+| 0.4 Reset password | users, cache | `story_0_4_*`, `sec_reset_*`; e2e reset | 2 |
+| A.0 Promote admin | users | `story_a_0_command_promotes`, `story_a_0_non_admin_403` (lowercase `a`: Rust warns on capitals), `sec_demoted_admin_loses_access_at_once` | 2 |
 | 2.1 Search catalog and add | products, product_aliases, images, shelf_entries, bottles | `story_2_1_add_owned_in_3_taps` (e2e), `story_2_1_results_show_image_proof_age` | 3 (search) / 4 (add to shelf) |
-| 2.2 Pick a release | releases, bottles | `story_2_2_add_without_release` | 3 |
+| 2.2 Pick a release | releases, bottles | `story_2_2_page_lists_batches_years_and_picks`, `story_2_2_add_without_release` | 3 (list on the bourbon page) / 4 (pick one while adding a bottle) |
 | 2.5 Add a missing bourbon | submissions, products | `story_2_5_pending_404_for_others` | 3 |
 | A.1 Approve / merge | submissions, products, shelf_entries, bottles, tastings | `story_A_1_merge_keeps_stronger_state`, `story_A_1_merge_moves_bottles`, `story_A_1_nothing_public_unapproved` | 3 |
-| 1.1 Search my shelf | shelf_entries, bottles, tastings | `story_1_1_shows_state_rating_bottle_counts` | 4 |
+| 1.1 Search my shelf | shelf_entries, bottles, tastings | `story_1_1_shows_state_rating_bottle_counts`, `story_1_1_a_big_stash_takes_no_more_queries` | 4 |
 | 1.2 Filter my shelf | shelf_entries, bottles, products | `story_1_2_filters_combine`, `story_1_2_killed_matches_finished` | 4 |
-| 1.3 Sort my shelf | shelf_entries, bottles, tastings, products, users | `story_1_3_sort_applies_to_grid_and_list`, `story_1_3_unrated_and_undated_go_last`, `story_1_3_choice_remembered`, `story_1_3_search_keeps_relevance_order` | 4 |
+| 1.3 Sort my shelf | shelf_entries, bottles, tastings, products, users | `story_1_3_sort_applies_to_grid_and_list`, `story_1_3_unrated_go_last`, `story_1_3_recently_added_goes_by_when_it_was_added`, `story_1_3_moving_to_tasted_is_not_adding`, `story_1_3_choice_remembered`, `story_1_3_search_keeps_relevance_order` | 4 |
 | 2.3 Owned details | bottles | `story_2_3_how_many_creates_n_sealed` | 4 |
 | 2.4 Move between states | shelf_entries | `story_2_4_keeps_ratings` | 4 |
 | 2.6 Personal photo | photos, bottles | `story_2_6_only_owner_sees`, `sec_upload_rejects_non_image_signature`, `story_2_6_exif_stripped` | 4 |
 | 2.7 Bottle status | bottles, shelf_entries | unit: every move in `decisions.md` I; `story_2_7_open_a_sealed_bottle`, `story_2_7_finish_rejects_date_before_open`, `story_2_7_last_finished_moves_to_tasted`, `story_2_7_undo`, `story_2_7_other_user_404`; e2e open → finish → Undo | 4 |
+| 2.8 Fix a mistake | bottles, shelf_entries | `story_2_8_edit_keeps_date_rules`, `story_2_8_removing_the_last_bottle_restores_the_state`, `story_2_8_other_user_404` | 4 |
 | 3.1 Rate | tastings, shelf_entries | `story_3_1_rating_adds_tasted` | 4 |
 | 3.2 Review | tastings, tasting_flavor_tags, flavor_tags | `story_3_2_stars_only_ok` | 4 |
 | 3.3 Multiple tastings | tastings | `story_3_3_latest_on_shelf_average_on_page` | 4 |
+| 3.4 Fix a tasting | tastings | `story_3_4_removing_updates_rating_and_average`, `story_3_4_other_user_404` | 4 |
 | 6.1 Export | all user-owned | `story_6_1_json_shape` (unit), `story_6_1_includes_bottle_status_dates` | 5 |
 | 6.2 Coming-soon placeholder | none | `story_6_2_placeholder_in_nav` (e2e) | 5 |
 | 7.1 Summary tiles | bottles | `story_7_1_paid_counts_sealed_and_open_only`, `story_7_1_unpriced_not_counted_as_zero`, `story_7_1_cost_per_pour_uses_size`, `story_7_1_no_market_wording`, `story_7_1_only_my_bottles` | 6 |

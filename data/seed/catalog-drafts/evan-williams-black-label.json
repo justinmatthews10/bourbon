@@ -1,0 +1,23 @@
+{
+    "name": "Evan Williams Black Label",
+    "brand": "Evan Williams",
+    "distillery": "Heaven Hill",
+    "styles": ["straight_bourbon"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": {
+        "corn": 78,
+        "rye": 10,
+        "wheat": 0,
+        "barley": 12
+    },
+    "price_range": "$",
+    "description": "The core Evan Williams bourbon from Heaven Hill, a Kentucky straight bourbon bottled at 86 proof.",
+    "aliases": ["Evan Williams Black"],
+    "sources": [
+        "https://heavenhilldistillery.com/evan-williams-bourbon.php",
+        "https://evanwilliams.com/family-of-bourbons?bottle=blacklabel",
+        "https://heavenhill.com/news-and-notes/evan-williams-legacy-distilled-in-every-pour/",
+        "https://www.breakingbourbon.com/review/evan-williams-black-label-bourbon"
+    ]
+}

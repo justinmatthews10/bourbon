@@ -1,0 +1,12 @@
+{
+    "name": "Quiet Creek Wheated",
+    "brand": "Quiet Creek",
+    "distillery": "Quiet Creek Distilling",
+    "styles": ["wheated"],
+    "proof": 80,
+    "age": 1,
+    "mashbill": { "corn": 70, "rye": 0, "wheat": 20, "barley": 10 },
+    "price_range": "$",
+    "description": "A made-up bourbon for the tests. It has only the required fields.",
+    "sources": ["https://quiet-creek.example/wheated"]
+}

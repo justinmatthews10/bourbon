@@ -1,0 +1,17 @@
+{
+    "name": "Benchmark Old No. 8",
+    "brand": "Benchmark",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon"],
+    "proof": 80,
+    "age": 3,
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A low-priced Kentucky straight bourbon from Buffalo Trace, bottled at 80 proof. It is the original bottling in the Benchmark line and uses the distillery's Mash Bill #1.",
+    "aliases": ["Benchmark", "Benchmark No. 8", "Benchmark Bourbon"],
+    "sources": [
+        "https://www.buffalotracedistillery.com/our-brands/benchmark/benchmark-old-no-8-brand/",
+        "https://breakingbourbon.com/review/benchmark-old-no-8-brand-bourbon",
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/138046"
+    ]
+}

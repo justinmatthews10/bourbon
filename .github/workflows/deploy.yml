@@ -1,6 +1,6 @@
 name: deploy
 
-# main → checks → image → staging. Production only ever gets an image that passed here (release.yml).
+# main → checks (unless these exact files passed already) → image → staging. Production only ever gets an image that passed here (release.yml).
 # Push a staging/<name> branch to try something on staging before it is merged.
 on:
     push:
@@ -14,11 +14,43 @@ concurrency:
     cancel-in-progress: false # never stop a deploy halfway
 
 jobs:
+    # A merge usually has exactly the files the pull request was checked with. Checking them twice proves nothing new.
+    checked:
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        permissions:
+            contents: read
+            actions: read
+        outputs:
+            already: ${{ steps.look.outputs.already }}
+        steps:
+            - id: look
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  already=false
+                  tree=$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$GITHUB_SHA" --jq .tree.sha)
+                  for parent in $(gh api "repos/$GITHUB_REPOSITORY/git/commits/$GITHUB_SHA" --jq '.parents[].sha'); do
+                      [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$parent" --jq .tree.sha)" == "$tree" ]] || continue
+                      # The newest run counts, so a failed one after a passed one isn't overlooked.
+                      result=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/check.yml/runs?head_sha=$parent&per_page=1" \
+                          --jq '.workflow_runs[0].conclusion // "none"')
+                      echo "$parent has the same files, and its check says: $result"
+                      [[ "$result" == success ]] && already=true
+                  done
+                  echo "already=$already" | tee -a "$GITHUB_OUTPUT"
+
     check:
+        needs: checked
+        if: needs.checked.outputs.already != 'true'
         uses: ./.github/workflows/check.yml
 
     staging:
-        needs: check
+        needs: [checked, check]
+        # Goes on only when the checks passed, now or on the same files before.
+        if: >-
+            !cancelled() && needs.checked.result == 'success' && (needs.check.result == 'success' ||
+            (needs.check.result == 'skipped' && needs.checked.outputs.already == 'true'))
         runs-on: ubuntu-latest
         timeout-minutes: 40
         permissions:
@@ -58,6 +90,9 @@ jobs:
               run: bin/deploy staging "$IMAGE"
               env:
                   IMAGE: ${{ vars.GCP_IMAGE_REPO }}/app@${{ steps.build.outputs.digest }}
+                  # Empty until set up: the login button stays hidden and emails go to the log.
+                  GOOGLE_CLIENT_ID: ${{ vars.GOOGLE_CLIENT_ID_STAGING }}
+                  MAIL_FROM_ADDRESS: ${{ vars.MAIL_FROM_ADDRESS_STAGING }}
 
             - name: Mark the image as good on staging
               if: github.ref == 'refs/heads/main'

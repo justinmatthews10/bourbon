@@ -98,6 +98,7 @@ Store and barrel picks inherit the product's rarity unless the admin sets the re
 | `--gold-text` | oklch(0.47 0.09 70) #7b5117 | oklch(0.8 0.11 82) #e1b767 |
 | `--primary` (one main button per screen) | oklch(0.43 0.11 45) #7f3812 | oklch(0.78 0.12 72) #e7aa5b |
 | `--on-primary` | oklch(0.985 0.012 85) #fefaf1 | oklch(0.17 0.012 60) #130e0a |
+| `--destructive` (error text and borders) | oklch(0.5 0.19 27) | oklch(0.72 0.17 27) |
 | `--tip-bg` (tooltip is dark in both modes) | oklch(0.2 0.025 280) #141521 | oklch(0.13 0.02 280) #06060f |
 | `--tip-ink` | oklch(0.93 0.015 85) #ece7dd | same |
 | `--tip-gold` | oklch(0.82 0.12 85) #e8be62 | same |
@@ -108,6 +109,10 @@ Store and barrel picks inherit the product's rarity unless the admin sets the re
 | `--r-legendary` | oklch(0.55 0.14 60) #ab5900 | oklch(0.82 0.14 70) #feb354 |
 
 Inside the tooltip, rarity always uses the dark-mode values, because the tooltip background is dark in both modes.
+
+**The drawn bottle** has its own `--bottle-*` colors in `resources/css/app.css`, the same in light and dark. The cap and label
+bands show the style. With several styles, the first of these wins: bottled-in-bond, wheated, high-rye, cask strength, single
+barrel, small batch, straight, bourbon. The styles are always written out on the bourbon page, so the color is only decoration.
 
 **Rarity display rule:** always the word plus 1–5 gem pips (◆), with the color on top as flavor. Rarity colors are never used as chart series; charts use `--primary` plus gray.
 
@@ -121,11 +126,13 @@ Designed for the phone first; bigger screens get more room, never different feat
 |---|---|---|---|
 | Phone, under 640px | One column; stash grid 5 slots wide | Bottom sheet over the page | Bottom tab bar |
 | Tablet, 640–1023px | One column, content up to 720px; grid 8 wide | Bottom sheet | Bottom tab bar |
-| Desktop, 1024px and up | Sidebar, content and a docked details panel (like a character pane beside your bags); max width 1280px | Docked panel on the right. **Hovering** or focusing a slot previews it there, and a click keeps it | Left sidebar with labels |
+| Desktop, 1024px and up | Sidebar, content and a docked details panel (like a character pane beside your bags); max width 1280px | Docked panel on the right. **Hovering** or focusing a slot previews it there. A click keeps it, with its buttons, until another click or Esc: passing other slots doesn't replace it | Left sidebar with labels |
+
+The stash opens as a list. The Grid/List switch beside Sort is remembered on that device. Search results and the wishlist are always lists. In a list, the docked panel shows the facts without buttons, because the rows have them.
 
 Desktop-only extras, all optional, since every action also works by click and touch:
 - Hover previews follow WCAG 2.2 SC 1.4.13: they appear on focus too, stay while hovered, and close with Esc.
-- Keyboard: `/` jumps to search, arrow keys move between slots, Enter opens a bottle, Esc closes it.
+- Keyboard: arrow keys move between slots, Enter opens a bottle, Esc closes it.
 - The Stats page shows its charts two per row.
 
 Built with Tailwind's `sm` / `lg` breakpoints (640 / 1024). The `ux-reviewer` takes screenshots at 375px and 1280px (already in its brief).
@@ -170,14 +177,15 @@ Built with Tailwind's `sm` / `lg` breakpoints (640 / 1024). The `ux-reviewer` ta
 **Errors (plain)**
 - "That date's in the future. Pick today or earlier."
 - "The finished date can't be before the opened date."
-- "Photos must be images under 5 MB."
+- "This browser can't open that file as a photo. Choose a JPEG or PNG."
+- "Couldn't send your photo. Check your connection and try again."
 - "Couldn't save the bottle. Check your connection and try again."
 - "That email is already registered. Log in instead."
 
 **Toasts**
 - "Added to your stash"
 - "Weller Special Reserve opened" (with *Undo*)
-- "Last bottle finished. Moved to Tasted." (with *Undo*)
+- "Last bottle of Blanton's finished. Moved to Tasted." (with *Undo*)
 - "Found it. Blanton's moved to your stash." (from the wishlist)
 - Later: "Achievement: Bonded — taste 10 bottled-in-bonds"
 

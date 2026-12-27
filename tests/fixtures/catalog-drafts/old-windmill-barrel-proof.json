@@ -1,0 +1,17 @@
+{
+    "name": "Old Windmill Barrel Proof",
+    "brand": "O.W. Miller's",
+    "distillery": "sourced (Made-Up Grain Co.)",
+    "styles": ["bourbon", "cask_strength", "small_batch"],
+    "proof": 114.35,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A made-up bourbon for the tests. Each batch has its own proof.",
+    "aliases": ["OWBP"],
+    "releases": [
+        { "kind": "batch", "label": "Batch 1", "proof": 121.4 },
+        { "kind": "batch", "label": "Batch 1.5", "proof": 80 }
+    ],
+    "sources": ["https://old-windmill.example/barrel-proof"]
+}

@@ -1,0 +1,23 @@
+{
+    "name": "Maker's Mark 46",
+    "brand": "Maker's Mark",
+    "distillery": "Maker's Mark",
+    "styles": ["straight_bourbon", "wheated"],
+    "proof": 94,
+    "age": "NAS",
+    "mashbill": {
+        "corn": 70,
+        "rye": 0,
+        "wheat": 16,
+        "barley": 14
+    },
+    "price_range": "$$",
+    "description": "Fully aged Maker's Mark that is finished with ten seared French oak staves placed inside the barrel. It is bottled at 94 proof.",
+    "aliases": ["Maker's 46", "Maker 46", "MM46"],
+    "sources": [
+        "https://www.makersmark.com/bourbons/makers-mark-46",
+        "https://www.makersmark.com/how-its-made",
+        "https://www.makersmark.com/llms.txt",
+        "https://www.breakingbourbon.com/review/makers-mark-46-bourbon"
+    ]
+}

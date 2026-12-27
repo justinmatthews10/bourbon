@@ -1,0 +1,50 @@
+import { router } from '@inertiajs/react';
+import { useEffect, useRef, useState } from 'react';
+
+import { useRoomForBar } from '@/lib/room-for-bar';
+
+function describe(status: number) {
+    if (status === 429) return 'Too many tries. Wait a minute and try again.';
+    if (status === 403) return 'This page is out of date. Reload it and try again.';
+
+    return 'Something went wrong on our side. Try again in a minute.';
+}
+
+/**
+ * Says why a submit got no answer (offline, too many tries, server error). The form keeps what was typed.
+ * It sticks to the top of the screen, because the button can be far down a long form.
+ */
+export function RequestProblem() {
+    const [problem, setProblem] = useState('');
+    const bar = useRef<HTMLParagraphElement>(null);
+    useRoomForBar(bar, problem !== '');
+
+    useEffect(() => {
+        const stopListening = [
+            router.on('start', () => setProblem('')),
+            router.on('networkError', (event) => {
+                event.preventDefault();
+                setProblem("Couldn't reach Bourbon. Check your connection and try again.");
+            }),
+            router.on('httpException', (event) => {
+                // Someone else has an answer to it already.
+                if (event.defaultPrevented) return;
+                event.preventDefault();
+                setProblem(describe(event.detail.response.status));
+            }),
+        ];
+
+        return () => stopListening.forEach((stop) => stop());
+    }, []);
+
+    return (
+        <p
+            ref={bar}
+            role="alert"
+            data-testid="request-problem"
+            className="sticky top-2 z-20 mb-4 rounded-md border border-destructive bg-panel p-3 text-sm text-destructive empty:sr-only"
+        >
+            {problem}
+        </p>
+    );
+}

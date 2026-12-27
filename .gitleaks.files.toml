@@ -1,0 +1,9 @@
+# For scanning the folder. `.env` holds real keys on purpose, and `.graph/` holds review notes and
+# browser recordings. Git ignores both.
+# The scan of git history uses .gitleaks.toml, so either is still caught if committed.
+[extend]
+path = ".gitleaks.toml"
+
+[allowlist]
+description = "Local files, never in git"
+paths = ['''(^|/)\.env$''', '''(^|/)\.graph/''']

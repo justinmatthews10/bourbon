@@ -1,0 +1,22 @@
+{
+    "name": "Woodford Reserve",
+    "brand": "Woodford Reserve",
+    "distillery": "Woodford Reserve",
+    "styles": ["straight_bourbon"],
+    "proof": 90.4,
+    "age": "NAS",
+    "mashbill": {
+        "corn": 72,
+        "rye": 18,
+        "wheat": 0,
+        "barley": 10
+    },
+    "price_range": "$$",
+    "description": "The standard Kentucky straight bourbon from the Woodford Reserve Distillery in Versailles, Kentucky. It is made from corn, rye and malted barley and bottled at 90.4 proof.",
+    "aliases": ["Woodford Reserve Distiller's Select", "Woodford Reserve Bourbon"],
+    "sources": [
+        "https://www.woodfordreserve.com/whiskey/straight-bourbon-whiskey/",
+        "https://www.woodfordreserve.com/our-story/",
+        "https://www.breakingbourbon.com/review/woodford-reserve-distillers-select-bourbon"
+    ]
+}

@@ -1,0 +1,17 @@
+{
+    "name": "Elmer T. Lee",
+    "brand": "Elmer T. Lee",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon", "single_barrel"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A single barrel Kentucky straight bourbon from Buffalo Trace, bottled at 90 proof from the distillery's Mash Bill #2. It is named for master distiller emeritus Elmer T. Lee.",
+    "aliases": ["Elmer T. Lee Single Barrel", "ETL"],
+    "sources": [
+        "https://www.buffalotracedistillery.com/our-brands/elmer-t-lee-single-barrel/elmer-t-lee-single-barrel-bourbon/",
+        "https://www.breakingbourbon.com/review/elmer-t-lee-single-barrel",
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/166920"
+    ]
+}

@@ -1,9 +1,112 @@
+use laravel::auth::{Authenticate, RedirectIfAuthenticated};
+use laravel::http::middleware::Throttle;
 use laravel::prelude::*;
+use laravel::rate_limit::Limit;
 
-use crate::http::handlers::welcome;
+use crate::http::handlers::{
+    account_deletion, admin, bottle_photos, bottle_status, bottles, catalog, google_login, google_registration,
+    google_relogin, password_reset, photo_uploads, profile, registration, reset_link, session, shelf, shelf_entries,
+    shelf_sort, suggestions, tastings, welcome,
+};
+use crate::http::middleware::{
+    never_cached, no_referrer, no_reset_while_logged_in, only_the_person_shown, require_admin,
+};
 
 pub fn routes(route: &mut Router) {
-    route.get("/", welcome::show);
+    route.middleware(RedirectIfAuthenticated).group(|route| {
+        route.get("/", welcome::show);
+        route.get("/register", registration::create);
+        route
+            .post("/register", registration::store)
+            .middleware(Throttle::per_minute(20).bucket("register"));
+        route.get("/login", session::create);
+        // Per address, across accounts. The handler also limits each account.
+        route
+            .post("/login", session::store)
+            .middleware(Throttle::per_minute(30).bucket("login"));
+
+        route
+            .middleware((never_cached, Throttle::per_minute(30).bucket("google")))
+            .group(|route| {
+                route.get("/auth/google/redirect", google_login::create);
+                route.get("/auth/google/callback", google_login::store);
+                route.get("/register/google", google_registration::create);
+                route.post("/register/google", google_registration::store);
+            });
+    });
+
+    route.middleware(no_reset_while_logged_in).group(|route| {
+        route.get("/forgot-password", reset_link::create);
+        // Per address. The handler also limits each email.
+        route
+            .post("/forgot-password", reset_link::store)
+            .middleware(Throttle::per_minute(20).bucket("forgot-password"));
+        // These addresses hold a secret, so nothing may keep or pass them on.
+        route
+            .middleware((
+                never_cached,
+                no_referrer,
+                Throttle::per_minute(30).bucket("reset-password"),
+            ))
+            .group(|route| {
+                route.get("/reset-password/{token}", password_reset::create);
+                route.post("/reset-password/{token}", password_reset::store);
+            });
+    });
+
+    route.middleware((Authenticate, never_cached)).group(|route| {
+        route.get("/shelf", shelf::index);
+        route.get("/catalog", catalog::index);
+        route.get("/catalog/{product}", catalog::show);
+        route.get("/catalog/{product}/shelf/create", shelf_entries::create);
+        route.get("/bottles/{bottle}/edit", bottles::edit);
+        route.get("/tastings/{tasting}/edit", tastings::edit);
+        route.get("/suggestions/create", suggestions::create);
+        route.get("/profile", profile::show);
+        route.put("/profile", profile::update);
+        route.get("/profile/delete", account_deletion::create);
+        route.post("/profile/delete", account_deletion::store);
+        route.post("/profile/delete/google-login", google_relogin::store);
+
+        // Everything that changes someone's own shelf, bottles, tastings or suggestions goes in this group.
+        route.middleware(only_the_person_shown).group(|route| {
+            // Per person. Typing in a whole collection in one evening never gets near it.
+            route
+                .middleware(Throttle::per_minute(60).and(Limit::per_day(1_000)).bucket("add"))
+                .group(|route| {
+                    route.post("/catalog/{product}/shelf", shelf_entries::store);
+                    route.post("/catalog/{product}/tastings", tastings::store);
+                });
+            route.post("/suggestions", suggestions::store);
+            route.put("/shelf/sort", shelf_sort::update);
+            route.delete("/catalog/{product}/shelf", shelf_entries::destroy);
+            route.put("/bottles/{bottle}", bottles::update);
+            route.delete("/bottles/{bottle}", bottles::destroy);
+            route.put("/bottles/{bottle}/status", bottle_status::update);
+            route.delete("/bottles/{bottle}/status", bottle_status::destroy);
+            route.post("/bottles/{bottle}/photo/uploads", photo_uploads::store);
+            route.put("/bottles/{bottle}/photo", bottle_photos::update);
+            route.delete("/bottles/{bottle}/photo", bottle_photos::destroy);
+            route.put("/tastings/{tasting}", tastings::update);
+            route.delete("/tastings/{tasting}", tastings::destroy);
+        });
+    });
+
+    // Every admin page and action goes in this group.
+    route
+        .middleware((Authenticate, never_cached, require_admin))
+        .group(|route| {
+            route.get("/admin", admin::index);
+            route.get("/admin/catalog", admin::catalog::index);
+            route.get("/admin/catalog/{product}", admin::catalog::show);
+            route.put("/admin/catalog/{product}", admin::catalog::update);
+            route.post("/admin/catalog/{product}/rejection", admin::rejection::store);
+            route.get("/admin/catalog/{product}/merge", admin::merge::create);
+            route.get("/admin/catalog/{product}/merge/{kept}", admin::merge::show);
+            route.post("/admin/catalog/{product}/merge/{kept}", admin::merge::store);
+        });
+
+    route.post("/logout", session::destroy);
 
     route.fallback(async || laravel::abort(404));
 }

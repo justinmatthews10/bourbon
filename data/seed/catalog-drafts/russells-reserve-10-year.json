@@ -1,0 +1,17 @@
+{
+    "name": "Russell's Reserve 10 Year",
+    "brand": "Russell's Reserve",
+    "distillery": "Wild Turkey",
+    "styles": ["straight_bourbon", "small_batch"],
+    "proof": 90,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A ten year old small batch bourbon from Wild Turkey master distillers Jimmy and Eddie Russell. It is aged in heavily charred barrels and bottled at 90 proof.",
+    "aliases": ["Russells 10", "RR10", "Russell's Reserve 10 Year Old"],
+    "sources": [
+        "https://www.russellsreserve.com/en-us/our-products/10-year-old-bourbon/",
+        "https://www.wildturkeybourbon.com/en-au/products/russells-reserve-10-year-old-bourbon/",
+        "https://www.breakingbourbon.com/review/russells-reserve-10-year-bourbon"
+    ]
+}

@@ -1,6 +1,18 @@
 import '../css/app.css';
 import { createInertiaApp, router } from '@inertiajs/react';
 
+import { leaveWhatIsGone } from '@/lib/already-gone';
+import { forgetOtherPersonsHistory } from '@/lib/other-persons-history';
+import { refreshOnBack } from '@/lib/refresh-on-back';
+import { sendShownPerson } from '@/lib/shown-person';
+
+if (typeof document !== 'undefined') {
+    forgetOtherPersonsHistory();
+    sendShownPerson();
+    leaveWhatIsGone();
+    refreshOnBack();
+}
+
 void createInertiaApp({
     serverHead: true,
     // The security policy only allows styles that carry this page's nonce, Inertia's loading bar included.

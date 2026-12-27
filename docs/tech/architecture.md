@@ -39,10 +39,14 @@ src/
   http/handlers/         one module per area (below)
   http/middleware/       admin-only, age-verified
   models/                #[model] structs
+  actions/               changes across several tables (accounts.rs: delete an account)
+  rules/                 our own validation rules (age 21+, breached passwords)
+  catalog/               bourbon label rules (27 CFR Part 5), the draft file format, search text cleanup, adding a suggestion, reviewing and merging entries, following merges
+  stash/                 people's shelves: adding bottles, opening and finishing them, the state that follows, and what a merge does to them
   config/                database.rs, services.rs (Google OAuth), filesystems.rs (R2)
   console/               our commands: catalog:import
 database/migrations/     forward-only Rust migrations
-database/seeders/        flavor tags, catalog sample, demo user
+database/seeders/        catalog sample, demo users, a demo shelf (the flavor tags are in a migration, so production gets them)
 resources/js/pages/      React pages (Shelf, Bourbon, Analytics, Admin…)
 tests/                   #[laravel::test] HTTP tests
 ```
@@ -60,9 +64,13 @@ Our additions: `e2e/` (Playwright), `docker/` (Dockerfile, compose), `bin/check`
 | Admin | catalog approval queue, merge | A.x |
 
 ## Data (Postgres tables)
-`users` (role, date_of_birth, google_id, shelf_sort), `password_resets`, `products` (incl. `distillery_name` text), `product_aliases`, `releases`, `images` (source_url, license, credit, kind), `shelf_entries` (unique user+product, state), `bottles` (one row per physical bottle: status `sealed`/`open`/`finished`, `opened_on`, `finished_on`, price, store, purchase_date, size_ml default 750; no quantity), `tastings`, `flavor_tags`, `tasting_flavor_tags`, `photos` (owner, R2 key; attached to a bottle), `submissions`, `api_tokens` (sha256 hash), plus sessions/cache tables.
-Bottle status rules (allowed moves, date order, last-bottle-finished moves the shelf entry to Tasted) live in one Rust module, run in the same database transaction as the status change, with unit tests for every move in `decisions.md` I.
-Validation from 27 CFR Part 5 (BiB = 100 proof and 4+ years, etc.) lives in one Rust module used by both forms and the admin approval screen.
+`users` (role, date_of_birth, google_id, shelf_sort), `products` (incl. `distillery_name` text), `product_aliases`, `releases`, `images` (source_url, license, credit, kind), `shelf_entries` (unique user+product, state, state_before_bottles: where the entry was before its first bottle, for when that bottle is removed), `bottles` (one row per physical bottle: status `sealed`/`open`/`finished`, `opened_on`, `finished_on`, price, store, purchase_date, size_ml default 750; no quantity), `tastings`, `flavor_tags`, `tasting_flavor_tags`, `photos` (owner, bottle, random file name, how long its upload address works; both owner and bottle empty means its files are to be deleted), `submissions`, `api_tokens` (sha256 hash), plus sessions/cache tables.
+Bottle status rules (allowed moves, date order, last-bottle-finished moves the shelf entry to Tasted) live in one Rust module (`src/stash/`), run in the same database transaction as the status change, with unit tests for every move in `decisions.md` I.
+Validation from 27 CFR Part 5 (BiB = 100 proof and 4+ years, etc.) lives in one Rust module (`src/catalog/label_rules.rs`) used by the importer, both forms and the admin approval screen.
+Every change to a shelf locks the person's row, then the bourbon's, before it reads anything (`src/stash/lock.rs`), so two taps take turns and nothing lands on a bourbon that's being merged.
+A bottle's or tasting's release must belong to its bourbon: the foreign key covers both columns. A release that moves in a merge takes its bottles and tastings along.
+A submission's review status is its product's `status`, not a second column, so the two can't disagree. Catalog search compares `search_key(...)`, a database function that ignores case and punctuation.
+A product's `updated_at` is its version in the review queue: anything that changes a product, its aliases or its releases must set it, so a form left open in an old tab is refused (`src/catalog/review.rs`).
 
 ## Auth
 - **Web:** built-in session auth. Google login through the built-in OAuth support. Registration requires a date of birth showing age 21+.
@@ -70,9 +78,17 @@ Validation from 27 CFR Part 5 (BiB = 100 proof and 4+ years, etc.) lives in one 
 - **Phone app / API (later):** no built-in token system exists. Use the documented pattern: implement `RequestGuard`, store a SHA-256 hash of each token in `api_tokens`, and read `Authorization: Bearer`. We write the token issue/revoke endpoints ourselves.
 
 ## Photos
-- Browser uploads go straight to R2 via `storage::temporary_upload_url` (pre-signed). Big files never pass through Cloud Run.
-- Validation: images only, max ~5 MB, resized on the client before upload.
-- Private photos are shown through short-lived signed URLs. Stock images come from the public bucket with credits on the page.
+- **Sending:** the page draws the photo again as an upright JPEG of at most 1600 pixels a side (`lib/prepare-photo.ts`), which
+  leaves its hidden data behind. It asks the server for an address (`POST /bottles/{id}/photo/uploads`) that takes one JPEG of
+  that exact size for 5 minutes, and sends the file straight to storage. We sign that address with the AWS library ourselves,
+  because the framework's own can't fix the size.
+- **Checking** (`src/photos/`): `PUT /bottles/{id}/photo` reads the file (at most 2 MB), allows only the parts of a JPEG that draw
+  the picture, and decodes it. It then saves a copy of exactly what it checked. The upload address can't touch that copy.
+- **Showing:** links work for 15 minutes and are made for each page view, on the owner's pages only.
+- **Deleting:** a `photos` row outlives its bottle and its person, and goes only after its files are gone. `photos::clean_up` runs
+  after every change, when the server starts and every 5 minutes, so it catches up after storage was down.
+- **Without storage settings** (`AWS_BUCKET` and both keys) there are no photo controls and everything else works.
+- Stock images come from the public bucket with credits on the page.
 
 ## Configuration
 Env vars (from the docs): `APP_ENV=production`, `APP_DEBUG=false`, `APP_KEY`, `APP_URL`, `DATABASE_URL`, `DB_MAX_CONNECTIONS=5`, `FILESYSTEM_DISK=s3`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_DEFAULT_REGION=auto`, `AWS_BUCKET`, `AWS_ENDPOINT`, `SESSION_*`, `CACHE_STORE=database`, `QUEUE_CONNECTION=sync`, `SERVER_HOST=0.0.0.0`, `SERVER_PORT=8080` (Cloud Run's port), plus Google OAuth client id/secret.
@@ -82,7 +98,7 @@ Secrets live in Google Secret Manager and are mounted into Cloud Run as env vars
 | | Database | Storage | Run by |
 |---|---|---|---|
 | Local | Postgres in Docker Compose | SeaweedFS in Compose (`chrislusf/seaweedfs`, S3-compatible, stands in for R2; MinIO stopped publishing free Docker images) | `npm run dev` |
-| CI | Postgres service container | `storage::fake` (HTTP tests), SeaweedFS (e2e) | GitHub Actions |
+| CI | Postgres service container | SeaweedFS from `compose.yaml` | GitHub Actions |
 | Production | Neon (pooled URL, TLS) | R2 | Cloud Run |
 
 ## Staging, releases and rollback
@@ -107,11 +123,11 @@ Each item has a named test (see `harness.md`):
 - Login: generic errors, rate limited per account and IP.
 - Sessions: `Secure`/`HttpOnly`/`SameSite=Lax` cookies, new session ID on login, logout invalidates. **Sessions must use the database or cookie driver, never files** (Cloud Run restarts).
 - CSRF on web routes (built in). Security headers middleware: CSP, `X-Content-Type-Options: nosniff`, `Referrer-Policy`.
-- Password reset: single-use, ≤1 hour, same response for unknown emails. Mail via Resend.
+- Password reset: single-use, ≤1 hour, same response for unknown emails. The framework keeps a hash of each link in the cache table, so clearing the cache cancels open links. Mail via Resend.
 - Every user-owned record is looked up **scoped to the current user** (another user's ID → 404). Admin routes return 403 for non-admins.
 - Uploads:
   - The pre-signed URL is limited to image content types.
-  - After upload, the server checks the object's size and file signature before attaching it.
+  - After upload, the server checks the file's size, signature and contents, and keeps its own copy.
   - The client strips EXIF/GPS and resizes first.
   - Random object keys; private bucket with short-lived signed URLs.
 - API tokens: SHA-256 hashed, shown once, revocable.

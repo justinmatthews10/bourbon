@@ -12,10 +12,16 @@ name = "app"
 [dependencies]
 # Beta: pinned exactly. Upgrade only in its own PR (upgrading-laravel-rust skill).
 laravel-rust = { version = "=0.5.0", features = ["database-postgres", "s3"] }
+# Only to sign upload addresses for one exact size, which the framework's own can't. The `s3` feature compiles it anyway.
+aws-sdk-s3 = { version = "1", default-features = false }
 mimalloc = "0.1"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+# Only for the breached-password lookup, whose list is indexed by SHA-1.
+sha1 = "0.11"
 tracing = "0.1"
+# Only to check that an uploaded photo really is a picture.
+zune-jpeg = "0.5"
 
 # Line tables keep panic and backtrace locations while making builds faster and binaries smaller.
 [profile.dev]

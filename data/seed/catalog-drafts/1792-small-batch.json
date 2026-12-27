@@ -1,0 +1,17 @@
+{
+    "name": "1792 Small Batch",
+    "brand": "1792",
+    "distillery": "Barton 1792 Distillery",
+    "styles": ["straight_bourbon", "high_rye", "small_batch"],
+    "proof": 93.7,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A Kentucky straight bourbon from Barton 1792 Distillery in Bardstown, made from a recipe the producer calls high rye. It is bottled at 93.7 proof with no age statement.",
+    "aliases": ["1792 Bourbon"],
+    "sources": [
+        "https://1792bourbon.com/our-bourbon/",
+        "https://www.breakingbourbon.com/review/1792-small-batch",
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/158929"
+    ]
+}

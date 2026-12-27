@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Makes a separate copy of the project, so several stories can be built at the same time.
+#   bin/worktree <name> <branch> <port> [base]     e.g. bin/worktree 0.4 story/0.4-reset-password 8021 phase/2
+# Each copy gets its own databases and browser test port, and starts from this copy's compiled files.
+# When its branch is merged: git worktree remove ../bourbon-worktrees/<name>
+set -euo pipefail
+main="$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")"
+name="$1" branch="$2" port="$3" base="${4:-HEAD}"
+copy="$(dirname "$main")/bourbon-worktrees/$name"
+db="bourbon_wt_$(tr -c 'a-z0-9\n' '_' <<<"$name")"
+url="postgres://bourbon:bourbon@127.0.0.1:5432/$db"
+
+git worktree add -b "$branch" "$copy" "$base"
+for database in "$db" "${db}_test" "${db}_e2e"; do
+    exists="$(docker compose --project-directory "$main" exec -T postgres \
+        psql -U bourbon -Atc "select 1 from pg_database where datname = '$database'" </dev/null)"
+    [[ -n "$exists" ]] ||
+        docker compose --project-directory "$main" exec -T postgres createdb -U bourbon "$database" </dev/null
+done
+
+# Real Google keys stay in the main copy.
+sed -E -e '/^GOOGLE_/d' -e "s|^DATABASE_URL=.*|DATABASE_URL=$url|" "$main/.env" > "$copy/.env"
+cat > "$copy/.worktree.env" <<ENV
+export TEST_DATABASE_URL=${url}_test
+export E2E_DATABASE_URL=${url}_e2e
+export E2E_PORT=$port
+ENV
+# The same for plain `cargo test` (playwright.config.ts reads .worktree.env itself).
+cat >> "$copy/.cargo/config.local.toml" <<TOML
+[env]
+TEST_DATABASE_URL = "${url}_test"
+TOML
+
+# On a Mac, -c shares the files on disk until one side changes them.
+for folder in node_modules target; do
+    [[ -d "$main/$folder" ]] && { cp -Rc "$main/$folder" "$copy/$folder" 2>/dev/null || cp -R "$main/$folder" "$copy/$folder"; }
+done
+echo "Ready: $copy (branch $branch, browser tests on port $port)"

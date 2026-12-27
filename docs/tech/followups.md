@@ -1,0 +1,73 @@
+# Follow-ups
+Known open items the user accepted, so nothing gets forgotten. Delete a line when it's fixed.
+
+## Story 0.1 (accepted 2026-12-26, merged after review round 2)
+**Small**
+- [ ] One visitor guessing for about 29 minutes can use up an account's 100 tries an hour and keep its owner from logging in on a new device. Fix: an hourly limit per visitor and account (about 20), checked first. (SEC-6)
+- [ ] "Couldn't reach Bourbon" can be above the visible area on short or zoomed screens. Fix: put it directly above the submit button. (UX-7, QA-7)
+- [ ] The focus ring on a field with an error is faint. (UX-8)
+- [ ] Keyboard focus leaves the submit button when a request fails. (UX-9)
+- [ ] The connection message on the stash page touches the heading. (UX-11)
+- [ ] Passwords over 72 bytes get "72 bytes" instead of the 64-character message. (QA-5)
+- [ ] When the database is down, a page load shows a bare "500 Server Error" with no link. (QA-8)
+
+**To decide**
+- Is a 64-character password maximum right? The docs only give the minimum.
+- Is an email without a dot, like `a@b`, acceptable?
+
+**Check on real devices before friends join:** iPhone Safari (date picker, on-screen keyboard), a screen reader, and login limits behind the real proxy.
+
+## Stories 0.2, 0.3, 0.4 and A.0 (combined review, 2026-12-26)
+**Small**
+- [ ] "Log out and continue" on the delete page lands on a login page that doesn't repeat what to do. (UX-5)
+- [ ] Leaving "Log out and continue" halfway sends the next login to the delete page, even if it's someone else. Nothing is deleted without the usual checks. (QA-4)
+- [ ] Saving a form after the session ended goes to the login page without saying why. (UX-7)
+- [ ] A reset form left open while another tab logs in: a typing mistake there can lead to another page without a message. Nothing changes. (BUG-5)
+- [ ] Saving an empty name from an old tab doesn't mention that the account changed. Nothing changes. (BUG-6)
+- [ ] On a 320px phone, the admin header is 30px too wide while "Logging out…" shows. (UX-19)
+- [ ] Saving your name twice in a row gives no second confirmation. (QA-10)
+- [ ] `tests/password_reset.rs` is over the 400-line guide. (STD-15)
+- [ ] The name and email rules are written out in more than one form. (STD-9)
+- [ ] Two rules for linking a Google login are in the handler, not in the `User` model. (STD-1)
+
+**To decide**
+- Email people when their password is reset or Google is linked, so they notice if it wasn't them? (SEC-6)
+- Remove the Google login when a password is reset on an address Google doesn't run? It matters only if a work address passes to someone else. (SEC-7)
+
+## Phase 3: catalog (combined review, 2026-12-26)
+**Small**
+- [ ] On the review page, Reject, Merge and leaving the page drop unsaved edits without asking. The page only says so. (UX-3)
+- [ ] Approving with basic mistakes shows the missing style and rarity only after those are fixed. (UX-4)
+- [ ] Where an entry came from is loose text between server and page, not a fixed set of choices. (STD-4)
+- [ ] One catalog browser test waits a fixed 600ms. (STD-5)
+- [ ] A few functions and test files are over the size guides. (STD-7)
+- [ ] The text link style and the page-number controls are written out in several pages. (STD-8)
+- [ ] An impossibly large number typed into an admin page's address gives an error page instead of "not found". (BUG-3)
+- [ ] When two admins edit the same entry, the second one's typed text is replaced by the saved version. (QA question)
+- [ ] The limit of 20 waiting suggestions is per account, so someone who makes new accounts can fill the review queue. Nothing leaks. Look at it again when sign-up confirms emails, or if it happens. (SEC-4)
+- [ ] Sending a bourbon again after it was turned down works, but the person isn't reminded of the earlier answer. (UX-9, QA-6)
+- [ ] If an admin corrects the name of a waiting suggestion without approving it, its sender can send the first name again and make a second entry. (QA-7)
+- [ ] The number limits (proof, age, grains) are written in both the importer and the review form. (STD-2)
+
+**Good to know:** the server tests run each test inside one transaction, so they can't show what happens when two people act at
+the same moment. Test that in the browser tests. "Two admins delete their accounts at once" was tried by hand on a running
+app (SEC-2): one always stayed, and both went once the lock was taken out.
+
+## Phase 4
+- **One Clippy check is switched off on purpose,** at `is_first_tab` in `src/stash/listing.rs`: it asks for a copy where serde always hands over a reference. Take it out when serde no longer needs that (STD-10).
+- **Back before a tab has loaded anything new** can still show the last person's page after the session ended or changed in another tab. The tab doesn't know yet. Closing it means tabs telling each other about logins and logouts (2026-12-26, found while fixing the Back button).
+- **Watch:** the typed-address test in `e2e/story-0-1-back-other-person.spec.ts` failed once in WebKit (a heading wasn't found) and then passed over 100 repeats. No cause found.
+
+- [ ] On a small phone, the tab bar partly covers a button at some scroll positions. A short scroll shows it, and what has keyboard focus is never covered. (UX-9)
+- [ ] A few functions are over the size guide of about 60 lines: `Actions` in `bottle-row.tsx`, `ConfirmRemove`, `usePhotoUpload`, `StashFilters`, `ShelfIndex` and `BottlesEdit`. (STD-9)
+- [ ] Text typed in a bottle form or a new rating is gone after leaving the page and coming back, with no warning. Waiting for the user's decision.
+- [ ] Each of the 44 files in `tests/` builds its own copy of the app (about 150 MB each), which filled GitHub's disk on 2026-12-27. `check.yml` now
+  makes room first. Building them as one test program would save the space and time, here and on GitHub.
+- [ ] **Turn the browser tests back on in GitHub** (`gh variable set BROWSER_TESTS -b on`). Paused by the user on 2026-12-27 because they took over 20
+  minutes. They had just caught a login that logging out didn't end, because the hosting lacked a setting the Mac has. First look at three that failed
+  once on GitHub's slow computer: the start of `story-2-8-change-a-bottle`, `story-2-7-regression-tomorrow` and the last test of `story-2-1-bourbon-page-order`.
+
+## For later phases
+Deleting an account happens in one place: `src/actions/accounts.rs`. Anything new that belongs to a person is deleted there.
+- [ ] **Not urgent: let an admin take an approved bourbon out of the catalog.** Asked for by the user on 2026-12-26. Decide first what people who have it on their shelf see (Phase 4 adds shelves). Hiding it, so it can come back, is safer than deleting. Rule 4 in `../product/catalog.md` changes with it.
+- [ ] **When photos arrive: merging leaves the merged entry's image behind.** Decide whether the kept one takes it when it has none.
