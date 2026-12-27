@@ -2,23 +2,13 @@
     "name": "Old Grand-Dad Bonded",
     "brand": "Old Grand-Dad",
     "distillery": "Jim Beam",
-    "styles": [
-        "straight_bourbon",
-        "bottled_in_bond",
-        "high_rye"
-    ],
+    "styles": ["straight_bourbon", "bottled_in_bond", "high_rye"],
     "proof": 100,
     "age": "NAS",
     "mashbill": "undisclosed",
     "price_range": "$",
     "description": "A high-rye bourbon made under the Bottled-in-Bond Act of 1897, so it is at least four years old and bottled at 100 proof. It comes from a single distilling season and a single distiller.",
-    "aliases": [
-        "Old Grand-Dad Bottled-in-Bond",
-        "Old Grand-Dad BiB",
-        "OGD Bonded",
-        "Old Grandad Bonded",
-        "OGD BiB"
-    ],
+    "aliases": ["Old Grand-Dad Bottled-in-Bond", "Old Grand-Dad BiB", "OGD Bonded", "Old Grandad Bonded", "OGD BiB"],
     "sources": [
         "https://www.beamdistilling.com/old-grand-dad-bourbon/whiskies/old-grand-dad-bottled-in-bond",
         "https://www.beamdistilling.com/old-grand-dad-bourbon/whiskies",

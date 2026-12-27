@@ -2,10 +2,7 @@
     "name": "Maker's Mark",
     "brand": "Maker's Mark",
     "distillery": "Maker's Mark",
-    "styles": [
-        "straight_bourbon",
-        "wheated"
-    ],
+    "styles": ["straight_bourbon", "wheated"],
     "proof": 90,
     "age": "NAS",
     "mashbill": {
@@ -16,10 +13,7 @@
     },
     "price_range": "$$",
     "description": "A Kentucky straight bourbon that uses soft red winter wheat instead of rye. It is bottled at 90 proof and known for its hand-dipped red wax seal.",
-    "aliases": [
-        "Makers",
-        "MM"
-    ],
+    "aliases": ["Makers", "MM"],
     "sources": [
         "https://www.makersmark.com/bourbons/makers-mark",
         "https://www.makersmark.com/how-its-made",

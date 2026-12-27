@@ -2,19 +2,13 @@
     "name": "Blanton's Gold",
     "brand": "Blanton's",
     "distillery": "Buffalo Trace Distillery",
-    "styles": [
-        "straight_bourbon",
-        "single_barrel"
-    ],
+    "styles": ["straight_bourbon", "single_barrel"],
     "proof": 103,
     "age": "NAS",
     "mashbill": "undisclosed",
     "price_range": "$$$$",
     "description": "A higher-proof version of Blanton's single barrel bourbon, bottled at 103 proof against the Original's 93. It uses the same recipe and was sold outside the United States before a limited American release began in 2020.",
-    "aliases": [
-        "Blanton's Gold Edition",
-        "Blanton's Gold Label"
-    ],
+    "aliases": ["Blanton's Gold Edition", "Blanton's Gold Label"],
     "sources": [
         "https://www.buffalotracedistillery.com/our-brands/blantons-single-barrel/blantons-gold-edition/",
         "https://www.blantonsbourbon.com/pages/our-bourbon",

@@ -2,20 +2,13 @@
     "name": "Knob Creek 9 Year",
     "brand": "Knob Creek",
     "distillery": "Jim Beam",
-    "styles": [
-        "straight_bourbon",
-        "small_batch"
-    ],
+    "styles": ["straight_bourbon", "small_batch"],
     "proof": 100,
     "age": 9,
     "mashbill": "undisclosed",
     "price_range": "$$",
     "description": "A Kentucky straight bourbon from the James B. Beam family of small batch whiskeys. It is aged nine years and bottled at 100 proof.",
-    "aliases": [
-        "Knob Creek",
-        "Knob Creek Small Batch",
-        "KC9"
-    ],
+    "aliases": ["Knob Creek", "Knob Creek Small Batch", "KC9"],
     "sources": [
         "https://knobcreek.com/whiskies/9-year-old-bourbon-whiskey",
         "https://knobcreek.com/our-products",

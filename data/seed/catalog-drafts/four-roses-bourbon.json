@@ -2,17 +2,13 @@
     "name": "Four Roses Bourbon",
     "brand": "Four Roses",
     "distillery": "Four Roses",
-    "styles": [
-        "straight_bourbon"
-    ],
+    "styles": ["straight_bourbon"],
     "proof": 80,
     "age": "NAS",
     "mashbill": "undisclosed",
     "price_range": "$",
     "description": "The entry-level Four Roses bourbon, a blend of the distillery's ten recipes aged at least five years. It is also sold in a 100 proof version.",
-    "aliases": [
-        "Four Roses Yellow Label"
-    ],
+    "aliases": ["Four Roses Yellow Label"],
     "sources": [
         "https://www.fourrosesbourbon.com/bourbon",
         "https://www.fourrosesbourbon.com/bourbon/four-roses-bourbon",

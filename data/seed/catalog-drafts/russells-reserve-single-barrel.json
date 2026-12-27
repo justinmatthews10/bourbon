@@ -2,19 +2,13 @@
     "name": "Russell's Reserve Single Barrel",
     "brand": "Russell's Reserve",
     "distillery": "Wild Turkey",
-    "styles": [
-        "straight_bourbon",
-        "single_barrel"
-    ],
+    "styles": ["straight_bourbon", "single_barrel"],
     "proof": 110,
     "age": "NAS",
     "mashbill": "undisclosed",
     "price_range": "$$$",
     "description": "A Kentucky straight bourbon bottled one barrel at a time at 110 proof, without chill filtering. It is aged in barrels with the deepest level of char.",
-    "aliases": [
-        "RRSiB",
-        "Russells Single Barrel"
-    ],
+    "aliases": ["RRSiB", "Russells Single Barrel"],
     "sources": [
         "https://www.russellsreserve.com/en-us/our-products/single-barrel-bourbon/",
         "https://www.wildturkeybourbon.com/en-au/products/russells-reserve-single-barrel-bourbon/",

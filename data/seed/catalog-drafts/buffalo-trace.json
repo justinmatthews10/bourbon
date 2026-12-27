@@ -2,18 +2,13 @@
     "name": "Buffalo Trace",
     "brand": "Buffalo Trace",
     "distillery": "Buffalo Trace Distillery",
-    "styles": [
-        "straight_bourbon"
-    ],
+    "styles": ["straight_bourbon"],
     "proof": 90,
     "age": "NAS",
     "mashbill": "undisclosed",
     "price_range": "$$",
     "description": "The namesake Kentucky straight bourbon of Buffalo Trace Distillery in Frankfort, bottled at 90 proof. The distillery says it uses its Mash Bill #1 and ages it in new charred oak barrels, but it does not put an age on the bottle.",
-    "aliases": [
-        "Buffalo Trace Bourbon",
-        "Buffalo Trace Kentucky Straight Bourbon"
-    ],
+    "aliases": ["Buffalo Trace Bourbon", "Buffalo Trace Kentucky Straight Bourbon"],
     "sources": [
         "https://www.buffalotracedistillery.com/our-brands/buffalo-trace/buffalo-trace-bourbon/",
         "https://www.breakingbourbon.com/review/buffalo-trace-bourbon",

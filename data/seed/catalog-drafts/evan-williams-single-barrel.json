@@ -2,10 +2,7 @@
     "name": "Evan Williams Single Barrel",
     "brand": "Evan Williams",
     "distillery": "Heaven Hill",
-    "styles": [
-        "bourbon",
-        "single_barrel"
-    ],
+    "styles": ["bourbon", "single_barrel"],
     "proof": 86.6,
     "age": "NAS",
     "mashbill": {
@@ -16,9 +13,7 @@
     },
     "price_range": "$$",
     "description": "A vintage-dated Evan Williams bourbon with each bottle filled from one barrel. The label shows when the barrel was filled, when it was bottled and the barrel number.",
-    "aliases": [
-        "Evan Williams Single Barrel Vintage"
-    ],
+    "aliases": ["Evan Williams Single Barrel Vintage"],
     "sources": [
         "https://heavenhilldistillery.com/evan-williams-single-barrel-vintage.php",
         "https://heavenhill.com/news-and-notes/evan-williams-legacy-distilled-in-every-pour/",

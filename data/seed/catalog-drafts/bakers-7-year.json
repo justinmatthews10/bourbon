@@ -2,20 +2,13 @@
     "name": "Baker's 7 Year",
     "brand": "Baker's",
     "distillery": "Jim Beam",
-    "styles": [
-        "straight_bourbon",
-        "single_barrel"
-    ],
+    "styles": ["straight_bourbon", "single_barrel"],
     "proof": 107,
     "age": 7,
     "mashbill": "undisclosed",
     "price_range": "$$$",
     "description": "A single barrel Kentucky straight bourbon from the James B. Beam Distilling Co., aged at least seven years and bottled at 107 proof. Because each bottle comes from one barrel, bottles can differ from one another.",
-    "aliases": [
-        "Baker's",
-        "Baker's Single Barrel",
-        "Baker's Bourbon"
-    ],
+    "aliases": ["Baker's", "Baker's Single Barrel", "Baker's Bourbon"],
     "sources": [
         "https://www.beamdistilling.com/bakers/whiskies/bakers-single-barrel-bourbon",
         "https://www.breakingbourbon.com/review/bakers-bourbon-7-year-single-barrel"

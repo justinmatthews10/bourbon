@@ -2,20 +2,13 @@
     "name": "Booker's",
     "brand": "Booker's",
     "distillery": "Jim Beam",
-    "styles": [
-        "straight_bourbon",
-        "small_batch",
-        "cask_strength"
-    ],
+    "styles": ["straight_bourbon", "small_batch", "cask_strength"],
     "proof": 124,
     "age": 7,
     "mashbill": "undisclosed",
     "price_range": "$$$",
     "description": "An uncut, barrel-proof Kentucky straight bourbon first released by master distiller Booker Noe. It comes out in named batches, and each batch has its own proof and age.",
-    "aliases": [
-        "Booker's Bourbon",
-        "Booker's True Barrel Bourbon"
-    ],
+    "aliases": ["Booker's Bourbon", "Booker's True Barrel Bourbon"],
     "releases": [
         {
             "kind": "batch",

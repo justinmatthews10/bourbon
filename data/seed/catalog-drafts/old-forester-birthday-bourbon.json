@@ -2,9 +2,7 @@
     "name": "Old Forester Birthday Bourbon",
     "brand": "Old Forester",
     "distillery": "Old Forester",
-    "styles": [
-        "straight_bourbon"
-    ],
+    "styles": ["straight_bourbon"],
     "proof": 97,
     "age": 11,
     "mashbill": {
@@ -15,10 +13,7 @@
     },
     "price_range": "$$$$",
     "description": "A limited Old Forester bourbon released once a year, timed to founder George Garvin Brown's birthday on September 2. Each year's release is its own selection of barrels, so proof and age change from one year to the next.",
-    "aliases": [
-        "OFBB",
-        "Old Forester Birthday"
-    ],
+    "aliases": ["OFBB", "Old Forester Birthday"],
     "releases": [
         {
             "kind": "year",

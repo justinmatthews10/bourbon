@@ -2,20 +2,13 @@
     "name": "Stagg",
     "brand": "Stagg",
     "distillery": "Buffalo Trace Distillery",
-    "styles": [
-        "straight_bourbon",
-        "cask_strength"
-    ],
+    "styles": ["straight_bourbon", "cask_strength"],
     "proof": 122.1,
     "age": "NAS",
     "mashbill": "undisclosed",
     "price_range": "$$$",
     "description": "An uncut and unfiltered Kentucky straight bourbon from Buffalo Trace, formerly sold as Stagg Jr. It is released in batches, each bottled at its own proof.",
-    "aliases": [
-        "Stagg Jr",
-        "Stagg Junior",
-        "Stagg Bourbon"
-    ],
+    "aliases": ["Stagg Jr", "Stagg Junior", "Stagg Bourbon"],
     "releases": [
         {
             "kind": "batch",

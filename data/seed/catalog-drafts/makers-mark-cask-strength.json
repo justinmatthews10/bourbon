@@ -2,12 +2,7 @@
     "name": "Maker's Mark Cask Strength",
     "brand": "Maker's Mark",
     "distillery": "Maker's Mark",
-    "styles": [
-        "straight_bourbon",
-        "wheated",
-        "small_batch",
-        "cask_strength"
-    ],
+    "styles": ["straight_bourbon", "wheated", "small_batch", "cask_strength"],
     "proof": 109.4,
     "age": 7,
     "mashbill": {
@@ -18,11 +13,7 @@
     },
     "price_range": "$$",
     "description": "Maker's Mark wheated bourbon bottled straight from the barrel in small batches. Each batch is aged at least seven years, and its proof varies.",
-    "aliases": [
-        "Maker's Cask Strength",
-        "Maker's CS",
-        "MMCS"
-    ],
+    "aliases": ["Maker's Cask Strength", "Maker's CS", "MMCS"],
     "releases": [
         {
             "kind": "batch",

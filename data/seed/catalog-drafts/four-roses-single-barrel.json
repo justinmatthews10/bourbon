@@ -2,11 +2,7 @@
     "name": "Four Roses Single Barrel",
     "brand": "Four Roses",
     "distillery": "Four Roses",
-    "styles": [
-        "straight_bourbon",
-        "single_barrel",
-        "high_rye"
-    ],
+    "styles": ["straight_bourbon", "single_barrel", "high_rye"],
     "proof": 100,
     "age": "NAS",
     "mashbill": {
@@ -17,10 +13,7 @@
     },
     "price_range": "$$",
     "description": "A Four Roses bourbon bottled from one barrel at 100 proof after seven to nine years of aging. The standard bottling uses the recipe coded OBSV, which has the distillery's high-rye mashbill.",
-    "aliases": [
-        "Four Roses SiB",
-        "Four Roses OBSV"
-    ],
+    "aliases": ["Four Roses SiB", "Four Roses OBSV"],
     "sources": [
         "https://www.fourrosesbourbon.com/bourbon/single-barrel",
         "https://www.fourrosesbourbon.com/our-process",

@@ -2,10 +2,7 @@
     "name": "Evan Williams Bottled-in-Bond",
     "brand": "Evan Williams",
     "distillery": "Heaven Hill",
-    "styles": [
-        "straight_bourbon",
-        "bottled_in_bond"
-    ],
+    "styles": ["straight_bourbon", "bottled_in_bond"],
     "proof": 100,
     "age": "NAS",
     "mashbill": {
@@ -16,10 +13,7 @@
     },
     "price_range": "$",
     "description": "The bottled-in-bond version of Evan Williams, known for its white label. It is a Kentucky straight bourbon aged at least four years and bottled at 100 proof.",
-    "aliases": [
-        "Evan Williams White Label",
-        "Evan Williams BiB"
-    ],
+    "aliases": ["Evan Williams White Label", "Evan Williams BiB"],
     "sources": [
         "https://heavenhilldistillery.com/ew-bottled-in-bond.php",
         "https://bottledinbond.heavenhilldistillery.com/",

@@ -2,9 +2,7 @@
     "name": "Old Forester 1920 Prohibition Style",
     "brand": "Old Forester",
     "distillery": "Old Forester",
-    "styles": [
-        "straight_bourbon"
-    ],
+    "styles": ["straight_bourbon"],
     "proof": 115,
     "age": "NAS",
     "mashbill": {
@@ -15,10 +13,7 @@
     },
     "price_range": "$$$",
     "description": "A 115 proof bourbon in Old Forester's Whiskey Row series that recalls the Prohibition years. The brand says whiskey entering the barrel at 100 proof back then would have reached about this strength as it aged.",
-    "aliases": [
-        "Old Forester 1920",
-        "OF 1920"
-    ],
+    "aliases": ["Old Forester 1920", "OF 1920"],
     "sources": [
         "https://www.oldforester.com/products/old-forester-1920-style-prohibition-whisky/",
         "https://legal.brown-forman.com/miscellaneous/of-us-product-info",

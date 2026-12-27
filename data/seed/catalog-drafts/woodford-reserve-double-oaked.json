@@ -2,9 +2,7 @@
     "name": "Woodford Reserve Double Oaked",
     "brand": "Woodford Reserve",
     "distillery": "Woodford Reserve",
-    "styles": [
-        "straight_bourbon"
-    ],
+    "styles": ["straight_bourbon"],
     "proof": 90.4,
     "age": "NAS",
     "mashbill": {
@@ -15,10 +13,7 @@
     },
     "price_range": "$$$",
     "description": "Woodford Reserve bourbon matured in two separate new oak barrels. The second barrel is deeply toasted and then lightly charred before the whiskey goes into it.",
-    "aliases": [
-        "Double Oaked",
-        "Woodford Double Oaked"
-    ],
+    "aliases": ["Double Oaked", "Woodford Double Oaked"],
     "sources": [
         "https://www.woodfordreserve.com/whiskey/double-oaked/",
         "https://www.prnewswire.com/news-releases/woodford-reserve-introduces-first-permanent-line-extension-in-15-year-history-137570558.html",

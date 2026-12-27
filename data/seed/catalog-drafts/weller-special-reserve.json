@@ -2,19 +2,13 @@
     "name": "Weller Special Reserve",
     "brand": "W.L. Weller",
     "distillery": "Buffalo Trace Distillery",
-    "styles": [
-        "straight_bourbon",
-        "wheated"
-    ],
+    "styles": ["straight_bourbon", "wheated"],
     "proof": 90,
     "age": "NAS",
     "mashbill": "undisclosed",
     "price_range": "$$",
     "description": "A wheated Kentucky straight bourbon from Buffalo Trace, using wheat instead of rye as the second grain. It is bottled at 90 proof with no age statement.",
-    "aliases": [
-        "W.L. Weller Special Reserve",
-        "Weller SR"
-    ],
+    "aliases": ["W.L. Weller Special Reserve", "Weller SR"],
     "sources": [
         "https://www.buffalotracedistillery.com/our-brands/w-l-weller/w-l-weller-special-reserve/",
         "https://www.buffalotracedistillery.com/our-brands/w-l-weller/",

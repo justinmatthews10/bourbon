@@ -2,9 +2,7 @@
     "name": "Evan Williams Black Label",
     "brand": "Evan Williams",
     "distillery": "Heaven Hill",
-    "styles": [
-        "straight_bourbon"
-    ],
+    "styles": ["straight_bourbon"],
     "proof": 86,
     "age": "NAS",
     "mashbill": {
@@ -15,9 +13,7 @@
     },
     "price_range": "$",
     "description": "The core Evan Williams bourbon from Heaven Hill, a Kentucky straight bourbon bottled at 86 proof.",
-    "aliases": [
-        "Evan Williams Black"
-    ],
+    "aliases": ["Evan Williams Black"],
     "sources": [
         "https://heavenhilldistillery.com/evan-williams-bourbon.php",
         "https://evanwilliams.com/family-of-bourbons?bottle=blacklabel",

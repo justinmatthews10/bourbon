@@ -2,18 +2,13 @@
     "name": "Elijah Craig Small Batch",
     "brand": "Elijah Craig",
     "distillery": "Heaven Hill",
-    "styles": [
-        "straight_bourbon",
-        "small_batch"
-    ],
+    "styles": ["straight_bourbon", "small_batch"],
     "proof": 94,
     "age": "NAS",
     "mashbill": "undisclosed",
     "price_range": "$",
     "description": "Heaven Hill's standard Elijah Craig, a small batch Kentucky straight bourbon bottled at 94 proof.",
-    "aliases": [
-        "EC Small Batch"
-    ],
+    "aliases": ["EC Small Batch"],
     "sources": [
         "https://elijahcraig.com/small-batch",
         "https://heavenhilldistillery.com/elijah-craig-small-batch.php",

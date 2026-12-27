@@ -2,19 +2,13 @@
     "name": "Weller 12 Year",
     "brand": "W.L. Weller",
     "distillery": "Buffalo Trace Distillery",
-    "styles": [
-        "straight_bourbon",
-        "wheated"
-    ],
+    "styles": ["straight_bourbon", "wheated"],
     "proof": 90,
     "age": 12,
     "mashbill": "undisclosed",
     "price_range": "$$$",
     "description": "A wheated Kentucky straight bourbon from Buffalo Trace aged 12 years and bottled at 90 proof. That is considerably older than most wheated bourbons.",
-    "aliases": [
-        "W.L. Weller 12",
-        "Weller 12"
-    ],
+    "aliases": ["W.L. Weller 12", "Weller 12"],
     "sources": [
         "https://www.buffalotracedistillery.com/our-brands/w-l-weller/w-l-weller-12/",
         "https://www.breakingbourbon.com/review/weller-12-year-2023"

@@ -2,19 +2,13 @@
     "name": "George T. Stagg",
     "brand": "Stagg",
     "distillery": "Buffalo Trace Distillery",
-    "styles": [
-        "straight_bourbon",
-        "cask_strength"
-    ],
+    "styles": ["straight_bourbon", "cask_strength"],
     "proof": 130.9,
     "age": "NAS",
     "mashbill": "undisclosed",
     "price_range": "$$$$",
     "description": "The older, limited Stagg bourbon, part of the yearly Buffalo Trace Antique Collection. It is aged at least 15 years and bottled uncut and unfiltered, so the proof changes with each year's release.",
-    "aliases": [
-        "GTS",
-        "George Stagg"
-    ],
+    "aliases": ["GTS", "George Stagg"],
     "releases": [
         {
             "kind": "year",

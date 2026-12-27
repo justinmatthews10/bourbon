@@ -2,9 +2,7 @@
     "name": "Old Forester 86 Proof",
     "brand": "Old Forester",
     "distillery": "Old Forester",
-    "styles": [
-        "straight_bourbon"
-    ],
+    "styles": ["straight_bourbon"],
     "proof": 86,
     "age": "NAS",
     "mashbill": {
@@ -15,10 +13,7 @@
     },
     "price_range": "$",
     "description": "Old Forester's entry-level Kentucky straight bourbon, bottled at 86 proof. It uses the brand's traditional recipe of corn, rye and malted barley.",
-    "aliases": [
-        "Old Forester 86",
-        "Old Forester Classic"
-    ],
+    "aliases": ["Old Forester 86", "Old Forester Classic"],
     "sources": [
         "https://www.oldforester.com/products/old-forester-86-proof/",
         "https://www.brown-forman.com/brand/old-forester",

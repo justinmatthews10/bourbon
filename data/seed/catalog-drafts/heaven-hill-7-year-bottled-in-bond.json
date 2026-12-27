@@ -2,10 +2,7 @@
     "name": "Heaven Hill 7 Year Bottled-in-Bond",
     "brand": "Heaven Hill",
     "distillery": "Heaven Hill",
-    "styles": [
-        "straight_bourbon",
-        "bottled_in_bond"
-    ],
+    "styles": ["straight_bourbon", "bottled_in_bond"],
     "proof": 100,
     "age": 7,
     "mashbill": {
@@ -16,10 +13,7 @@
     },
     "price_range": "$$",
     "description": "A seven-year-old Kentucky bourbon sold under the distillery's own name. It is bottled-in-bond at 100 proof and aged three years longer than that designation requires.",
-    "aliases": [
-        "Heaven Hill 7",
-        "Heaven Hill Bottled-in-Bond"
-    ],
+    "aliases": ["Heaven Hill 7", "Heaven Hill Bottled-in-Bond"],
     "sources": [
         "https://heavenhilldistillery.com/hh-bottled-in-bond.php",
         "https://heavenhill.com/news-and-notes/thriving-together-thursday-heaven-hill-bottled-in-bond/",
