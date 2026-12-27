@@ -2,7 +2,7 @@
 
 mod common;
 
-use app::models::{Photo, User};
+use app::models::{Photo, Product, User};
 use app::photos::{self, Attached, Flaw};
 use laravel::http::client;
 use laravel::model::create;
@@ -85,6 +85,24 @@ async fn story_2_6_only_owner_sees(app: Application) -> laravel::Result<()> {
 }
 
 /// Links are made for one page view.
+#[laravel::test]
+async fn story_2_6_a_photo_shows_on_its_own_bourbon_only(app: Application) -> laravel::Result<()> {
+    let (person, with_photo) = person_and_bourbon().await?;
+    let without = Product::factory().approved().create().await?;
+    add_one(&person, &without).await?;
+    add_photo(&person, &add_one(&person, &with_photo).await?).await?;
+
+    app.get("/shelf")
+        .acting_as(&person)
+        .await
+        .assert_inertia()
+        .satisfies("bourbons.data", |bourbons: Vec<Value>| {
+            let mut shown = bourbons.iter().filter(|bourbon| !bourbon["my_photo_url"].is_null());
+            bourbons.len() == 2 && shown.next().is_some_and(|one| one["id"] == with_photo.id) && shown.next().is_none()
+        });
+    Ok(())
+}
+
 #[laravel::test]
 async fn sec_photo_links_run_out(app: Application) -> laravel::Result<()> {
     let (person, product) = person_and_bourbon().await?;

@@ -7,12 +7,13 @@ import { useState } from 'react';
  * form, that something changed: saving again then replaces it on purpose.
  */
 export function useFilledFrom(version: string) {
-    const { errors } = usePage().props;
+    const { errors, made_at: madeAt } = usePage().props;
     const [filledFrom, setFilledFrom] = useState(version);
-    const [answer, setAnswer] = useState(errors);
+    // Not the errors themselves: Inertia keeps the old ones when the next answer says the same.
+    const [answer, setAnswer] = useState(madeAt);
 
-    if (errors !== answer) {
-        setAnswer(errors);
+    if (madeAt !== answer) {
+        setAnswer(madeAt);
         if (errors.form) setFilledFrom(version);
     }
 

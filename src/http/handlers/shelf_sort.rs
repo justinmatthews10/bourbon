@@ -17,11 +17,14 @@ pub struct Choice {
 pub async fn update(
     user: Authenticated<User>,
     Query(asked): Query<Asked>,
+    session: Session,
     Valid(choice): Valid<Choice>,
 ) -> laravel::Result<Redirect> {
     if let Some(sort) = choice.sort {
         let mut user = (*user).clone();
         update!(user { shelf_sort: sort }).await?;
     }
+    // Chosen while a bottle was being opened: this got here instead of the page that would have said so, with its Undo.
+    session.reflash();
     Ok(redirect!(shelf::index).with_query(asked.tidied()))
 }
