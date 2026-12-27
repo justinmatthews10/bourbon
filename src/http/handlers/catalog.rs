@@ -73,11 +73,23 @@ impl ProductSummary {
 }
 
 #[derive(Serialize)]
-struct Mashbill {
+pub struct Mashbill {
     corn: i16,
     rye: i16,
     wheat: i16,
     barley: i16,
+}
+
+impl Mashbill {
+    /// `None` means undisclosed.
+    pub fn of(product: &Product) -> Option<Self> {
+        Some(Self {
+            corn: product.corn_percent?,
+            rye: product.rye_percent?,
+            wheat: product.wheat_percent?,
+            barley: product.barley_percent?,
+        })
+    }
 }
 
 #[derive(Serialize)]
@@ -199,20 +211,6 @@ pub async fn show(user: Authenticated<User>, Params(id): Params<i64>) -> laravel
 }
 
 fn details(product: &Product, photo_url: Option<String>) -> ProductDetails {
-    let mashbill = match (
-        product.corn_percent,
-        product.rye_percent,
-        product.wheat_percent,
-        product.barley_percent,
-    ) {
-        (Some(corn), Some(rye), Some(wheat), Some(barley)) => Some(Mashbill {
-            corn,
-            rye,
-            wheat,
-            barley,
-        }),
-        _ => None,
-    };
     let rejection_reason = match (product.status, product.submission.as_ref()) {
         (ProductStatus::Rejected, Some(submission)) => submission.rejection_reason.clone(),
         _ => None,
@@ -221,7 +219,7 @@ fn details(product: &Product, photo_url: Option<String>) -> ProductDetails {
     ProductDetails {
         summary: ProductSummary::new(product, photo_url),
         distillery: product.distillery_name.clone(),
-        mashbill,
+        mashbill: Mashbill::of(product),
         price_range: product.price_range,
         description: product.description.clone(),
         aliases: product.aliases.iter().map(|alias| alias.name.clone()).collect(),

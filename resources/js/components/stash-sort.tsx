@@ -21,13 +21,13 @@ export function StashSort({ asked, sort }: { asked: Asked; sort: Sort }) {
     }
 
     return (
-        <div className="flex min-w-0 items-center gap-2">
+        <div className="flex min-w-0 grow items-center gap-2 sm:grow-0">
             <Label htmlFor="sort">Sort</Label>
             <Select
                 id="sort"
                 value={chosen ?? sort}
                 onChange={(event) => choose(event.target.value as Sort)}
-                className="w-auto"
+                className="min-w-36 grow sm:w-auto"
             >
                 {Object.entries(sortNames).map(([value, name]) => (
                     <option key={value} value={value}>

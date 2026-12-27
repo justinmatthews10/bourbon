@@ -3,13 +3,14 @@ use laravel::inertia::{self, Page, props};
 use laravel::prelude::*;
 use serde::Serialize;
 
-use super::catalog::{self, ProductSummary};
+use super::catalog::{self, Mashbill, ProductSummary};
 use super::tastings;
 use crate::models::{Product, ShelfState, User};
 use crate::stash::listing::{self, Asked};
 use crate::stash::{ShelfLine, shelf_lines};
 
-const PER_PAGE: u64 = 20;
+/// The same in the list and the grid, so changing the view keeps the place. It fills rows of 5 and of 8.
+const PER_PAGE: u64 = 40;
 
 /// For a tap that goes back to the page it was made on: the message then sticks to the top of the screen, and the page
 /// stays where it was scrolled to.
@@ -22,6 +23,7 @@ pub fn stay_put(status: impl Into<String>) -> laravel::Result<Redirect> {
 struct Row {
     #[serde(flatten)]
     product: ProductSummary,
+    mashbill: Option<Mashbill>,
     /// The person's latest rating, 0.5 to 5. `None` without one.
     my_rating: Option<String>,
     #[serde(flatten)]
@@ -52,6 +54,7 @@ pub async fn index(user: Authenticated<User>, Query(asked): Query<Asked>) -> lar
     let bourbons = page.map(|product| Row {
         my_rating: ratings.remove(&product.id),
         line: lines.remove(&product.id),
+        mashbill: Mashbill::of(&product),
         product: ProductSummary::new(&product, photo_urls.remove(&product.id)),
     });
 

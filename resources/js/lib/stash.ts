@@ -1,12 +1,14 @@
 import { styleNames } from '@/lib/bourbon';
 import { stateNames, statusNames } from '@/lib/shelf';
-import type { Product, Style } from '@/types';
+import type { Mashbill, Product, Style } from '@/types';
 import type { BottleStatus, ShelfLine, ShelfState } from '@/types/shelf';
 
 /** A bourbon on the stash page. */
 export interface StashBourbon extends Product, ShelfLine {
     /** Their latest. `null` without one. */
     my_rating: string | null;
+    /** `null` means undisclosed. */
+    mashbill: Mashbill | null;
 }
 
 /** `null` means any. */

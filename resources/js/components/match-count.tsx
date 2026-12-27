@@ -2,6 +2,7 @@ import { Link } from '@inertiajs/react';
 
 import { FILTERS_BUTTON_ID } from '@/components/stash-filters';
 import { countFilters, describeFilters, meansFinished, NO_FILTERS, stashAddress, type Asked } from '@/lib/stash';
+import { cn } from '@/lib/utils';
 
 function describe({ q, filters }: Asked, total: number) {
     const matches = total === 0 ? 'Nothing' : total === 1 ? '1 bourbon' : `${total} bourbons`;
@@ -17,12 +18,13 @@ function describe({ q, filters }: Asked, total: number) {
 /** How many bourbons a search or filter leaves, and the way out of the filters. */
 export function MatchCount({ asked, total }: { asked: Asked; total: number }) {
     const filtered = countFilters(asked.filters) > 0;
+    const counts = !!asked.q || filtered;
 
     return (
-        <div className="flex flex-wrap items-center gap-x-3">
+        <div className={cn('flex flex-wrap items-center gap-x-3', counts && 'mt-3')}>
             {/* Always there, so a screen reader notices when its words change. */}
             <p role="status" data-testid="match-count" className="text-sm wrap-anywhere text-muted-foreground">
-                {(asked.q || filtered) && describe(asked, total)}
+                {counts && describe(asked, total)}
             </p>
             {filtered && (
                 <Link

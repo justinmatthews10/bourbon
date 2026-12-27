@@ -3,14 +3,20 @@ import { Link } from '@inertiajs/react';
 import { MatchCount } from '@/components/match-count';
 import { PageLinks } from '@/components/page-links';
 import { SearchBox } from '@/components/search-box';
+import { DetailsSheet, DockedDetails } from '@/components/stash-details';
 import { StashFilters } from '@/components/stash-filters';
+import { StashGrid } from '@/components/stash-grid';
 import { StashList } from '@/components/stash-list';
 import { StashSearchResults } from '@/components/stash-search-results';
 import { StashSort } from '@/components/stash-sort';
+import { StashViewSwitch } from '@/components/stash-view-switch';
 import { Button } from '@/components/ui/button';
 import { AppLayout } from '@/layouts/app-layout';
 import { stateNames } from '@/lib/shelf';
 import { countFilters, stashAddress, type Asked, type Choices, type Sort, type StashBourbon } from '@/lib/stash';
+import { useStashDetails } from '@/lib/stash-details';
+import { useStashView } from '@/lib/stash-view';
+import { useWide } from '@/lib/wide';
 import type { ShelfState } from '@/types/shelf';
 
 interface ShelfProps extends Asked {
@@ -76,44 +82,72 @@ export default function ShelfIndex({ tab, q, filters, sort, choices, totals, bou
     const filtered = countFilters(filters) > 0;
     const isEmpty = states.every((state) => totals[state] === 0);
     const found = bourbons.data;
+    const [view, setView] = useStashView();
+    const details = useStashDetails(found);
+    const wide = useWide();
+    const browsing = !q && found.length > 0;
+    const inGrid = browsing && view === 'grid';
 
     return (
         <AppLayout title="Your stash">
-            <div className="mx-auto max-w-[720px]">
-                <div className="mb-4 flex min-h-11 flex-wrap items-center justify-between gap-2">
-                    <h1 className="font-display text-2xl font-medium tracking-wide">Your stash</h1>
+            <div
+                // Not when it leaves one bottle: on its way to the details, the pointer crosses the space between.
+                onPointerLeave={() => details.preview(null)}
+                className="mx-auto max-w-[720px] lg:grid lg:max-w-none lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-6"
+            >
+                <div className="min-w-0">
+                    <div className="mb-4 flex min-h-11 flex-wrap items-center justify-between gap-2">
+                        <h1 className="font-display text-2xl font-medium tracking-wide">Your stash</h1>
+                        {!isEmpty && (
+                            <Button asChild size="touch">
+                                <Link href="/catalog">
+                                    {tab === 'wishlist' && !q ? 'Add to wishlist' : 'Add bottle'}
+                                </Link>
+                            </Button>
+                        )}
+                    </div>
                     {!isEmpty && (
-                        <Button asChild size="touch">
-                            <Link href="/catalog">{tab === 'wishlist' && !q ? 'Add to wishlist' : 'Add bottle'}</Link>
-                        </Button>
+                        <SearchBox label="Search your shelf" q={q} address={(q) => stashAddress({ ...asked, q })} />
                     )}
+                    {!q && <Tabs asked={asked} totals={totals} />}
+                    {(q || filtered || found.length > 0) && (
+                        <StashFilters asked={asked} choices={choices}>
+                            {/* A search is always a plain list with the best match first. */}
+                            {!q && (
+                                <>
+                                    <StashSort asked={asked} sort={sort} />
+                                    <StashViewSwitch view={view} onChoose={setView} />
+                                </>
+                            )}
+                        </StashFilters>
+                    )}
+                    <MatchCount asked={asked} total={bourbons.total} />
+                    {q ? (
+                        <StashSearchResults asked={asked} bourbons={found} />
+                    ) : inGrid ? (
+                        <StashGrid bourbons={found} details={details} />
+                    ) : browsing ? (
+                        <StashList
+                            bourbons={found}
+                            alwaysFinished={filters.status === 'finished'}
+                            onPreview={details.preview}
+                        />
+                    ) : filtered ? (
+                        <NoneLeft />
+                    ) : (
+                        <Empty tab={tab} />
+                    )}
+                    <PageLinks
+                        label="Pages of your shelf"
+                        page={bourbons.current_page}
+                        last={bourbons.last_page}
+                        address={(page) => stashAddress(asked, page)}
+                    />
                 </div>
-                {!isEmpty && (
-                    <SearchBox label="Search your shelf" q={q} address={(q) => stashAddress({ ...asked, q })} />
+                {browsing && <DockedDetails details={details} withActions={inGrid} />}
+                {inGrid && !wide && details.kept && (
+                    <DetailsSheet key={details.kept.id} bourbon={details.kept} onClose={details.close} />
                 )}
-                {!q && <Tabs asked={asked} totals={totals} />}
-                {(q || filtered || found.length > 0) && (
-                    <StashFilters asked={asked} choices={choices}>
-                        {/* A search puts the best match first, whatever the order of the stash. */}
-                        {!q && <StashSort asked={asked} sort={sort} />}
-                    </StashFilters>
-                )}
-                <MatchCount asked={asked} total={bourbons.total} />
-                {q ? (
-                    <StashSearchResults asked={asked} bourbons={found} />
-                ) : found.length > 0 ? (
-                    <StashList bourbons={found} alwaysFinished={filters.status === 'finished'} />
-                ) : filtered ? (
-                    <NoneLeft />
-                ) : (
-                    <Empty tab={tab} />
-                )}
-                <PageLinks
-                    label="Pages of your shelf"
-                    page={bourbons.current_page}
-                    last={bourbons.last_page}
-                    address={(page) => stashAddress(asked, page)}
-                />
             </div>
         </AppLayout>
     );
