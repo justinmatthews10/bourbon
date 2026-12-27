@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-import { collectConsoleErrors, expectAccessible, expectNoSidewaysScroll, newAccount, signUp } from './support';
+import { collectConsoleErrors, expectAccessible, expectNoSidewaysScroll, logIn, newAccount, signUp } from './support';
 
 /** A new person on a seeded bourbon's page, so no other test has rated it for them. */
 async function openAsNewPerson(page: Page, bourbon: string) {
@@ -226,4 +226,44 @@ test('story 3.4: removing asks first, then the average uses what is left', async
     await expect(dialog).toBeHidden();
     await expect(page.getByTestId('tasting')).toHaveCount(1);
     await expect(page.getByTestId('average')).toHaveText('Your average: 5 of 5 stars, from 1 tasting');
+});
+
+test('story 3.1: a bourbon merged while someone rates it takes them to the kept one, with what they typed', async ({
+    page,
+    browser,
+}) => {
+    await openAsNewPerson(page, 'Paper Heron');
+    const kept = page.url().split('/').pop()!;
+    const name = `Paper Heron ${Date.now()}`;
+    await page.goto('/suggestions/create');
+    await page.getByLabel('Name', { exact: true }).fill(name);
+    await page.getByLabel('Brand', { exact: true }).fill(name);
+    await page.getByLabel('Distillery', { exact: true }).fill('Made-Up Hollow');
+    await page.getByLabel('Proof', { exact: true }).fill('90');
+    await page.getByTestId('suggestion-submit').click();
+    await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
+    const gone = page.url().split('/').pop()!;
+    await page.getByTestId('rate').click();
+    await tapStars(page, 4.5);
+    await page.getByTestId('add-notes').click();
+    await page.getByLabel('Nose').fill('Honey on toast');
+
+    const admin = await browser.newPage();
+    await logIn(admin, 'admin@example.test');
+    // The other browsers run this at the same moment, and a merge is refused if the kept one changed meanwhile.
+    await expect(async () => {
+        await admin.goto(`/admin/catalog/${gone}/merge/${kept}`);
+        await admin.getByTestId('merge').click();
+        await expect(admin.getByTestId('status')).toContainText('is merged into', { timeout: 2000 });
+    }).toPass();
+    await admin.close();
+
+    await page.getByTestId('tasting-submit').click();
+    await expect(page.getByTestId('form-error')).toContainText("your rating wasn't saved");
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Paper Heron');
+    await expect(page.getByTestId('stars-chosen')).toHaveText('4.5 of 5 stars');
+    await expect(page.getByLabel('Nose')).toHaveValue('Honey on toast');
+
+    await page.getByTestId('tasting-submit').click();
+    await expect(page.getByTestId('tasting')).toContainText('Honey on toast');
 });
