@@ -22,7 +22,8 @@ npx playwright test        # browser end-to-end (not built into Laravel Rust; we
 |---|---|
 | End of each Claude turn (Stop hook) | `cargo check` + `npm run types:check`, only if files changed |
 | Before `git push` (pre-push hook) | `bin/check --fast` |
-| CI | full `bin/check` incl. Playwright + security scans |
+| CI | everything in `bin/check` but the browser tests |
+| Before a merge to `main` or a `v*` tag | full `bin/check` on the Mac, on exactly that version: GitHub doesn't run the browser tests |
 
 ## 2. Test layers
 | Layer | Tool | What it covers |
@@ -103,13 +104,13 @@ Priority: security > bugs > UI/UX > standards > ease of development.
 ## 5. CI/CD: GitHub Actions
 | Workflow | When | Steps |
 |---|---|---|
-| `check.yml` | every `phase/`, `story/`, `fix/` push and every PR; also called by `deploy.yml` | Postgres + SeaweedFS services → Rust cache → `bin/check` (Playwright runs against a debug build with a seeded DB, reusing the test build). Upload Playwright traces on failure. |
-| `deploy.yml` | push to `main` (or a `staging/<name>` branch, to try something before merging) | `check.yml` first, then build the image → Artifact Registry → `bin/deploy staging`: migrate Job → new version with no traffic → `bin/smoke` on its `candidate---` address → switch traffic → smoke again. A failure leaves visitors on the old version. On `main`, tags the image `staging-ok-<sha>` |
+| `check.yml` | every `phase/`, `story/`, `fix/` push and every PR; also called by `deploy.yml` | With Postgres + SeaweedFS: `bin/check --no-browser`. Browser tests are off here for now; with the GitHub variable `BROWSER_TESTS` set to `on`, four more computers run a quarter each. Upload Playwright traces on failure. |
+| `deploy.yml` | push to `main` (or a `staging/<name>` branch, to try something before merging) | `check.yml` first, unless a merged commit with exactly the same files passed it already, then build the image → Artifact Registry → `bin/deploy staging`: migrate Job → new version with no traffic → `bin/smoke` on its `candidate---` address → switch traffic → smoke again. A failure leaves visitors on the old version. On `main`, tags the image `staging-ok-<sha>` |
 | `release.yml` | git tag `v*` | takes the image marked `staging-ok-<sha>` (refuses if there is none) → `bin/deploy production`, same steps. Rollback: shift traffic to the previous revision |
 | `backup.yml` | by hand, from `main` only. The nightly schedule gets switched on with the first production release | `bin/backup-job`: a Cloud Run job dumps production → R2 `bourbon-private/backups/`, then downloads the copy, restores it into an empty Postgres and compares every table's row count. Bucket rules lock backups for 30 days and delete them after 31 |
 
 - GitHub signs in to Google Cloud via Workload Identity Federation (no stored service-account keys).
-- Branch protection needs GitHub Pro (or a public repo), so on the free plan GitHub won't block a red merge. `deploy.yml` runs every check itself, so a red `main` can't reach staging or production.
+- Branch protection needs GitHub Pro (or a public repo), so on the free plan GitHub won't block a red merge. `deploy.yml` runs every check itself unless the same files passed before, so a red `main` can't reach staging or production.
 
 ## 6. Build phases
 Each phase ends with `bin/check` green on the Mac and a merge into `develop`. CI and the staging deploy run once, when the whole app is done.

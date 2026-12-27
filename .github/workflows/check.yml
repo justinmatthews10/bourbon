@@ -1,6 +1,8 @@
 name: check
 
-# Runs the same bin/check as on your Mac. main requires this to pass.
+# The same bin/check as on your Mac, without the browser tests: those run only on the Mac for now (the user's choice,
+# 2026-12-27), before every merge to main and every release. To turn them back on here: `gh variable set BROWSER_TESTS -b on`.
+# Then four more computers each take a quarter, because one of GitHub's runs a single browser test at a time.
 on:
     push:
         branches: ['phase/**', 'story/**', 'fix/**']
@@ -16,9 +18,13 @@ concurrency:
 
 jobs:
     check:
-        name: bin/check
+        name: ${{ matrix.part == 'checks' && 'checks' || format('browser tests {0}', matrix.part) }}
         runs-on: ubuntu-latest
-        timeout-minutes: 30
+        timeout-minutes: 20
+        strategy:
+            fail-fast: false # every part says what's wrong with it
+            matrix:
+                part: ${{ fromJSON(vars.BROWSER_TESTS == 'on' && '["checks", "1/4", "2/4", "3/4", "4/4"]' || '["checks"]') }}
         services:
             postgres:
                 image: postgres:18
@@ -47,6 +53,7 @@ jobs:
 
             # Every file in tests/ builds its own copy of the app, which filled the disk. These come with the runner, unused here.
             - name: Make room on the disk
+              if: matrix.part == 'checks'
               run: |
                   df -h / | tail -1
                   sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift
@@ -72,12 +79,15 @@ jobs:
             - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
               with:
                   cache-on-failure: true
+                  key: ${{ matrix.part == 'checks' && 'checks' || 'browser' }}
 
-            - uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8
+            - if: matrix.part == 'checks'
+              uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8
               with:
                   tool: cargo-nextest,cargo-audit,cargo-deny
 
             - name: Install gitleaks
+              if: matrix.part == 'checks'
               run: |
                   curl -sSfLo /tmp/gitleaks.tar.gz https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
                   echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  /tmp/gitleaks.tar.gz" | sha256sum -c
@@ -91,6 +101,7 @@ jobs:
             - run: npm ci
 
             - name: Install Playwright browsers
+              if: matrix.part != 'checks'
               run: npx playwright install --with-deps chromium webkit
 
             - name: App key for the e2e server (masked, never printed)
@@ -99,18 +110,27 @@ jobs:
                   echo "::add-mask::$key"
                   echo "APP_KEY=$key" >> "$GITHUB_ENV"
 
-            - name: bin/check
-              run: bin/check
+            - name: Everything but the browser tests
+              if: matrix.part == 'checks'
+              run: bin/check --no-browser
+
+            - name: Browser tests
+              if: matrix.part != 'checks'
+              run: |
+                  npm run --silent build
+                  npx playwright test --shard="$PART"
+              env:
+                  PART: ${{ matrix.part }}
 
             - name: Room left on the disk
               if: always()
               run: df -h / | tail -1
 
             - name: Upload Playwright report on failure
-              if: failure()
+              if: failure() && matrix.part != 'checks'
               uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
               with:
-                  name: playwright-report
+                  name: playwright-report-${{ strategy.job-index }}
                   path: |
                       playwright-report/
                       test-results/

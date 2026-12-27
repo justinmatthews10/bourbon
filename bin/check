@@ -1,18 +1,25 @@
 #!/usr/bin/env bash
 # One command for "is it done?". Exit code 0 = green. See docs/tech/harness.md section 1.
-#   bin/check          everything (CI runs this)
-#   bin/check --fast   skips Playwright and the slower security scans (inner loop, pre-push)
+#   bin/check               everything
+#   bin/check --fast        skips Playwright and the slower security scans (inner loop, pre-push)
+#   bin/check --no-browser  skips only Playwright (CI runs that beside this, in parts)
 set -uo pipefail
 cd "$(dirname "$0")/.."
 # Copies made by bin/worktree have their own test databases and port.
 [[ -f .worktree.env ]] && source .worktree.env
 
 fast=0
-[[ "${1:-}" == "--fast" ]] && fast=1
+browser=1
+case "${1:-}" in
+    '') ;;
+    --fast) fast=1 browser=0 ;;
+    --no-browser) browser=0 ;;
+    *) echo "usage: bin/check [--fast|--no-browser]" >&2; exit 1 ;;
+esac
 failed=()
 
 # Vite's dev server leaves this file, and the browser tests would load its scripts instead of the built ones.
-if (( ! fast )) && [[ -e public/hot ]]; then
+if (( browser )) && [[ -e public/hot ]]; then
     echo "Stop \`npm run dev\` first (or delete public/hot if it isn't running)." >&2
     exit 1
 fi
@@ -36,6 +43,8 @@ if (( ! fast )); then
     step "cargo deny"     cargo deny --log-level error check
     step "npm audit"      npm audit --omit=dev --audit-level=high
     step "build assets"   npm run --silent build
+fi
+if (( browser )); then
     step "playwright"     npx playwright test
 fi
 
@@ -44,4 +53,4 @@ if (( ${#failed[@]} )); then
     printf '\033[31mFAILED: %s\033[0m\n' "${failed[*]}"
     exit 1
 fi
-printf '\033[32mAll checks passed%s.\033[0m\n' "$( (( fast )) && echo ' (fast)')"
+printf '\033[32mAll checks passed%s.\033[0m\n' "${1:+ ($1)}"

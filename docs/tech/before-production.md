@@ -1,5 +1,7 @@
 # Before the first production release
 
+**Before every `v*` tag, run the full `bin/check` on the Mac on exactly that version.** GitHub doesn't run the browser tests for now.
+
 `release.yml` refuses to run until the GitHub variable `PRODUCTION_READY` is `true`. Set it once all of this is done.
 None of it matters while production has no release and no data.
 
