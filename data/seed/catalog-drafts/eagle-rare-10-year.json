@@ -1,0 +1,18 @@
+{
+    "name": "Eagle Rare 10 Year",
+    "brand": "Eagle Rare",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon"],
+    "proof": 90,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Kentucky straight bourbon from Buffalo Trace, aged at least ten years and bottled at 90 proof. It is made from the distillery's Mash Bill #1 and is the youngest of the regular Eagle Rare bottlings.",
+    "aliases": ["Eagle Rare", "Eagle Rare 10", "ER10"],
+    "sources": [
+        "https://www.buffalotracedistillery.com/our-brands/eagle-rare/eagle-rare-10/",
+        "https://eaglerare.com/",
+        "https://www.buffalotracedistillery.com/our-brands/eagle-rare.html",
+        "https://whiskyadvocate.com/eagle-rare-10-year-old-bourbon-review"
+    ]
+}

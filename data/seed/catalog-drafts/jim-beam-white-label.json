@@ -1,0 +1,17 @@
+{
+    "name": "Jim Beam White Label",
+    "brand": "Jim Beam",
+    "distillery": "Jim Beam",
+    "styles": ["straight_bourbon"],
+    "proof": 80,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "Jim Beam's flagship Kentucky straight bourbon, aged four years in new charred oak. That is twice the minimum age for a straight bourbon.",
+    "aliases": ["Jim Beam Original", "Jim Beam White"],
+    "sources": [
+        "https://www.jimbeam.com/en-us/bourbons/jim-beam",
+        "https://www.jimbeam.com/faqs",
+        "https://www.breakingbourbon.com/review/jim-beam-white-label-bourbon"
+    ]
+}
