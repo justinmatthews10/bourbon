@@ -5,7 +5,7 @@ use laravel::prelude::*;
 use serde::{Deserialize, Serialize};
 
 use crate::catalog::search_text;
-use crate::models::{BottleStatus, Product, ShelfState, Style, User};
+use crate::models::{Availability, BottleStatus, Product, ShelfSort, ShelfState, Style, User};
 
 /// At least this many stars, going by the latest rating.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Enum)]
@@ -26,11 +26,14 @@ pub enum RatingChoice {
 
 /// What the page's address asks for. Anything in it that makes no sense is left out.
 #[laravel::query]
+#[derive(Serialize)]
 pub struct Asked {
     #[default = ShelfState::Owned]
+    #[serde(skip_serializing_if = "is_first_tab")]
     pub tab: ShelfState,
     /// Searches the whole shelf. Empty shows the tab instead.
     #[default]
+    #[serde(skip_serializing_if = "String::is_empty")]
     pub q: String,
     state: Option<ShelfState>,
     status: Option<BottleStatus>,
@@ -55,25 +58,29 @@ impl Asked {
     /// Read it only after this.
     pub fn tidied(mut self) -> Self {
         self.q = search_text::clean(&self.q);
+        self.state = self.state.filter(|_| !self.q.is_empty());
+        // Postgres refuses the NUL character.
+        self.distillery = self
+            .distillery
+            .map(|name| name.replace(char::is_control, " ").trim().to_owned())
+            .filter(|name| !name.is_empty());
         self
     }
 
     pub fn filters(&self) -> Filters {
-        // Postgres refuses the NUL character.
-        let distillery = self
-            .distillery
-            .as_deref()
-            .map(|name| name.replace(char::is_control, " "));
         Filters {
-            state: self.state.filter(|_| !self.q.is_empty()),
+            state: self.state,
             status: self.status,
             style: self.style,
-            distillery: distillery
-                .map(|name| name.trim().to_owned())
-                .filter(|name| !name.is_empty()),
+            distillery: self.distillery.clone(),
             rating: self.rating,
         }
     }
+}
+
+#[allow(clippy::trivially_copy_pass_by_ref, reason = "serde passes a reference")]
+fn is_first_tab(tab: &ShelfState) -> bool {
+    *tab == ShelfState::Owned
 }
 
 /// A search covers the whole shelf, whatever tab is open, and puts the best matches first.
@@ -84,8 +91,7 @@ pub fn bourbons(user: &User, asked: &Asked) -> Builder<Product> {
     if q.is_empty() {
         return mine
             .filter(is_on_shelf(user, Some(asked.tab)))
-            .order_by(Product::name)
-            .order_by(Product::id);
+            .scope(|query| sorted(query, user));
     }
 
     let found = if means_finished(q) {
@@ -108,6 +114,45 @@ fn narrowed(query: Builder<Product>, user: &User, filters: &Filters) -> Builder<
             query.filter(Product::distillery_name.eq(name))
         })
         .when_some(filters.rating, |query, rating| query.filter(has_rating(user, rating)))
+}
+
+/// The person's own choice. Equal ones go by name, and so do those it says nothing about, at the end.
+fn sorted(query: Builder<Product>, user: &User) -> Builder<Product> {
+    let user_id = user.id;
+    let query = match user.shelf_sort {
+        ShelfSort::Name => query,
+        ShelfSort::RecentlyAdded => query.order_by(
+            db::raw!(
+                "coalesce((select max(purchase_date) from bottles
+                    where user_id = {user_id} and product_id = products.id), '-infinity')"
+            )
+            .desc(),
+        ),
+        ShelfSort::MyRating => query.order_by(
+            db::raw!(
+                "coalesce((select stars from tastings where user_id = {user_id} and product_id = products.id
+                    order by tasted_on desc, id desc limit 1), 0)"
+            )
+            .desc(),
+        ),
+        ShelfSort::Rarity => query.in_order_of(
+            Product::availability,
+            [
+                Availability::Discontinued,
+                Availability::Allocated,
+                Availability::Limited,
+                Availability::Wide,
+                Availability::Everyday,
+            ],
+        ),
+        ShelfSort::Proof => query.order_by(Product::proof.desc()),
+        ShelfSort::OpenFirst => query.order_by(db::raw!(
+            "coalesce((select min(case status when 'open' then 0 when 'sealed' then 1 else 2 end) from bottles
+                where user_id = {user_id} and product_id = products.id), 2)"
+        )),
+    };
+    // The search key doesn't mind capitals and apostrophes.
+    query.order_by(db::raw!("products.name_key")).order_by(Product::id)
 }
 
 /// `None` for any state.

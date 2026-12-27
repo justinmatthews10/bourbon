@@ -61,6 +61,7 @@ pub async fn index(user: Authenticated<User>, Query(asked): Query<Asked>) -> lar
             tab => asked.tab,
             q => &asked.q,
             filters => asked.filters(),
+            sort => user.shelf_sort,
             choices => listing::choices(&user).await?,
             totals => totals(&user).await?,
             bourbons,

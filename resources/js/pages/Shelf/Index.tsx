@@ -6,13 +6,15 @@ import { SearchBox } from '@/components/search-box';
 import { StashFilters } from '@/components/stash-filters';
 import { StashList } from '@/components/stash-list';
 import { StashSearchResults } from '@/components/stash-search-results';
+import { StashSort } from '@/components/stash-sort';
 import { Button } from '@/components/ui/button';
 import { AppLayout } from '@/layouts/app-layout';
 import { stateNames } from '@/lib/shelf';
-import { countFilters, stashAddress, type Asked, type Choices, type StashBourbon } from '@/lib/stash';
+import { countFilters, stashAddress, type Asked, type Choices, type Sort, type StashBourbon } from '@/lib/stash';
 import type { ShelfState } from '@/types/shelf';
 
 interface ShelfProps extends Asked {
+    sort: Sort;
     choices: Choices;
     totals: Record<ShelfState, number>;
     bourbons: { data: StashBourbon[]; total: number; current_page: number; last_page: number };
@@ -69,7 +71,7 @@ function NoneLeft() {
     );
 }
 
-export default function ShelfIndex({ tab, q, filters, choices, totals, bourbons }: ShelfProps) {
+export default function ShelfIndex({ tab, q, filters, sort, choices, totals, bourbons }: ShelfProps) {
     const asked = { tab, q, filters };
     const filtered = countFilters(filters) > 0;
     const isEmpty = states.every((state) => totals[state] === 0);
@@ -90,7 +92,12 @@ export default function ShelfIndex({ tab, q, filters, choices, totals, bourbons 
                     <SearchBox label="Search your shelf" q={q} address={(q) => stashAddress({ ...asked, q })} />
                 )}
                 {!q && <Tabs asked={asked} totals={totals} />}
-                {(q || filtered || found.length > 0) && <StashFilters asked={asked} choices={choices} />}
+                {(q || filtered || found.length > 0) && (
+                    <StashFilters asked={asked} choices={choices}>
+                        {/* A search puts the best match first, whatever the order of the stash. */}
+                        {!q && <StashSort asked={asked} sort={sort} />}
+                    </StashFilters>
+                )}
                 <MatchCount asked={asked} total={bourbons.total} />
                 {q ? (
                     <StashSearchResults asked={asked} bourbons={found} />

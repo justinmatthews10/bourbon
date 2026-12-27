@@ -4,7 +4,7 @@ mod common;
 
 use app::http::middleware::SHOWN_PERSON;
 use app::models::ShelfState::{Owned, Wishlist};
-use app::models::{Bottle, BottleStatus, Product, Submission, User};
+use app::models::{Bottle, BottleStatus, Product, ShelfSort, Submission, User};
 use app::stash::{NewBottles, shelf};
 use laravel::prelude::*;
 use laravel::testing::prelude::*;
@@ -102,6 +102,7 @@ async fn sec_a_page_of_someone_else_changes_nothing(app: Application) -> laravel
             ),
             ("DELETE", &status, json!({ "shown": "open" })),
             ("DELETE", &shelf, json!({ "shown": "wishlist" })),
+            ("PUT", &"/shelf/sort".to_owned(), json!({ "sort": "proof" })),
             ("PUT", &"/tastings/1".to_owned(), json!({ "stars": "4" })),
             ("DELETE", &"/tastings/1".to_owned(), json!({})),
         ] {
@@ -113,6 +114,7 @@ async fn sec_a_page_of_someone_else_changes_nothing(app: Application) -> laravel
     assert_eq!((now.status, now.store), (BottleStatus::Sealed, None));
     assert_eq!(shelf_state(&sam, &product).await?, Some(Owned));
     assert_eq!(shelf_state(&sam, &wanted).await?, Some(Wishlist));
+    assert_eq!(User::find_or_fail(sam.id).await?.shelf_sort, ShelfSort::RecentlyAdded);
     Ok(())
 }
 

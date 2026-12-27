@@ -5,7 +5,8 @@ use laravel::rate_limit::Limit;
 
 use crate::http::handlers::{
     account_deletion, admin, bottle_status, bottles, catalog, google_login, google_registration, google_relogin,
-    password_reset, profile, registration, reset_link, session, shelf, shelf_entries, suggestions, tastings, welcome,
+    password_reset, profile, registration, reset_link, session, shelf, shelf_entries, shelf_sort, suggestions,
+    tastings, welcome,
 };
 use crate::http::middleware::{
     never_cached, no_referrer, no_reset_while_logged_in, only_the_person_shown, require_admin,
@@ -77,6 +78,7 @@ pub fn routes(route: &mut Router) {
                     route.post("/catalog/{product}/tastings", tastings::store);
                 });
             route.post("/suggestions", suggestions::store);
+            route.put("/shelf/sort", shelf_sort::update);
             route.delete("/catalog/{product}/shelf", shelf_entries::destroy);
             route.put("/bottles/{bottle}", bottles::update);
             route.delete("/bottles/{bottle}", bottles::destroy);

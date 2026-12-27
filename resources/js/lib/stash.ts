@@ -29,6 +29,17 @@ export interface Choices {
     unrated: boolean;
 }
 
+export type Sort = 'recently_added' | 'name' | 'my_rating' | 'rarity' | 'proof' | 'open_first';
+
+export const sortNames: Record<Sort, string> = {
+    recently_added: 'Recently added',
+    name: 'Name A–Z',
+    my_rating: 'My rating',
+    rarity: 'Rarity',
+    proof: 'Proof',
+    open_first: 'Open first',
+};
+
 /** What the page shows. It's all in the address, so Back, reload and bookmarks bring it back. */
 export interface Asked {
     tab: ShelfState;
