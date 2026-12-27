@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/button';
 import { AppLayout } from '@/layouts/app-layout';
 import { stateNames } from '@/lib/shelf';
 import { countFilters, stashAddress, type Asked, type Choices, type Sort, type StashBourbon } from '@/lib/stash';
+import { Wishlist } from '@/components/wishlist';
 import { useStashDetails } from '@/lib/stash-details';
 import { useStashView } from '@/lib/stash-view';
 import { useWide } from '@/lib/wide';
@@ -86,7 +87,8 @@ export default function ShelfIndex({ tab, q, filters, sort, choices, totals, bou
     const details = useStashDetails(found);
     const wide = useWide();
     const browsing = !q && found.length > 0;
-    const inGrid = browsing && view === 'grid';
+    const onWishlist = tab === 'wishlist';
+    const inGrid = browsing && !onWishlist && view === 'grid';
 
     return (
         <AppLayout title="Your stash">
@@ -116,7 +118,7 @@ export default function ShelfIndex({ tab, q, filters, sort, choices, totals, bou
                             {!q && (
                                 <>
                                     <StashSort asked={asked} sort={sort} />
-                                    <StashViewSwitch view={view} onChoose={setView} />
+                                    {!onWishlist && <StashViewSwitch view={view} onChoose={setView} />}
                                 </>
                             )}
                         </StashFilters>
@@ -126,6 +128,8 @@ export default function ShelfIndex({ tab, q, filters, sort, choices, totals, bou
                         <StashSearchResults asked={asked} bourbons={found} />
                     ) : inGrid ? (
                         <StashGrid bourbons={found} details={details} />
+                    ) : browsing && onWishlist ? (
+                        <Wishlist bourbons={found} onPreview={details.preview} />
                     ) : browsing ? (
                         <StashList
                             bourbons={found}
