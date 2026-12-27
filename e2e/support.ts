@@ -191,3 +191,14 @@ export const tomorrow = (page: Page) =>
 
         return day.toLocaleDateString('en-CA');
     });
+
+/** Holds back work the page left for its next frame, as a busy phone does. Call what comes back to let it run. */
+export async function holdFrames(page: Page) {
+    await page.evaluate(() => {
+        const held: FrameRequestCallback[] = [];
+        window.requestAnimationFrame = (work) => held.push(work);
+        window.addEventListener('release-frames', () => held.splice(0).forEach((work) => work(performance.now())));
+    });
+
+    return () => page.evaluate(() => void window.dispatchEvent(new Event('release-frames')));
+}

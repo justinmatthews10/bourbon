@@ -1,5 +1,6 @@
 import { Link, usePage } from '@inertiajs/react';
 import { Fragment, useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 
 import { useBottleMoves } from '@/components/bottle-moves';
 import { BottlePhoto } from '@/components/bottle-photo';
@@ -94,9 +95,10 @@ function Actions({ bottle }: { bottle: Bottle }) {
     const dayLabel = `${status === 'sealed' ? 'Opened or finished' : 'Finished'} on another day`;
 
     function cancel() {
-        setDay(undefined);
         clearError();
-        window.requestAnimationFrame(() => dayButton.current?.focus());
+        // At once: focus that moves later takes the keyboard away from someone already typing.
+        flushSync(() => setDay(undefined));
+        dayButton.current?.focus();
     }
 
     return (

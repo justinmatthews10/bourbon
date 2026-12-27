@@ -1,5 +1,6 @@
 import { Form } from '@inertiajs/react';
 import * as React from 'react';
+import { flushSync } from 'react-dom';
 
 import { ClearOnSubmit } from '@/components/clear-on-submit';
 import { Field } from '@/components/field';
@@ -87,9 +88,10 @@ function NotesAndFlavors({ tasting, flavorTags, errors, level: Heading }: NotesP
                 className="justify-self-start"
                 data-testid="add-notes"
                 onClick={() => {
-                    setOpen(true);
+                    // At once: focus that moves later takes the keyboard away from someone already typing.
+                    flushSync(() => setOpen(true));
                     // The button is gone, so the keyboard goes on from here.
-                    window.requestAnimationFrame(() => heading.current?.focus());
+                    heading.current?.focus();
                 }}
             >
                 Add notes and flavors
