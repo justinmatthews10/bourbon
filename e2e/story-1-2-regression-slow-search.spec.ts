@@ -8,11 +8,11 @@ const count = (page: Page) => page.getByTestId('match-count');
 /** Types a search that gets no answer until something else is asked. */
 async function searchSlowly(page: Page, text: string) {
     await page.route(
-        (url) => url.pathname === '/shelf' && url.searchParams.get('q') === text,
+        (url) => url.pathname === '/shelf' && (url.searchParams.get('q') ?? '') === text,
         () => {},
         { times: 1 },
     );
-    const asked = page.waitForRequest((request) => new URL(request.url()).searchParams.get('q') === text);
+    const asked = page.waitForRequest((request) => (new URL(request.url()).searchParams.get('q') ?? '') === text);
     await box(page).fill(text);
     await asked;
 }
@@ -31,6 +31,25 @@ test('story 1.2 regression: a filter chosen while a search loads keeps the searc
     await searchSlowly(page, 'owl');
     await page.getByRole('link', { name: 'Clear filters' }).click();
     await expect(count(page)).toHaveText('1 bourbon matches "owl"');
+});
+
+test('story 1.2 regression: a search that was just emptied stays away', async ({ page }) => {
+    await page.getByRole('button', { name: /^Filters/ }).click();
+    const status = page.getByLabel("Has a bottle that's");
+    await box(page).fill('owl');
+    await expect(count(page)).toHaveText('1 bourbon matches "owl"');
+    await searchSlowly(page, '');
+    await status.selectOption('open');
+    await expect(count(page)).toHaveText('2 bourbons match: Open bottles');
+    await expect(box(page)).toHaveValue('');
+
+    // Not even sent yet.
+    await box(page).fill('owl');
+    await expect(count(page)).toContainText('"owl"');
+    await box(page).fill('');
+    await page.getByRole('link', { name: 'Clear filters' }).click();
+    await expect(count(page)).toBeEmpty();
+    await expect(page.getByTestId('shelf-row')).toHaveCount(3);
 });
 
 test('story 1.2 regression: another order chosen while a search loads keeps the search', async ({ page }) => {
