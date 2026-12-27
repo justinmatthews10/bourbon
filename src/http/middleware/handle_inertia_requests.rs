@@ -18,6 +18,8 @@ impl inertia::Middleware for HandleInertiaRequests {
                 // Only for showing the link. The admin routes check for themselves.
                 "admin": request.can(AdminPolicy::access, ()).await?,
             }),
+            // Tells which saved pages are from before a change (resources/js/lib/refresh-on-back.ts).
+            made_at => laravel::now().timestamp().as_millisecond(),
             // Without storage settings there's nowhere to keep them, so pages leave them out.
             photos => photos::enabled().then(|| json!({ "most_bytes": photos::MOST_BYTES })),
             status => request.session().ok().and_then(|session| session.get::<String>("status")),
