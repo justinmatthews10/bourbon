@@ -1,8 +1,11 @@
 // Each test file compiles its own copy of this and uses only part of it.
 #![allow(dead_code)]
 
+pub mod photos;
+
+use app::http::middleware::SHOWN_PERSON;
 use app::models::{Bottle, Product, Release, Role, ShelfEntry, ShelfState, Submission, User};
-use app::stash::{NewBottles, bottles};
+use app::stash::{NewBottles, bottles, shelf};
 use laravel::model::create;
 use laravel::prelude::*;
 use laravel::testing::{MakesHttpRequests, TestResponse};
@@ -99,6 +102,36 @@ pub async fn add_bottles(person: &User, product: &Product, new: &NewBottles) -> 
     Ok(added.map(|added| added.bottles).unwrap_or_default())
 }
 
+/// Someone new, and a bourbon in the catalog that isn't on their shelf.
+pub async fn person_and_bourbon() -> laravel::Result<(User, Product)> {
+    let person = User::factory().create().await?;
+    let product = create!(Product::factory().approved() { name: "Zinc Heron" }).await?;
+    Ok((person, product))
+}
+
+/// Puts a bourbon that isn't on the shelf there the way the app does: for Owned, with one sealed bottle.
+pub async fn put_on_shelf(person: &User, product: &Product, state: Option<ShelfState>) -> laravel::Result<()> {
+    match state {
+        Some(ShelfState::Wishlist) => shelf::put_on_wishlist(person, product.id, None).await.map(drop),
+        Some(ShelfState::Tasted) => shelf::mark_tasted(person, product.id, None).await.map(drop),
+        Some(ShelfState::Owned) => add_bottles(person, product, &NewBottles::default()).await.map(drop),
+        None => Ok(()),
+    }
+}
+
+pub async fn add_one(person: &User, product: &Product) -> laravel::Result<Bottle> {
+    Ok(add_bottles(person, product, &NewBottles::default()).await?.remove(0))
+}
+
+/// Removes the bottle from a page that shows it as it is now.
+pub async fn remove(person: &User, bottle: &Bottle) -> laravel::Result<Option<ShelfState>> {
+    let shown = Bottle::find_or_fail(bottle.id).await?.updated_at;
+    let removed = bottles::remove(person, bottle.id, Some(shown)).await?;
+    let removed = removed.ok_or_else(|| laravel::Error::msg("nothing was removed"))?;
+    assert_eq!(removed.product_id, bottle.product_id);
+    Ok(removed.state)
+}
+
 /// `None` if the bourbon isn't on the person's shelf.
 pub async fn shelf_state(person: &User, product: &Product) -> laravel::Result<Option<ShelfState>> {
     let entries = person.shelf_entries().filter(ShelfEntry::product_id.eq(product.id));
@@ -137,6 +170,7 @@ pub async fn send(
         .acting_as(person)
         .from(page)
         .header("x-inertia", "true")
+        .header(SHOWN_PERSON, person.id.to_string())
         .header("content-type", "application/json")
         .body(form.to_string())
         .await

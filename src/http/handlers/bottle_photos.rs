@@ -1,6 +1,8 @@
 use laravel::prelude::*;
 use laravel::validation::invalid;
 
+use super::shelf::stay_put;
+use crate::http::Id;
 use crate::models::User;
 use crate::photos::{self, Attached, Flaw};
 
@@ -15,15 +17,14 @@ pub struct Uploaded {
 /// The last step of adding a photo: the file is in storage by now.
 pub async fn update(
     user: Authenticated<User>,
-    Params(bottle_id): Params<u64>,
+    Params(Id(bottle_id)): Params<Id>,
     Valid(form): Valid<Uploaded>,
 ) -> laravel::Result<Redirect> {
     match photos::attach(&user, bottle_id, form.upload, form.shown_photo).await? {
-        Attached::Done => Ok(Redirect::back().with("status", "Your photo is saved.")),
-        Attached::Changed => Ok(Redirect::back().with(
-            "status",
+        Attached::Done => stay_put("Your photo is saved."),
+        Attached::Changed => stay_put(
             "This bottle's photo changed after you opened the page, so yours wasn't saved. This is how it is now.",
-        )),
+        ),
         Attached::NotArrived => invalid!(photo => "The photo didn't arrive in time. Add it again."),
         Attached::Refused(Flaw::NotAPicture) => {
             invalid!(photo => "That file isn't a photo we can show, so it wasn't saved. Try another one.")
@@ -42,13 +43,12 @@ pub struct Shown {
 
 pub async fn destroy(
     user: Authenticated<User>,
-    Params(bottle_id): Params<u64>,
+    Params(Id(bottle_id)): Params<Id>,
     Valid(page): Valid<Shown>,
 ) -> laravel::Result<Redirect> {
-    let status = if photos::remove(&user, bottle_id, page.shown_photo).await? {
+    stay_put(if photos::remove(&user, bottle_id, page.shown_photo).await? {
         "The photo is removed."
     } else {
         "This bottle's photo changed after you opened the page, so nothing was removed. This is how it is now."
-    };
-    Ok(Redirect::back().with("status", status))
+    })
 }

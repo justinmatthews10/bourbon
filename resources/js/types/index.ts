@@ -1,3 +1,5 @@
+import type { BottleStatus } from '@/types/shelf';
+
 export interface User {
     /** Tells people apart. Names and emails can change. */
     id: number;
@@ -54,6 +56,21 @@ declare module '@inertiajs/core' {
             auth: { user: User | null; admin: boolean };
             /** A one-time message from the page before, such as why Google login didn't work. */
             status: string | null;
+        };
+        /** What goes with that message. */
+        flashDataType: {
+            /** The bottle whose last move can be undone. */
+            undo?: { bottle: number; shown: BottleStatus };
+            /** The page stays where it was scrolled to. */
+            stays?: boolean;
+            /** The id of a bottle that was just added. */
+            added?: number;
+            /** The id of a bourbon to rate next. */
+            rate?: number;
+            /** What an unfinished suggestion looks like (pages/Suggestions/Create.tsx). */
+            matches?: unknown[];
+            /** What the person tried to change was removed already (lib/already-gone.ts). */
+            gone?: boolean;
         };
     }
 }

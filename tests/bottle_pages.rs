@@ -248,13 +248,21 @@ async fn story_2_8_change_a_bottle_on_its_page(app: Application) -> laravel::Res
 
     let mut late = form;
     late["store"] = json!("Another Shop");
-    send(&app, &person, ("PUT", &path), &edit, late)
+    late["price"] = json!("$61");
+    // An error, not a message on a fresh page: the page then keeps what was typed.
+    send(&app, &person, ("PUT", &path), &edit, late.clone())
         .await
         .assert_redirect_to(&edit)
-        .assert_session_has(
-            "status",
-            "This bottle changed after you opened the page, so nothing was saved. This is how it is now.",
-        );
+        .assert_invalid_messages(&[(
+            "form",
+            "This bottle changed after you opened the page, so nothing was saved. What you entered is still here. Save \
+             again to replace the newer version.",
+        )]);
+    late["shown_version"] = version(&bottle).await?;
+    send(&app, &person, ("PUT", &path), &edit, late)
+        .await
+        .assert_session_has("status", "The bottle is saved.");
+    assert_eq!(Bottle::find_or_fail(bottle.id).await?.price, Some("61".parse()?));
     Ok(())
 }
 
@@ -286,7 +294,11 @@ async fn story_2_8_removing_says_where_the_bourbon_is_now(app: Application) -> l
             json!({ "shown_version": "2026-01-01T00:00:00Z" }),
         )
         .await
-        .assert_redirect_to(&edit);
+        .assert_redirect_to(format!("/catalog/{}", product.id))
+        .assert_session_has(
+            "status",
+            "This bottle changed after you opened the page, so it wasn't removed. This is how it is now.",
+        );
         assert!(Bottle::find(bottle.id).await?.is_some());
         send(
             &app,

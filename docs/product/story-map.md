@@ -78,7 +78,7 @@ Six jobs users hire the app for (numbers 4 and 5 are reserved for the parked map
   - AC (ownership): another user changing or viewing my bottle gets 404.
 - **2.8 Fix a mistake** (`decisions.md` K).
   - AC: I can change a bottle's release, price, store, size and dates; the same date rules apply.
-  - AC: removing a bottle asks first; the bourbon then goes back to how it was before that bottle, or to Tasted if a finished bottle or tasting is left.
+  - AC: removing a bottle asks first; the bourbon then goes back to how it was before that bottle, or to Tasted if a finished bottle is left. A rated bourbon that was on the wishlist goes back to the wishlist.
   - AC: I can take a bourbon off my wishlist or shelf; one with bottles or tastings says to remove those first, except that leaving the wishlist makes it Tasted.
   - AC (ownership): another user's bottle or entry gives 404.
 

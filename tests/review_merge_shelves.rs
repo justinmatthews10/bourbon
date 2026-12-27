@@ -1,14 +1,14 @@
 mod common;
 
 use app::models::{Bottle, BottleStatus, Product, Release, ReleaseKind, ShelfState, Tasting, User};
-use app::stash::{NewBottles, bottles, shelf};
+use app::stash::{NewBottles, bottles};
 use laravel::model::{create, update};
 use laravel::prelude::*;
 use laravel::testing::prelude::*;
 use laravel::time::civil::date;
 use serde_json::json;
 
-use common::{add_bottles, admin, shelf_state, stored, submit, version};
+use common::{add_bottles, admin, put_on_shelf, shelf_state, stored, submit, version};
 
 async fn two_bourbons() -> laravel::Result<(Product, Product)> {
     let from = Product::factory().approved().create().await?;
@@ -23,22 +23,6 @@ async fn merge(app: &Application, from: &Product, kept: &Product) -> laravel::Re
         .await
         .assert_redirect_to(format!("/admin/catalog/{}", kept.id));
     assert_eq!(stored(from).await?.merged_into_id, Some(kept.id));
-    Ok(())
-}
-
-async fn put_on_shelf(person: &User, product: &Product, state: Option<ShelfState>) -> laravel::Result<()> {
-    match state {
-        None => {}
-        Some(ShelfState::Owned) => {
-            add_bottles(person, product, &NewBottles::default()).await?;
-        }
-        Some(ShelfState::Tasted) => {
-            shelf::mark_tasted(person, product.id, None).await?;
-        }
-        Some(ShelfState::Wishlist) => {
-            shelf::put_on_wishlist(person, product.id, None).await?;
-        }
-    }
     Ok(())
 }
 

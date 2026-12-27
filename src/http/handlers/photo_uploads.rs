@@ -3,7 +3,7 @@ use laravel::prelude::*;
 use laravel::rate_limit::{self, Limit};
 use laravel::validation::invalid;
 
-use crate::http::wait;
+use crate::http::{Id, wait};
 use crate::models::User;
 use crate::photos;
 
@@ -13,14 +13,15 @@ const PER_HOUR: u32 = 100;
 #[laravel::input]
 #[validate(authenticated)]
 pub struct File {
-    #[validate(range(1..=photos::MOST_BYTES).message("That photo is too big. Try another one."))]
+    /// The most is `photos::MOST_BYTES`.
+    #[validate(between(1, 2_000_000).message("That photo is too big. Try another one."))]
     size: i64,
 }
 
 /// The first step of adding a photo: the page gets an address in storage and sends the file there itself.
 pub async fn store(
     user: Authenticated<User>,
-    Params(bottle_id): Params<u64>,
+    Params(Id(bottle_id)): Params<Id>,
     Valid(file): Valid<File>,
 ) -> laravel::Result<Redirect> {
     if !photos::enabled() {

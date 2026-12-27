@@ -135,6 +135,14 @@ pub async fn remove(user: &User, bottle_id: u64, shown: Option<u64>) -> laravel:
     Ok(removed)
 }
 
+/// For a bottle that's about to be deleted. Call it inside that transaction, and `clean_up_soon` after it.
+pub async fn leave_bottle(user: &User, bottle_id: u64) -> laravel::Result<()> {
+    match of_bottle(user, bottle_id).await? {
+        Some(photo) => give_up(user, photo.id).await,
+        None => Ok(()),
+    }
+}
+
 async fn of_bottle(user: &User, bottle_id: u64) -> laravel::Result<Option<Photo>> {
     user.photos().filter(Photo::bottle_id.eq(bottle_id)).first().await
 }

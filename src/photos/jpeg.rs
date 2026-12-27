@@ -104,7 +104,11 @@ mod tests {
     #[test]
     fn hidden_data_is_refused_wherever_it_is() {
         for kind in (0xE1..=0xEF).chain([0xFE]) {
-            assert_eq!(flaw(&with_part(kind, b"38.0406,-84.5037")), Some(Flaw::HiddenData), "{kind:x}");
+            assert_eq!(
+                flaw(&with_part(kind, b"38.0406,-84.5037")),
+                Some(Flaw::HiddenData),
+                "{kind:x}"
+            );
         }
         // A header that isn't the plain one, and one that comes with a small second picture.
         assert_eq!(flaw(&with_part(0xE0, b"JFXX\0\x10")), Some(Flaw::HiddenData));
@@ -124,14 +128,20 @@ mod tests {
             assert_eq!(flaw(file), Some(Flaw::NotAPicture), "{:?}", &file[..file.len().min(8)]);
         }
         // Starts and ends like a picture, with nonsense for pixels.
-        assert_eq!(flaw(b"\xFF\xD8\xFF\xDA\0\x02not a picture\xFF\xD9"), Some(Flaw::NotAPicture));
+        assert_eq!(
+            flaw(b"\xFF\xD8\xFF\xDA\0\x02not a picture\xFF\xD9"),
+            Some(Flaw::NotAPicture)
+        );
         assert_eq!(flaw(&with_part(0xC3, b"??")), Some(Flaw::NotAPicture));
     }
 
     #[test]
     fn a_picture_larger_than_the_page_makes_is_refused() {
         // Its height and width are in the part that starts with FF C0.
-        let sizes = PICTURE.windows(2).position(|pair| pair == [0xFF, 0xC0]).unwrap_or_default();
+        let sizes = PICTURE
+            .windows(2)
+            .position(|pair| pair == [0xFF, 0xC0])
+            .unwrap_or_default();
         for side in [5, 7] {
             let mut huge = PICTURE.to_vec();
             huge[sizes + side..sizes + side + 2].copy_from_slice(&60_000_u16.to_be_bytes());

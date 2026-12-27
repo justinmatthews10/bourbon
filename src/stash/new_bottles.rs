@@ -1,5 +1,6 @@
 use laravel::numeric::Decimal;
 use laravel::time::civil::Date;
+use serde_json::{Map, Value};
 
 use crate::rules::SingleLine;
 
@@ -14,7 +15,7 @@ pub struct NewBottles {
     #[validate(between(1, 24).message("Enter a whole number from 1 to 24."), invalid = "Enter a whole number from 1 to 24.")]
     pub count: u8,
     /// `None` means not known. A gift is 0.
-    #[validate(decimal(0, 2).message("Enter a price from 0 to 999,999.99, with at most 2 decimals."), between(0, 999_999.99).message("Enter a price from 0 to 999,999.99, with at most 2 decimals."), invalid = "Enter a price from 0 to 999,999.99, with at most 2 decimals.")]
+    #[validate(decimal(0, 2).message("Enter an amount from 0 to 999,999.99, like 45.50."), between(0, 999_999.99).message("Enter an amount from 0 to 999,999.99, like 45.50."), invalid = "Enter an amount from 0 to 999,999.99, like 45.50.")]
     pub price: Option<Decimal>,
     #[validate(max_length(255).message("Use :max characters or fewer."), SingleLine)]
     pub store: Option<String>,
@@ -49,4 +50,26 @@ fn one() -> u8 {
 
 fn usual_size() -> i16 {
     750
+}
+
+/// Reads the form's numbers the way people type them, before they're checked. "$1,200.50" loses its dollar sign and its
+/// thousands comma. Any other comma stays, so "45,50" is refused instead of becoming 4,550.
+pub fn as_typed(form: &mut Map<String, Value>) {
+    // Emptied by hand, which isn't the same as left out: that means one.
+    if form.get("count") == Some(&Value::Null) {
+        form.insert("count".to_owned(), 0.into());
+    }
+    let Some(Value::String(price)) = form.get_mut("price") else {
+        return;
+    };
+    let typed = price.trim();
+    let amount = typed.strip_prefix('$').map_or(typed, str::trim_start);
+    let whole = amount.split_once('.').map_or(amount, |(whole, _)| whole);
+    let mut groups = whole.split(',');
+    let first = groups.next().is_some_and(|digits| (1..=3).contains(&digits.len()));
+    if !whole.contains(',') {
+        *price = amount.to_owned();
+    } else if first && groups.all(|digits| digits.len() == 3) {
+        *price = amount.replace(',', "");
+    }
 }

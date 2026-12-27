@@ -78,6 +78,26 @@ async fn story_2_7_finish_a_sealed_bottle_that_was_given_away(app: Application) 
     assert_is(&bottle, Finished, None, Some(date(2026, 5, 10))).await
 }
 
+/// A double tap: the second answer is the same as the first, so it still offers Undo.
+#[laravel::test]
+async fn story_2_7_finishing_twice_on_the_same_day_counts_once(app: Application) -> laravel::Result<()> {
+    stop_the_clock(&app)?;
+    let (person, product, bottle) = bought().await?;
+
+    for _ in 0..2 {
+        let finished = bottles::finish(&person, bottle.id, Sealed, TODAY).await?;
+        assert!(finished.is_some_and(|finished| finished.was_last && finished.bottle.finished_on == Some(TODAY)));
+        assert_is(&bottle, Finished, None, Some(TODAY)).await?;
+    }
+    assert!(
+        bottles::finish(&person, bottle.id, Sealed, date(2026, 5, 19))
+            .await?
+            .is_none()
+    );
+    assert_eq!(shelf_state(&person, &product).await?, Some(ShelfState::Tasted));
+    Ok(())
+}
+
 #[laravel::test]
 async fn story_2_7_undo_goes_back_one_step(app: Application) -> laravel::Result<()> {
     stop_the_clock(&app)?;

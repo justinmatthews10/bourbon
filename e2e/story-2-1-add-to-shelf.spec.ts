@@ -50,7 +50,7 @@ test('stories 2.2 and 2.3: a release, a price and three at once', async ({ page 
     await page.getByRole('button', { name: /^Add release, price/ }).click();
     await expect(field(page, 'How many?')).toBeFocused();
     await field(page, 'How many?').fill('30');
-    await field(page, 'Release').selectOption({ label: 'Batch A124 (batch)' });
+    await field(page, 'Release (optional)').selectOption({ label: 'Batch A124 (batch)' });
     await field(page, 'Price you paid, in dollars').fill('89.99');
     await field(page, 'Store').fill('Corner Shop');
     await field(page, 'Day you bought it').fill('2026-03-07');
@@ -60,6 +60,9 @@ test('stories 2.2 and 2.3: a release, a price and three at once', async ({ page 
     await expect(page.getByTestId('count-error')).toHaveText('Enter a whole number from 1 to 24.');
     await expect(field(page, 'How many?')).toBeFocused();
     await expect(field(page, 'Store')).toHaveValue('Corner Shop');
+    await field(page, 'How many?').fill('');
+    await save(page).click();
+    await expect(page.getByTestId('count-error')).toHaveText('Enter a whole number from 1 to 24.');
     await field(page, 'How many?').fill('3');
     await save(page).click();
 
@@ -97,7 +100,9 @@ test('story 2.1: the same form sent several times at once adds one bottle', asyn
 
     const statuses = await page.evaluate(async (address) => {
         const body = JSON.stringify({ state: 'owned', shown: null, shown_newest: 0 });
-        const post = () => fetch(address, { method: 'POST', headers: { 'content-type': 'application/json' }, body });
+        const person = sessionStorage.getItem('lastPersonId')!;
+        const headers = { 'content-type': 'application/json', 'x-shown-person': person };
+        const post = () => fetch(address, { method: 'POST', headers, body });
 
         return (await Promise.all(Array.from({ length: 6 }, post))).map((response) => response.status);
     }, address);

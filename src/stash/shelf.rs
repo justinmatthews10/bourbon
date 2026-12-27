@@ -140,8 +140,8 @@ pub async fn settle(user: &User, product_id: u64) -> laravel::Result<ShelfEntry>
     Ok(entry)
 }
 
-/// `settle` for after removing a bottle, which isn't the same as finishing it: with nothing left to show for it, the
-/// bourbon goes back to how it was before. Returns the state it has now, `None` if it's off the shelf.
+/// `settle` for after removing a bottle, which isn't the same as finishing it: without any bottle left, the bourbon goes
+/// back to how it was before. A rating makes it Tasted if it wasn't on the shelf, but doesn't end a search. Returns the state it has now, `None` if it's off the shelf.
 pub(super) async fn settle_removal(user: &User, product_id: u64) -> laravel::Result<Option<ShelfState>> {
     let mut entry = settle(user, product_id).await?;
     let Some(before) = entry.state_before_bottles else {
@@ -152,9 +152,9 @@ pub(super) async fn settle_removal(user: &User, product_id: u64) -> laravel::Res
     }
 
     let state = match before {
-        _ if has_tastings(user, product_id).await? => ShelfState::Tasted,
-        StateBefore::Tasted => ShelfState::Tasted,
         StateBefore::Wishlist => ShelfState::Wishlist,
+        StateBefore::Tasted => ShelfState::Tasted,
+        StateBefore::OffShelf if has_tastings(user, product_id).await? => ShelfState::Tasted,
         StateBefore::OffShelf => {
             entry.delete().await?;
             return Ok(None);

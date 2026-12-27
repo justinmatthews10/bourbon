@@ -3,6 +3,7 @@ use laravel::prelude::*;
 use serde_json::json;
 
 use crate::models::{AdminPolicy, User};
+use crate::photos;
 
 pub struct HandleInertiaRequests;
 
@@ -17,6 +18,8 @@ impl inertia::Middleware for HandleInertiaRequests {
                 // Only for showing the link. The admin routes check for themselves.
                 "admin": request.can(AdminPolicy::access, ()).await?,
             }),
+            // Without storage settings there's nowhere to keep them, so pages leave them out.
+            photos => photos::enabled(),
             status => request.session().ok().and_then(|session| session.get::<String>("status")),
         })
     }

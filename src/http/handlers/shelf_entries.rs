@@ -1,12 +1,14 @@
 use laravel::inertia::{self, props};
 use laravel::prelude::*;
+use laravel::validation::InvalidInput;
 use serde_json::json;
 
 use super::catalog;
+use super::shelf::stay_put;
 use crate::catalog::kept_product;
-use crate::models::{Product, Release, ShelfState, User};
+use crate::models::{Product, ShelfState, User};
 use crate::stash::shelf::{self, Chosen, TakenOff};
-use crate::stash::{NewBottles, bottles};
+use crate::stash::{NewBottles, as_typed, bottles};
 
 const CHANGED: &str = "Your shelf changed after you opened that page, so nothing was changed. This is how it is now.";
 
@@ -25,9 +27,7 @@ pub async fn create(
     let Some(mut product) = bourbon(&user, id).await? else {
         return Ok(redirect!(catalog::show, id).into_response());
     };
-    product
-        .load(Product::releases.query(|releases| releases.order_by(Release::label).order_by(Release::id)))
-        .await?;
+    product.load_releases().await?;
     let shown = shelf::entry(&user, product.id).await?.map(|entry| entry.state);
 
     Ok(inertia::render(
@@ -64,9 +64,19 @@ pub struct Choice {
     stay: bool,
 }
 
-pub async fn store(user: Authenticated<User>, Params(id): Params<i64>, request: Request) -> laravel::Result<Redirect> {
+pub async fn store(
+    user: Authenticated<User>,
+    Params(id): Params<i64>,
+    mut request: Request,
+) -> laravel::Result<Redirect> {
+    request.transform_input(as_typed);
     let Some(product) = bourbon(&user, id).await? else {
-        return Ok(redirect!(catalog::show, id));
+        let choice: Choice = request.validate().await?;
+        return if choice.state == Some(ShelfState::Owned) {
+            bottle_not_saved(id).await
+        } else {
+            nothing_changed(id).await
+        };
     };
     let choice: Choice = request.validate().await?;
 
@@ -77,36 +87,66 @@ pub async fn store(user: Authenticated<User>, Params(id): Params<i64>, request: 
     };
     let status = match outcome {
         Chosen::Done if choice.state == Some(ShelfState::Wishlist) => format!("{} is on your wishlist.", product.name),
-        Chosen::Done => format!("{} is marked as tasted.", product.name),
+        Chosen::Done => {
+            inertia::flash("rate", product.id)?;
+            format!("{} is marked as tasted.", product.name)
+        }
         Chosen::HasBottles => format!(
             "You have a sealed or open bottle of {}, so it stays Owned. Nothing was changed.",
             product.name
         ),
+        Chosen::Changed if was_merged(&product).await? => return nothing_changed(id).await,
         Chosen::Changed => CHANGED.to_owned(),
     };
 
-    let page = if choice.stay {
-        Redirect::back()
+    if choice.stay {
+        stay_put(status)
     } else {
-        redirect!(catalog::show, product.id)
-    };
-    Ok(page.with("status", status))
+        Ok(redirect!(catalog::show, product.id).with("status", status))
+    }
 }
 
 async fn add_bottles(user: &User, product: &Product, new: &NewBottles) -> laravel::Result<Redirect> {
     let status = match bottles::add(user, product.id, new).await? {
+        None if was_merged(product).await? => return bottle_not_saved(product.id.cast_signed()).await,
         None => {
             "Nothing was added this time. Either the form was sent twice, or your bottles changed after you opened \
                  it. This is how it is now."
                 .to_owned()
         }
-        Some(added) if added.state_before == Some(ShelfState::Wishlist) => {
-            format!("Found it. {} moved to your stash.", product.name)
+        Some(added) => {
+            // The page goes to its Open button. The newest one is on top.
+            inertia::flash("added", added.bottles.last().map(|bottle| bottle.id))?;
+            if added.state_before == Some(ShelfState::Wishlist) {
+                format!("Found it. {} moved to your stash.", product.name)
+            } else if added.bottles.len() > 1 {
+                format!("Added {} bottles to your stash.", added.bottles.len())
+            } else {
+                "Added to your stash.".to_owned()
+            }
         }
-        Some(added) if added.bottles.len() > 1 => format!("Added {} bottles to your stash.", added.bottles.len()),
-        Some(_) => "Added to your stash.".to_owned(),
     };
     Ok(redirect!(catalog::show, product.id).with("status", status))
+}
+
+/// A merge can finish between looking the bourbon up and changing something about it.
+async fn was_merged(product: &Product) -> laravel::Result<bool> {
+    Ok(kept_product::kept_id(product.id.cast_signed()).await?.is_some())
+}
+
+/// For a merged bourbon: to the kept one's form. An error, not a status, so the page keeps what was typed.
+async fn bottle_not_saved(merged_id: i64) -> laravel::Result<Redirect> {
+    let kept_id = kept_product::kept_id(merged_id).await?.or_abort(404)?;
+    let problem = "That bourbon was a duplicate, so your bottle wasn't saved. This is the one we kept. Save again to \
+                   add it here.";
+    Ok(redirect!(create, kept_id).with_errors(InvalidInput::new().with("form", problem)))
+}
+
+/// For a merged bourbon: to the kept one's page.
+async fn nothing_changed(merged_id: i64) -> laravel::Result<Redirect> {
+    let kept_id = kept_product::kept_id(merged_id).await?.or_abort(404)?;
+    let status = "That bourbon was a duplicate, so nothing was changed. This is the one we kept.";
+    Ok(redirect!(catalog::show, kept_id).with("status", status))
 }
 
 #[laravel::input]
@@ -122,7 +162,7 @@ pub async fn destroy(
     Valid(page): Valid<Shown>,
 ) -> laravel::Result<Redirect> {
     let Some(product) = bourbon(&user, id).await? else {
-        return Ok(redirect!(catalog::show, id));
+        return nothing_changed(id).await;
     };
     let outcome = match page.shown {
         Some(shown) => shelf::take_off(&user, product.id, shown).await?,
@@ -136,6 +176,7 @@ pub async fn destroy(
             "{} still has bottles or tastings. Remove those first, then you can take it off your shelf.",
             product.name
         ),
+        TakenOff::Changed if was_merged(&product).await? => return nothing_changed(id).await,
         TakenOff::Changed => CHANGED.to_owned(),
     };
     Ok(redirect!(catalog::show, product.id).with("status", status))

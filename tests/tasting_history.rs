@@ -9,13 +9,7 @@ use laravel::testing::prelude::*;
 use laravel::time::civil::{Date, date};
 use serde_json::{Value, json};
 
-use common::{add_bottles, send_rating, shelf_state, shown_tastings, submit};
-
-async fn person_and_bourbon() -> laravel::Result<(User, Product)> {
-    let person = User::factory().create().await?;
-    let product = Product::factory().approved().create().await?;
-    Ok((person, product))
-}
+use common::{add_bottles, person_and_bourbon, send_rating, shelf_state, shown_tastings, submit};
 
 async fn tasted(person: &User, product: &Product, on: Date, stars: &str) -> laravel::Result<Tasting> {
     let stars: laravel::numeric::Decimal = stars.parse()?;
@@ -56,7 +50,10 @@ async fn story_3_3_latest_on_shelf_average_on_page(app: Application) -> laravel:
     // By date, then the one added last. (4 + 2.5 + 5) / 3 = 3.83
     assert_eq!(ids(&shown), [json!(same_day.id), json!(newest.id), json!(oldest.id)]);
     assert_eq!((&shown["latest"], &shown["average"]), (&json!("2.5"), &json!("3.8")));
-    assert_eq!((&shown["total"], &shown["newest_id"]), (&json!(3), &json!(oldest.id)));
+    assert_eq!(
+        (&shown["total"], &shown["shown_newest"]),
+        (&json!(3), &json!(oldest.id))
+    );
 
     let ratings = tastings::ratings(&person, &[product.id, other.id, unrated.id]).await?;
     assert_eq!(ratings.len(), 2);
@@ -140,7 +137,7 @@ async fn story_3_4_everything_on_a_tasting_can_be_changed(app: Application) -> l
         .assert_inertia()
         .component("Tastings/Edit")
         .equals("tasting.id", tasting.id)
-        .equals("product.releases.0.id", release.id);
+        .equals("releases.0.id", release.id);
 
     let form = json!({
         "shown_version": version(&shown, &tasting),
