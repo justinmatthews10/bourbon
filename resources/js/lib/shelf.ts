@@ -4,16 +4,21 @@ export const stateNames: Record<ShelfState, string> = { owned: 'Owned', tasted: 
 
 export const statusNames: Record<BottleStatus, string> = { sealed: 'Sealed', open: 'Open', finished: 'Finished' };
 
-/** "2 sealed · 1 open". Finished ones only count once nothing else is left. Empty without bottles. */
-export function describeBottles({ sealed, open, finished }: BottleCounts) {
-    const left = [sealed && `${sealed} sealed`, open && `${open} open`].filter(Boolean).join(' · ');
+/**
+ * "2 sealed · 1 open". Finished ones only count once nothing else is left, unless the person is looking for those. Empty
+ * without bottles.
+ */
+export function describeBottles({ sealed, open, finished }: BottleCounts, alwaysFinished = false) {
+    const left = [sealed && `${sealed} sealed`, open && `${open} open`].filter(Boolean);
 
-    return left || (finished ? `${finished} finished` : '');
+    return [...left, finished > 0 && (alwaysFinished || left.length === 0) && `${finished} finished`]
+        .filter(Boolean)
+        .join(' · ');
 }
 
 /** "Owned · 2 sealed · 1 open". */
-export const describeShelf = (state: ShelfState, counts: BottleCounts) =>
-    [state === 'wishlist' ? 'On your wishlist' : stateNames[state], describeBottles(counts)]
+export const describeShelf = (state: ShelfState, counts: BottleCounts, alwaysFinished = false) =>
+    [state === 'wishlist' ? 'On your wishlist' : stateNames[state], describeBottles(counts, alwaysFinished)]
         .filter(Boolean)
         .join(' · ');
 

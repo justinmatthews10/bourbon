@@ -8,18 +8,11 @@ import { Rarity, rarityColor } from '@/components/rarity';
 import { ReviewBadge } from '@/components/review-badge';
 import { ShelfBar } from '@/components/shelf-bar';
 import { AppLayout } from '@/layouts/app-layout';
-import { describeAge, releaseKinds, styleNames } from '@/lib/bourbon';
+import { describeAge, describeMashbill, releaseKinds, styleNames } from '@/lib/bourbon';
 import { cn } from '@/lib/utils';
-import type { PriceRange, Product, Release } from '@/types';
+import type { Mashbill, PriceRange, Product, Release } from '@/types';
 import type { OnShelf } from '@/types/shelf';
 import type { TastingHistory } from '@/types/tasting';
-
-interface Mashbill {
-    corn: number;
-    rye: number;
-    wheat: number;
-    barley: number;
-}
 
 interface PhotoCredit {
     credit: string;
@@ -41,15 +34,6 @@ interface ProductDetails extends Product {
 }
 
 const priceWords = { $: 'lowest', $$: 'second lowest', $$$: 'second highest', $$$$: 'highest' };
-
-function describeMashbill(mashbill: Mashbill | null) {
-    if (!mashbill) return 'Undisclosed';
-
-    return (['corn', 'rye', 'wheat', 'barley'] as const)
-        .filter((grain) => mashbill[grain] > 0)
-        .map((grain) => `${mashbill[grain]}% ${grain}`)
-        .join(', ');
-}
 
 function Fact({ label, children }: { label: string; children: React.ReactNode }) {
     return (

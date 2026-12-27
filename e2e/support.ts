@@ -15,6 +15,8 @@ export function newAccount() {
     return { name: 'Sam Taster', email: `e2e-${id}@example.com`, password: `quiet barrel river lantern ${id}` };
 }
 
+export type Account = ReturnType<typeof newAccount>;
+
 export async function fillSignUp(page: Page, account: ReturnType<typeof newAccount>, dateOfBirth = birthDate(30)) {
     await page.goto('/register');
     await page.getByLabel('Name', { exact: true }).fill(account.name);

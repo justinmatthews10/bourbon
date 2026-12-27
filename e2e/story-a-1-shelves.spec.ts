@@ -31,6 +31,7 @@ test('story A.1: the merge page says how many people have the bourbon', async ({
     await page.setViewportSize({ width: 320, height: 700 });
     await logIn(page, 'admin@example.test');
     const wanted = await idOf(page, 'Marble Goose Last Winter');
+    // No other test puts this one on a shelf.
     const nobodys = await idOf(page, 'Hollow Drum');
 
     await page.goto(`/admin/catalog/${wanted}/merge/${nobodys}`);

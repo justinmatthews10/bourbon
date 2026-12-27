@@ -1,39 +1,33 @@
 import { Link } from '@inertiajs/react';
 
-import { MoveButton } from '@/components/bottle-moves';
-import { BottlePhoto } from '@/components/bottle-photo';
-import { ChooseState } from '@/components/choose-state';
+import { MatchCount } from '@/components/match-count';
 import { PageLinks } from '@/components/page-links';
-import { describeStars } from '@/components/stars';
+import { SearchBox } from '@/components/search-box';
+import { DetailsSheet, DockedDetails } from '@/components/stash-details';
+import { StashFilters } from '@/components/stash-filters';
+import { StashGrid } from '@/components/stash-grid';
+import { StashList } from '@/components/stash-list';
+import { StashSearchResults } from '@/components/stash-search-results';
+import { StashSort } from '@/components/stash-sort';
+import { StashViewSwitch } from '@/components/stash-view-switch';
 import { Button } from '@/components/ui/button';
 import { AppLayout } from '@/layouts/app-layout';
-import { addAddress, describeBottles, stateNames } from '@/lib/shelf';
-import type { ShelfLine, ShelfState } from '@/types/shelf';
+import { stateNames } from '@/lib/shelf';
+import { countFilters, stashAddress, type Asked, type Choices, type Sort, type StashBourbon } from '@/lib/stash';
+import { Wishlist } from '@/components/wishlist';
+import { useStashDetails } from '@/lib/stash-details';
+import { useStashView } from '@/lib/stash-view';
+import { useWide } from '@/lib/wide';
+import type { ShelfState } from '@/types/shelf';
 
-interface Bourbon extends ShelfLine {
-    id: number;
-    name: string;
-    brand: string;
-    /** Their latest. `null` without one. */
-    my_rating: string | null;
-}
-
-interface ShelfProps {
-    tab: ShelfState;
+interface ShelfProps extends Asked {
+    sort: Sort;
+    choices: Choices;
     totals: Record<ShelfState, number>;
-    bourbons: { data: Bourbon[]; current_page: number; last_page: number };
+    bourbons: { data: StashBourbon[]; total: number; current_page: number; last_page: number };
 }
 
 const states = ['owned', 'tasted', 'wishlist'] as const;
-
-const address = (tab: ShelfState, page = 1) => {
-    const query = new URLSearchParams({
-        ...(tab !== 'owned' && { tab }),
-        ...(page > 1 && { page: String(page) }),
-    }).toString();
-
-    return query ? `/shelf?${query}` : '/shelf';
-};
 
 const emptyWords: Record<ShelfState, { title: string; text: string; button: string }> = {
     owned: { title: 'Your stash is empty.', text: 'Add the first bottle you own.', button: 'Add bottle' },
@@ -45,14 +39,14 @@ const emptyWords: Record<ShelfState, { title: string; text: string; button: stri
     },
 };
 
-function Tabs({ tab, totals }: { tab: ShelfState; totals: ShelfProps['totals'] }) {
+function Tabs({ asked, totals }: { asked: Asked; totals: ShelfProps['totals'] }) {
     return (
         <nav aria-label="Your shelf" className="mt-4 flex border-b">
             {states.map((state) => (
                 <Link
                     key={state}
-                    href={address(state)}
-                    aria-current={state === tab ? 'page' : undefined}
+                    href={stashAddress({ ...asked, tab: state })}
+                    aria-current={state === asked.tab ? 'page' : undefined}
                     className="flex min-h-11 flex-1 items-center justify-center gap-1 border-b-4 border-transparent px-1 text-sm focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring aria-[current]:border-trim aria-[current]:font-medium sm:flex-none sm:px-4 sm:text-base"
                 >
                     {stateNames[state]} <span className="text-muted-foreground">({totals[state]})</span>
@@ -76,92 +70,88 @@ function Empty({ tab }: { tab: ShelfState }) {
     );
 }
 
-function Row({ bourbon }: { bourbon: Bourbon }) {
-    const { id, name, brand, state, my_rating: rating, next_to_open: toOpen, next_to_finish: toFinish } = bourbon;
-    const bottles = describeBottles(bourbon);
-    const addLabel = state === 'wishlist' ? 'Found it' : 'Add bottle';
-
+function NoneLeft() {
     return (
-        <li
-            data-testid="shelf-row"
-            className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b p-4 last:border-b-0"
-        >
-            {bourbon.my_photo_url && <BottlePhoto photo={{ url: bourbon.my_photo_url }} small />}
-            <div className="min-w-0 grow basis-40">
-                <Link
-                    href={`/catalog/${id}`}
-                    className="inline-flex min-h-11 max-w-full items-center font-medium underline"
-                >
-                    <span className="min-w-0 wrap-anywhere">{name}</span>
-                </Link>
-                {brand !== name && <p className="text-sm wrap-anywhere text-muted-foreground">{brand}</p>}
-                {bottles && <p data-testid="bottle-counts">{bottles}</p>}
-                {rating && (
-                    <p data-testid="my-rating" className="text-sm">
-                        Your rating: {describeStars(rating)}
-                    </p>
-                )}
-            </div>
-            <div className="flex flex-wrap gap-2">
-                {toOpen && (
-                    <MoveButton
-                        key={`open-${toOpen}`}
-                        bottle={toOpen}
-                        to="open"
-                        several={bourbon.sealed > 1}
-                        name={name}
-                    />
-                )}
-                {toFinish && (
-                    <MoveButton
-                        key={`finish-${toFinish}`}
-                        bottle={toFinish}
-                        to="finished"
-                        several={bourbon.open > 1}
-                        name={name}
-                    />
-                )}
-                {state !== 'owned' && (
-                    <Button asChild variant="outline" size="touch">
-                        <Link href={addAddress(id, 'owned')} aria-label={`${addLabel}: ${name}`}>
-                            {addLabel}
-                        </Link>
-                    </Button>
-                )}
-                {state === 'wishlist' && <ChooseState product={bourbon} shown={state} state="tasted" stay />}
-            </div>
-        </li>
+        <p data-testid="none-left" className="mt-4 rounded-lg border-2 bg-panel p-6">
+            Try fewer filters, or look under another tab.
+        </p>
     );
 }
 
-export default function ShelfIndex({ tab, totals, bourbons }: ShelfProps) {
+export default function ShelfIndex({ tab, q, filters, sort, choices, totals, bourbons }: ShelfProps) {
+    const asked = { tab, q, filters };
+    const filtered = countFilters(filters) > 0;
+    const isEmpty = states.every((state) => totals[state] === 0);
+    const found = bourbons.data;
+    const [view, setView] = useStashView();
+    const details = useStashDetails(found);
+    const wide = useWide();
+    const browsing = !q && found.length > 0;
+    const onWishlist = tab === 'wishlist';
+    const inGrid = browsing && !onWishlist && view === 'grid';
+
     return (
         <AppLayout title="Your stash">
-            <div className="mx-auto max-w-[720px]">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h1 className="font-display text-2xl font-medium tracking-wide">Your stash</h1>
-                    {bourbons.data.length > 0 && (
-                        <Button asChild size="touch">
-                            <Link href="/catalog">{tab === 'wishlist' ? 'Add to wishlist' : 'Add bottle'}</Link>
-                        </Button>
+            <div
+                // Not when it leaves one bottle: on its way to the details, the pointer crosses the space between.
+                onPointerLeave={() => details.preview(null)}
+                className="mx-auto max-w-[720px] lg:grid lg:max-w-none lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-6"
+            >
+                <div className="min-w-0">
+                    <div className="mb-4 flex min-h-11 flex-wrap items-center justify-between gap-2">
+                        <h1 className="font-display text-2xl font-medium tracking-wide">Your stash</h1>
+                        {!isEmpty && (
+                            <Button asChild size="touch">
+                                <Link href="/catalog">
+                                    {tab === 'wishlist' && !q ? 'Add to wishlist' : 'Add bottle'}
+                                </Link>
+                            </Button>
+                        )}
+                    </div>
+                    {!isEmpty && (
+                        <SearchBox label="Search your shelf" q={q} address={(q) => stashAddress({ ...asked, q })} />
                     )}
+                    {!q && <Tabs asked={asked} totals={totals} />}
+                    {(q || filtered || found.length > 0) && (
+                        <StashFilters asked={asked} choices={choices}>
+                            {/* A search is always a plain list with the best match first. */}
+                            {!q && (
+                                <>
+                                    <StashSort asked={asked} sort={sort} />
+                                    {!onWishlist && <StashViewSwitch view={view} onChoose={setView} />}
+                                </>
+                            )}
+                        </StashFilters>
+                    )}
+                    <MatchCount asked={asked} total={bourbons.total} />
+                    {q ? (
+                        <StashSearchResults asked={asked} bourbons={found} />
+                    ) : inGrid ? (
+                        <StashGrid bourbons={found} details={details} />
+                    ) : browsing && onWishlist ? (
+                        <Wishlist bourbons={found} onPreview={details.preview} />
+                    ) : browsing ? (
+                        <StashList
+                            bourbons={found}
+                            alwaysFinished={filters.status === 'finished'}
+                            onPreview={details.preview}
+                        />
+                    ) : filtered ? (
+                        <NoneLeft />
+                    ) : (
+                        <Empty tab={tab} />
+                    )}
+                    <PageLinks
+                        label="Pages of your shelf"
+                        page={bourbons.current_page}
+                        last={bourbons.last_page}
+                        address={(page) => stashAddress(asked, page)}
+                    />
                 </div>
-                <Tabs tab={tab} totals={totals} />
-                {bourbons.data.length === 0 ? (
-                    <Empty tab={tab} />
-                ) : (
-                    <ul data-testid="shelf" className="mt-4 rounded-lg border-2 bg-panel">
-                        {bourbons.data.map((bourbon) => (
-                            <Row key={bourbon.id} bourbon={bourbon} />
-                        ))}
-                    </ul>
+                {browsing && wide && <DockedDetails details={details} withActions={inGrid} />}
+                {inGrid && !wide && details.kept && (
+                    <DetailsSheet key={details.kept.id} bourbon={details.kept} onClose={details.close} />
                 )}
-                <PageLinks
-                    label="Pages of your shelf"
-                    page={bourbons.current_page}
-                    last={bourbons.last_page}
-                    address={(page) => address(tab, page)}
-                />
             </div>
         </AppLayout>
     );

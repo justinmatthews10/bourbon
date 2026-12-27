@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 import {
     addBottles,
@@ -38,7 +38,7 @@ function phonePhoto() {
 }
 
 const jpeg = (buffer: Buffer, name = 'bottle.jpg') => ({ name, mimeType: 'image/jpeg', buffer });
-const photo = (page: Page) => page.getByTestId('my-photo');
+const photo = (page: Page | Locator) => page.getByTestId('my-photo');
 const choose = (page: Page, file: Parameters<ReturnType<Page['locator']>['setInputFiles']>[0]) =>
     page.getByTestId('photo-file').setInputFiles(file);
 
@@ -124,6 +124,28 @@ test('story_2_6_shows_on_the_bottle_and_the_stash_only', async ({ page }) => {
     await page.goto('/catalog?q=Lantern+Moth+Barrel');
     await expect(page.getByTestId('result').first()).toBeVisible();
     await expect(photo(page)).toHaveCount(0);
+});
+
+test('story_2_6_the_stash_shows_the_drawing_when_a_photo_does_not_load', async ({ page }) => {
+    await openBottle(page);
+    await addPhoto(page);
+    await page.goto('/shelf');
+    await page.getByRole('button', { name: 'Grid', exact: true }).click();
+    const slot = page.getByTestId('slot');
+    await expect(photo(slot)).toBeVisible();
+    await slot.click();
+    await expect(photo(page)).toHaveCount(2);
+
+    // What storage answers once a link has run out.
+    await page.route(`${STORAGE}**`, (route) => route.fulfill({ status: 403 }));
+    await page.reload();
+    await expect(slot.getByTestId('bottle-illustration')).toBeVisible();
+    await slot.click();
+    await expect(photo(page)).toHaveCount(0);
+    await expect(page.getByTestId('bottle-illustration')).toHaveCount(2);
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: 'List', exact: true }).click();
+    await expect(page.getByTestId('shelf-row').getByTestId('bottle-illustration')).toBeVisible();
 });
 
 test('story_2_6_replace_and_remove', async ({ page }) => {

@@ -333,12 +333,12 @@ async fn story_2_1_each_tab_of_the_stash_lists_its_own(app: Application) -> lara
 #[laravel::test]
 async fn story_2_1_a_page_past_the_end_shows_the_last_one(app: Application) -> laravel::Result<()> {
     let person = User::factory().create().await?;
-    for _ in 0..21 {
+    for _ in 0..41 {
         let product = Product::factory().approved().create().await?;
         shelf::mark_tasted(&person, product.id, None).await?;
     }
     for (path, page, rows) in [
-        ("/shelf?tab=tasted", 1, 20),
+        ("/shelf?tab=tasted", 1, 40),
         ("/shelf?tab=tasted&page=2", 2, 1),
         ("/shelf?tab=tasted&page=3", 2, 1),
     ] {

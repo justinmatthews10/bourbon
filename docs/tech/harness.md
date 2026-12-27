@@ -158,7 +158,7 @@ Every MVP story, the tables it touches, its planned test names (HTTP unless mark
 | 2.2 Pick a release | releases, bottles | `story_2_2_page_lists_batches_years_and_picks`, `story_2_2_add_without_release` | 3 (list on the bourbon page) / 4 (pick one while adding a bottle) |
 | 2.5 Add a missing bourbon | submissions, products | `story_2_5_pending_404_for_others` | 3 |
 | A.1 Approve / merge | submissions, products, shelf_entries, bottles, tastings | `story_A_1_merge_keeps_stronger_state`, `story_A_1_merge_moves_bottles`, `story_A_1_nothing_public_unapproved` | 3 |
-| 1.1 Search my shelf | shelf_entries, bottles, tastings | `story_1_1_shows_state_rating_bottle_counts` | 4 |
+| 1.1 Search my shelf | shelf_entries, bottles, tastings | `story_1_1_shows_state_rating_bottle_counts`, `story_1_1_a_big_stash_takes_no_more_queries` | 4 |
 | 1.2 Filter my shelf | shelf_entries, bottles, products | `story_1_2_filters_combine`, `story_1_2_killed_matches_finished` | 4 |
 | 1.3 Sort my shelf | shelf_entries, bottles, tastings, products, users | `story_1_3_sort_applies_to_grid_and_list`, `story_1_3_unrated_and_undated_go_last`, `story_1_3_choice_remembered`, `story_1_3_search_keeps_relevance_order` | 4 |
 | 2.3 Owned details | bottles | `story_2_3_how_many_creates_n_sealed` | 4 |

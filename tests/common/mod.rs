@@ -77,6 +77,7 @@ pub async fn suggest(app: &Application, person: &User, changes: Value) -> TestRe
         .acting_as(person)
         .from("/suggestions/create")
         .header("x-inertia", "true")
+        .header(SHOWN_PERSON, person.id.to_string())
         .header("content-type", "application/json")
         .body(suggestion(changes).to_string())
         .await
@@ -198,4 +199,26 @@ pub async fn shown_tastings(app: &Application, person: &User, product: &Product)
             true
         });
     tastings
+}
+
+pub async fn bourbon(name: &str) -> laravel::Result<Product> {
+    create!(Product::factory().approved() { name: name }).await
+}
+
+/// The names on a page of the stash, from top to bottom.
+pub async fn shown_names(app: &Application, person: &User, path: &str) -> Vec<String> {
+    let mut names = Vec::new();
+    app.get(path)
+        .acting_as(person)
+        .await
+        .assert_ok()
+        .assert_inertia()
+        .satisfies("bourbons.data", |rows: Vec<Value>| {
+            names = rows
+                .iter()
+                .filter_map(|row| row["name"].as_str().map(str::to_owned))
+                .collect();
+            true
+        });
+    names
 }

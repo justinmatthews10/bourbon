@@ -22,6 +22,9 @@ export type Availability = 'everyday' | 'wide' | 'limited' | 'allocated' | 'disc
 
 export type PriceRange = '$' | '$$' | '$$$' | '$$$$';
 
+/** In percent. */
+export type Mashbill = Record<'corn' | 'rye' | 'wheat' | 'barley', number>;
+
 export type ReleaseKind = 'batch' | 'year' | 'pick';
 
 export interface Release {

@@ -1,0 +1,93 @@
+import type { KeyboardEvent, MouseEvent } from 'react';
+
+import { Pips, rarityColor, rarityWord } from '@/components/rarity';
+import { DOCKED_ID } from '@/components/stash-details';
+import { StashPicture } from '@/components/stash-picture';
+import { describeShelf } from '@/lib/shelf';
+import type { StashBourbon } from '@/lib/stash';
+import { slotId, type StashDetails } from '@/lib/stash-details';
+import { cn } from '@/lib/utils';
+import { useWide } from '@/lib/wide';
+
+const FEWEST_SLOTS = 15;
+
+function moveFocus(event: KeyboardEvent<HTMLUListElement>) {
+    const slots = [...event.currentTarget.querySelectorAll('button')];
+    const now = slots.indexOf(document.activeElement as HTMLButtonElement);
+    const columns = window.getComputedStyle(event.currentTarget).gridTemplateColumns.split(' ').length;
+    const next = {
+        ArrowRight: now + 1,
+        ArrowLeft: now - 1,
+        ArrowDown: now + columns,
+        ArrowUp: now - columns,
+        Home: 0,
+        End: slots.length - 1,
+    }[event.key];
+    if (now < 0 || next === undefined) return;
+    event.preventDefault();
+    slots[next]?.focus();
+}
+
+function Slot({ bourbon, details }: { bourbon: StashBourbon; details: StashDetails }) {
+    const wide = useWide();
+    const { id, name, availability, state } = bourbon;
+    const kept = details.kept?.id === id;
+
+    function keep(event: MouseEvent) {
+        details.keep(id);
+        // Pressed with a key or by a screen reader, not clicked: go on to what it opened.
+        if (wide && event.detail === 0) window.requestAnimationFrame(() => document.getElementById(DOCKED_ID)?.focus());
+    }
+
+    return (
+        <button
+            id={slotId(id)}
+            type="button"
+            data-testid="slot"
+            aria-label={[name, availability && rarityWord(availability), describeShelf(state, bourbon)]
+                .filter(Boolean)
+                .join(', ')}
+            {...(wide ? { 'aria-pressed': kept } : { 'aria-haspopup': 'dialog' })}
+            onClick={keep}
+            onPointerEnter={() => details.preview(id)}
+            onFocus={() => details.preview(id)}
+            className={cn(
+                'relative flex size-[52px] flex-col items-center justify-between rounded-md border-2 border-current bg-slot pt-0.5 outline-none focus-visible:ring-[3px] focus-visible:ring-ring aria-pressed:ring-[3px] aria-pressed:ring-primary',
+                availability ? rarityColor(availability) : 'text-trim',
+            )}
+        >
+            <StashPicture bourbon={bourbon} className="h-9 w-10" />
+            {availability && (
+                <span className="text-[8px] leading-[10px] tracking-[-1px]">
+                    <Pips availability={availability} />
+                </span>
+            )}
+        </button>
+    );
+}
+
+/** One tab as slots. The border and gems show the rarity, the details say it in words. */
+export function StashGrid({ bourbons, details }: { bourbons: StashBourbon[]; details: StashDetails }) {
+    return (
+        <div className="mt-4 rounded-lg border-2 bg-panel p-2.5 min-[360px]:p-3">
+            <ul
+                data-testid="stash-grid"
+                onKeyDown={moveFocus}
+                className="grid grid-cols-[repeat(5,52px)] justify-between gap-y-2.5 sm:grid-cols-[repeat(8,52px)] lg:grid-cols-[repeat(auto-fill,52px)] lg:justify-start lg:gap-2.5"
+            >
+                {bourbons.map((bourbon) => (
+                    <li key={bourbon.id}>
+                        <Slot bourbon={bourbon} details={details} />
+                    </li>
+                ))}
+                {Array.from({ length: Math.max(0, FEWEST_SLOTS - bourbons.length) }, (_, index) => (
+                    <li key={`empty-${index}`} aria-hidden="true" className="size-[52px] rounded-md bg-slot" />
+                ))}
+            </ul>
+            <p className="mt-3 text-sm text-muted-foreground">
+                The border and gems show how hard a bottle is to find, from ◆ Common to ◆◆◆◆◆ Legendary. Never its
+                price.
+            </p>
+        </div>
+    );
+}
