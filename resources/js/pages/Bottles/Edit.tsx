@@ -9,6 +9,7 @@ import { TodayField } from '@/components/today-field';
 import { Button } from '@/components/ui/button';
 import { WholeFormError } from '@/components/whole-form-error';
 import { AppLayout } from '@/layouts/app-layout';
+import { useFilledFrom } from '@/lib/filled-from';
 import { statusNames } from '@/lib/shelf';
 import type { Release } from '@/types';
 import type { BottleDetails } from '@/types/shelf';
@@ -20,7 +21,8 @@ interface EditProps {
 }
 
 export default function BottlesEdit({ product, releases, bottle }: EditProps) {
-    const { status, version } = bottle;
+    const { status } = bottle;
+    const version = useFilledFrom(bottle.version);
 
     return (
         <AppLayout title="Change this bottle" tabBarAtEnd>

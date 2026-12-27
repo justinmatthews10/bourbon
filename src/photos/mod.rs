@@ -17,8 +17,8 @@ use laravel::prelude::*;
 use laravel::time::Timestamp;
 use serde::Serialize;
 
-use crate::models::{Photo, User};
-use crate::stash::lock;
+use crate::models::{Bottle, Photo, Product, User};
+use crate::stash::{bottles, lock};
 pub use clean_up::{clean_up, clean_up_soon};
 pub use files::{MOST_BYTES, UploadAddress, allowed_source, enabled};
 pub use jpeg::Flaw;
@@ -103,7 +103,12 @@ pub async fn attach(user: &User, bottle_id: u64, upload_id: u64, shown: Option<u
 
 /// The person's upload if it can still go on the bottle, or else what to answer.
 async fn waiting(user: &User, bottle_id: u64, upload_id: u64) -> laravel::Result<Result<Photo, Attached>> {
-    let Some(photo) = user.photos().find(upload_id).await? else {
+    // It comes from a form, so it can be one the database can't even hold.
+    let photo = match i64::try_from(upload_id) {
+        Ok(_) => user.photos().find(upload_id).await?,
+        Err(_) => None,
+    };
+    let Some(photo) = photo else {
         return Ok(Err(Attached::NotArrived));
     };
     if photo.bottle_id == Some(bottle_id) {
@@ -182,19 +187,21 @@ pub async fn of_bourbons(user: &User, product_ids: &[u64]) -> laravel::Result<Ha
     if !enabled() || product_ids.is_empty() {
         return Ok(links);
     }
-    let user_id = user.id;
-    let photos: Vec<(u64, String)> = db::query!(
-        "select distinct on (bottles.product_id) bottles.product_id, photos.name
-        from photos
-        join bottles on bottles.id = photos.bottle_id and bottles.user_id = photos.user_id
-        where photos.user_id = {user_id} and bottles.product_id in ({...product_ids})
-        order by bottles.product_id,
-            case bottles.status when 'open' then 0 when 'sealed' then 1 else 2 end,
-            photos.id desc"
-    )
-    .select_as()
-    .await?;
+    let shown = user
+        .photos()
+        .join("bottles", Photo::bottle_id.eq(Bottle::id) & Bottle::user_id.eq(user.id))
+        .filter(Bottle::product_id.eq(Product::id))
+        .order_by(bottles::open_first())
+        .order_by(Photo::id.desc())
+        .limit(1)
+        .select_column(Photo::name);
+    let photos: Vec<(u64, Option<String>)> = db::table("products")
+        .filter(Product::id.is_in(product_ids.iter().copied()))
+        .select((Product::id, shown.alias("photo")))
+        .get()
+        .await?;
     for (product_id, name) in photos {
+        let Some(name) = name else { continue };
         links.insert(product_id, files::link(&name).await?);
     }
     Ok(links)

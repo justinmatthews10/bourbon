@@ -54,8 +54,12 @@ the same moment. Test that in the browser tests. "Two admins delete their accoun
 app (SEC-2): one always stayed, and both went once the lock was taken out.
 
 ## Phase 4
+- **One Clippy check is switched off on purpose,** at `is_first_tab` in `src/stash/listing.rs`: it asks for a copy where serde always hands over a reference. Take it out when serde no longer needs that (STD-10).
 - **Back before a tab has loaded anything new** can still show the last person's page after the session ended or changed in another tab. The tab doesn't know yet. Closing it means tabs telling each other about logins and logouts (2026-12-26, found while fixing the Back button).
 - **Watch:** the typed-address test in `e2e/story-0-1-back-other-person.spec.ts` failed once in WebKit (a heading wasn't found) and then passed over 100 repeats. No cause found.
+
+- [ ] On a small phone, the tab bar partly covers a button at some scroll positions. A short scroll shows it, and what has keyboard focus is never covered. (UX-9)
+- [ ] A few functions are over the size guide of about 60 lines: `Actions` in `bottle-row.tsx`, `ConfirmRemove`, `usePhotoUpload`, `StashFilters`, `ShelfIndex` and `BottlesEdit`. (STD-9)
 
 ## For later phases
 Deleting an account happens in one place: `src/actions/accounts.rs`. Anything new that belongs to a person is deleted there.

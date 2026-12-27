@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { expect, test } from '@playwright/test';
 
-import { addBottles, bourbonId, mergeElsewhere, openBourbon, signUpNew, suggest } from './support';
+import { addBottles, bourbonId, mergeElsewhere, openBourbon, rate, signUpNew, suggest } from './support';
 
 const KEPT = 'Velvet Plough Bonded';
 
@@ -42,4 +42,22 @@ test('story 2.4 regression: a shelf button of a bourbon merged meanwhile says no
     await expect(page.getByTestId('status')).toContainText('so nothing was changed');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(KEPT);
     await expect(page.getByTestId('shelf-state')).toHaveText('Owned · 1 sealed');
+});
+
+test('story 3.4 regression: removing a rating of a bourbon merged meanwhile says it is still there', async ({
+    page,
+}) => {
+    await signUpNew(page);
+    await openBourbon(page, KEPT);
+    const kept = bourbonId(page);
+    await suggest(page, `Plover ${randomUUID().slice(0, 8)}`);
+    await rate(page, 3, '2026-05-05');
+    await mergeElsewhere(page, bourbonId(page), kept);
+
+    await page.getByRole('button', { name: /^Remove the tasting/ }).click();
+    await page.getByTestId('remove-tasting-confirm').click();
+    await expect(page.getByTestId('status')).toContainText("so it wasn't removed");
+    await expect(page.getByTestId('status')).toContainText('This is the one we kept.');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(KEPT);
+    await expect(page.getByTestId('tasting')).toHaveCount(1);
 });

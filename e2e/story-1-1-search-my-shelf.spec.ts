@@ -67,6 +67,53 @@ test('story 1.1: what is not on my shelf can be looked up in the catalog', async
     await expect(page.getByTestId('result')).toHaveCount(2);
 });
 
+test('story 1.1: while an answer is late or lost, the page says which search it still shows', async ({
+    page,
+    context,
+}) => {
+    await openDemoStash(page);
+    const late = page.getByTestId('late-answer');
+    await search(page).fill('velvet');
+    await expect(count(page)).toContainText('"velvet"');
+    await expect(late).toBeEmpty();
+
+    let answer = () => {};
+    const held = new Promise<void>((resolve) => (answer = resolve));
+    await page.route('**/shelf?q=goose', async (route) => {
+        await held;
+        await route.continue();
+    });
+    await search(page).fill('goose');
+    await expect(late).toHaveText('No answer for "goose" yet. This is still the one for "velvet".');
+    answer();
+    await expect(results(page)).toContainText('Marble Goose');
+    await expect(late).toBeEmpty();
+
+    await context.setOffline(true);
+    await search(page).fill('moth');
+    await expect(page.getByTestId('request-problem')).toContainText("Couldn't reach Bourbon.");
+    await expect(late).toHaveText('No answer for "moth" yet. This is still the one for "goose".');
+    await context.setOffline(false);
+    await search(page).press('Enter');
+    await expect(results(page)).toContainText('Lantern Moth');
+    await expect(late).toBeEmpty();
+});
+
+test('story 1.1: filters that hide the answer are named, and can be left out', async ({ page }) => {
+    await openDemoStash(page);
+    await page.goto('/shelf?q=moth&style=wheated&status=finished');
+    const none = page.getByTestId('no-results');
+    await expect(none).toContainText('Your filters are on, so they may be hiding it.');
+    await expect(none.getByRole('link')).toHaveText(['Search without filters', 'Search the catalog']);
+    // Open filters push that down on a phone. The way out beside the count stays in sight.
+    await page.setViewportSize({ width: 375, height: 667 });
+    await page.getByRole('button', { name: /^Filters/ }).click();
+    await expect(page.getByRole('link', { name: 'Clear filters' })).toBeInViewport({ ratio: 1 });
+    await none.getByRole('link', { name: 'Search without filters' }).click();
+    await expect(results(page)).toContainText('Lantern Moth Barrel Proof');
+    await expect(page.getByRole('button', { name: /^Filters/ })).toBeFocused();
+});
+
 test('story 1.1: the search returns to the tab it started from', async ({ page }) => {
     await openDemoStash(page);
     await page.getByRole('link', { name: /^Wishlist/ }).click();

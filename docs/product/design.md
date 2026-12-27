@@ -126,7 +126,7 @@ Designed for the phone first; bigger screens get more room, never different feat
 |---|---|---|---|
 | Phone, under 640px | One column; stash grid 5 slots wide | Bottom sheet over the page | Bottom tab bar |
 | Tablet, 640–1023px | One column, content up to 720px; grid 8 wide | Bottom sheet | Bottom tab bar |
-| Desktop, 1024px and up | Sidebar, content and a docked details panel (like a character pane beside your bags); max width 1280px | Docked panel on the right. **Hovering** or focusing a slot previews it there, and a click keeps it | Left sidebar with labels |
+| Desktop, 1024px and up | Sidebar, content and a docked details panel (like a character pane beside your bags); max width 1280px | Docked panel on the right. **Hovering** or focusing a slot previews it there. A click keeps it, with its buttons, until another click or Esc: passing other slots doesn't replace it | Left sidebar with labels |
 
 The stash opens as a list. The Grid/List switch beside Sort is remembered on that device. Search results and the wishlist are always lists. In a list, the docked panel shows the facts without buttons, because the rows have them.
 
@@ -185,7 +185,7 @@ Built with Tailwind's `sm` / `lg` breakpoints (640 / 1024). The `ux-reviewer` ta
 **Toasts**
 - "Added to your stash"
 - "Weller Special Reserve opened" (with *Undo*)
-- "Last bottle finished. Moved to Tasted." (with *Undo*)
+- "Last bottle of Blanton's finished. Moved to Tasted." (with *Undo*)
 - "Found it. Blanton's moved to your stash." (from the wishlist)
 - Later: "Achievement: Bonded — taste 10 bottled-in-bonds"
 

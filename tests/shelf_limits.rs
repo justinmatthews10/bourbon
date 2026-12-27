@@ -171,6 +171,16 @@ async fn sec_an_id_that_cannot_exist_on_a_form_gets_an_answer(app: Application) 
         )
         .await
         .assert_redirect();
+        let photo = ("PUT", &*format!("{edit}/photo"));
+        send(
+            &app,
+            &person,
+            photo,
+            "/shelf",
+            json!({ "upload": id, "shown_photo": id }),
+        )
+        .await
+        .assert_invalid_messages(&[("photo", "The photo didn't arrive in time. Add it again.")]);
     }
     assert_eq!(person.bottles().count().await?, 1);
     assert_eq!(Product::find_or_fail(product.id).await?.id, product.id);

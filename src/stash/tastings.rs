@@ -5,14 +5,14 @@
 
 use std::collections::HashMap;
 
-use laravel::db;
+use laravel::db::{self, Builder};
 use laravel::model::{create, update};
 use laravel::numeric::Decimal;
 use laravel::time::Timestamp;
 use laravel::time::civil::Date;
 use laravel::validation::InvalidInput;
 
-use crate::models::{FlavorTag, Tasting, User};
+use crate::models::{FlavorTag, Product, Tasting, User};
 use crate::rules::Paragraphs;
 use crate::stash::{dates, lock, releases, shelf};
 
@@ -157,7 +157,7 @@ pub async fn remove(
 }
 
 /// The person's latest rating and average for each of these bourbons, by bourbon id. Those they never rated are left
-/// out. Latest is by the date tasted, then by when it was added.
+/// out.
 pub async fn ratings(user: &User, product_ids: &[u64]) -> laravel::Result<HashMap<u64, Rating>> {
     if product_ids.is_empty() {
         return Ok(HashMap::new());
@@ -165,6 +165,7 @@ pub async fn ratings(user: &User, product_ids: &[u64]) -> laravel::Result<HashMa
     let user_id = user.id;
     let ratings = db::query!(
         "select product_id,
+            -- As in `latest_first`.
             (array_agg(stars order by tasted_on desc, id desc))[1] as latest,
             round(avg(stars), 1) as average,
             count(*) as tastings
@@ -181,7 +182,23 @@ pub async fn newest(user: &User, product_id: u64) -> laravel::Result<u64> {
     Ok(of_bourbon(user, product_id).max(Tasting::id).await?.unwrap_or(0))
 }
 
-pub fn of_bourbon(user: &User, product_id: u64) -> db::Builder<Tasting> {
+/// What "latest" and "newest first" mean everywhere: by the date tasted, then by when it was added.
+pub fn latest_first(tastings: Builder<Tasting>) -> Builder<Tasting> {
+    tastings
+        .order_by(Tasting::tasted_on.desc())
+        .order_by(Tasting::id.desc())
+}
+
+/// Inside a query about bourbons: the person's latest rating of each, null without one.
+pub(super) fn latest_stars(user: &User) -> Builder {
+    Tasting::query()
+        .filter(Tasting::user_id.eq(user.id) & Tasting::product_id.eq(Product::id))
+        .scope(latest_first)
+        .limit(1)
+        .select_column(Tasting::stars)
+}
+
+pub fn of_bourbon(user: &User, product_id: u64) -> Builder<Tasting> {
     user.tastings().filter(Tasting::product_id.eq(product_id))
 }
 

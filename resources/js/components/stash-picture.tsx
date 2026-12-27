@@ -1,24 +1,36 @@
 import { BottleImage } from '@/components/bottle-image';
-import { BottlePhoto } from '@/components/bottle-photo';
+import { usePhotoLoading } from '@/lib/photo-loading';
 import type { StashBourbon } from '@/lib/stash';
 import { cn } from '@/lib/utils';
 
 interface StashPictureProps {
     bourbon: StashBourbon;
-    className?: string;
+    /** Give it a size. */
+    className: string;
 }
 
-/** A bourbon in someone's own stash: their photo of a bottle if there's one that loads, otherwise the drawing. */
+/**
+ * A bourbon in someone's own stash: their photo of a bottle, or the drawing if there's none, while it loads, and when it
+ * doesn't. Its address runs out after a while.
+ */
 export function StashPicture({ bourbon, className }: StashPictureProps) {
-    const drawing = <BottleImage product={bourbon} small className={className} />;
-    if (!bourbon.my_photo_url) return drawing;
+    const { my_photo_url: url } = bourbon;
+    const { loaded, broken, onLoad, onError } = usePhotoLoading(url);
+    if (!url || broken) return <BottleImage product={bourbon} small className={className} />;
 
     return (
-        <BottlePhoto
-            photo={{ url: bourbon.my_photo_url }}
-            small
-            fallback={drawing}
-            className={cn('rounded-sm', className)}
-        />
+        <span className={cn('relative block', className)}>
+            {!loaded && <BottleImage product={bourbon} small className="size-full" />}
+            {/* The name is beside it, so it adds nothing for a screen reader. */}
+            <img
+                src={url}
+                alt=""
+                data-testid="my-photo"
+                loading="lazy"
+                onLoad={onLoad}
+                onError={onError}
+                className={cn('absolute inset-0 size-full rounded-sm object-cover', !loaded && 'opacity-0')}
+            />
+        </span>
     );
 }

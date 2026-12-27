@@ -173,7 +173,7 @@ export function BottleRow({ bottle }: { bottle: Bottle }) {
     return (
         <li data-testid="bottle" className="border-t py-4 last:pb-0">
             <Facts bottle={bottle} />
-            {bottle.photo && <BottlePhoto photo={bottle.photo} className="mt-3 h-44" />}
+            {bottle.photo && <BottlePhoto photo={bottle.photo} size="medium" />}
             <Actions key={bottle.status} bottle={bottle} />
         </li>
     );

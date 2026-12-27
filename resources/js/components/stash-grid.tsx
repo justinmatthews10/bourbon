@@ -33,7 +33,8 @@ function Slot({ bourbon, details }: { bourbon: StashBourbon; details: StashDetai
     const { id, name, availability, state } = bourbon;
     const kept = details.kept?.id === id;
 
-    function keep(event: MouseEvent) {
+    function press(event: MouseEvent) {
+        if (kept) return details.letGo(id);
         details.keep(id);
         // Pressed with a key or by a screen reader, not clicked: go on to what it opened.
         if (wide && event.detail === 0) window.requestAnimationFrame(() => document.getElementById(DOCKED_ID)?.focus());
@@ -48,7 +49,7 @@ function Slot({ bourbon, details }: { bourbon: StashBourbon; details: StashDetai
                 .filter(Boolean)
                 .join(', ')}
             {...(wide ? { 'aria-pressed': kept } : { 'aria-haspopup': 'dialog' })}
-            onClick={keep}
+            onClick={press}
             onPointerEnter={() => details.preview(id)}
             onFocus={() => details.preview(id)}
             className={cn(

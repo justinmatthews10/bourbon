@@ -3,12 +3,14 @@ import { createInertiaApp, router } from '@inertiajs/react';
 
 import { leaveWhatIsGone } from '@/lib/already-gone';
 import { forgetOtherPersonsHistory } from '@/lib/other-persons-history';
+import { refreshOnBack } from '@/lib/refresh-on-back';
 import { sendShownPerson } from '@/lib/shown-person';
 
 if (typeof document !== 'undefined') {
     forgetOtherPersonsHistory();
     sendShownPerson();
     leaveWhatIsGone();
+    refreshOnBack();
 }
 
 void createInertiaApp({

@@ -3,7 +3,7 @@
 //!
 //! A date that can't be right fails with a message for its field: `purchase_date`, `opened_on` or `finished_on`.
 
-use laravel::db;
+use laravel::db::{self, Raw};
 use laravel::model::{create, update};
 use laravel::time::Timestamp;
 use laravel::time::civil::Date;
@@ -239,6 +239,11 @@ pub async fn undo(user: &User, bottle_id: u64, shown: BottleStatus) -> laravel::
         Ok(Some(bottle))
     })
     .await
+}
+
+/// The order of someone's bottles: open, then sealed, then finished.
+pub fn open_first() -> Raw {
+    db::raw!("case bottles.status when 'open' then 0 when 'sealed' then 1 else 2 end")
 }
 
 fn opening_problem(bottle: &Bottle, opened_on: Date) -> Option<&'static str> {

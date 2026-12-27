@@ -57,10 +57,12 @@ declare module '@inertiajs/core' {
     export interface InertiaConfig {
         sharedPageProps: {
             auth: { user: User | null; admin: boolean };
+            /** When the server made this page, in milliseconds. */
+            made_at: number;
             /** A one-time message from the page before, such as why Google login didn't work. */
             status: string | null;
-            /** Whether there's a place to keep people's own photos. */
-            photos: boolean;
+            /** `null` when there's no place to keep people's own photos. */
+            photos: { most_bytes: number } | null;
         };
         /** What goes with that message. */
         flashDataType: {

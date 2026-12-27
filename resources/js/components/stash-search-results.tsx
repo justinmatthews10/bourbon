@@ -1,9 +1,10 @@
 import { Link } from '@inertiajs/react';
 
+import { ClearFilters } from '@/components/clear-filters';
 import { describeStars } from '@/components/stars';
 import { Button } from '@/components/ui/button';
 import { describeShelf } from '@/lib/shelf';
-import { meansFinished, type Asked, type StashBourbon } from '@/lib/stash';
+import { countFilters, meansFinished, type Asked, type StashBourbon } from '@/lib/stash';
 
 function Result({ bourbon, alwaysFinished }: { bourbon: StashBourbon; alwaysFinished: boolean }) {
     const { id, name, brand, state, my_rating: rating } = bourbon;
@@ -26,16 +27,31 @@ function Result({ bourbon, alwaysFinished }: { bourbon: StashBourbon; alwaysFini
     );
 }
 
+interface StashSearchResultsProps {
+    asked: Asked;
+    /** With what's in the search box by now. */
+    wanted: Asked;
+    bourbons: StashBourbon[];
+}
+
 /** The store lookup: every match on the whole shelf, in a plain list. */
-export function StashSearchResults({ asked, bourbons }: { asked: Asked; bourbons: StashBourbon[] }) {
+export function StashSearchResults({ asked, wanted, bourbons }: StashSearchResultsProps) {
     const { q, filters } = asked;
+    const filtered = countFilters(filters) > 0;
     if (bourbons.length === 0) {
         return (
             <div data-testid="no-results" className="mt-3 rounded-lg border-2 bg-panel p-6">
-                <p>It may still be in the catalog.</p>
-                <Button asChild size="touch" className="mt-4">
-                    <Link href={`/catalog?${new URLSearchParams({ q })}`}>Search the catalog</Link>
-                </Button>
+                <p>{filtered ? 'Your filters are on, so they may be hiding it.' : 'It may still be in the catalog.'}</p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                    {filtered && (
+                        <Button asChild size="touch">
+                            <ClearFilters asked={wanted} label="Search without filters" />
+                        </Button>
+                    )}
+                    <Button asChild size="touch" variant={filtered ? 'outline' : 'default'}>
+                        <Link href={`/catalog?${new URLSearchParams({ q })}`}>Search the catalog</Link>
+                    </Button>
+                </div>
             </div>
         );
     }

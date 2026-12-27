@@ -13,8 +13,6 @@ const PER_HOUR: u32 = 100;
 #[laravel::input]
 #[validate(authenticated)]
 pub struct File {
-    /// Must match `photos::MOST_BYTES`.
-    #[validate(between(1, 2_000_000).message("That photo is too big. Try another one."))]
     size: i64,
 }
 
@@ -26,6 +24,9 @@ pub async fn store(
 ) -> laravel::Result<Redirect> {
     if !photos::enabled() {
         return Err(laravel::abort(404));
+    }
+    if !(1..=photos::MOST_BYTES).contains(&file.size) {
+        invalid!(size => "That photo is too big. Try another one.");
     }
     if let Err(blocked) = rate_limit::attempt(&format!("photos:{}", user.id), Limit::per_hour(PER_HOUR)).await? {
         let wait = wait::in_words(*blocked.retry_after());

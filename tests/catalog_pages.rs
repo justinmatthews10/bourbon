@@ -367,6 +367,15 @@ async fn story_2_1_a_merged_bourbon_leads_to_the_one_kept(app: Application) -> l
             .assert_redirect_to(format!("/catalog/{}", kept.id))
             .assert_session_has("status", "That one was a duplicate. This is the one we kept.");
     }
+    // After a change on the old page, what came of it isn't lost on the way.
+    app.get(format!("/catalog/{}", first.id))
+        .acting_as(&user)
+        .with_session(json!({ "status": "Tasting removed." }))
+        .await
+        .assert_session_has(
+            "status",
+            "Tasting removed. That one was a duplicate. This is the one we kept.",
+        );
     assert_eq!(names(&app, &user, "/catalog").await, ["Old Windmill"]);
     Ok(())
 }

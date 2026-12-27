@@ -110,8 +110,15 @@ test('story 0.1: changing your own name keeps your history', async ({ page }) =>
     await expect(page.getByTestId('status')).toHaveText('Your name is saved.');
     await expectPerson(page, 'Robin Taster');
 
-    const asked = recordVisits(page);
+    // It asks for the page again, because the name is on it. The saved one is there before the answer.
+    let answer = () => {};
+    const held = new Promise<void>((done) => (answer = done));
+    await page.route('**/catalog', async (route) => {
+        await held;
+        await route.continue();
+    });
     await page.goBack();
     await expect(page.getByRole('heading', { name: 'Catalog' })).toBeVisible();
-    expect(asked).toEqual([]);
+    answer();
+    await expectPerson(page, 'Robin Taster');
 });

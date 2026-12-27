@@ -47,7 +47,7 @@ test('story 2.1: on a phone, the page starts with the name and what can be done'
 
     await page.setViewportSize({ width: 1280, height: 800 });
     await expect(name).toHaveCount(1);
-    await expectInOrder(page.getByTestId('shelf-bar'), facts(page), bottles(page), tastings(page));
+    await expectInOrder(name, page.getByTestId('shelf-bar'), facts(page), bottles(page), tastings(page));
 });
 
 test('story 2.3: after adding, the new bottle is ready to open', async ({ page }) => {

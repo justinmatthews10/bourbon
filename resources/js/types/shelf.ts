@@ -11,8 +11,6 @@ export interface ShelfLine extends BottleCounts {
     /** Ids of the bottles the one-tap buttons are about. */
     next_to_open: number | null;
     next_to_finish: number | null;
-    /** Their own photo of one of these bottles. For the stash only, never the catalog. */
-    my_photo_url: string | null;
 }
 
 /** Someone's own photo of a bottle. The address works for a few minutes. */

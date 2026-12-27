@@ -148,13 +148,46 @@ test('story_2_6_the_stash_shows_the_drawing_when_a_photo_does_not_load', async (
     await expect(page.getByTestId('shelf-row').getByTestId('bottle-illustration')).toBeVisible();
 });
 
+test('story_2_6_a_photo_on_its_way_leaves_no_empty_space', async ({ page }) => {
+    await openBottle(page);
+    await addPhoto(page);
+    let answer = () => {};
+    const held = new Promise<void>((resolve) => (answer = resolve));
+    await page.route(`${STORAGE}**`, async (route) => {
+        await held;
+        await route.continue();
+    });
+    const color = () => photo(page).evaluate((image) => getComputedStyle(image).backgroundColor);
+    // Not reload(): that waits for the photo.
+    await page.goto(page.url(), { waitUntil: 'domcontentloaded' });
+    await expect(photo(page)).toBeVisible();
+    expect((await photo(page).boundingBox())!.height).toBe(320);
+    expect(await color()).not.toBe('rgba(0, 0, 0, 0)');
+    await page.goto('/shelf', { waitUntil: 'domcontentloaded' });
+    const row = page.getByTestId('shelf-row');
+    await expect(row.getByTestId('bottle-illustration')).toBeVisible();
+    answer();
+    await expect(row.getByTestId('bottle-illustration')).toHaveCount(0);
+    await expect(photo(row)).toBeVisible();
+
+    // Its next address, which is slow again, doesn't bring the drawing back.
+    const before = (await photo(row).getAttribute('src'))!;
+    await page.route(`${STORAGE}**`, () => {});
+    await page.waitForTimeout(1100);
+    await row.getByRole('button', { name: /^Open/ }).click();
+    await expect(photo(row)).not.toHaveAttribute('src', before);
+    await expect(row.getByTestId('bottle-illustration')).toHaveCount(0);
+});
+
 test('story_2_6_replace_and_remove', async ({ page }) => {
     await openBottle(page);
     await addPhoto(page);
     const first = await photo(page).getAttribute('src');
+    const file = new URL(first!).pathname;
 
     await choose(page, jpeg(phonePhoto()));
-    await expect(photo(page)).not.toHaveAttribute('src', first!);
+    // Not the whole address: every answer has a new one for the same photo.
+    await expect.poll(async () => (await photo(page).getAttribute('src'))!.includes(file)).toBe(false);
     expect((await stored(page)).look.width).toBe(80);
     // The old file goes right after the answer.
     await expect.poll(async () => (await page.request.get(first!)).status()).toBe(404);
