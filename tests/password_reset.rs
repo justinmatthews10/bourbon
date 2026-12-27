@@ -508,3 +508,25 @@ async fn story_0_4_regression_nul_in_a_link_is_a_dead_link(app: Application) {
         .await
         .assert_redirect_contains("/reset-password/");
 }
+
+#[laravel::test]
+async fn sec_reset_ends_phone_logins(app: Application) -> laravel::Result<()> {
+    let (mail, _http) = (mail::fake(), client::fake());
+    user_with_password(EMAIL).await?;
+    let phone_login = async |password: &str| {
+        app.post("/api/login")
+            .json(json!({ "email": EMAIL, "password": password }))
+            .await
+    };
+    let old = phone_login(PASSWORD).await.json()["token"].as_str().unwrap().to_owned();
+    app.get("/api/me/export").token(&old).await.assert_ok();
+
+    reset(&app, &new_link(&app, &mail).await, NEW_PASSWORD)
+        .await
+        .assert_redirect_to("/login");
+
+    app.get("/api/me/export").token(&old).await.assert_unauthorized();
+    phone_login(PASSWORD).await.assert_unprocessable();
+    phone_login(NEW_PASSWORD).await.assert_ok();
+    Ok(())
+}

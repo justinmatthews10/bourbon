@@ -16,7 +16,66 @@ function describeLogins({ password, google }: LoginMethods) {
     return google ? 'Google' : 'Email and password';
 }
 
-export default function ProfileShow({ logs_in_with: loginMethods }: { logs_in_with: LoginMethods }) {
+const files = [
+    { file: 'bourbon.json', label: 'Everything, in one file', kind: 'JSON' },
+    { file: 'stash.csv', label: 'Stash and wishlist', kind: 'CSV' },
+    { file: 'bottles.csv', label: 'Bottles', kind: 'CSV' },
+    { file: 'ratings.csv', label: 'Ratings and notes', kind: 'CSV' },
+];
+
+function Downloads() {
+    return (
+        <section aria-labelledby="downloads" className="mt-10">
+            <h2 id="downloads" className="text-lg font-medium">
+                Download your data
+            </h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+                CSV files open in a spreadsheet. The JSON file is for other apps. Left out: your name, email, date of
+                birth and photos, and bourbons you suggested.
+            </p>
+            <ul className="mt-2">
+                {files.map(({ file, label, kind }) => (
+                    <li key={file}>
+                        {/* Not a page of the app, so a plain link. */}
+                        <a
+                            href={`/profile/export/${file}`}
+                            download
+                            data-testid={`download-${file}`}
+                            className="inline-flex min-h-11 items-center text-primary underline"
+                        >
+                            {label} ({kind})
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </section>
+    );
+}
+
+function PhoneLogins({ count }: { count: number }) {
+    return (
+        <section aria-labelledby="phones" className="mt-10" data-testid="phone-logins">
+            <h2 id="phones" className="text-lg font-medium">
+                Phone app
+            </h2>
+            <p className="mt-1 mb-3">You're logged in on {count === 1 ? '1 phone' : `${count} phones`}.</p>
+            <AccountForm
+                action="/profile/phone-logins"
+                method="delete"
+                submitLabel={count === 1 ? 'Log out that phone' : 'Log out all phones'}
+                busyLabel="Logging out…"
+                data-testid="phone-logins-form"
+            />
+        </section>
+    );
+}
+
+interface ProfileShowProps {
+    logs_in_with: LoginMethods;
+    phone_logins: number;
+}
+
+export default function ProfileShow({ logs_in_with: loginMethods, phone_logins: phoneLogins }: ProfileShowProps) {
     const { user } = usePage().props.auth;
 
     return (
@@ -50,6 +109,8 @@ export default function ProfileShow({ logs_in_with: loginMethods }: { logs_in_wi
                         </dd>
                     </div>
                 </dl>
+                <Downloads />
+                {phoneLogins > 0 && <PhoneLogins count={phoneLogins} />}
                 <Link
                     href="/profile/delete"
                     data-testid="profile-delete"

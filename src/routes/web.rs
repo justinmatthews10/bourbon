@@ -4,9 +4,9 @@ use laravel::prelude::*;
 use laravel::rate_limit::Limit;
 
 use crate::http::handlers::{
-    account_deletion, admin, bottle_photos, bottle_status, bottles, catalog, google_login, google_registration,
-    google_relogin, password_reset, photo_uploads, profile, registration, reset_link, session, shelf, shelf_entries,
-    shelf_sort, suggestions, tastings, welcome,
+    account_deletion, admin, bottle_photos, bottle_status, bottles, catalog, exports, google_login,
+    google_registration, google_relogin, password_reset, phone_logins, photo_uploads, profile, registration,
+    reset_link, session, shelf, shelf_entries, shelf_sort, suggestions, tastings, welcome,
 };
 use crate::http::middleware::{
     never_cached, no_referrer, no_reset_while_logged_in, only_the_person_shown, require_admin,
@@ -64,6 +64,10 @@ pub fn routes(route: &mut Router) {
         route.get("/suggestions/create", suggestions::create);
         route.get("/profile", profile::show);
         route.put("/profile", profile::update);
+        route.delete("/profile/phone-logins", phone_logins::destroy);
+        route
+            .get("/profile/export/{file}", exports::show)
+            .middleware(Throttle::per_minute(30).bucket("export"));
         route.get("/profile/delete", account_deletion::create);
         route.post("/profile/delete", account_deletion::store);
         route.post("/profile/delete/google-login", google_relogin::store);
