@@ -33,6 +33,8 @@ WORKDIR /app
 COPY --from=server /usr/local/bin/bourbon /app/bourbon
 COPY --from=assets /app/public ./public
 COPY resources ./resources
+# For catalog:import and catalog:approve.
+COPY data/seed ./data/seed
 RUN mkdir -p storage/framework storage/logs && chown -R app:app storage
 USER app
 ENV APP_ENV=production APP_DEBUG=false LOG_CHANNEL=stderr SERVER_HOST=0.0.0.0 SERVER_PORT=8080 \

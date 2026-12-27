@@ -21,7 +21,8 @@ None of it matters while production has no release and no data.
    leaves addresses out in production, except on warnings and errors.
 8. **Turn on Google login.** `bin/deploy` doesn't pass `GOOGLE_CLIENT_ID` or `GOOGLE_CLIENT_SECRET` yet, so staging and
    production hide the button. Run `bin/setup-secrets google`, then add both to `bin/deploy`.
-9. **Get the bourbon catalog onto the hosted site.** The container leaves out `data/`, so `catalog:import` can't run there yet.
+9. **Put the bourbon catalog on the hosted site.** The container has the drafts and the approved list. After a deploy, run the
+   migrate job twice with other arguments: `catalog:import`, then `catalog:approve`. Both are safe to run again.
 10. **Give stock photos a public home.** The bourbon page reads them from the `public` disk, which on Cloud Run is wiped with
    the container. Before adding the first licensed photo, point that disk at `bourbon-public` and allow its address in
    `img-src` (`src/http/middleware/browser_protections.rs`). Until then every bourbon shows our drawing.
@@ -37,7 +38,7 @@ None of it matters while production has no release and no data.
    - Check by hand on staging: add, replace and remove a photo, and that R2 refuses a file of another size than announced.
      Locally the stand-in refuses it. The server checks the size limit again either way.
    - Deleting files happens just after the page answers. Without `--no-cpu-throttling` (step 6) it can wait for the next visit.
-   - Photos aren't in the nightly backups, which copy only the database. Decide whether that's fine.
+   - Photos aren't in the nightly backups, which copy only the database. The owner chose that (`decisions.md` K).
 
 ## After the first production deploy: make yourself the admin
 Log in on the live site **with Google** first. That proves the email is yours, and ends the access of anyone who signed up

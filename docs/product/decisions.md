@@ -84,6 +84,7 @@ Each record: the decision, why, and what it rules out. Date: 2026-12-12.
 - **Nothing disappears along with something else.** A bourbon with bottles or tastings can't be taken off the shelf in one go: those are removed one by one first. Taking one with that history off the wishlist makes it Tasted.
 - **Rating a bourbon on the wishlist keeps it there.** Tasting it doesn't mean the search is over. Adding a bottle takes it off.
 - **One photo per bottle** for now.
+- **Photos aren't in the nightly backups** (2026-12-27): one lost from storage is gone. Backing them up would also keep photos people deleted.
 
 ## J. Analytics: "value" means what you paid (2026-12-22)
 **Decision:** The analytics page (Job 7) reports only money you actually recorded, never what a bottle is worth today. F and `catalog.md` ("Not in the catalog") rule out market and resale prices, and the app has no source for them.
