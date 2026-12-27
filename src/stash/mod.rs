@@ -9,8 +9,9 @@ mod lines;
 pub mod lock;
 pub mod merge;
 mod new_bottles;
+mod releases;
 pub mod shelf;
 pub mod tastings;
 
 pub use lines::{ShelfLine, shelf_lines};
-pub use new_bottles::NewBottles;
+pub use new_bottles::{NewBottles, as_typed};

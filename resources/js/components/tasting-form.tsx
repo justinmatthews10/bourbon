@@ -4,12 +4,14 @@ import * as React from 'react';
 import { ClearOnSubmit } from '@/components/clear-on-submit';
 import { Field } from '@/components/field';
 import { FocusFirstError } from '@/components/focus-first-error';
+import { ReleaseSelect } from '@/components/release-select';
 import { StarRating } from '@/components/star-rating';
 import { TodayField } from '@/components/today-field';
 import { Button } from '@/components/ui/button';
-import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import type { FlavorFamily, FlavorTag, ReleaseChoice, Tasting } from '@/types/tasting';
+import { WholeFormError } from '@/components/whole-form-error';
+import type { Release } from '@/types';
+import type { FlavorFamily, FlavorTag, Tasting } from '@/types/tasting';
 
 const families: Record<FlavorFamily, string> = {
     sweet: 'Sweet',
@@ -67,10 +69,11 @@ interface NotesProps {
     tasting?: Tasting;
     flavorTags: FlavorTag[];
     errors: Errors;
+    level: 'h2' | 'h3';
 }
 
 /** Closed until asked for, because stars are enough. Once open it stays, so nothing typed gets out of sight. */
-function NotesAndFlavors({ tasting, flavorTags, errors }: NotesProps) {
+function NotesAndFlavors({ tasting, flavorTags, errors, level: Heading }: NotesProps) {
     const filledIn = !!tasting && (notes.some(({ name }) => tasting[name]) || tasting.flavor_tags.length > 0);
     const [open, setOpen] = React.useState(filledIn);
     const heading = React.useRef<HTMLHeadingElement>(null);
@@ -97,9 +100,9 @@ function NotesAndFlavors({ tasting, flavorTags, errors }: NotesProps) {
     return (
         <section aria-labelledby="notes-heading" className="grid min-w-0 gap-4 border-t pt-4">
             <div>
-                <h3 ref={heading} id="notes-heading" tabIndex={-1} className="font-medium outline-none">
+                <Heading ref={heading} id="notes-heading" tabIndex={-1} className="font-medium outline-none">
                     Notes and flavors
-                </h3>
+                </Heading>
                 <p className="mt-1 text-sm text-muted-foreground">All optional. Up to 1000 characters in each box.</p>
             </div>
             {notes.map(({ name, label, hint }) => (
@@ -116,37 +119,17 @@ function NotesAndFlavors({ tasting, flavorTags, errors }: NotesProps) {
     );
 }
 
-/** Why nothing was saved, when it isn't about one field. It takes focus, so it's read out and scrolls into view. */
-function WholeFormError({ errors }: { errors: Errors }) {
-    const message = React.useRef<HTMLParagraphElement>(null);
-
-    React.useEffect(() => {
-        if (errors.form) message.current?.focus();
-    }, [errors]);
-
-    if (!errors.form) return null;
-
-    return (
-        <p
-            ref={message}
-            tabIndex={-1}
-            data-testid="form-error"
-            className="rounded-md border border-destructive p-3 text-sm text-destructive outline-none"
-        >
-            {errors.form}
-        </p>
-    );
-}
-
 interface TastingFormProps {
     action: string;
     method: 'post' | 'put';
     /** What the page showed, so the server can tell what changed since. */
     shown: Record<string, string | number>;
     tasting?: Tasting;
-    releases: ReleaseChoice[];
+    releases: Release[];
     flavorTags: FlavorTag[];
     submitLabel: string;
+    /** One below the heading the form is under. */
+    headingLevel?: 'h2' | 'h3';
     onSaved?: () => void;
     /** The way out without saving. */
     cancel: React.ReactNode;
@@ -161,6 +144,7 @@ export function TastingForm({
     releases,
     flavorTags,
     submitLabel,
+    headingLevel = 'h3',
     onSaved,
     cancel,
 }: TastingFormProps) {
@@ -184,7 +168,13 @@ export function TastingForm({
                         <input key={field} type="hidden" name={field} value={value} />
                     ))}
                     <Field name="stars" label="Your rating" error={errors.stars}>
-                        {(control) => <StarRating {...control} defaultValue={tasting?.stars} />}
+                        {(control) => (
+                            <StarRating
+                                {...control}
+                                defaultValue={tasting?.stars}
+                                onChoose={() => clearErrors('stars')}
+                            />
+                        )}
                     </Field>
                     <TodayField
                         name="tasted_on"
@@ -192,22 +182,8 @@ export function TastingForm({
                         error={errors.tasted_on}
                         defaultValue={tasting?.tasted_on}
                     />
-                    {releases.length > 0 && (
-                        // Its own id: the bottle form on the same page can have a release list too.
-                        <Field name="tasted-release" label="Release (optional)" error={errors.release_id}>
-                            {(control) => (
-                                <Select {...control} name="release_id" defaultValue={tasting?.release?.id ?? ''}>
-                                    <option value="">Not sure, or none of these</option>
-                                    {releases.map((release) => (
-                                        <option key={release.id} value={release.id}>
-                                            {release.label}
-                                        </option>
-                                    ))}
-                                </Select>
-                            )}
-                        </Field>
-                    )}
-                    <NotesAndFlavors tasting={tasting} flavorTags={flavorTags} errors={errors} />
+                    <ReleaseSelect releases={releases} chosen={tasting?.release?.id} error={errors.release_id} />
+                    <NotesAndFlavors tasting={tasting} flavorTags={flavorTags} errors={errors} level={headingLevel} />
                     <div className="flex flex-wrap gap-3">
                         <Button type="submit" size="touch" disabled={processing} data-testid="tasting-submit">
                             {processing ? 'Saving…' : submitLabel}

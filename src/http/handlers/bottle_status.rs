@@ -6,6 +6,8 @@ use laravel::prelude::*;
 use laravel::time::civil::Date;
 use serde_json::json;
 
+use super::shelf::stay_put;
+use crate::http::Id;
 use crate::models::{Bottle, BottleStatus, User};
 use crate::stash::bottles;
 
@@ -25,7 +27,7 @@ pub struct Move {
 
 pub async fn update(
     user: Authenticated<User>,
-    Params(id): Params<u64>,
+    Params(Id(id)): Params<Id>,
     Valid(form): Valid<Move>,
 ) -> laravel::Result<Redirect> {
     let Some(on) = form.on else {
@@ -39,7 +41,7 @@ pub async fn update(
         finished.map(|finished| (finished.bottle, finished.was_last))
     };
     let Some((bottle, was_last)) = moved else {
-        return Ok(Redirect::back().with("status", CHANGED));
+        return stay_put(CHANGED);
     };
 
     let status = match bottle.status {
@@ -48,7 +50,7 @@ pub async fn update(
         _ => format!("{} opened.", name(&bottle).await?),
     };
     inertia::flash("undo", json!({ "bottle": bottle.id, "shown": bottle.status }))?;
-    Ok(Redirect::back().with("status", status))
+    stay_put(status)
 }
 
 #[laravel::input]
@@ -60,7 +62,7 @@ pub struct Shown {
 /// Undo: one step back.
 pub async fn destroy(
     user: Authenticated<User>,
-    Params(id): Params<u64>,
+    Params(Id(id)): Params<Id>,
     Valid(page): Valid<Shown>,
 ) -> laravel::Result<Redirect> {
     let status = match bottles::undo(&user, id, page.shown).await? {
@@ -70,7 +72,7 @@ pub async fn destroy(
         }
         Some(bottle) => format!("Undone. {} is sealed again.", name(&bottle).await?),
     };
-    Ok(Redirect::back().with("status", status))
+    stay_put(status)
 }
 
 /// With its release, to tell which one it was.

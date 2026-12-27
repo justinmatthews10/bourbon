@@ -8,7 +8,7 @@ use laravel::numeric::Decimal;
 use laravel::prelude::*;
 use laravel::time::civil::date;
 
-use common::{add_bottles, assert_not_found, assert_refused, person_and_bourbon, shelf_state, suggested_by};
+use common::{add_bottles, add_one, assert_not_found, assert_refused, person_and_bourbon, shelf_state, suggested_by};
 
 #[laravel::test]
 async fn story_2_3_adding_three_makes_three_sealed_bottles_that_share_the_details(
@@ -71,7 +71,7 @@ async fn story_2_3_limits_are_checked(_app: Application) -> laravel::Result<()> 
         ..usual()
     };
     let wrong_count = "Enter a whole number from 1 to 24.";
-    let wrong_price = "Enter a price from 0 to 999,999.99, with at most 2 decimals.";
+    let wrong_price = "Enter an amount from 0 to 999,999.99, like 45.50.";
     let wrong_size = "Choose a size from the list.";
 
     for (wrong, field, message) in [
@@ -275,5 +275,25 @@ async fn story_a_1_nothing_lands_on_a_merged_bourbon(_app: Application) -> larav
         person.shelf_entries().count().await? + person.bottles().count().await?,
         0
     );
+    Ok(())
+}
+
+#[laravel::test]
+async fn story_2_1_the_same_form_sent_twice_adds_its_bottles_once(_app: Application) -> laravel::Result<()> {
+    let (person, product) = person_and_bourbon().await?;
+    add_one(&User::factory().create().await?, &product).await?;
+    let mut form = NewBottles {
+        count: 2,
+        shown_newest: Some(bottles::newest(&person, product.id).await?),
+        ..NewBottles::default()
+    };
+    assert_eq!(form.shown_newest, Some(0));
+
+    assert_eq!(add_bottles(&person, &product, &form).await?.len(), 2);
+    assert_eq!(add_bottles(&person, &product, &form).await?.len(), 0);
+    assert_eq!(person.bottles().count().await?, 2);
+
+    form.shown_newest = Some(bottles::newest(&person, product.id).await?);
+    assert_eq!(add_bottles(&person, &product, &form).await?.len(), 2);
     Ok(())
 }

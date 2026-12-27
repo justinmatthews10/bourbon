@@ -117,6 +117,19 @@ pub async fn put_on_shelf(person: &User, product: &Product, state: Option<ShelfS
     }
 }
 
+pub async fn add_one(person: &User, product: &Product) -> laravel::Result<Bottle> {
+    Ok(add_bottles(person, product, &NewBottles::default()).await?.remove(0))
+}
+
+/// Removes the bottle from a page that shows it as it is now.
+pub async fn remove(person: &User, bottle: &Bottle) -> laravel::Result<Option<ShelfState>> {
+    let shown = Bottle::find_or_fail(bottle.id).await?.updated_at;
+    let removed = bottles::remove(person, bottle.id, Some(shown)).await?;
+    let removed = removed.ok_or_else(|| laravel::Error::msg("nothing was removed"))?;
+    assert_eq!(removed.product_id, bottle.product_id);
+    Ok(removed.state)
+}
+
 /// `None` if the bourbon isn't on the person's shelf.
 pub async fn shelf_state(person: &User, product: &Product) -> laravel::Result<Option<ShelfState>> {
     let entries = person.shelf_entries().filter(ShelfEntry::product_id.eq(product.id));

@@ -64,9 +64,11 @@ export async function expectAccessible(page: Page, errors: string[]) {
     // A color halfway through a fade isn't one anyone reads.
     await page.evaluate(() => Promise.allSettled(document.getAnimations().map((animation) => animation.finished)));
 
-    // On its way down, the tab bar at the bottom of small screens covers part of whatever is behind it. At the end of the
-    // page it covers nothing, so there every button counts at its full size.
-    await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+    // Where the tab bar floats, it covers part of whatever is behind it on the way down. At the end of the page it covers
+    // nothing, so there every button counts at its full size.
+    const tabBar = page.locator('[data-testid=tab-bar].sticky');
+    if (await tabBar.isVisible())
+        await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
 
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag22aa']).analyze();
     expect(results.violations).toEqual([]);
@@ -127,3 +129,65 @@ export async function openBourbon(page: Page, name: string) {
     await page.getByTestId('result').filter({ hasText: name }).first().click();
     await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
 }
+
+/** Adds bottles of the bourbon whose page is open. It ends on that page again. */
+export async function addBottles(page: Page, count = 1) {
+    await page.getByRole('link', { name: /^(Add bottle|Found it)$/ }).click();
+    if (count > 1) {
+        await page.getByRole('button', { name: /^Add (release|price)/ }).click();
+        await page.getByLabel('How many?').fill(String(count));
+    }
+    await page.getByTestId('add-submit').click();
+    await expect(page.getByTestId('status')).toContainText(/^(Added|Found it)/);
+}
+
+/** Taps the stars where this rating is: 3.5 is the left half of the fourth star. */
+export async function tapStars(page: Page, stars: number) {
+    const box = (await page.getByTestId('stars').boundingBox())!;
+    await page.getByTestId('stars').click({ position: { x: box.width * ((stars - 0.25) / 5), y: box.height / 2 } });
+}
+
+/** Rates the bourbon whose page is open. */
+export async function rate(page: Page, stars: number, day?: string) {
+    await page.getByTestId('rate').click();
+    await tapStars(page, stars);
+    if (day) await page.getByLabel('Date tasted').fill(day);
+    await page.getByTestId('tasting-submit').click();
+    await expect(page.getByTestId('status')).toContainText('Rating saved.');
+}
+
+/** Suggests a bourbon with a name no other test uses. It ends on its page. */
+export async function suggest(page: Page, name: string) {
+    await page.goto('/suggestions/create');
+    await page.getByLabel('Name', { exact: true }).fill(name);
+    await page.getByLabel('Brand', { exact: true }).fill(name);
+    await page.getByLabel('Distillery', { exact: true }).fill('Made-Up Hollow');
+    await page.getByLabel('Proof', { exact: true }).fill('90');
+    await page.getByTestId('suggestion-submit').click();
+    await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
+}
+
+export const bourbonId = (page: Page) => new URL(page.url()).pathname.split('/').pop()!;
+
+/** What an admin does elsewhere while someone has a page of the first bourbon open. */
+export async function mergeElsewhere(page: Page, gone: string, kept: string) {
+    const context = await page.context().browser()!.newContext();
+    const admin = await context.newPage();
+    await logIn(admin, 'admin@example.test');
+    // Other tests merge into the same bourbon at the same moment, and a merge is refused if it changed meanwhile.
+    await expect(async () => {
+        await admin.goto(`/admin/catalog/${gone}/merge/${kept}`);
+        await admin.getByTestId('merge').click();
+        await expect(admin.getByTestId('status')).toContainText('is merged into', { timeout: 2000 });
+    }).toPass();
+    await context.close();
+}
+
+/** The person's own tomorrow, as a date field takes it. */
+export const tomorrow = (page: Page) =>
+    page.evaluate(() => {
+        const day = new Date();
+        day.setDate(day.getDate() + 1);
+
+        return day.toLocaleDateString('en-CA');
+    });

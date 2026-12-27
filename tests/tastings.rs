@@ -127,7 +127,7 @@ async fn story_3_1_a_release_must_be_one_of_the_bourbons_own(app: Application) -
 async fn story_3_1_the_same_form_sent_twice_is_saved_once(app: Application) -> laravel::Result<()> {
     let (person, product) = person_and_bourbon().await?;
     let tag = FlavorTag::query().first_or_fail().await?;
-    let form = json!({ "nose": "Warm bread", "flavor_tags": [tag.id], "newest_shown": 0 });
+    let form = json!({ "nose": "Warm bread", "flavor_tags": [tag.id], "shown_newest": 0 });
 
     rate(&app, &person, &product, form.clone()).await;
     rate(&app, &person, &product, form.clone())
@@ -154,7 +154,7 @@ async fn story_3_1_the_same_form_sent_twice_is_saved_once(app: Application) -> l
     // The page made after the first one was saved can save an equal one.
     let newest: Option<u64> = person.tastings().max(Tasting::id).await?;
     let mut again = form;
-    again["newest_shown"] = json!(newest);
+    again["shown_newest"] = json!(newest);
     rate(&app, &person, &product, again).await;
     assert_eq!(person.tastings().count().await?, 8);
     Ok(())

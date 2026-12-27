@@ -50,7 +50,10 @@ async fn story_3_3_latest_on_shelf_average_on_page(app: Application) -> laravel:
     // By date, then the one added last. (4 + 2.5 + 5) / 3 = 3.83
     assert_eq!(ids(&shown), [json!(same_day.id), json!(newest.id), json!(oldest.id)]);
     assert_eq!((&shown["latest"], &shown["average"]), (&json!("2.5"), &json!("3.8")));
-    assert_eq!((&shown["total"], &shown["newest_id"]), (&json!(3), &json!(oldest.id)));
+    assert_eq!(
+        (&shown["total"], &shown["shown_newest"]),
+        (&json!(3), &json!(oldest.id))
+    );
 
     let ratings = tastings::ratings(&person, &[product.id, other.id, unrated.id]).await?;
     assert_eq!(ratings.len(), 2);
@@ -134,7 +137,7 @@ async fn story_3_4_everything_on_a_tasting_can_be_changed(app: Application) -> l
         .assert_inertia()
         .component("Tastings/Edit")
         .equals("tasting.id", tasting.id)
-        .equals("product.releases.0.id", release.id);
+        .equals("releases.0.id", release.id);
 
     let form = json!({
         "shown_version": version(&shown, &tasting),

@@ -101,6 +101,13 @@ impl Product {
                 & Product::submission.exists_where(Submission::submitter_id.eq(user.id)))
     }
 
+    /// In the order people see them.
+    pub async fn load_releases(&mut self) -> laravel::Result<()> {
+        let by_label = Product::releases.query(|releases| releases.order_by(Release::label).order_by(Release::id));
+        self.load(by_label).await?;
+        Ok(())
+    }
+
     /// Bourbons where every word typed is in the name, brand, distillery or an alias. Best matches come first:
     /// the exact name, then names starting with the text, then the rest. Chain it after `visible_to`.
     pub fn matching(query: Builder<Product>, text: &str) -> Builder<Product> {

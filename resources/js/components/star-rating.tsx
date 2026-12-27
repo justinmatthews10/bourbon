@@ -11,25 +11,31 @@ interface StarRatingProps extends React.ComponentProps<'input'> {
     id: string;
     name: string;
     defaultValue?: string;
+    onChoose?: () => void;
 }
 
 /**
  * Half a star to 5. Tap or slide over the stars, use the two buttons, or the arrow keys. Underneath is the browser's own
  * slider, which is what the form sends and what screen readers use. It's 0 until something is chosen.
  */
-export function StarRating({ defaultValue = '0', ...control }: StarRatingProps) {
+export function StarRating({ defaultValue = '0', onChoose, ...control }: StarRatingProps) {
     const [stars, setStars] = React.useState(Number(defaultValue));
     const slider = React.useRef<HTMLInputElement>(null);
     const pressedAt = React.useRef<number>(undefined);
     const words = stars === 0 ? 'Not rated yet' : describeStars(stars);
 
+    function rate(chosen: number) {
+        setStars(chosen);
+        onChoose?.();
+    }
+
     function choose(event: React.MouseEvent) {
         const { left, width } = event.currentTarget.getBoundingClientRect();
         const halves = Math.ceil(((event.clientX - left) / width) * MOST * 2);
-        setStars(Math.min(Math.max(halves, 1), MOST * 2) / 2);
+        rate(Math.min(Math.max(halves, 1), MOST * 2) / 2);
     }
 
-    const step = (by: number) => setStars(Math.min(Math.max(stars + by, STEP), MOST));
+    const step = (by: number) => rate(Math.min(Math.max(stars + by, STEP), MOST));
 
     return (
         <div className="grid justify-items-start gap-2">
@@ -60,7 +66,7 @@ export function StarRating({ defaultValue = '0', ...control }: StarRatingProps) 
                     step={STEP}
                     value={stars}
                     aria-valuetext={words}
-                    onChange={(event) => setStars(Number(event.target.value))}
+                    onChange={(event) => rate(Number(event.target.value))}
                     className="pointer-events-none absolute inset-0 size-full opacity-0"
                 />
             </div>

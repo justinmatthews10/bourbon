@@ -1,5 +1,3 @@
-import type { Release } from '@/types';
-
 export type FlavorFamily = 'sweet' | 'fruit' | 'spice' | 'wood' | 'grain' | 'other';
 
 export interface FlavorTag {
@@ -28,11 +26,9 @@ export interface TastingHistory {
     latest: string | null;
     average: string | null;
     total: number;
-    newest_id: number;
+    shown_newest: number;
     items: Tasting[];
     page: number;
     last_page: number;
     flavor_tags: FlavorTag[];
 }
-
-export type ReleaseChoice = Pick<Release, 'id' | 'kind' | 'label'>;

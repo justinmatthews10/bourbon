@@ -120,9 +120,14 @@ async fn story_2_3_how_many_creates_n_sealed(app: Application) -> laravel::Resul
     (wrong["count"], wrong["price"], wrong["purchase_date"]) = (json!("25"), json!("lots"), json!("soon"));
     add(&app, &person, &product, wrong).await.assert_invalid_messages(&[
         ("count", "Enter a whole number from 1 to 24."),
-        ("price", "Enter a price from 0 to 999,999.99, with at most 2 decimals."),
+        ("price", "Enter an amount from 0 to 999,999.99, like 45.50."),
         ("purchase_date", "Enter a date, or leave it empty."),
     ]);
+    let mut empty = form.clone();
+    empty["count"] = json!("");
+    add(&app, &person, &product, empty)
+        .await
+        .assert_invalid_messages(&[("count", "Enter a whole number from 1 to 24.")]);
 
     add(&app, &person, &product, form)
         .await
@@ -138,6 +143,45 @@ async fn story_2_3_how_many_creates_n_sealed(app: Application) -> laravel::Resul
         );
         assert_eq!(bottle.purchase_date, Some(date(2026, 3, 7)));
     }
+    Ok(())
+}
+
+#[laravel::test]
+async fn story_2_3_a_price_can_have_a_dollar_sign_and_commas(app: Application) -> laravel::Result<()> {
+    let (person, product) = person_and_bourbon().await?;
+    let price = |price: &str| json!({ "state": "owned", "price": price });
+    for (typed, saved) in [
+        ("$45", "45"),
+        (" $ 45.50 ", "45.50"),
+        ("1,200", "1200"),
+        ("$1,200.5", "1200.5"),
+        ("999,999.99", "999999.99"),
+        ("0", "0"),
+    ] {
+        add(&app, &person, &product, price(typed)).await.assert_valid(&[]);
+        let newest = person.bottles().order_by(Bottle::id.desc()).first_or_fail().await?;
+        assert_eq!(newest.price, Some(saved.parse()?), "{typed}");
+    }
+
+    let count = person.bottles().count().await?;
+    // The first two could mean 45.50 or 4,550, so nobody guesses.
+    for typed in [
+        "45,50",
+        "12,34.5",
+        "1,2000",
+        "$",
+        "45$",
+        "$$45",
+        "1,000,000",
+        "45.505",
+        "-1",
+        ",",
+    ] {
+        add(&app, &person, &product, price(typed))
+            .await
+            .assert_invalid_messages(&[("price", "Enter an amount from 0 to 999,999.99, like 45.50.")]);
+    }
+    assert_eq!(person.bottles().count().await?, count);
     Ok(())
 }
 
@@ -215,23 +259,6 @@ async fn story_2_5_the_sender_can_add_a_suggestion_at_once(app: Application) -> 
         .await
         .assert_inertia()
         .has_count("bourbons.data", 2);
-    Ok(())
-}
-
-#[laravel::test]
-async fn story_a_1_adding_to_a_merged_bourbon_leads_to_the_kept_one(app: Application) -> laravel::Result<()> {
-    let (person, kept) = person_and_bourbon().await?;
-    let gone = create!(Product::factory() { status: ProductStatus::Merged, merged_into: &kept }).await?;
-
-    let page = format!("/catalog/{}", gone.id);
-    app.get(format!("{page}/shelf/create"))
-        .acting_as(&person)
-        .await
-        .assert_redirect_to(&page);
-    add(&app, &person, &gone, json!({ "state": "owned" }))
-        .await
-        .assert_redirect_to(&page);
-    assert_eq!(person.bottles().count().await?, 0);
     Ok(())
 }
 

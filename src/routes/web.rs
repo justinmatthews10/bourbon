@@ -1,6 +1,7 @@
 use laravel::auth::{Authenticate, RedirectIfAuthenticated};
 use laravel::http::middleware::Throttle;
 use laravel::prelude::*;
+use laravel::rate_limit::Limit;
 
 use crate::http::handlers::{
     account_deletion, admin, bottle_status, bottles, catalog, google_login, google_registration, google_relogin,
@@ -69,13 +70,18 @@ pub fn routes(route: &mut Router) {
 
         // Everything that changes someone's own shelf, bottles or tastings goes in this group.
         route.middleware(only_the_person_shown).group(|route| {
-            route.post("/catalog/{product}/shelf", shelf_entries::store);
+            // Per person. Typing in a whole collection in one evening never gets near it.
+            route
+                .middleware(Throttle::per_minute(60).and(Limit::per_day(1_000)).bucket("add"))
+                .group(|route| {
+                    route.post("/catalog/{product}/shelf", shelf_entries::store);
+                    route.post("/catalog/{product}/tastings", tastings::store);
+                });
             route.delete("/catalog/{product}/shelf", shelf_entries::destroy);
             route.put("/bottles/{bottle}", bottles::update);
             route.delete("/bottles/{bottle}", bottles::destroy);
             route.put("/bottles/{bottle}/status", bottle_status::update);
             route.delete("/bottles/{bottle}/status", bottle_status::destroy);
-            route.post("/catalog/{product}/tastings", tastings::store);
             route.put("/tastings/{tasting}", tastings::update);
             route.delete("/tastings/{tasting}", tastings::destroy);
         });

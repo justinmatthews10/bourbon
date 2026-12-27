@@ -12,9 +12,9 @@ use laravel::time::Timestamp;
 use laravel::time::civil::Date;
 use laravel::validation::InvalidInput;
 
-use crate::models::{FlavorTag, Release, Tasting, User};
+use crate::models::{FlavorTag, Tasting, User};
 use crate::rules::Paragraphs;
-use crate::stash::{dates, lock, shelf};
+use crate::stash::{dates, lock, releases, shelf};
 
 /// The rating form. Everything but the stars and the date is optional.
 #[laravel::input]
@@ -47,12 +47,6 @@ pub enum Rated {
     Merged,
 }
 
-/// `Changed` means the tasting isn't how the page showed it, so nothing was done.
-pub enum Outcome {
-    Done(Tasting),
-    Changed(Tasting),
-}
-
 /// What someone's own ratings of one bourbon add up to.
 #[derive(Clone, Debug, PartialEq, Eq, db::FromRow)]
 pub struct Rating {
@@ -63,18 +57,21 @@ pub struct Rating {
     pub tastings: i64,
 }
 
-/// Saves a rating. A bourbon that wasn't on the shelf is Tasted now. `newest_shown` is the highest id among the
+/// Saves a rating. A bourbon that wasn't on the shelf is Tasted now. `shown_newest` is the highest id among the
 /// person's tastings of it when the page was made, 0 without any: an equal one saved since is this form sent twice.
-pub async fn rate(user: &User, product_id: u64, form: &TastingForm, newest_shown: u64) -> laravel::Result<Rated> {
+pub async fn rate(user: &User, product_id: u64, form: &TastingForm, shown_newest: u64) -> laravel::Result<Rated> {
     check_date(form)?;
+    check_flavors(form).await?;
 
     db::transaction(async |_| {
         if lock::bourbon(user, product_id).await?.is_none() {
             return Ok(Rated::Merged);
         }
-        let tags = checked_tags(product_id, form).await?;
+        releases::check(product_id, form.release_id).await?;
 
-        let since = of_bourbon(user, product_id).filter(Tasting::id.gt(newest_shown));
+        // No id is higher than this, and the database can't compare with one that is.
+        let shown_newest = shown_newest.min(i64::MAX.unsigned_abs());
+        let since = of_bourbon(user, product_id).filter(Tasting::id.gt(shown_newest));
         for saved in since.with(Tasting::flavor_tags).get().await? {
             if says_the_same(&saved, form) {
                 return Ok(Rated::AlreadySaved);
@@ -93,33 +90,35 @@ pub async fn rate(user: &User, product_id: u64, form: &TastingForm, newest_shown
             finish: form.finish.as_deref(),
         })
         .await?;
-        tasting.flavor_tags().sync(&tags).await?;
+        tasting.flavor_tags().sync(&tag_ids(form)).await?;
         shelf::settle(user, product_id).await?;
         Ok(Rated::Saved { put_on_shelf })
     })
     .await
 }
 
-/// Replaces everything on a tasting with what's on the form.
+/// Replaces everything on a tasting with what's on the form. `None` if the tasting isn't how the page showed it any
+/// more: `shown_version` is the `updated_at` it had.
 pub async fn change(
     user: &User,
     tasting_id: u64,
     shown_version: Option<Timestamp>,
     form: &TastingForm,
-) -> laravel::Result<Outcome> {
+) -> laravel::Result<Option<Tasting>> {
     check_date(form)?;
+    check_flavors(form).await?;
 
     db::transaction(async |_| {
         let mut tasting = lock::tasting(user, tasting_id).await?;
         // Also for a second tap, whose page still shows how it was before the first.
         if says_the_same(&tasting, form) {
-            return Ok(Outcome::Done(tasting));
+            return Ok(Some(tasting));
         }
         if shown_version != Some(tasting.updated_at) {
-            return Ok(Outcome::Changed(tasting));
+            return Ok(None);
         }
 
-        let tags = checked_tags(tasting.product_id, form).await?;
+        releases::check(tasting.product_id, form.release_id).await?;
         update!(tasting {
             release_id: form.release_id,
             tasted_on: form.tasted_on,
@@ -130,25 +129,29 @@ pub async fn change(
             updated_at: laravel::now(),
         })
         .await?;
-        tasting.flavor_tags().sync(&tags).await?;
+        tasting.flavor_tags().sync(&tag_ids(form)).await?;
         shelf::settle(user, tasting.product_id).await?;
-        Ok(Outcome::Done(tasting))
+        Ok(Some(tasting))
     })
     .await
 }
 
-/// Deletes a tasting for good.
-pub async fn remove(user: &User, tasting_id: u64, shown_version: Option<Timestamp>) -> laravel::Result<Outcome> {
+/// Deletes a tasting for good. `None` if it isn't how the page showed it any more, as for `change`.
+pub async fn remove(
+    user: &User,
+    tasting_id: u64,
+    shown_version: Option<Timestamp>,
+) -> laravel::Result<Option<Tasting>> {
     db::transaction(async |_| {
         let tasting = lock::tasting(user, tasting_id).await?;
         if shown_version != Some(tasting.updated_at) {
-            return Ok(Outcome::Changed(tasting));
+            return Ok(None);
         }
 
         let gone = tasting.clone();
         tasting.delete().await?;
         shelf::settle(user, gone.product_id).await?;
-        Ok(Outcome::Done(gone))
+        Ok(Some(gone))
     })
     .await
 }
@@ -173,6 +176,11 @@ pub async fn ratings(user: &User, product_ids: &[u64]) -> laravel::Result<HashMa
     Ok(ratings.into_iter().map(|rating| (rating.product_id, rating)).collect())
 }
 
+/// The id of someone's newest tasting of a bourbon, 0 for none.
+pub async fn newest(user: &User, product_id: u64) -> laravel::Result<u64> {
+    Ok(of_bourbon(user, product_id).max(Tasting::id).await?.unwrap_or(0))
+}
+
 pub fn of_bourbon(user: &User, product_id: u64) -> db::Builder<Tasting> {
     user.tastings().filter(Tasting::product_id.eq(product_id))
 }
@@ -184,27 +192,15 @@ fn check_date(form: &TastingForm) -> laravel::Result<()> {
     }
 }
 
-/// The flavors on the form, each once. Fails if one, or the release, isn't on the lists the page offers.
-async fn checked_tags(product_id: u64, form: &TastingForm) -> laravel::Result<Vec<u64>> {
-    let mut problems = InvalidInput::new();
-    if let Some(release_id) = form.release_id {
-        let own = Release::query().filter(Release::id.eq(release_id) & Release::product_id.eq(product_id));
-        if !own.exists().await? {
-            problems.add("release_id", "Choose a release from the list, or none.");
-        }
+/// Fails unless every flavor on the form is on the list the page offers. Compared here, not in a query: a form can hold
+/// any number of them, and ids the database can't even hold.
+async fn check_flavors(form: &TastingForm) -> laravel::Result<()> {
+    let known = FlavorTag::query().pluck(FlavorTag::id).await?;
+    if form.flavor_tags.len() <= known.len() && form.flavor_tags.iter().all(|id| known.contains(id)) {
+        return Ok(());
     }
-
-    let tags = tag_ids(form);
-    let known = FlavorTag::query().filter(FlavorTag::id.is_in(tags.iter().copied()));
-    if known.count().await? != tags.len() as u64 {
-        problems.add("flavor_tags", "Choose flavors from the list.");
-    }
-
-    if problems.is_empty() {
-        Ok(tags)
-    } else {
-        Err(problems.into())
-    }
+    let problem = "Choose flavors from the list.";
+    Err(InvalidInput::new().with("flavor_tags", problem).into())
 }
 
 /// In order, each once.

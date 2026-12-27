@@ -1,47 +1,24 @@
 import { Field } from '@/components/field';
+import { ReleaseSelect } from '@/components/release-select';
 import { TodayField } from '@/components/today-field';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
-import { releaseKinds } from '@/lib/bourbon';
 import type { Release } from '@/types';
+import type { BottleDetails } from '@/types/shelf';
 
 const sizes = [375, 700, 750, 1000, 1750];
 
 interface BottleFieldsProps {
     releases: Release[];
     errors: Record<string, string>;
-    values?: {
-        release_id: number | null;
-        price: string | null;
-        store: string | null;
-        purchase_date: string | null;
-        size_ml: number;
-    };
+    values?: Pick<BottleDetails, 'price' | 'store' | 'purchase_date' | 'size_ml'> & { release_id: number | null };
 }
 
 /** What's true of a bottle whatever its status. All of it is optional. */
 export function BottleFields({ releases, errors, values }: BottleFieldsProps) {
     return (
         <>
-            {releases.length > 0 && (
-                <Field
-                    name="release_id"
-                    label="Release"
-                    hint="Leave it if you don't know which one you have."
-                    error={errors.release_id}
-                >
-                    {(control) => (
-                        <Select {...control} defaultValue={values?.release_id ?? ''}>
-                            <option value="">Not chosen</option>
-                            {releases.map(({ id, kind, label }) => (
-                                <option key={id} value={id}>
-                                    {label} ({releaseKinds[kind].toLowerCase()})
-                                </option>
-                            ))}
-                        </Select>
-                    )}
-                </Field>
-            )}
+            <ReleaseSelect releases={releases} chosen={values?.release_id} error={errors.release_id} />
             <Field
                 name="price"
                 label="Price you paid, in dollars"

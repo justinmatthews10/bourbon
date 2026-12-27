@@ -1,31 +1,25 @@
+import { randomUUID } from 'node:crypto';
 import { expect, test, type Page } from '@playwright/test';
 
-import { collectConsoleErrors, expectAccessible, expectNoSidewaysScroll, logIn, newAccount, signUp } from './support';
+import {
+    bourbonId,
+    collectConsoleErrors,
+    expectAccessible,
+    expectNoSidewaysScroll,
+    mergeElsewhere,
+    openBourbon,
+    rate,
+    signUpNew,
+    suggest,
+    tapStars,
+} from './support';
 
-/** A new person on a seeded bourbon's page, so no other test has rated it for them. */
 async function openAsNewPerson(page: Page, bourbon: string) {
-    await signUp(page, newAccount());
-    await expect(page.getByTestId('user-name')).toBeVisible();
-    await page.goto(`/catalog?q=${encodeURIComponent(bourbon)}`);
-    await page.getByTestId('result').first().click();
-    await expect(page.getByRole('heading', { level: 1, name: bourbon })).toBeVisible();
+    await signUpNew(page);
+    await openBourbon(page, bourbon);
 }
 
 const slider = (page: Page) => page.getByRole('slider', { name: 'Your rating' });
-
-/** Taps the stars where this rating is: 3.5 is the left half of the fourth star. */
-async function tapStars(page: Page, stars: number) {
-    const box = (await page.getByTestId('stars').boundingBox())!;
-    await page.getByTestId('stars').click({ position: { x: box.width * ((stars - 0.25) / 5), y: box.height / 2 } });
-}
-
-async function rate(page: Page, stars: number, day?: string) {
-    await page.getByTestId('rate').click();
-    await tapStars(page, stars);
-    if (day) await page.getByLabel('Date tasted').fill(day);
-    await page.getByTestId('tasting-submit').click();
-    await expect(page.getByTestId('status')).toContainText('Rating saved.');
-}
 
 test('stories 3.1, 3.2 and 3.3: rate a bourbon, then see it in the history and in the search', async ({ page }) => {
     const errors = collectConsoleErrors(page);
@@ -52,7 +46,7 @@ test('stories 3.1, 3.2 and 3.3: rate a bourbon, then see it in the history and i
     await page.getByTestId('rate').click();
     await tapStars(page, 5);
     await page.getByLabel('Date tasted').fill('2026-03-07');
-    await page.getByLabel('Release (optional)').selectOption({ label: 'Batch A124' });
+    await page.getByLabel('Release (optional)').selectOption({ label: 'Batch A124 (batch)' });
     await page.getByTestId('add-notes').click();
     await expect(page.getByRole('heading', { name: 'Notes and flavors' })).toBeFocused();
     await page.getByLabel('Nose').fill('Warm bread\nand apples');
@@ -230,33 +224,16 @@ test('story 3.4: removing asks first, then the average uses what is left', async
 
 test('story 3.1: a bourbon merged while someone rates it takes them to the kept one, with what they typed', async ({
     page,
-    browser,
 }) => {
     await openAsNewPerson(page, 'Paper Heron');
-    const kept = page.url().split('/').pop()!;
-    const name = `Paper Heron ${Date.now()}`;
-    await page.goto('/suggestions/create');
-    await page.getByLabel('Name', { exact: true }).fill(name);
-    await page.getByLabel('Brand', { exact: true }).fill(name);
-    await page.getByLabel('Distillery', { exact: true }).fill('Made-Up Hollow');
-    await page.getByLabel('Proof', { exact: true }).fill('90');
-    await page.getByTestId('suggestion-submit').click();
-    await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
-    const gone = page.url().split('/').pop()!;
+    const kept = bourbonId(page);
+    await suggest(page, `Paper Heron ${randomUUID().slice(0, 8)}`);
+    const gone = bourbonId(page);
     await page.getByTestId('rate').click();
     await tapStars(page, 4.5);
     await page.getByTestId('add-notes').click();
     await page.getByLabel('Nose').fill('Honey on toast');
-
-    const admin = await browser.newPage();
-    await logIn(admin, 'admin@example.test');
-    // The other browsers run this at the same moment, and a merge is refused if the kept one changed meanwhile.
-    await expect(async () => {
-        await admin.goto(`/admin/catalog/${gone}/merge/${kept}`);
-        await admin.getByTestId('merge').click();
-        await expect(admin.getByTestId('status')).toContainText('is merged into', { timeout: 2000 });
-    }).toPass();
-    await admin.close();
+    await mergeElsewhere(page, gone, kept);
 
     await page.getByTestId('tasting-submit').click();
     await expect(page.getByTestId('form-error')).toContainText("your rating wasn't saved");

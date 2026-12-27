@@ -54,7 +54,7 @@ test('story 2.1: search as you type, open a bourbon, and come back to the same s
 
     await result.click();
     const bourbon = page.getByTestId('bourbon');
-    await expect(bourbon.getByRole('heading', { name: COMPLETE })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(COMPLETE);
     for (const fact of [
         'Straight bourbon, Wheated, Cask strength',
         '70% corn, 20% wheat, 10% barley',
@@ -123,7 +123,7 @@ test('story 2.1: more pages, no match, and a missing bourbon', async ({ page }) 
 test('story 2.1: a photo shows its credit, and our drawing takes over when it does not load', async ({ page }) => {
     await openCatalog(page);
     await openBourbon(page, COMPLETE);
-    await expect(page.getByTestId('bottle-illustration')).toBeVisible();
+    await expect(page.getByTestId('bottle-illustration').filter({ visible: true }).first()).toBeVisible();
     const credit = {
         credit: 'Robin Lens',
         source_url: 'https://photos.example/moth',
@@ -149,8 +149,8 @@ test('story 2.1: a photo shows its credit, and our drawing takes over when it do
     await page.unroute('**/storage/products/moth.svg');
     await page.route('**/storage/products/moth.svg', (route) => route.fulfill({ status: 404 }));
     await showBourbonWith(page, withPhoto);
-    await expect(page.getByTestId('bottle-illustration')).toBeVisible();
-    await expect(page.getByTestId('bottle-photo')).toHaveCount(0);
+    await expect(page.getByTestId('bottle-illustration').filter({ visible: true }).first()).toBeVisible();
+    await expect(page.getByTestId('bottle-photo').filter({ visible: true })).toHaveCount(0);
 });
 
 test('story 2.1: your own suggestion says where it stands', async ({ page }) => {

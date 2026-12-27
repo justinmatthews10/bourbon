@@ -6,26 +6,16 @@ import { ConfirmRemove } from '@/components/confirm-remove';
 import { FocusFirstError } from '@/components/focus-first-error';
 import { TodayField } from '@/components/today-field';
 import { Button } from '@/components/ui/button';
+import { WholeFormError } from '@/components/whole-form-error';
 import { AppLayout } from '@/layouts/app-layout';
 import { statusNames } from '@/lib/shelf';
 import type { Release } from '@/types';
-import type { BottleStatus } from '@/types/shelf';
+import type { BottleDetails } from '@/types/shelf';
 
 interface EditProps {
     product: { id: number; name: string };
     releases: Release[];
-    bottle: {
-        id: number;
-        version: string;
-        status: BottleStatus;
-        release_id: number | null;
-        price: string | null;
-        store: string | null;
-        purchase_date: string | null;
-        size_ml: number;
-        opened_on: string | null;
-        finished_on: string | null;
-    };
+    bottle: BottleDetails & { release_id: number | null; version: string };
 }
 
 export default function BottlesEdit({ product, releases, bottle }: EditProps) {
@@ -45,9 +35,7 @@ export default function BottlesEdit({ product, releases, bottle }: EditProps) {
                     {product.name}. This bottle is {statusNames[status].toLowerCase()}.
                 </p>
                 {/* noValidate: the server writes the messages, shown next to each field. */}
-                {/* A new version starts the form afresh, so the fields and the version sent with them belong together. */}
                 <Form
-                    key={version}
                     action={`/bottles/${bottle.id}`}
                     method="put"
                     noValidate
@@ -59,6 +47,7 @@ export default function BottlesEdit({ product, releases, bottle }: EditProps) {
                         <>
                             <ClearOnSubmit processing={processing} clearErrors={clearErrors} />
                             <FocusFirstError errors={errors} />
+                            <WholeFormError errors={errors} />
                             <input type="hidden" name="shown_version" value={version} />
                             <BottleFields releases={releases} errors={errors} values={bottle} />
                             {status !== 'sealed' && (

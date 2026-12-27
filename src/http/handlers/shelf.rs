@@ -15,6 +15,13 @@ pub struct Filters {
     tab: ShelfState,
 }
 
+/// For a tap that goes back to the page it was made on: the message then sticks to the top of the screen, and the page
+/// stays where it was scrolled to.
+pub fn stay_put(status: impl Into<String>) -> laravel::Result<Redirect> {
+    inertia::flash("stays", true)?;
+    Ok(Redirect::back().with("status", status.into()))
+}
+
 #[derive(Serialize)]
 struct Row {
     /// The bourbon's.

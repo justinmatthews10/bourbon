@@ -20,10 +20,35 @@ interface ConfirmRemoveProps {
     'data-testid': string;
 }
 
+type AnswersProps = Pick<ConfirmRemoveProps, 'action' | 'shown' | 'confirmLabel' | 'data-testid'> & {
+    onKeep: () => void;
+};
+
+function Answers({ action, shown = {}, confirmLabel, onKeep, 'data-testid': testId }: AnswersProps) {
+    return (
+        <Form action={action} method="delete" options={{ preserveScroll: true }} className="flex flex-wrap gap-3">
+            {({ processing }) => (
+                <>
+                    {Object.entries(shown).map(([field, value]) => (
+                        <input key={field} type="hidden" name={field} value={value} />
+                    ))}
+                    {/* First, so it has focus when the dialog opens. */}
+                    <Button type="button" variant="outline" size="touch" onClick={onKeep}>
+                        Keep it
+                    </Button>
+                    <Button type="submit" variant="destructive" size="touch" disabled={processing} data-testid={testId}>
+                        {processing ? 'Removing…' : confirmLabel}
+                    </Button>
+                </>
+            )}
+        </Form>
+    );
+}
+
 /** A button that asks before it removes something. */
 export function ConfirmRemove({
     action,
-    shown = {},
+    shown,
     label = 'Remove',
     name,
     title,
@@ -89,38 +114,13 @@ export function ConfirmRemove({
                         </div>
                         {/* The page behind can't be read while this is open, so a failed try is explained here too. */}
                         <RequestProblem />
-                        <Form
+                        <Answers
                             action={action}
-                            method="delete"
-                            options={{ preserveScroll: true }}
-                            className="flex flex-wrap gap-3"
-                        >
-                            {({ processing }) => (
-                                <>
-                                    {Object.entries(shown).map(([field, value]) => (
-                                        <input key={field} type="hidden" name={field} value={value} />
-                                    ))}
-                                    {/* First, so it has focus when the dialog opens. */}
-                                    <Button
-                                        type="button"
-                                        variant="outline"
-                                        size="touch"
-                                        onClick={() => dialog.current?.close()}
-                                    >
-                                        Keep it
-                                    </Button>
-                                    <Button
-                                        type="submit"
-                                        variant="destructive"
-                                        size="touch"
-                                        disabled={processing}
-                                        data-testid={`${testId}-confirm`}
-                                    >
-                                        {processing ? 'Removing…' : confirmLabel}
-                                    </Button>
-                                </>
-                            )}
-                        </Form>
+                            shown={shown}
+                            confirmLabel={confirmLabel}
+                            onKeep={() => dialog.current?.close()}
+                            data-testid={`${testId}-confirm`}
+                        />
                     </>
                 )}
             </dialog>
