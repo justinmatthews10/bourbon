@@ -45,6 +45,13 @@ jobs:
               with:
                   fetch-depth: 0 # gitleaks scans history
 
+            # Every file in tests/ builds its own copy of the app, which filled the disk. These come with the runner, unused here.
+            - name: Make room on the disk
+              run: |
+                  df -h / | tail -1
+                  sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift
+                  df -h / | tail -1
+
             - name: Create the test databases
               run: |
                   for db in bourbon_test bourbon_e2e bourbon_qa; do
@@ -94,6 +101,10 @@ jobs:
 
             - name: bin/check
               run: bin/check
+
+            - name: Room left on the disk
+              if: always()
+              run: df -h / | tail -1
 
             - name: Upload Playwright report on failure
               if: failure()

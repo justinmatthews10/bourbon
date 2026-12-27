@@ -61,6 +61,8 @@ app (SEC-2): one always stayed, and both went once the lock was taken out.
 - [ ] On a small phone, the tab bar partly covers a button at some scroll positions. A short scroll shows it, and what has keyboard focus is never covered. (UX-9)
 - [ ] A few functions are over the size guide of about 60 lines: `Actions` in `bottle-row.tsx`, `ConfirmRemove`, `usePhotoUpload`, `StashFilters`, `ShelfIndex` and `BottlesEdit`. (STD-9)
 - [ ] Text typed in a bottle form or a new rating is gone after leaving the page and coming back, with no warning. Waiting for the user's decision.
+- [ ] Each of the 44 files in `tests/` builds its own copy of the app (about 150 MB each), which filled GitHub's disk on 2026-12-27. `check.yml` now
+  makes room first. Building them as one test program would save the space and time, here and on GitHub.
 
 ## For later phases
 Deleting an account happens in one place: `src/actions/accounts.rs`. Anything new that belongs to a person is deleted there.
