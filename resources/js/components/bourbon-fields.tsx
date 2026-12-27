@@ -43,7 +43,7 @@ const availabilityMeanings: Record<Availability, string> = {
     wide: 'most good stores carry it',
     limited: 'small or seasonal releases',
     allocated: 'lottery, waitlist or one per customer',
-    discontinued: 'no longer made, or made once',
+    discontinued: 'no longer made, made once, or a yearly release almost nobody finds',
 };
 
 const availabilities = Object.keys(availabilityMeanings) as Availability[];

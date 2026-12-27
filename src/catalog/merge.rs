@@ -163,6 +163,7 @@ async fn carry_out(plan: Plan, mut from: Product, mut kept: Product) -> laravel:
         updated_at: laravel::now()
     })
     .await?;
+    review::mark_handled(&kept).await?;
     update!(kept {
         updated_at: laravel::now()
     })

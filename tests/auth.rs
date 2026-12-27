@@ -386,6 +386,29 @@ async fn sec_session_logout_invalidates(app: Application) -> laravel::Result<()>
     Ok(())
 }
 
+/// The other tests keep sessions in memory. Here the setting is missing, and the database must still hold them.
+fn app_without_session_setting() -> Application {
+    app::testing::configure().with_envs([("SESSION_DRIVER", "")]).create()
+}
+
+#[laravel::test(app = app_without_session_setting)]
+async fn sec_copied_login_ends_with_logout_without_a_setting(app: Application) -> laravel::Result<()> {
+    user_with_password(EMAIL).await?;
+    let login = app
+        .post("/login")
+        .form([("email", EMAIL), ("password", PASSWORD)])
+        .await;
+    app.get("/shelf").with_cookies_from(&login).await.assert_ok();
+
+    app.post("/logout").with_cookies_from(&login).await;
+
+    app.get("/shelf")
+        .with_cookies_from(&login)
+        .await
+        .assert_redirect_to("/login");
+    Ok(())
+}
+
 #[laravel::test]
 async fn sec_register_ignores_role(app: Application) -> laravel::Result<()> {
     let _http = client::fake();

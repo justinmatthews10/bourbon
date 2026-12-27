@@ -22,7 +22,7 @@ export const availabilityNames: Record<Availability, string> = {
     wide: 'Wide',
     limited: 'Limited',
     allocated: 'Allocated',
-    discontinued: 'Discontinued',
+    discontinued: 'Nearly impossible',
 };
 
 export function describeAge(years: number | null) {
