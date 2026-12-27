@@ -44,6 +44,8 @@ test("stories 2.3, 2.7, 2.8 and 3.1 regression: no date field takes the person's
     await bottle.getByRole('button', { name: 'Cancel' }).click();
     await bottle.getByRole('button', { name: /^Open this/ }).click();
     await expect(page.getByTestId('status')).toContainText('opened.');
+    // The rating isn't saved, so leaving it asks.
+    page.once('dialog', (dialog) => void dialog.accept());
     await bottle.getByRole('link', { name: /^Change or remove/ }).click();
     sent.length = 0;
     await page.getByLabel('Day you bought it').fill(day);
