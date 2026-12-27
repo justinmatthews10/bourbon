@@ -28,10 +28,12 @@ export function usePhotoUpload(bottle: number, shown: number | null) {
     const [attempt, setAttempt] = useState<Attempt | null>(null);
     /** For the whole attempt, from making the photo ready to saving it. */
     const current = useRef<AbortController | null>(null);
+    /** The app was turned down, such as for a bottle that's gone. Then there's nothing left to wait for. */
+    const refused = useRef(false);
     const address = `/bottles/${bottle}/photo`;
 
     const askBeforeLeaving = useEffectEvent((url: URL) => {
-        if (step === null || url.pathname.startsWith(address)) return true;
+        if (step === null || refused.current || url.pathname.startsWith(address)) return true;
 
         if (!window.confirm("Your photo isn't saved yet. Leave anyway?")) return false;
         // Now, not once the next page is there: until then this would still go on, and stop that page from loading.
@@ -50,6 +52,7 @@ export function usePhotoUpload(bottle: number, shown: number | null) {
     }
 
     function start() {
+        refused.current = false;
         current.current = new AbortController();
 
         return current.current;
@@ -83,6 +86,7 @@ export function usePhotoUpload(bottle: number, shown: number | null) {
             { upload, shown_photo: shownPhoto },
             {
                 ...stay,
+                onHttpException: () => void (refused.current = true),
                 onSuccess: () => setAttempt(null),
                 onError: (errors) => {
                     // The server looked at this one and refused it. Sending it again won't help.
@@ -103,6 +107,7 @@ export function usePhotoUpload(bottle: number, shown: number | null) {
             { size: next.photo.size },
             {
                 ...stay,
+                onHttpException: () => void (refused.current = true),
                 onSuccess: ({ flash: { upload } }) => {
                     if (!upload) return;
                     sent = true;

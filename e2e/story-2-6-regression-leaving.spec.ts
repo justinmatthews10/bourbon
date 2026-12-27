@@ -9,15 +9,14 @@ const file = async (page: Page) => (await page.getByTestId('my-photo').getAttrib
 /** As slow as a large photo on a phone. The page then knows when it's done. */
 const slowDown = (page: Page) =>
     page.evaluate(() => {
-        HTMLCanvasElement.prototype.toBlob = new Proxy(HTMLCanvasElement.prototype.toBlob, {
-            apply(real, canvas, [done, ...rest]: Parameters<HTMLCanvasElement['toBlob']>) {
-                const ready = (blob: Blob | null) => {
-                    done(blob);
-                    setTimeout(() => (document.documentElement.dataset.ready = 'yes'), 300);
-                };
-                setTimeout(() => Reflect.apply(real, canvas, [ready, ...rest]), 1500);
-            },
-        });
+        const real = Reflect.get(HTMLCanvasElement.prototype, 'toBlob') as (...given: unknown[]) => void;
+        HTMLCanvasElement.prototype.toBlob = function (this: HTMLCanvasElement, done, ...rest) {
+            const ready = (blob: Blob | null) => {
+                done(blob);
+                setTimeout(() => (document.documentElement.dataset.ready = 'yes'), 300);
+            };
+            setTimeout(() => Reflect.apply(real, this, [ready, ...rest]), 1500);
+        };
     });
 
 const expectReady = (page: Page) => expect(page.locator('html')).toHaveAttribute('data-ready', 'yes');
@@ -59,3 +58,21 @@ for (const slowPage of [false, true]) {
         expect(await file(page)).toBe(old);
     });
 }
+
+test('story 2.6 regression: a photo for a bottle that was removed in another tab', async ({ page, context }) => {
+    const other = await context.newPage();
+    await other.goto(page.url());
+    await other.getByTestId('remove-bottle').click();
+    await other.getByTestId('remove-bottle-confirm').click();
+    await expect(other.getByTestId('status')).toContainText('The bottle is removed');
+
+    const questions: string[] = [];
+    page.on('dialog', (dialog) => {
+        questions.push(dialog.message());
+        void dialog.dismiss();
+    });
+    await choose(page);
+    await expect(page.getByTestId('status')).toHaveText('That was removed already, so nothing was changed.');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Lantern Moth Barrel');
+    expect(questions).toEqual([]);
+});
