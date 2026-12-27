@@ -98,7 +98,7 @@ pub async fn take_off(user: &User, product_id: u64, shown: ShelfState) -> larave
             return Ok(TakenOff::Gone);
         };
 
-        let has_history = has_bottles(user, product_id).await? || has_tastings(user, product_id).await?;
+        let has_history = has_history(user, product_id).await?;
         match (shown, entry.state) {
             (ShelfState::Wishlist, ShelfState::Tasted) if has_history => Ok(TakenOff::NowTasted),
             (shown, now) if shown != now => Ok(TakenOff::Changed),
@@ -166,6 +166,11 @@ pub(super) async fn settle_removal(user: &User, product_id: u64) -> laravel::Res
     })
     .await?;
     Ok(Some(state))
+}
+
+/// Bottles, finished ones too, or tastings: what has to go first before the bourbon can leave the shelf.
+pub async fn has_history(user: &User, product_id: u64) -> laravel::Result<bool> {
+    Ok(has_bottles(user, product_id).await? || has_tastings(user, product_id).await?)
 }
 
 async fn has_bottles(user: &User, product_id: u64) -> laravel::Result<bool> {

@@ -149,12 +149,13 @@ pub async fn remove(user: &User, bottle_id: u64, shown: Option<Timestamp>) -> la
     .await
 }
 
-/// Opens a sealed bottle. `None` if it isn't sealed any more.
+/// Opens a sealed bottle. `None` if it isn't sealed any more, unless a double tap opened it on that same day already.
 pub async fn open(user: &User, bottle_id: u64, opened_on: Date) -> laravel::Result<Option<Bottle>> {
     db::transaction(async |_| {
         let mut bottle = lock::bottle(user, bottle_id).await?;
         if bottle.status != BottleStatus::Sealed {
-            return Ok(None);
+            let already = bottle.status == BottleStatus::Open && bottle.opened_on == Some(opened_on);
+            return Ok(already.then_some(bottle));
         }
         if let Some(problem) = opening_problem(&bottle, opened_on) {
             return Err(invalid("opened_on", problem));
@@ -172,7 +173,7 @@ pub async fn open(user: &User, bottle_id: u64, opened_on: Date) -> laravel::Resu
 }
 
 /// Finishes an open bottle, or a sealed one that was given away. `shown` is the status the page showed: `None` comes
-/// back if it's another one now, or was finished already.
+/// back if it's another one now, unless a double tap finished it on that same day already.
 pub async fn finish(
     user: &User,
     bottle_id: u64,
@@ -181,18 +182,20 @@ pub async fn finish(
 ) -> laravel::Result<Option<Finished>> {
     db::transaction(async |_| {
         let mut bottle = lock::bottle(user, bottle_id).await?;
-        if bottle.status != shown || bottle.status == BottleStatus::Finished {
-            return Ok(None);
+        let already = bottle.status == BottleStatus::Finished && bottle.finished_on == Some(finished_on);
+        if !already {
+            if bottle.status != shown || bottle.status == BottleStatus::Finished {
+                return Ok(None);
+            }
+            if let Some(problem) = finishing_problem(&bottle, finished_on) {
+                return Err(invalid("finished_on", problem));
+            }
+            update!(bottle {
+                status: BottleStatus::Finished,
+                finished_on: finished_on
+            })
+            .await?;
         }
-        if let Some(problem) = finishing_problem(&bottle, finished_on) {
-            return Err(invalid("finished_on", problem));
-        }
-
-        update!(bottle {
-            status: BottleStatus::Finished,
-            finished_on: finished_on
-        })
-        .await?;
         let entry = shelf::settle(user, bottle.product_id).await?;
         Ok(Some(Finished {
             bottle,

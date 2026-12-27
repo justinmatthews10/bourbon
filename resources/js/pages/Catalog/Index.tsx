@@ -2,6 +2,7 @@ import { Link, router } from '@inertiajs/react';
 import { useEffect, useRef, useState } from 'react';
 
 import { BottleImage } from '@/components/bottle-image';
+import { PageLinks } from '@/components/page-links';
 import { Rarity } from '@/components/rarity';
 import { ReviewBadge } from '@/components/review-badge';
 import { Button } from '@/components/ui/button';
@@ -9,7 +10,9 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { AppLayout } from '@/layouts/app-layout';
 import { describeAge } from '@/lib/bourbon';
+import { addAddress as shelfAddress, describeBottles, stateNames } from '@/lib/shelf';
 import type { Product } from '@/types';
+import type { ShelfLine } from '@/types/shelf';
 
 interface Results {
     data: Product[];
@@ -79,13 +82,19 @@ function SearchBox({ q }: { q: string }) {
     );
 }
 
-function Result({ product }: { product: Product }) {
+function describeShelf(line: ShelfLine) {
+    return [line.state === 'wishlist' ? 'On your wishlist' : stateNames[line.state], describeBottles(line)]
+        .filter(Boolean)
+        .join(' · ');
+}
+
+function Result({ product, mine }: { product: Product; mine?: ShelfLine }) {
     return (
-        <li className="border-b last:border-b-0">
+        <li className="flex items-center border-b last:border-b-0">
             <Link
                 href={`/catalog/${product.id}`}
                 data-testid="result"
-                className="flex items-center gap-3 p-3 hover:bg-slot focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+                className="flex min-w-0 grow items-center gap-3 p-3 hover:bg-slot focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
             >
                 <BottleImage product={product} small className="h-20 w-12 shrink-0" />
                 <span className="grid min-w-0 gap-0.5">
@@ -95,6 +104,11 @@ function Result({ product }: { product: Product }) {
                         {product.proof} proof · {describeAge(product.age_years)}
                     </span>
                     {product.availability && <Rarity availability={product.availability} className="text-sm" />}
+                    {mine && (
+                        <span data-testid="on-shelf" className="text-sm font-medium">
+                            {describeShelf(mine)}
+                        </span>
+                    )}
                     {product.review && (
                         <span>
                             <ReviewBadge review={product.review} />
@@ -102,30 +116,12 @@ function Result({ product }: { product: Product }) {
                     )}
                 </span>
             </Link>
+            <Button asChild variant="outline" size="touch" className="mr-3">
+                <Link href={shelfAddress(product.id)} aria-label={`Add ${product.name}`}>
+                    Add
+                </Link>
+            </Button>
         </li>
-    );
-}
-
-function Pages({ q, results }: { q: string; results: Results }) {
-    const { current_page: page, last_page: last } = results;
-    if (last === 1) return null;
-
-    return (
-        <nav aria-label="Pages of results" className="mt-4 flex flex-wrap items-center justify-between gap-2">
-            {page > 1 && (
-                <Button asChild variant="outline" size="touch">
-                    <Link href={address(q, page - 1)}>Previous</Link>
-                </Button>
-            )}
-            <span className="text-sm">
-                Page {page} of {last}
-            </span>
-            {page < last && (
-                <Button asChild variant="outline" size="touch">
-                    <Link href={address(q, page + 1)}>Next</Link>
-                </Button>
-            )}
-        </nav>
     );
 }
 
@@ -137,7 +133,14 @@ function describeCount(q: string, total: number) {
     return `${bourbons} ${total === 1 ? 'matches' : 'match'} "${q}"`;
 }
 
-export default function CatalogIndex({ q, products }: { q: string; products: Results }) {
+interface CatalogProps {
+    q: string;
+    products: Results;
+    /** By product id, only those on the person's shelf. */
+    mine: Record<number, ShelfLine | undefined>;
+}
+
+export default function CatalogIndex({ q, products, mine }: CatalogProps) {
     return (
         <AppLayout title="Catalog">
             <div className="mx-auto max-w-[720px]">
@@ -153,7 +156,7 @@ export default function CatalogIndex({ q, products }: { q: string; products: Res
                 {products.total > 0 && (
                     <ul data-testid="results" className="mt-3 rounded-lg border-2 bg-panel">
                         {products.data.map((product) => (
-                            <Result key={product.id} product={product} />
+                            <Result key={product.id} product={product} mine={mine[product.id]} />
                         ))}
                     </ul>
                 )}
@@ -170,7 +173,12 @@ export default function CatalogIndex({ q, products }: { q: string; products: Res
                         </div>
                     </div>
                 )}
-                <Pages q={q} results={products} />
+                <PageLinks
+                    label="Pages of results"
+                    page={products.current_page}
+                    last={products.last_page}
+                    address={(page) => address(q, page)}
+                />
                 {(products.total > 0 || !q) && (
                     <p className="mt-4 text-sm text-muted-foreground">
                         Can't find it?{' '}

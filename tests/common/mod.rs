@@ -126,3 +126,25 @@ pub fn assert_not_found<T>(result: laravel::Result<T>) {
     let status = error.as_ref().map(|error| error.status().as_u16());
     assert_eq!(status, Some(404), "{error:?}");
 }
+
+/// Sends JSON the way the pages do, from `page`: a mistake or a `Redirect::back` goes back there.
+pub async fn send(
+    app: &Application,
+    person: &User,
+    (method, path): (&str, &str),
+    page: &str,
+    form: Value,
+) -> TestResponse {
+    let request = match method {
+        "PUT" => app.put(path),
+        "DELETE" => app.delete(path),
+        _ => app.post(path),
+    };
+    request
+        .acting_as(person)
+        .from(page)
+        .header("x-inertia", "true")
+        .header("content-type", "application/json")
+        .body(form.to_string())
+        .await
+}

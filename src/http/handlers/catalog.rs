@@ -5,11 +5,13 @@ use laravel::prelude::*;
 use laravel::storage;
 use serde::Serialize;
 
+use super::bottles;
 use crate::catalog::photo_license::license_url;
 use crate::catalog::{kept_product, search_text};
 use crate::models::{
     Availability, Image, ImageKind, PriceRange, Product, ProductAlias, ProductStatus, Release, ReleaseKind, Style, User,
 };
+use crate::stash::shelf_lines;
 
 const PER_PAGE: u64 = 20;
 
@@ -84,7 +86,7 @@ struct PhotoCredit {
 }
 
 #[derive(Serialize)]
-struct ReleaseLine {
+pub struct ReleaseLine {
     id: u64,
     kind: ReleaseKind,
     label: String,
@@ -137,6 +139,8 @@ pub async fn index(user: Authenticated<User>, Query(search): Query<Search>) -> l
         return Ok(Redirect::to(products.url(products.last_page())).into_response());
     }
 
+    let ids: Vec<_> = products.items().iter().map(|product| product.id).collect();
+    let mine = shelf_lines(&user, &ids).await?;
     let mut photo_urls = HashMap::new();
     for product in products.items() {
         if let Some(url) = photo_url(product).await? {
@@ -148,7 +152,7 @@ pub async fn index(user: Authenticated<User>, Query(search): Query<Search>) -> l
         ProductSummary::new(&product, photo_url)
     });
 
-    Ok(inertia::render("Catalog/Index", props! { q, products }).into_response())
+    Ok(inertia::render("Catalog/Index", props! { q, products, mine }).into_response())
 }
 
 pub async fn show(user: Authenticated<User>, Params(id): Params<i64>) -> laravel::Result<Response> {
@@ -172,7 +176,14 @@ pub async fn show(user: Authenticated<User>, Params(id): Params<i64>) -> laravel
         .await?;
     let photo_url = photo_url(&product).await?;
 
-    Ok(inertia::render("Catalog/Show", props! { product => details(&product, photo_url) }).into_response())
+    Ok(inertia::render(
+        "Catalog/Show",
+        props! {
+            product => details(&product, photo_url),
+            mine => bottles::on_shelf(&user, &product).await?,
+        },
+    )
+    .into_response())
 }
 
 fn details(product: &Product, photo_url: Option<String>) -> ProductDetails {
@@ -202,17 +213,7 @@ fn details(product: &Product, photo_url: Option<String>) -> ProductDetails {
         price_range: product.price_range,
         description: product.description.clone(),
         aliases: product.aliases.iter().map(|alias| alias.name.clone()).collect(),
-        releases: product
-            .releases
-            .iter()
-            .map(|release| ReleaseLine {
-                id: release.id,
-                kind: release.kind,
-                label: release.label.clone(),
-                proof: release.proof.as_ref().map(|proof| proof.normalized().to_string()),
-                availability: release.availability,
-            })
-            .collect(),
+        releases: release_lines(product),
         photo_credit: photo(product).map(|photo| PhotoCredit {
             credit: photo.credit.clone(),
             source_url: photo.source_url.clone(),
@@ -221,4 +222,19 @@ fn details(product: &Product, photo_url: Option<String>) -> ProductDetails {
         }),
         rejection_reason,
     }
+}
+
+/// The product's releases have to be loaded.
+pub fn release_lines(product: &Product) -> Vec<ReleaseLine> {
+    product
+        .releases
+        .iter()
+        .map(|release| ReleaseLine {
+            id: release.id,
+            kind: release.kind,
+            label: release.label.clone(),
+            proof: release.proof.as_ref().map(|proof| proof.normalized().to_string()),
+            availability: release.availability,
+        })
+        .collect()
 }

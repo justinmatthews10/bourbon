@@ -3,8 +3,8 @@ use laravel::http::middleware::Throttle;
 use laravel::prelude::*;
 
 use crate::http::handlers::{
-    account_deletion, admin, catalog, google_login, google_registration, google_relogin, password_reset, profile,
-    registration, reset_link, session, shelf, suggestions, welcome,
+    account_deletion, admin, bottle_status, bottles, catalog, google_login, google_registration, google_relogin,
+    password_reset, profile, registration, reset_link, session, shelf, shelf_entries, suggestions, welcome,
 };
 use crate::http::middleware::{never_cached, no_referrer, no_reset_while_logged_in, require_admin};
 
@@ -54,6 +54,14 @@ pub fn routes(route: &mut Router) {
         route.get("/shelf", shelf::index);
         route.get("/catalog", catalog::index);
         route.get("/catalog/{product}", catalog::show);
+        route.get("/catalog/{product}/shelf/create", shelf_entries::create);
+        route.post("/catalog/{product}/shelf", shelf_entries::store);
+        route.delete("/catalog/{product}/shelf", shelf_entries::destroy);
+        route.get("/bottles/{bottle}/edit", bottles::edit);
+        route.put("/bottles/{bottle}", bottles::update);
+        route.delete("/bottles/{bottle}", bottles::destroy);
+        route.put("/bottles/{bottle}/status", bottle_status::update);
+        route.delete("/bottles/{bottle}/status", bottle_status::destroy);
         route.get("/suggestions/create", suggestions::create);
         route.post("/suggestions", suggestions::store);
         route.get("/profile", profile::show);
