@@ -64,6 +64,10 @@ export async function expectAccessible(page: Page, errors: string[]) {
     // A color halfway through a fade isn't one anyone reads.
     await page.evaluate(() => Promise.allSettled(document.getAnimations().map((animation) => animation.finished)));
 
+    // On its way down, the tab bar at the bottom of small screens covers part of whatever is behind it. At the end of the
+    // page it covers nothing, so there every button counts at its full size.
+    await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag22aa']).analyze();
     expect(results.violations).toEqual([]);
 }
@@ -109,4 +113,17 @@ export async function openEntry(page: Page, name: string) {
     }).toPass();
     await entry.click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
+}
+
+/** A new person each time, so no other test's shelf gets in the way. */
+export async function signUpNew(page: Page) {
+    await signUp(page, newAccount());
+    await expect(page.getByTestId('user-name')).toBeVisible();
+}
+
+/** Opens the page of a seeded bourbon. */
+export async function openBourbon(page: Page, name: string) {
+    await page.goto(`/catalog?q=${encodeURIComponent(name)}`);
+    await page.getByTestId('result').filter({ hasText: name }).first().click();
+    await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
 }

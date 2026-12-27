@@ -1,6 +1,7 @@
 import * as React from 'react';
 
 import { BottleImage } from '@/components/bottle-image';
+import { MyBottles, ShelfBar } from '@/components/my-bottles';
 import { MyTastings } from '@/components/my-tastings';
 import { Rarity, rarityColor } from '@/components/rarity';
 import { ReviewBadge } from '@/components/review-badge';
@@ -8,6 +9,7 @@ import { AppLayout } from '@/layouts/app-layout';
 import { describeAge, releaseKinds, styleNames } from '@/lib/bourbon';
 import { cn } from '@/lib/utils';
 import type { PriceRange, Product, Release } from '@/types';
+import type { OnShelf } from '@/types/shelf';
 import type { TastingHistory } from '@/types/tasting';
 
 interface Mashbill {
@@ -180,14 +182,16 @@ function ReviewNotice({ product }: { product: ProductDetails }) {
 
 interface ShowProps {
     product: ProductDetails;
+    mine: OnShelf;
     tastings: TastingHistory;
 }
 
-export default function CatalogShow({ product, tastings }: ShowProps) {
+export default function CatalogShow({ product, mine, tastings }: ShowProps) {
     return (
         <AppLayout title={product.name} tabBarAtEnd>
             <div className="mx-auto max-w-[720px] lg:max-w-4xl">
                 <ReviewNotice product={product} />
+                <ShelfBar product={product} mine={mine} />
                 <div className="grid gap-4 lg:grid-cols-[18rem_minmax(0,1fr)] lg:items-start lg:gap-8">
                     <div className="min-w-0 text-center text-sm text-muted-foreground">
                         <BottleImage product={product} className="mx-auto h-56 w-full lg:h-96" />
@@ -199,6 +203,7 @@ export default function CatalogShow({ product, tastings }: ShowProps) {
                     </div>
                     <Tooltip product={product} />
                 </div>
+                <MyBottles mine={mine} />
                 <MyTastings product={product} tastings={tastings} />
             </div>
         </AppLayout>

@@ -1,5 +1,7 @@
 pub mod account_deletion;
 pub mod admin;
+pub mod bottle_status;
+pub mod bottles;
 pub mod catalog;
 pub mod google_login;
 pub mod google_registration;
@@ -10,6 +12,7 @@ pub mod registration;
 pub mod reset_link;
 pub mod session;
 pub mod shelf;
+pub mod shelf_entries;
 pub mod suggestions;
 pub mod tastings;
 pub mod welcome;

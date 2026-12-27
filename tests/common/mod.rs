@@ -65,18 +65,7 @@ pub async fn review_form(product: &Product, changes: Value) -> laravel::Result<V
 
 /// Sends JSON the way the pages do: a mistake redirects back to the page it was made on.
 pub async fn submit(app: &Application, admin: &User, method: &str, path: &str, form: &Value) -> TestResponse {
-    let request = match method {
-        "PUT" => app.put(path),
-        "DELETE" => app.delete(path),
-        _ => app.post(path),
-    };
-    request
-        .acting_as(admin)
-        .from("/admin/catalog")
-        .header("x-inertia", "true")
-        .header("content-type", "application/json")
-        .body(form.to_string())
-        .await
+    send(app, admin, (method, path), "/admin/catalog", form.clone()).await
 }
 
 /// Sends the "Add a missing bourbon" form the way its page does: a valid made-up bourbon, with `changes` on top.
@@ -129,6 +118,28 @@ pub fn assert_not_found<T>(result: laravel::Result<T>) {
     let error = result.err();
     let status = error.as_ref().map(|error| error.status().as_u16());
     assert_eq!(status, Some(404), "{error:?}");
+}
+
+/// Sends JSON the way the pages do, from `page`: a mistake or a `Redirect::back` goes back there.
+pub async fn send(
+    app: &Application,
+    person: &User,
+    (method, path): (&str, &str),
+    page: &str,
+    form: Value,
+) -> TestResponse {
+    let request = match method {
+        "PUT" => app.put(path),
+        "DELETE" => app.delete(path),
+        _ => app.post(path),
+    };
+    request
+        .acting_as(person)
+        .from(page)
+        .header("x-inertia", "true")
+        .header("content-type", "application/json")
+        .body(form.to_string())
+        .await
 }
 
 /// Sends the rating form the way its page does, with 3.5 stars on a day in the past and `changes` on top.

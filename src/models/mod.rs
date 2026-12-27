@@ -15,7 +15,7 @@ pub use image::{Image, ImageFactory, ImageKind};
 pub use product::{Availability, PriceRange, Product, ProductFactory, ProductStatus, Style};
 pub use product_alias::{ProductAlias, ProductAliasFactory};
 pub use release::{Release, ReleaseFactory, ReleaseKind};
-pub use shelf_entry::{ShelfEntry, ShelfEntryFactory, ShelfState};
+pub use shelf_entry::{ShelfEntry, ShelfEntryFactory, ShelfState, StateBefore};
 pub use submission::{Submission, SubmissionFactory};
 pub use tasting::{Tasting, TastingFactory};
 pub use user::{AdminPolicy, Role, ShelfSort, User, UserFactory};

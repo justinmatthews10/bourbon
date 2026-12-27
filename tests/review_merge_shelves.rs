@@ -133,6 +133,54 @@ async fn story_a_1_merge_moves_bottles(app: Application) -> laravel::Result<()> 
     Ok(())
 }
 
+/// Removing the bottles after a merge leaves the stronger of what the two were before them.
+#[laravel::test]
+async fn story_a_1_merge_remembers_how_it_was_before_the_bottles(app: Application) -> laravel::Result<()> {
+    use ShelfState::{Tasted, Wishlist};
+    let (from, kept) = two_bourbons().await?;
+    let mut people = Vec::new();
+    for (on_from, on_kept, bottle_on, expected) in [
+        (Some(Wishlist), None, &from, Some(Wishlist)),
+        (Some(Wishlist), None, &kept, Some(Wishlist)),
+        (None, Some(Wishlist), &from, Some(Wishlist)),
+        (Some(Tasted), Some(Wishlist), &from, Some(Tasted)),
+        (Some(Tasted), Some(Wishlist), &kept, Some(Tasted)),
+        (Some(Wishlist), Some(Tasted), &from, Some(Tasted)),
+        (None, None, &from, None),
+        (None, None, &kept, None),
+    ] {
+        for finish_it in [false, true] {
+            let person = User::factory().create().await?;
+            put_on_shelf(&person, &from, on_from).await?;
+            put_on_shelf(&person, &kept, on_kept).await?;
+            let bottle = add_bottles(&person, bottle_on, &NewBottles::default()).await?.remove(0);
+            if finish_it {
+                bottles::finish(&person, bottle.id, BottleStatus::Sealed, date(2026, 2, 3)).await?;
+            }
+            people.push((person, bottle.id, expected));
+        }
+    }
+    let both = User::factory().create().await?;
+    put_on_shelf(&both, &from, Some(ShelfState::Owned)).await?;
+    put_on_shelf(&both, &kept, Some(ShelfState::Owned)).await?;
+
+    merge(&app, &from, &kept).await?;
+
+    for (index, (person, bottle_id, expected)) in people.into_iter().enumerate() {
+        let shown = Bottle::find_or_fail(bottle_id).await?.updated_at;
+        bottles::remove(&person, bottle_id, Some(shown)).await?;
+        assert_eq!(shelf_state(&person, &kept).await?, expected, "case {index}");
+    }
+    let mine = both.bottles().get().await?;
+    assert_eq!(mine.len(), 2);
+    for bottle in mine {
+        assert_eq!(shelf_state(&both, &kept).await?, Some(ShelfState::Owned));
+        bottles::remove(&both, bottle.id, Some(bottle.updated_at)).await?;
+    }
+    assert_eq!(shelf_state(&both, &kept).await?, None);
+    Ok(())
+}
+
 /// The state follows the bottles, whatever the two entries said.
 #[laravel::test]
 async fn story_a_1_merge_checks_states_against_the_bottles(app: Application) -> laravel::Result<()> {

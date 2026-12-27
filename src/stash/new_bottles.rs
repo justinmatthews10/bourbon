@@ -23,6 +23,9 @@ pub struct NewBottles {
     #[serde(default = "usual_size")]
     #[validate(one_of(["375", "700", "750", "1000", "1750"]).message("Choose a size from the list."), invalid = "Choose a size from the list.")]
     pub size_ml: i16,
+    /// The newest bottle of this bourbon that the page showed, 0 for none. If there's a newer one by now, nothing is
+    /// added, so sending the same form twice adds its bottles once. `None` skips that check.
+    pub shown_newest: Option<u64>,
 }
 
 /// One sealed 750 ml bottle with nothing filled in, for the fastest way to add.
@@ -35,6 +38,7 @@ impl Default for NewBottles {
             store: None,
             purchase_date: None,
             size_ml: usual_size(),
+            shown_newest: None,
         }
     }
 }

@@ -72,6 +72,18 @@ async fn story_3_3_latest_on_shelf_average_on_page(app: Application) -> laravel:
     let results = app.get("/catalog").acting_as(&person).await;
     let mine = json!({ product.id.to_string(): "2.5", other.id.to_string(): "1" });
     results.assert_inertia().equals("my_ratings", mine);
+
+    shelf::mark_tasted(&person, unrated.id, None).await?;
+    let stash = app.get("/shelf?tab=tasted").acting_as(&person).await;
+    stash.assert_inertia().satisfies("bourbons.data", |rows: Vec<Value>| {
+        let shown: Vec<_> = rows.iter().map(|row| (&row["id"], &row["my_rating"])).collect();
+        shown
+            == [
+                (&json!(unrated.id), &Value::Null),
+                (&json!(other.id), &json!("1")),
+                (&json!(product.id), &json!("2.5")),
+            ]
+    });
     Ok(())
 }
 

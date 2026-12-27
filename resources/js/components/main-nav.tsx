@@ -24,6 +24,9 @@ export function useCurrent() {
         // Adding a missing bourbon and changing a tasting are reached from the catalog.
         if (href === '/catalog' && /^\/(suggestions|tastings)\//.test(path)) return 'true' as const;
 
+        // Changing a bottle is reached from the stash, by way of its bourbon.
+        if (href === '/shelf' && path.startsWith('/bottles/')) return 'true' as const;
+
         return path.startsWith(`${href}/`) ? ('true' as const) : undefined;
     };
 }

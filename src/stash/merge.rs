@@ -22,15 +22,28 @@ pub async fn move_to_kept(from: &Product, kept: &Product) -> laravel::Result<()>
     shelf::follow_bottles(ShelfEntry::query().filter(ShelfEntry::product_id.eq(kept.id))).await
 }
 
-/// Someone who has both keeps one entry, with the stronger state.
+/// Someone who has both keeps one entry, with the stronger state. How it was before the bottles is the stronger of the
+/// two as well, and an entry without bottles counts as it is now.
 async fn move_entries(from_id: u64, kept_id: u64) -> laravel::Result<()> {
     db::query!(
-        "with strength(state, place) as (values ('wishlist', 1), ('tasted', 2), ('owned', 3))
-        update shelf_entries as kept set state = gone.state, updated_at = now()
-        from shelf_entries as gone, strength as gone_strength, strength as kept_strength
-        where kept.product_id = {kept_id} and gone.product_id = {from_id} and gone.user_id = kept.user_id
-            and gone_strength.state = gone.state and kept_strength.state = kept.state
-            and gone_strength.place > kept_strength.place"
+        "with both_entries as (
+            select user_id, product_id, state,
+                state = 'owned' or state_before_bottles is not null as from_bottles,
+                coalesce(state_before_bottles, case state when 'owned' then 'off_shelf' else state end) as before
+            from shelf_entries where product_id in ({from_id}, {kept_id})
+        ), strongest as (
+            select user_id,
+                (array_agg(state order by array_position(array['owned', 'tasted', 'wishlist'], state::text)))[1] as state,
+                case when bool_or(from_bottles) then (array_agg(
+                    before order by array_position(array['tasted', 'wishlist', 'off_shelf'], before::text)
+                ))[1] end as before
+            from both_entries group by user_id having count(*) = 2
+        )
+        update shelf_entries as kept
+        set state = strongest.state, state_before_bottles = strongest.before, updated_at = now()
+        from strongest
+        where kept.product_id = {kept_id} and kept.user_id = strongest.user_id
+            and (kept.state, kept.state_before_bottles) is distinct from (strongest.state, strongest.before)"
     )
     .update()
     .await?;
