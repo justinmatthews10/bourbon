@@ -1,0 +1,60 @@
+{
+    "name": "Booker's",
+    "brand": "Booker's",
+    "distillery": "Jim Beam",
+    "styles": [
+        "straight_bourbon",
+        "small_batch",
+        "cask_strength"
+    ],
+    "proof": 124,
+    "age": 7,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "An uncut, barrel-proof Kentucky straight bourbon first released by master distiller Booker Noe. It comes out in named batches, and each batch has its own proof and age.",
+    "aliases": [
+        "Booker's Bourbon",
+        "Booker's True Barrel Bourbon"
+    ],
+    "releases": [
+        {
+            "kind": "batch",
+            "label": "The Roundtable Batch (2026)"
+        },
+        {
+            "kind": "batch",
+            "label": "2026-03 Southern Thunder Batch",
+            "proof": 127.3
+        },
+        {
+            "kind": "batch",
+            "label": "2026-02 Milkshake Batch",
+            "proof": 124.4
+        },
+        {
+            "kind": "batch",
+            "label": "2026-01 Big Easy Batch",
+            "proof": 129.1
+        },
+        {
+            "kind": "batch",
+            "label": "2025-04 Phantom Pipes Batch",
+            "proof": 126.4
+        },
+        {
+            "kind": "batch",
+            "label": "2025-03 Jerry's Batch",
+            "proof": 124.7
+        }
+    ],
+    "sources": [
+        "https://www.beamdistilling.com/bookersbourbon/whiskies/2025-03-jerry-batch-bourbon",
+        "https://www.beamdistilling.com/bookersbourbon/whiskies/2025-04-phantom-pipes-batch-bourbon",
+        "https://www.beamdistilling.com/bookersbourbon/whiskies/2026-01-big-easy-batch-bourbon",
+        "https://www.beamdistilling.com/bookersbourbon/whiskies/2026-02-milkshake-batch-bourbon",
+        "https://thewhiskeywash.com/whiskey-news/bookers-southern-thunder-batch-127-3-proof-bourbon/",
+        "https://thewhiskeywash.com/whiskey-news/bookers-roundtable-batch-final-2026-bourbon-release/",
+        "https://thebourbonculture.com/whiskey-news/bookers-roundtable-batch/",
+        "https://founders.beamsuntory.com/dna/basilhayden"
+    ]
+}

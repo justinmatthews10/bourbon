@@ -1,0 +1,65 @@
+{
+    "name": "Old Forester Birthday Bourbon",
+    "brand": "Old Forester",
+    "distillery": "Old Forester",
+    "styles": [
+        "straight_bourbon"
+    ],
+    "proof": 97,
+    "age": 11,
+    "mashbill": {
+        "corn": 72,
+        "rye": 18,
+        "wheat": 0,
+        "barley": 10
+    },
+    "price_range": "$$$$",
+    "description": "A limited Old Forester bourbon released once a year, timed to founder George Garvin Brown's birthday on September 2. Each year's release is its own selection of barrels, so proof and age change from one year to the next.",
+    "aliases": [
+        "OFBB",
+        "Old Forester Birthday"
+    ],
+    "releases": [
+        {
+            "kind": "year",
+            "label": "2026",
+            "proof": 97
+        },
+        {
+            "kind": "year",
+            "label": "2025",
+            "proof": 92
+        },
+        {
+            "kind": "year",
+            "label": "2024",
+            "proof": 107
+        },
+        {
+            "kind": "year",
+            "label": "2023",
+            "proof": 96
+        },
+        {
+            "kind": "year",
+            "label": "2022",
+            "proof": 96
+        },
+        {
+            "kind": "year",
+            "label": "2021",
+            "proof": 104
+        }
+    ],
+    "sources": [
+        "https://www.prnewswire.com/news-releases/old-forester-and-alpha-industries-unveil-limited-edition-distillers-jacket-celebrating-american-craftsmanship-302866988.html",
+        "https://legal.brown-forman.com/terms-and-conditions/us-of-birthday-bourbon-sweepstakes-rules-2026",
+        "https://www.prnewswire.com/news-releases/old-foresters-beloved-birthday-bourbon-2025-12-years-old-92-proof-and-sweet-mash-302530317.html",
+        "https://www.prnewswire.com/news-releases/old-forester-announces-birthday-bourbon-2024-12-years-old-and-107-proof-302222733.html",
+        "https://www.prnewswire.com/news-releases/old-forester-announces-12-year-old-birthday-bourbon-for-2023-301908516.html",
+        "https://www.oldforester.com/products/old-forester-2022-birthday-bourbon/",
+        "https://www.oldforester.com/products/old-forester-2021-birthday-bourbon/",
+        "https://www.breakingbourbon.com/review/old-forester-2026-birthday-bourbon",
+        "https://www.prnewswire.com/news-releases/old-forester-1924-returns-10-year-old-bourbon-back-on-the-shelf-nationwide-302343489.html"
+    ]
+}

@@ -1,0 +1,24 @@
+{
+    "name": "Michter's US*1 Kentucky Straight Bourbon",
+    "brand": "Michter's",
+    "distillery": "Michter's",
+    "styles": [
+        "straight_bourbon",
+        "small_batch"
+    ],
+    "proof": 91.4,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Kentucky straight bourbon aged in new charred American oak and bottled at 91.4 proof. Each batch is made from no more than twenty barrels.",
+    "aliases": [
+        "Michter's US1 Bourbon",
+        "Michter's Small Batch Bourbon",
+        "Michter's Bourbon"
+    ],
+    "sources": [
+        "https://michters.com/?p=3405",
+        "https://michters.com/",
+        "https://www.breakingbourbon.com/review/michters-us-1-bourbon"
+    ]
+}

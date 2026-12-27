@@ -1,0 +1,23 @@
+{
+    "name": "Basil Hayden",
+    "brand": "Basil Hayden",
+    "distillery": "Jim Beam",
+    "styles": [
+        "straight_bourbon",
+        "high_rye"
+    ],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Kentucky straight bourbon made with a high-rye recipe and bottled at 80 proof. Booker Noe introduced it in 1992 as part of Beam's small batch collection.",
+    "aliases": [
+        "Basil Hayden's",
+        "Basil Hayden Kentucky Straight Bourbon"
+    ],
+    "sources": [
+        "https://www.basilhaydens.com/bourbon-whiskey",
+        "https://founders.beamsuntory.com/dna/basilhayden",
+        "https://www.breakingbourbon.com/review/basil-hayden-bourbon"
+    ]
+}

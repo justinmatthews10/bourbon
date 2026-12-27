@@ -1,0 +1,54 @@
+{
+    "name": "Elijah Craig Barrel Proof",
+    "brand": "Elijah Craig",
+    "distillery": "Heaven Hill",
+    "styles": [
+        "straight_bourbon",
+        "cask_strength"
+    ],
+    "proof": 124.4,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "An Elijah Craig straight bourbon bottled at barrel strength without chill filtering. It comes out in numbered batches, each with its own proof and age.",
+    "aliases": [
+        "ECBP",
+        "Elijah Craig BP"
+    ],
+    "releases": [
+        {
+            "kind": "batch",
+            "label": "H-40",
+            "proof": 124.4
+        },
+        {
+            "kind": "batch",
+            "label": "C925",
+            "proof": 129
+        },
+        {
+            "kind": "batch",
+            "label": "B525",
+            "proof": 126.2
+        },
+        {
+            "kind": "batch",
+            "label": "A125",
+            "proof": 118.2
+        },
+        {
+            "kind": "batch",
+            "label": "C924",
+            "proof": 129
+        },
+        {
+            "kind": "batch",
+            "label": "B524",
+            "proof": 130.6
+        }
+    ],
+    "sources": [
+        "https://elijahcraig.com/barrel-proof",
+        "https://www.breakingbourbon.com/review/elijah-craig-barrel-proof-bourbon-batch-h-40"
+    ]
+}

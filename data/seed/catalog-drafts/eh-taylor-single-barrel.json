@@ -1,0 +1,24 @@
+{
+    "name": "E.H. Taylor Single Barrel",
+    "brand": "E.H. Taylor",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": [
+        "straight_bourbon",
+        "bottled_in_bond",
+        "single_barrel"
+    ],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A bottled-in-bond single barrel bourbon from Buffalo Trace at 100 proof. The distillery ages it in Warehouse C, which Colonel E.H. Taylor, Jr. built in 1885.",
+    "aliases": [
+        "Colonel E.H. Taylor Single Barrel",
+        "EHT Single Barrel"
+    ],
+    "sources": [
+        "https://www.buffalotracedistillery.com/our-brands/e-h-taylor-jr/e-h-taylor-jr-single-barrel/",
+        "https://www.breakingbourbon.com/review/e-h-taylor-jr-single-barrel",
+        "https://abc2.nc.gov/Pricing/PriceList"
+    ]
+}

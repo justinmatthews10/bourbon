@@ -1,0 +1,22 @@
+{
+    "name": "Wild Turkey 101",
+    "brand": "Wild Turkey",
+    "distillery": "Wild Turkey",
+    "styles": [
+        "straight_bourbon",
+        "high_rye"
+    ],
+    "proof": 101,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "Wild Turkey's long-running Kentucky straight bourbon, bottled at 101 proof. The distillery says it has a high rye content and ages it in barrels with a very heavy char.",
+    "aliases": [
+        "WT101",
+        "Wild Turkey 101 Proof"
+    ],
+    "sources": [
+        "https://wildturkeybourbon.com/about/bourbon101",
+        "https://www.breakingbourbon.com/review/wild-turkey-101-bourbon-2021"
+    ]
+}

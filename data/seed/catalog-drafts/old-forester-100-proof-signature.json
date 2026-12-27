@@ -1,0 +1,30 @@
+{
+    "name": "Old Forester 100 Proof Signature",
+    "brand": "Old Forester",
+    "distillery": "Old Forester",
+    "styles": [
+        "straight_bourbon"
+    ],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": {
+        "corn": 72,
+        "rye": 18,
+        "wheat": 0,
+        "barley": 10
+    },
+    "price_range": "$",
+    "description": "A Kentucky straight bourbon from Old Forester made from selected barrels and bottled at 100 proof. It is the stronger sibling of the 86 proof bottling.",
+    "aliases": [
+        "Old Forester 100",
+        "Old Forester Signature"
+    ],
+    "sources": [
+        "https://www.oldforester.com/products/old-forester-100-proof/",
+        "https://www.brown-forman.com/brand/old-forester",
+        "https://legal.brown-forman.com/miscellaneous/of-us-product-info",
+        "https://www.prnewswire.com/news-releases/old-forester-1924-returns-10-year-old-bourbon-back-on-the-shelf-nationwide-302343489.html",
+        "https://www.breakingbourbon.com/review/old-forester-signature-100-proof-bourbon",
+        "https://www.caskers.com/old-forester-signature-kentucky-straight-bourbon-whiskey-100-proof/"
+    ]
+}

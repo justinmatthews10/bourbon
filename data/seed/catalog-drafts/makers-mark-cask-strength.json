@@ -1,0 +1,49 @@
+{
+    "name": "Maker's Mark Cask Strength",
+    "brand": "Maker's Mark",
+    "distillery": "Maker's Mark",
+    "styles": [
+        "straight_bourbon",
+        "wheated",
+        "small_batch",
+        "cask_strength"
+    ],
+    "proof": 109.4,
+    "age": 7,
+    "mashbill": {
+        "corn": 70,
+        "rye": 0,
+        "wheat": 16,
+        "barley": 14
+    },
+    "price_range": "$$",
+    "description": "Maker's Mark wheated bourbon bottled straight from the barrel in small batches. Each batch is aged at least seven years, and its proof varies.",
+    "aliases": [
+        "Maker's Cask Strength",
+        "Maker's CS",
+        "MMCS"
+    ],
+    "releases": [
+        {
+            "kind": "batch",
+            "label": "26-01"
+        },
+        {
+            "kind": "batch",
+            "label": "25-03",
+            "proof": 109.6
+        },
+        {
+            "kind": "batch",
+            "label": "25-02",
+            "proof": 112.8
+        }
+    ],
+    "sources": [
+        "https://www.makersmark.com/bourbons/makers-mark-cask-strength",
+        "https://www.makersmark.com/how-its-made",
+        "https://www.breakingbourbon.com/review/makers-mark-cask-strength-batch-26-01",
+        "https://openpourwhiskey.com/reviews/makers-mark-cask-strength-batch-25-03/",
+        "https://thedailypour.com/?p=145988"
+    ]
+}

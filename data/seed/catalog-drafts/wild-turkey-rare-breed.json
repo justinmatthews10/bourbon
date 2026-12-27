@@ -1,0 +1,23 @@
+{
+    "name": "Wild Turkey Rare Breed",
+    "brand": "Wild Turkey",
+    "distillery": "Wild Turkey",
+    "styles": [
+        "straight_bourbon",
+        "small_batch",
+        "cask_strength"
+    ],
+    "proof": 116.8,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A barrel-proof Kentucky straight bourbon that blends six, eight and twelve year old whiskey. No water is added before bottling.",
+    "aliases": [
+        "Rare Breed",
+        "WTRB"
+    ],
+    "sources": [
+        "https://www.wildturkeybourbon.com/en-us/?p=1870",
+        "https://www.breakingbourbon.com/review/wild-turkey-rare-breed-bourbon-116-8-proof"
+    ]
+}

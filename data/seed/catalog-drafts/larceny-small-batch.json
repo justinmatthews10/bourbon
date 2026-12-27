@@ -1,0 +1,29 @@
+{
+    "name": "Larceny Small Batch",
+    "brand": "Larceny",
+    "distillery": "Heaven Hill",
+    "styles": [
+        "straight_bourbon",
+        "wheated",
+        "small_batch"
+    ],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": {
+        "corn": 68,
+        "rye": 0,
+        "wheat": 20,
+        "barley": 12
+    },
+    "price_range": "$",
+    "description": "Heaven Hill's wheated small batch bourbon, using wheat where most bourbons use rye. It is bottled at 92 proof.",
+    "aliases": [
+        "Larceny Bourbon"
+    ],
+    "sources": [
+        "http://larcenybourbon.com/small-batch",
+        "https://www.heavenhill.com/press-detail.php?postid=larceny-kentucky-straight-bourbon-whiskey-launches-new-packaging-seize-tonight-campaign",
+        "https://heavenhill.com/brands/",
+        "https://www.breakingbourbon.com/review/larceny-bourbon"
+    ]
+}

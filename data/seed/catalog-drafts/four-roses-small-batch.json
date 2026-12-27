@@ -1,0 +1,22 @@
+{
+    "name": "Four Roses Small Batch",
+    "brand": "Four Roses",
+    "distillery": "Four Roses",
+    "styles": [
+        "straight_bourbon",
+        "small_batch"
+    ],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A blend of four of the ten Four Roses bourbon recipes, aged six to seven years and bottled at 90 proof.",
+    "aliases": [
+        "Four Roses SmB"
+    ],
+    "sources": [
+        "https://www.fourrosesbourbon.com/bourbon/small-batch",
+        "https://www.fourrosesbourbon.com/our-process",
+        "https://www.breakingbourbon.com/review/four-roses-small-batch"
+    ]
+}
