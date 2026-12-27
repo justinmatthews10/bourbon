@@ -3,6 +3,9 @@ import { useEffect, useEffectEvent, useRef, useState } from 'react';
 
 import { PhotoProblem, preparePhoto } from '@/lib/prepare-photo';
 
+/** Why an attempt was called off, so nothing of it goes on. */
+const LEFT = 'left';
+
 /** The address works for 5 minutes, so a slower upload is lost anyway. */
 const LONGEST_WAIT_MS = 4 * 60_000;
 
@@ -23,26 +26,36 @@ export function usePhotoUpload(bottle: number, shown: number | null) {
     const [step, setStep] = useState<string | null>(null);
     const [problem, setProblem] = useState('');
     const [attempt, setAttempt] = useState<Attempt | null>(null);
-    const sending = useRef<AbortController | null>(null);
+    /** For the whole attempt, from making the photo ready to saving it. */
+    const current = useRef<AbortController | null>(null);
     const address = `/bottles/${bottle}/photo`;
 
     const askBeforeLeaving = useEffectEvent((url: URL) => {
         if (step === null || url.pathname.startsWith(address)) return true;
 
-        return window.confirm("Your photo isn't saved yet. Leave anyway?");
+        if (!window.confirm("Your photo isn't saved yet. Leave anyway?")) return false;
+        // Now, not once the next page is there: until then this would still go on, and stop that page from loading.
+        current.current?.abort(LEFT);
+        stop('Stopped sending your photo.');
+
+        return true;
     });
     useEffect(() => router.on('before', ({ detail: { visit } }) => askBeforeLeaving(visit.url)), []);
     // Leaving the page stops it. The server deletes what already arrived.
-    useEffect(() => () => sending.current?.abort('left'), []);
+    useEffect(() => () => current.current?.abort(LEFT), []);
 
     function stop(message = '') {
         setStep(null);
         setProblem(message);
     }
 
-    async function sendFile({ url, type }: { url: string; type: string }, photo: Blob) {
-        const controller = new AbortController();
-        sending.current = controller;
+    function start() {
+        current.current = new AbortController();
+
+        return current.current;
+    }
+
+    async function sendFile({ url, type }: { url: string; type: string }, photo: Blob, controller: AbortController) {
         const timer = window.setTimeout(() => controller.abort(), LONGEST_WAIT_MS);
         try {
             // Not through Inertia: storage gets no cookie, and nothing that says whose page this is.
@@ -81,7 +94,7 @@ export function usePhotoUpload(bottle: number, shown: number | null) {
         );
     }
 
-    function send(next: Attempt) {
+    function send(next: Attempt, controller: AbortController) {
         setProblem('');
         setStep('Sending your photo…');
         let sent = false;
@@ -93,8 +106,8 @@ export function usePhotoUpload(bottle: number, shown: number | null) {
                 onSuccess: ({ flash: { upload } }) => {
                     if (!upload) return;
                     sent = true;
-                    void sendFile(upload, next.photo).then((arrived) => {
-                        if (sending.current?.signal.reason === 'left') return;
+                    void sendFile(upload, next.photo, controller).then((arrived) => {
+                        if (controller.signal.reason === LEFT) return;
                         if (arrived) save(upload.id, next.shown);
                         else stop("Couldn't send your photo. Check your connection and try again.");
                     });
@@ -109,17 +122,20 @@ export function usePhotoUpload(bottle: number, shown: number | null) {
     }
 
     async function choose(file: Blob) {
+        const controller = start();
         setAttempt(null);
         setProblem('');
         setStep('Getting your photo ready…');
         try {
             const next = { photo: await preparePhoto(file, mostBytes), shown };
+            if (controller.signal.aborted) return;
             setAttempt(next);
-            send(next);
+            send(next, controller);
         } catch (error) {
+            if (controller.signal.aborted) return;
             stop(error instanceof PhotoProblem ? error.message : "Couldn't read that photo. Try another one.");
         }
     }
 
-    return { step, problem, choose, retry: attempt && step === null ? () => send(attempt) : null };
+    return { step, problem, choose, retry: attempt && step === null ? () => send(attempt, start()) : null };
 }
