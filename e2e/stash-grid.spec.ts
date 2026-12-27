@@ -106,7 +106,7 @@ test('stash grid: opening and finishing from the sheet makes way for the message
     // The last one leaves this tab. Undo brings it back, without opening it again.
     await slot(page, 'Ninth Fence').click();
     await sheet(page).getByRole('button', { name: 'Finish: Ninth Fence' }).click();
-    await expect(page.getByTestId('status')).toHaveText('Last bottle finished. Moved to Tasted.');
+    await expect(page.getByTestId('status')).toHaveText('Last bottle of Ninth Fence finished. Moved to Tasted.');
     await expect(page.getByTestId('shelf-empty')).toBeVisible();
     await page.getByTestId('undo').click();
     await expect(slot(page, 'Ninth Fence')).toBeVisible();
@@ -137,10 +137,25 @@ test('stash grid: on a wide screen, pointing previews and a click keeps', async 
     await page.getByTestId('user-name').hover();
     await expect(details(page)).toContainText('Point at a bottle');
 
+    // Until it's kept, the pointer can pass others on its way, so there's nothing to press.
+    await slot(page, MOTH).hover();
+    await expect(details(page).getByRole('button')).toHaveCount(0);
     await slot(page, MOTH).click();
     await expect(slot(page, MOTH)).toHaveAttribute('aria-pressed', 'true');
+    await expect(details(page).getByRole('button', { name: `Open one: ${MOTH}` })).toBeVisible();
     await slot(page, 'Paper Heron').hover();
+    await slot(page, 'Ninth Fence').focus();
+    await expect(details(page).getByRole('heading')).toHaveText(MOTH);
+
+    await slot(page, 'Paper Heron').click();
     await expect(details(page).getByRole('heading')).toHaveText('Paper Heron');
+    await expect(slot(page, MOTH)).toHaveAttribute('aria-pressed', 'false');
+    await slot(page, 'Paper Heron').click();
+    await expect(slot(page, 'Paper Heron')).toHaveAttribute('aria-pressed', 'false');
+    await slot(page, MOTH).hover();
+    await expect(details(page).getByRole('heading')).toHaveText(MOTH);
+
+    await slot(page, MOTH).click();
     await page.getByTestId('user-name').hover();
     await expect(details(page).getByRole('heading')).toHaveText(MOTH);
     await page.keyboard.press('Escape');
@@ -148,12 +163,68 @@ test('stash grid: on a wide screen, pointing previews and a click keeps', async 
     await expect(slot(page, MOTH)).toHaveAttribute('aria-pressed', 'false');
     await expect(sheet(page)).toHaveCount(0);
 
+    // The list has no way to keep one, so what the grid kept is let go.
+    await slot(page, 'Paper Heron').click();
     // Beside the list too, where the buttons are in the rows already.
     await view(page, 'List').click();
     await page.getByTestId('shelf-row').filter({ hasText: MOTH }).hover();
     await expect(details(page).getByRole('heading')).toHaveText(MOTH);
     await expect(details(page).getByRole('button')).toHaveCount(0);
     expect(errors).toEqual([]);
+});
+
+test('stash grid: the button in the details is about the one that was clicked, whatever the pointer passes', async ({
+    page,
+}) => {
+    const names = ['Ninth Fence', 'Velvet Plough', 'Paper Heron', 'Tin Rooster', 'Salt Owl', 'Sleepy Anvil'];
+    await openOwnGrid(page, DESKTOP, names);
+    // The one added first is the farthest from the details.
+    const far = slots(page).nth(0);
+    const name = (await far.getAttribute('aria-label'))!.split(',')[0];
+    await far.click();
+    const passed = await page.evaluateHandle(() => {
+        const names = new Set<string>();
+        document.addEventListener('pointerover', ({ target }) => {
+            const slot = (target as Element).closest('[data-testid=slot]');
+            if (slot) names.add(slot.ariaLabel!);
+        });
+
+        return names;
+    });
+    const button = (await details(page).getByRole('button', { name: /^Open/ }).boundingBox())!;
+    const [x, y] = [button.x + button.width / 2, button.y + button.height / 2];
+    // Along the row first, over every other slot.
+    const row = (await far.boundingBox())!;
+    await page.mouse.move(row.x + 500, row.y + row.height / 2, { steps: 60 });
+    await page.mouse.move(x, y, { steps: 30 });
+    expect(await passed.evaluate((names) => names.size)).toBeGreaterThanOrEqual(names.length - 1);
+    await page.mouse.down();
+    await page.mouse.up();
+
+    await expect(page.getByTestId('status')).toHaveText(`${name} opened.`);
+    await expect(details(page).getByRole('heading')).toHaveText(name!);
+    await expect(details(page).getByTestId('details-shelf')).toHaveText('Owned · 1 open');
+    for (const other of names.filter((one) => one !== name))
+        await expect(slot(page, other)).toHaveAccessibleName(/1 sealed$/);
+});
+
+test('stash grid: the message with Undo leaves the name in the details in sight', async ({ page }) => {
+    await openOwnGrid(page, { width: 1280, height: 600 }, [
+        'Ninth Fence',
+        'Velvet Plough',
+        'Paper Heron',
+        'Tin Rooster',
+        'Salt Owl',
+        'Sleepy Anvil',
+    ]);
+    await view(page, 'List').click();
+    await page.getByTestId('shelf-row').last().getByRole('button').click();
+    await expect(page.getByTestId('undo')).toBeInViewport();
+    await page.getByTestId('shelf-row').last().hover();
+    const heading = (await details(page).getByRole('heading').boundingBox())!;
+    const notice = (await page.getByTestId('status').locator('..').boundingBox())!;
+    expect(notice.y).toBeLessThan(20);
+    expect(heading.y).toBeGreaterThanOrEqual(notice.y + notice.height);
 });
 
 test('stash grid: everything works with the keyboard', async ({ page }) => {
@@ -173,7 +244,9 @@ test('stash grid: everything works with the keyboard', async ({ page }) => {
     await expect(slots(page).nth(0)).toBeFocused();
 
     await page.keyboard.press('Enter');
-    await expect(details(page).getByRole('group', { name: 'Ninth Fence' })).toBeFocused();
+    const group = details(page).getByRole('group', { name: 'Ninth Fence' });
+    await expect(group).toBeFocused();
+    expect(await group.evaluate((element) => getComputedStyle(element).outlineStyle)).toBe('solid');
     await page.keyboard.press(tab());
     await expect(details(page).getByRole('button', { name: 'Open: Ninth Fence' })).toBeFocused();
     await page.keyboard.press('Escape');

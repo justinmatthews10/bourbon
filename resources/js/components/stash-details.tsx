@@ -81,14 +81,14 @@ function Facts({ bourbon, withActions, headingId }: FactsProps) {
 /** On a wide screen: always there, beside the stash. Dark in light mode too, so everything on it uses the dark colors. */
 export function DockedDetails({ details, withActions }: { details: StashDetails; withActions: boolean }) {
     const id = React.useId();
-    const { shown } = details;
+    const { shown, kept } = details;
 
     return (
         <aside aria-label="Details">
             <div
                 data-details
                 data-testid="details"
-                className="dark sticky top-4 max-h-[calc(100svh-2rem)] overflow-y-auto rounded-lg border-2 bg-tip p-4 text-tip-ink"
+                className="dark sticky top-[max(1rem,var(--bar-room,0px))] max-h-[calc(100svh-1rem-max(1rem,var(--bar-room,0px)))] overflow-y-auto rounded-lg border-2 bg-tip p-4 text-tip-ink"
             >
                 {shown ? (
                     <div
@@ -96,14 +96,19 @@ export function DockedDetails({ details, withActions }: { details: StashDetails;
                         role="group"
                         tabIndex={-1}
                         aria-labelledby={id}
-                        className="outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                        className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                     >
-                        <Facts bourbon={shown} withActions={withActions} headingId={id} />
+                        <Facts bourbon={shown} withActions={withActions && !!kept} headingId={id} />
+                        {withActions && !kept && (
+                            <p className="mt-2 text-sm text-muted-foreground">
+                                Click it to keep it here and get its buttons.
+                            </p>
+                        )}
                     </div>
                 ) : (
                     <p className="text-sm text-muted-foreground">
                         {withActions
-                            ? 'Point at a bottle to see it here. Click it to keep it here. With the keyboard, the arrow keys move between bottles, Enter keeps one, and Esc lets it go.'
+                            ? 'Point at a bottle to see it here. Click it to keep it here, and again to let it go. With the keyboard, the arrow keys move between bottles, Enter keeps one, and Esc lets it go.'
                             : 'Point at a bourbon to see it here.'}
                     </p>
                 )}

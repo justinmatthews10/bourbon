@@ -16,7 +16,7 @@ import { stateNames } from '@/lib/shelf';
 import { countFilters, stashAddress, type Asked, type Choices, type Sort, type StashBourbon } from '@/lib/stash';
 import { Wishlist } from '@/components/wishlist';
 import { useStashDetails } from '@/lib/stash-details';
-import { useStashView } from '@/lib/stash-view';
+import { useStashView, type StashView } from '@/lib/stash-view';
 import { useWide } from '@/lib/wide';
 import type { ShelfState } from '@/types/shelf';
 
@@ -88,6 +88,11 @@ export default function ShelfIndex({ tab, q, filters, sort, choices, totals, bou
     const wide = useWide();
     const browsing = !q && found.length > 0;
     const onWishlist = tab === 'wishlist';
+    const chooseView = (view: StashView) => {
+        setView(view);
+        // Only the grid can keep one.
+        details.close();
+    };
     const inGrid = browsing && !onWishlist && view === 'grid';
 
     return (
@@ -118,7 +123,7 @@ export default function ShelfIndex({ tab, q, filters, sort, choices, totals, bou
                             {!q && (
                                 <>
                                     <StashSort asked={asked} sort={sort} />
-                                    {!onWishlist && <StashViewSwitch view={view} onChoose={setView} />}
+                                    {!onWishlist && <StashViewSwitch view={view} onChoose={chooseView} />}
                                 </>
                             )}
                         </StashFilters>

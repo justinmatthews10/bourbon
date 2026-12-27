@@ -38,7 +38,7 @@ test('story 2.7: open, finish and undo with one tap each', async ({ page }) => {
     await expect(undo(page)).toBeInViewport();
 
     await bottle.getByRole('button', { name: /^Finish this/ }).click();
-    await expect(status(page)).toHaveText('Last bottle finished. Moved to Tasted.');
+    await expect(status(page)).toHaveText(`Last bottle of ${NAME} finished. Moved to Tasted.`);
     await expect(shelfState(page)).toHaveText('Tasted · 1 finished');
     await expect(bottle).toContainText(`Finished ${await today(page)}`);
 

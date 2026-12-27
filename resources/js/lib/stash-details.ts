@@ -6,28 +6,36 @@ import type { StashBourbon } from '@/lib/stash';
 export const slotId = (bourbon: number) => `slot-${bourbon}`;
 
 /**
- * Which bourbon the details are about. Pointing at one or moving focus to it previews it, a click or Enter keeps it. A
- * preview stays until there's another, so the pointer can move over to the details without losing them.
+ * Which bourbon the details are about. Pointing at one or moving focus to it previews it. A click or Enter keeps it: then
+ * nothing else replaces it, so the pointer can pass other bourbons on its way to the buttons in the details.
  */
 export function useStashDetails(bourbons: StashBourbon[]) {
     const [keptId, setKept] = useState<number | null>(null);
-    const [previewedId, preview] = useState<number | null>(null);
+    const [previewedId, setPreviewed] = useState<number | null>(null);
     // By id: after a change it's the new version, and one that left this tab is gone.
     const find = (id: number | null) => bourbons.find((bourbon) => bourbon.id === id) ?? null;
     const kept = find(keptId);
-    const shown = find(previewedId) ?? kept;
+    const shown = kept ?? find(previewedId);
     const shownId = shown?.id;
     // Gone from this list. Undo can bring it back, but that shouldn't open anything.
     if (keptId !== null && !kept) setKept(null);
 
-    const keep = useCallback((id: number) => {
+    const preview = (id: number | null) => {
+        if (!kept) setPreviewed(id);
+    };
+    const keep = (id: number) => {
         setKept(id);
-        preview(null);
-    }, []);
+        setPreviewed(null);
+    };
     const close = useCallback(() => {
         setKept(null);
-        preview(null);
+        setPreviewed(null);
     }, []);
+    /** The pointer is still on it, so it's a preview again. */
+    const letGo = (id: number) => {
+        setKept(null);
+        setPreviewed(id);
+    };
 
     // On the whole page, because what the pointer is on doesn't have focus.
     useEffect(() => {
@@ -44,7 +52,7 @@ export function useStashDetails(bourbons: StashBourbon[]) {
         return () => document.removeEventListener('keydown', onKey);
     }, [shownId, close]);
 
-    return { kept, shown, preview, keep, close };
+    return { kept, shown, preview, keep, letGo, close };
 }
 
 export type StashDetails = ReturnType<typeof useStashDetails>;

@@ -5,7 +5,10 @@ const bars = new Set<HTMLElement>();
 
 function makeRoom() {
     const tallest = Math.max(0, ...[...bars].map((bar) => bar.offsetHeight));
-    document.documentElement.style.scrollPaddingTop = tallest ? `${tallest + GAP_PX}px` : '';
+    const { style } = document.documentElement;
+    style.scrollPaddingTop = tallest ? `${tallest + GAP_PX}px` : '';
+    // For what sticks to the top itself.
+    style.setProperty('--bar-room', style.scrollPaddingTop);
 }
 
 /** While a message sticks to the top of the screen, whatever gets focus scrolls to below it, not behind it. */
