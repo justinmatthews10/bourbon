@@ -7,9 +7,9 @@ import { Button } from '@/components/ui/button';
 import { addAddress, describeBottles } from '@/lib/shelf';
 import type { StashBourbon } from '@/lib/stash';
 
-function Row({ bourbon }: { bourbon: StashBourbon }) {
+function Row({ bourbon, alwaysFinished }: { bourbon: StashBourbon; alwaysFinished: boolean }) {
     const { id, name, brand, state, my_rating: rating, next_to_open: toOpen, next_to_finish: toFinish } = bourbon;
-    const bottles = describeBottles(bourbon);
+    const bottles = describeBottles(bourbon, alwaysFinished);
     const addLabel = state === 'wishlist' ? 'Found it' : 'Add bottle';
 
     return (
@@ -64,12 +64,18 @@ function Row({ bourbon }: { bourbon: StashBourbon }) {
     );
 }
 
+interface StashListProps {
+    bourbons: StashBourbon[];
+    /** The person is looking for finished bottles, so count those too. */
+    alwaysFinished: boolean;
+}
+
 /** One tab as a list, with one-tap changes. */
-export function StashList({ bourbons }: { bourbons: StashBourbon[] }) {
+export function StashList({ bourbons, alwaysFinished }: StashListProps) {
     return (
         <ul data-testid="shelf" className="mt-4 rounded-lg border-2 bg-panel">
             {bourbons.map((bourbon) => (
-                <Row key={bourbon.id} bourbon={bourbon} />
+                <Row key={bourbon.id} bourbon={bourbon} alwaysFinished={alwaysFinished} />
             ))}
         </ul>
     );

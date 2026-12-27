@@ -1,16 +1,19 @@
 import { Link } from '@inertiajs/react';
 
+import { MatchCount } from '@/components/match-count';
 import { PageLinks } from '@/components/page-links';
 import { SearchBox } from '@/components/search-box';
+import { StashFilters } from '@/components/stash-filters';
 import { StashList } from '@/components/stash-list';
 import { StashSearchResults } from '@/components/stash-search-results';
 import { Button } from '@/components/ui/button';
 import { AppLayout } from '@/layouts/app-layout';
 import { stateNames } from '@/lib/shelf';
-import { meansFinished, stashAddress, type Asked, type StashBourbon } from '@/lib/stash';
+import { countFilters, stashAddress, type Asked, type Choices, type StashBourbon } from '@/lib/stash';
 import type { ShelfState } from '@/types/shelf';
 
 interface ShelfProps extends Asked {
+    choices: Choices;
     totals: Record<ShelfState, number>;
     bourbons: { data: StashBourbon[]; total: number; current_page: number; last_page: number };
 }
@@ -58,24 +61,26 @@ function Empty({ tab }: { tab: ShelfState }) {
     );
 }
 
-function describeMatches({ q, bourbons }: ShelfProps) {
-    if (bourbons.total === 0) return `Nothing on your shelf matches "${q}".`;
-    const matches = bourbons.total === 1 ? '1 bourbon matches' : `${bourbons.total} bourbons match`;
-
-    return `${matches} "${q}"${meansFinished(q) ? ', finished bottles included' : ''}`;
+function NoneLeft() {
+    return (
+        <p data-testid="none-left" className="mt-4 rounded-lg border-2 bg-panel p-6">
+            Try fewer filters, or look under another tab.
+        </p>
+    );
 }
 
-export default function ShelfIndex(props: ShelfProps) {
-    const { tab, q, totals, bourbons } = props;
-    const asked = { tab, q };
+export default function ShelfIndex({ tab, q, filters, choices, totals, bourbons }: ShelfProps) {
+    const asked = { tab, q, filters };
+    const filtered = countFilters(filters) > 0;
     const isEmpty = states.every((state) => totals[state] === 0);
+    const found = bourbons.data;
 
     return (
         <AppLayout title="Your stash">
             <div className="mx-auto max-w-[720px]">
                 <div className="mb-4 flex min-h-11 flex-wrap items-center justify-between gap-2">
                     <h1 className="font-display text-2xl font-medium tracking-wide">Your stash</h1>
-                    {bourbons.data.length > 0 && (
+                    {!isEmpty && (
                         <Button asChild size="touch">
                             <Link href="/catalog">{tab === 'wishlist' && !q ? 'Add to wishlist' : 'Add bottle'}</Link>
                         </Button>
@@ -84,17 +89,17 @@ export default function ShelfIndex(props: ShelfProps) {
                 {!isEmpty && (
                     <SearchBox label="Search your shelf" q={q} address={(q) => stashAddress({ ...asked, q })} />
                 )}
-                {/* Always there, so a screen reader notices when its words change. */}
-                <p role="status" data-testid="match-count" className="mt-3 text-sm wrap-anywhere text-muted-foreground">
-                    {q && describeMatches(props)}
-                </p>
+                {!q && <Tabs asked={asked} totals={totals} />}
+                {(q || filtered || found.length > 0) && <StashFilters asked={asked} choices={choices} />}
+                <MatchCount asked={asked} total={bourbons.total} />
                 {q ? (
-                    <StashSearchResults asked={asked} bourbons={bourbons.data} />
+                    <StashSearchResults asked={asked} bourbons={found} />
+                ) : found.length > 0 ? (
+                    <StashList bourbons={found} alwaysFinished={filters.status === 'finished'} />
+                ) : filtered ? (
+                    <NoneLeft />
                 ) : (
-                    <>
-                        <Tabs asked={asked} totals={totals} />
-                        {bourbons.data.length === 0 ? <Empty tab={tab} /> : <StashList bourbons={bourbons.data} />}
-                    </>
+                    <Empty tab={tab} />
                 )}
                 <PageLinks
                     label="Pages of your shelf"

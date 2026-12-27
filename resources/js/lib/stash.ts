@@ -1,5 +1,7 @@
-import type { Product } from '@/types';
-import type { ShelfLine, ShelfState } from '@/types/shelf';
+import { styleNames } from '@/lib/bourbon';
+import { stateNames, statusNames } from '@/lib/shelf';
+import type { Product, Style } from '@/types';
+import type { BottleStatus, ShelfLine, ShelfState } from '@/types/shelf';
 
 /** A bourbon on the stash page. */
 export interface StashBourbon extends Product, ShelfLine {
@@ -7,16 +9,42 @@ export interface StashBourbon extends Product, ShelfLine {
     my_rating: string | null;
 }
 
+/** `null` means any. */
+export interface Filters {
+    /** Only while searching: otherwise it's the tab. */
+    state: ShelfState | null;
+    status: BottleStatus | null;
+    style: Style | null;
+    distillery: string | null;
+    /** At least this many stars, `1` to `5`, or `none` for not rated. */
+    rating: string | null;
+}
+
+/** What's on the person's shelf, so what's worth filtering by. */
+export interface Choices {
+    statuses: BottleStatus[];
+    styles: Style[];
+    distilleries: string[];
+    best_rating: string | null;
+    unrated: boolean;
+}
+
 /** What the page shows. It's all in the address, so Back, reload and bookmarks bring it back. */
 export interface Asked {
     tab: ShelfState;
     q: string;
+    filters: Filters;
 }
 
-export function stashAddress({ tab, q }: Asked, page = 1) {
+export const NO_FILTERS: Filters = { state: null, status: null, style: null, distillery: null, rating: null };
+
+export const countFilters = (filters: Filters) => Object.values(filters).filter(Boolean).length;
+
+export function stashAddress({ tab, q, filters }: Asked, page = 1) {
     const query = new URLSearchParams({
         ...(tab !== 'owned' && { tab }),
         ...(q && { q }),
+        ...Object.fromEntries(Object.entries(filters).filter(([, value]) => value)),
         ...(page > 1 && { page: String(page) }),
     }).toString();
 
@@ -25,3 +53,23 @@ export function stashAddress({ tab, q }: Asked, page = 1) {
 
 /** The words that find finished bottles, as in `means_finished` in src/stash/listing.rs. */
 export const meansFinished = (q: string) => ['killed', 'finished'].includes(q.toLowerCase());
+
+export function describeRatingChoice(rating: string) {
+    if (rating === 'none') return 'Not rated';
+    if (rating === '5') return '5 stars';
+
+    return `${rating} ${rating === '1' ? 'star' : 'stars'} and up`;
+}
+
+/** "Open bottles, Wheated". */
+export function describeFilters({ state, status, style, distillery, rating }: Filters) {
+    return [
+        state && stateNames[state],
+        status && `${statusNames[status]} bottles`,
+        style && styleNames[style],
+        distillery,
+        rating && describeRatingChoice(rating),
+    ]
+        .filter(Boolean)
+        .join(', ');
+}

@@ -37,7 +37,7 @@ struct Totals {
 
 #[laravel::auth::page(home)]
 pub async fn index(user: Authenticated<User>, Query(asked): Query<Asked>) -> laravel::Result<Page> {
-    let q = asked.search();
+    let asked = asked.tidied();
     let bourbons = || listing::bourbons(&user, &asked).with(Product::image).paginate(PER_PAGE);
     let mut page = bourbons().await?;
     // The last one on the last page can move to another tab. Not a redirect, which would lose the message about it.
@@ -57,7 +57,14 @@ pub async fn index(user: Authenticated<User>, Query(asked): Query<Asked>) -> lar
 
     Ok(inertia::render(
         "Shelf/Index",
-        props! { tab => asked.tab, q, totals => totals(&user).await?, bourbons },
+        props! {
+            tab => asked.tab,
+            q => &asked.q,
+            filters => asked.filters(),
+            choices => listing::choices(&user).await?,
+            totals => totals(&user).await?,
+            bourbons,
+        },
     ))
 }
 

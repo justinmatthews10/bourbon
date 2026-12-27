@@ -28,7 +28,7 @@ function Result({ bourbon, alwaysFinished }: { bourbon: StashBourbon; alwaysFini
 
 /** The store lookup: every match on the whole shelf, in a plain list. */
 export function StashSearchResults({ asked, bourbons }: { asked: Asked; bourbons: StashBourbon[] }) {
-    const { q } = asked;
+    const { q, filters } = asked;
     if (bourbons.length === 0) {
         return (
             <div data-testid="no-results" className="mt-3 rounded-lg border-2 bg-panel p-6">
@@ -43,7 +43,11 @@ export function StashSearchResults({ asked, bourbons }: { asked: Asked; bourbons
     return (
         <ul data-testid="shelf-results" className="mt-3 rounded-lg border-2 bg-panel">
             {bourbons.map((bourbon) => (
-                <Result key={bourbon.id} bourbon={bourbon} alwaysFinished={meansFinished(q)} />
+                <Result
+                    key={bourbon.id}
+                    bourbon={bourbon}
+                    alwaysFinished={meansFinished(q) || filters.status === 'finished'}
+                />
             ))}
         </ul>
     );
