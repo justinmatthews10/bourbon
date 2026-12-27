@@ -25,7 +25,7 @@ async fn rows() -> laravel::Result<u64> {
 async fn story_2_6_replaced_and_removed_files_are_deleted(app: Application) -> laravel::Result<()> {
     let (person, product) = person_and_bourbon().await?;
     let bottle = add_one(&person, &product).await?;
-    app.freeze_time();
+    app.freeze_second();
     let first = add_photo(&person, &bottle).await?;
     let upload = upload(&person, &bottle, PICTURE).await?;
     photos::attach(&person, bottle.id, upload.id, Some(first.id)).await?;
@@ -54,7 +54,7 @@ async fn story_2_6_replaced_and_removed_files_are_deleted(app: Application) -> l
 async fn story_2_6_unfinished_upload_is_deleted(app: Application) -> laravel::Result<()> {
     let (person, product) = person_and_bourbon().await?;
     let bottle = add_one(&person, &product).await?;
-    app.freeze_time();
+    app.freeze_second();
     let upload = upload(&person, &bottle, PICTURE).await?;
     let photo = Photo::find_or_fail(upload.id).await?;
 

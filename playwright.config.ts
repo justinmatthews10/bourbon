@@ -1,4 +1,5 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { parseEnv } from 'node:util';
 import { defineConfig, devices } from '@playwright/test';
 
 // Copies made by bin/worktree have their own database and port.
@@ -15,6 +16,13 @@ const address = `10.${(process.pid >> 16) & 255}.${(process.pid >> 8) & 255}.${p
 // Debug build in CI too: it reuses the test build, keeping CI under its 15-minute budget.
 const binary = 'cargo run --quiet --';
 
+// The hosted app has no `.env`, only what bin/deploy passes. So nothing from `.env` counts here either, except the key:
+// a setting missing online must be missing in these tests too. To the app, an empty setting is a missing one.
+const dotenv = existsSync('.env') ? parseEnv(readFileSync('.env', 'utf8')) : {};
+const withoutDotenv = Object.fromEntries(
+    Object.keys(dotenv).map((name) => [name, name === 'APP_KEY' ? dotenv[name]! : '']),
+);
+
 export default defineConfig({
     testDir: 'e2e',
     fullyParallel: true,
@@ -24,7 +32,8 @@ export default defineConfig({
     use: {
         baseURL,
         extraHTTPHeaders: { 'x-forwarded-for': address },
-        trace: 'retain-on-failure',
+        // Recording every test takes about a third of the time, so CI records only the second try.
+        trace: process.env.CI ? 'on-first-retry' : 'retain-on-failure',
         screenshot: 'only-on-failure',
     },
     projects: [
@@ -38,6 +47,7 @@ export default defineConfig({
         reuseExistingServer: !process.env.CI,
         timeout: 300_000,
         env: {
+            ...withoutDotenv,
             DATABASE_URL: databaseUrl,
             SERVER_PORT: String(port),
             APP_ENV: 'testing',
