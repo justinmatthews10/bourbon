@@ -19,3 +19,6 @@ Each time a reviewer ran on a different model than its default (`.claude/model-r
 | 2026-12-26 | Phase 3 fixes, 2.5 and 2.2 together | 2 | bug, qa | opus | merging, and two sends at once |
 | 2026-12-26 | Phase 3 fixes, 2.5 and 2.2 together | 2 | ux | opus | same as round 1, first suggestion form |
 | 2026-12-26 | Phase 3 fixes, 2.5 and 2.2 together | 2 | standards | sonnet | diff over 400 lines |
+| 2026-12-26 | Phase 4 base, 0.1 Back button, 2.1 to 2.8, 3.1 to 3.4 together | 1 | bug, qa | opus | prices, merging, deleting, and two sends at once |
+| 2026-12-26 | Phase 4 base, 0.1 Back button, 2.1 to 2.8, 3.1 to 3.4 together | 1 | ux | opus | first stash, bottle and rating page layouts |
+| 2026-12-26 | Phase 4 base, 0.1 Back button, 2.1 to 2.8, 3.1 to 3.4 together | 1 | standards | sonnet | diff over 400 lines |
