@@ -40,7 +40,8 @@ Six jobs users hire the app for (numbers 4 and 5 are reserved for the parked map
   - AC: searching "killed" matches Finished.
 - **1.3 Sort my shelf**: Recently added (default), Name A–Z, My rating, Rarity, Proof, Open first.
   - AC: Given my stash, when I choose a sort, then the grid and the list both use it, and it combines with any filter.
-  - AC: ties sort by name; bourbons I haven't rated (for My rating) or with no purchase date (for Recently added) go last, never first.
+  - AC: ties sort by name; bourbons I haven't rated go last for My rating, never first.
+  - AC: Recently added goes by when I put the bourbon on my shelf or added its newest bottle, whichever is later. The purchase date doesn't matter, and moving, opening or finishing a bottle isn't adding (provisional, `decisions.md` K).
   - AC: my choice is remembered on this device and in my profile, so it's the same next time and on another device.
   - AC: search results keep relevance order (exact and starts-with matches first), not the chosen sort, so the store lookup isn't slowed (`design.md` principle 1).
 
@@ -76,6 +77,11 @@ Six jobs users hire the app for (numbers 4 and 5 are reserved for the parked map
   - AC: Given my only remaining unfinished bottle of a bourbon, when I finish it, then the shelf entry becomes Tasted, I see a notice with Undo, and the bottle stays in the bourbon page's history. Adding a new bottle makes it Owned again.
   - AC: the shelf shows per bourbon "2 sealed · 1 open"; status is changed in one tap from the shelf on a phone (44px targets).
   - AC (ownership): another user changing or viewing my bottle gets 404.
+- **2.8 Fix a mistake** (`decisions.md` K).
+  - AC: I can change a bottle's release, price, store, size and dates; the same date rules apply.
+  - AC: removing a bottle asks first; the bourbon then goes back to how it was before that bottle, or to Tasted if a finished bottle is left. A rated bourbon that was on the wishlist goes back to the wishlist.
+  - AC: I can take a bourbon off my wishlist or shelf; one with bottles or tastings says to remove those first, except that leaving the wishlist makes it Tasted.
+  - AC (ownership): another user's bottle or entry gives 404.
 
 **Later**: barcode scan, CSV import.
 
@@ -91,6 +97,9 @@ Six jobs users hire the app for (numbers 4 and 5 are reserved for the parked map
   - AC: a rating can be saved with stars only.
 - **3.3 Multiple tastings** of the same bourbon over time, with dates.
   - AC: the bourbon page shows my tasting history; the shelf shows my **latest** rating; the bourbon page also shows my average.
+- **3.4 Fix a tasting**: change or remove it (`decisions.md` K).
+  - AC: removing asks first; the shelf and the average then use the tastings that are left.
+  - AC (ownership): another user's tasting gives 404.
 
 **Later**: blind tasting / flight mode.
 

@@ -158,16 +158,18 @@ Every MVP story, the tables it touches, its planned test names (HTTP unless mark
 | 2.2 Pick a release | releases, bottles | `story_2_2_page_lists_batches_years_and_picks`, `story_2_2_add_without_release` | 3 (list on the bourbon page) / 4 (pick one while adding a bottle) |
 | 2.5 Add a missing bourbon | submissions, products | `story_2_5_pending_404_for_others` | 3 |
 | A.1 Approve / merge | submissions, products, shelf_entries, bottles, tastings | `story_A_1_merge_keeps_stronger_state`, `story_A_1_merge_moves_bottles`, `story_A_1_nothing_public_unapproved` | 3 |
-| 1.1 Search my shelf | shelf_entries, bottles, tastings | `story_1_1_shows_state_rating_bottle_counts` | 4 |
+| 1.1 Search my shelf | shelf_entries, bottles, tastings | `story_1_1_shows_state_rating_bottle_counts`, `story_1_1_a_big_stash_takes_no_more_queries` | 4 |
 | 1.2 Filter my shelf | shelf_entries, bottles, products | `story_1_2_filters_combine`, `story_1_2_killed_matches_finished` | 4 |
-| 1.3 Sort my shelf | shelf_entries, bottles, tastings, products, users | `story_1_3_sort_applies_to_grid_and_list`, `story_1_3_unrated_and_undated_go_last`, `story_1_3_choice_remembered`, `story_1_3_search_keeps_relevance_order` | 4 |
+| 1.3 Sort my shelf | shelf_entries, bottles, tastings, products, users | `story_1_3_sort_applies_to_grid_and_list`, `story_1_3_unrated_go_last`, `story_1_3_recently_added_goes_by_when_it_was_added`, `story_1_3_moving_to_tasted_is_not_adding`, `story_1_3_choice_remembered`, `story_1_3_search_keeps_relevance_order` | 4 |
 | 2.3 Owned details | bottles | `story_2_3_how_many_creates_n_sealed` | 4 |
 | 2.4 Move between states | shelf_entries | `story_2_4_keeps_ratings` | 4 |
 | 2.6 Personal photo | photos, bottles | `story_2_6_only_owner_sees`, `sec_upload_rejects_non_image_signature`, `story_2_6_exif_stripped` | 4 |
 | 2.7 Bottle status | bottles, shelf_entries | unit: every move in `decisions.md` I; `story_2_7_open_a_sealed_bottle`, `story_2_7_finish_rejects_date_before_open`, `story_2_7_last_finished_moves_to_tasted`, `story_2_7_undo`, `story_2_7_other_user_404`; e2e open → finish → Undo | 4 |
+| 2.8 Fix a mistake | bottles, shelf_entries | `story_2_8_edit_keeps_date_rules`, `story_2_8_removing_the_last_bottle_restores_the_state`, `story_2_8_other_user_404` | 4 |
 | 3.1 Rate | tastings, shelf_entries | `story_3_1_rating_adds_tasted` | 4 |
 | 3.2 Review | tastings, tasting_flavor_tags, flavor_tags | `story_3_2_stars_only_ok` | 4 |
 | 3.3 Multiple tastings | tastings | `story_3_3_latest_on_shelf_average_on_page` | 4 |
+| 3.4 Fix a tasting | tastings | `story_3_4_removing_updates_rating_and_average`, `story_3_4_other_user_404` | 4 |
 | 6.1 Export | all user-owned | `story_6_1_json_shape` (unit), `story_6_1_includes_bottle_status_dates` | 5 |
 | 6.2 Coming-soon placeholder | none | `story_6_2_placeholder_in_nav` (e2e) | 5 |
 | 7.1 Summary tiles | bottles | `story_7_1_paid_counts_sealed_and_open_only`, `story_7_1_unpriced_not_counted_as_zero`, `story_7_1_cost_per_pour_uses_size`, `story_7_1_no_market_wording`, `story_7_1_only_my_bottles` | 6 |

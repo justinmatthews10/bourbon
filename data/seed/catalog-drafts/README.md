@@ -10,6 +10,16 @@ cargo run -- catalog:import
 Each good file becomes a draft for an admin to review. Files with problems are listed and left out, and the command exits
 with 1. It's safe to run again: files already imported are skipped, and later edits to them are reported, not applied.
 
+To approve drafts the owner already said yes to, without opening each one, list them with their availability in
+[`../catalog-approved.json`](../catalog-approved.json) and run:
+
+```bash
+cargo run -- catalog:approve
+```
+
+It leaves alone anything an admin changed or decided since the import, and refuses an entry that breaks a label rule. The
+first 50 were approved by the owner on 2026-12-27.
+
 ```json
 {
     "name": "Copper Lantern Bonded",

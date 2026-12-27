@@ -1,4 +1,4 @@
-import type { Availability, ReleaseKind, Style } from '@/types';
+import type { Availability, Mashbill, ReleaseKind, Style } from '@/types';
 
 export const styleNames: Record<Style, string> = {
     bourbon: 'Bourbon',
@@ -29,4 +29,13 @@ export function describeAge(years: number | null) {
     if (years === null) return 'NAS (no age statement)';
 
     return years === 1 ? '1 year' : `${years} years`;
+}
+
+export function describeMashbill(mashbill: Mashbill | null) {
+    if (!mashbill) return 'Undisclosed';
+
+    return (['corn', 'rye', 'wheat', 'barley'] as const)
+        .filter((grain) => mashbill[grain] > 0)
+        .map((grain) => `${mashbill[grain]}% ${grain}`)
+        .join(', ');
 }

@@ -1,0 +1,17 @@
+{
+    "name": "Weller Antique 107",
+    "brand": "W.L. Weller",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon", "wheated"],
+    "proof": 107,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A wheated Kentucky straight bourbon from Buffalo Trace bottled at 107 proof, well above Weller Special Reserve's 90. It carries no age statement.",
+    "aliases": ["W.L. Weller Antique 107", "Old Weller Antique", "OWA", "Weller 107"],
+    "sources": [
+        "https://www.buffalotracedistillery.com/our-brands/w-l-weller/w-l-weller-antique-107/",
+        "https://www.buffalotracedistillery.com/our-brands/w-l-weller/",
+        "https://www.breakingbourbon.com/review/weller-antique-107"
+    ]
+}

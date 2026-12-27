@@ -1,0 +1,16 @@
+{
+    "name": "Rock Hill Farms",
+    "brand": "Rock Hill Farms",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon", "single_barrel"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A single barrel Kentucky straight bourbon distilled at Buffalo Trace and bottled at 100 proof. It has no age statement.",
+    "aliases": ["Rock Hill Farms Single Barrel", "RHF"],
+    "sources": [
+        "https://www.breakingbourbon.com/review/rock-hill-farms-single-barrel-bourbon",
+        "https://abc2.nc.gov/Pricing/PriceList"
+    ]
+}

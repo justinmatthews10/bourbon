@@ -1,25 +1,12 @@
 import { randomUUID } from 'node:crypto';
 import { expect, test, type Page } from '@playwright/test';
 
-import {
-    collectConsoleErrors,
-    expectAccessible,
-    expectNoSidewaysScroll,
-    logInAsDemo,
-    newAccount,
-    signUp,
-} from './support';
+import { collectConsoleErrors, expectAccessible, expectNoSidewaysScroll, logInAsDemo, signUpNew } from './support';
 
 const SAMPLE = 'Lantern Moth Barrel Proof';
 
 const field = (page: Page, label: string) => page.getByLabel(label, { exact: true });
 const send = (page: Page) => page.getByTestId('suggestion-submit');
-
-/** A new person each time, so nobody else's catalog changes while the other tests run. */
-async function signUpNew(page: Page) {
-    await signUp(page, newAccount());
-    await expect(page.getByTestId('user-name')).toBeVisible();
-}
 
 async function fillIn(page: Page, name: string, brand = name) {
     await field(page, 'Name').fill(name);
@@ -100,8 +87,9 @@ test('story 2.5: sending several at the same moment adds one', async ({ page }) 
 
     const statuses = await page.evaluate(async (name) => {
         const body = JSON.stringify({ name, brand: name, distillery_name: 'Made-Up Hollow', proof: '90' });
-        const post = () =>
-            fetch('/suggestions', { method: 'POST', headers: { 'content-type': 'application/json' }, body });
+        const person = sessionStorage.getItem('lastPersonId')!;
+        const headers = { 'content-type': 'application/json', 'x-shown-person': person };
+        const post = () => fetch('/suggestions', { method: 'POST', headers, body });
 
         return (await Promise.all(Array.from({ length: 6 }, post))).map((response) => response.status);
     }, name);

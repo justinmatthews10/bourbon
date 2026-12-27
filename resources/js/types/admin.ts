@@ -20,6 +20,11 @@ export interface Summary {
     age_years: number | null;
 }
 
+export interface EntryRelease extends Release {
+    /** Someone's bottle or rating points at it, so it can't be removed. */
+    in_use: boolean;
+}
+
 export interface Entry extends Summary {
     styles: Style[];
     corn_percent: number | null;
@@ -30,5 +35,5 @@ export interface Entry extends Summary {
     availability: Availability | null;
     description: string | null;
     aliases: string[];
-    releases: Release[];
+    releases: EntryRelease[];
 }

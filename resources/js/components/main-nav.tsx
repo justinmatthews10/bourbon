@@ -21,26 +21,50 @@ export function useCurrent() {
     return (href: string) => {
         if (path === href) return 'page' as const;
 
-        // Adding a missing bourbon is reached from the catalog.
-        if (href === '/catalog' && path.startsWith('/suggestions/')) return 'true' as const;
+        // Adding a missing bourbon and changing a tasting are reached from the catalog.
+        if (href === '/catalog' && /^\/(suggestions|tastings)\//.test(path)) return 'true' as const;
+
+        // Changing a bottle is reached from the stash, by way of its bourbon.
+        if (href === '/shelf' && path.startsWith('/bottles/')) return 'true' as const;
 
         return path.startsWith(`${href}/`) ? ('true' as const) : undefined;
     };
 }
 
-/** For wide screens. */
-export function HeaderNav() {
+export function PlaceIcon({ icon, className }: { icon: string; className?: string }) {
+    return (
+        <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+            className={cn('size-6 shrink-0', className)}
+        >
+            <path d={icon} />
+        </svg>
+    );
+}
+
+/** One line in the sidebar of a wide screen, with a bar beside the current one. */
+export const sidebarLink =
+    'lg:min-h-12 lg:justify-start lg:gap-3 lg:border-b-0 lg:border-l-4 lg:border-transparent lg:px-4 lg:hover:bg-slot lg:focus-visible:outline-2 lg:focus-visible:-outline-offset-2 lg:focus-visible:outline-ring lg:aria-[current]:border-trim lg:aria-[current]:text-gold';
+
+/** In the sidebar of a wide screen. */
+export function SidebarNav() {
     const current = useCurrent();
 
     return (
-        <nav aria-label="Main" className="hidden gap-1 lg:flex">
-            {places.map(({ href, label }) => (
+        <nav aria-label="Main" className="hidden lg:grid">
+            {places.map(({ href, label, icon }) => (
                 <Link
                     key={href}
                     href={href}
                     aria-current={current(href)}
-                    className="inline-flex min-h-11 items-center border-b-2 border-transparent px-3 aria-[current]:border-trim aria-[current]:font-medium"
+                    className={cn('flex items-center aria-[current]:font-medium', sidebarLink)}
                 >
+                    <PlaceIcon icon={icon} />
                     {label}
                 </Link>
             ))}
@@ -72,17 +96,7 @@ export function TabBar({ floating }: { floating: boolean }) {
                         'aria-[current]:font-medium aria-[current]:text-gold aria-[current]:underline aria-[current]:underline-offset-4',
                     )}
                 >
-                    <svg
-                        aria-hidden="true"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinejoin="round"
-                        className="size-6"
-                    >
-                        <path d={icon} />
-                    </svg>
+                    <PlaceIcon icon={icon} />
                     {label}
                 </Link>
             ))}

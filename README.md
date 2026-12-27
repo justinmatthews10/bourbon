@@ -23,6 +23,7 @@ bin/setup
 |---|---|
 | `npm run dev` | Runs the app at http://localhost:8000 |
 | `cargo run -- migrate:fresh --seed` | Resets your local database to the demo data (logins are in `.env.example`) |
+| `cargo run -- catalog:approve` | Approves the imported bourbons listed in [data/seed/catalog-approved.json](data/seed/catalog-approved.json) |
 | `cargo run -- catalog:import` | Puts the bourbons in [data/seed/catalog-drafts](data/seed/catalog-drafts/README.md) in the review queue |
 | `bin/check --fast` | Quick checks. Also runs before every push |
 | `bin/check` | Everything, including browser tests. "Done" means this passes |

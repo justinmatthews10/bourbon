@@ -20,6 +20,7 @@ RUN mkdir -p src database/migrations database/schema && touch src/lib.rs && echo
     && cargo build --release --locked && rm -r src database
 COPY src ./src
 COPY database ./database
+COPY data/seed/flavor-tags.csv ./data/seed/
 COPY resources ./resources
 # touch: Cargo compares file times, and these files can be older than the empty app above.
 RUN touch src/lib.rs src/main.rs && cargo build --release --locked && cp target/release/bourbon /usr/local/bin/bourbon
@@ -32,6 +33,8 @@ WORKDIR /app
 COPY --from=server /usr/local/bin/bourbon /app/bourbon
 COPY --from=assets /app/public ./public
 COPY resources ./resources
+# For catalog:import and catalog:approve.
+COPY data/seed ./data/seed
 RUN mkdir -p storage/framework storage/logs && chown -R app:app storage
 USER app
 ENV APP_ENV=production APP_DEBUG=false LOG_CHANNEL=stderr SERVER_HOST=0.0.0.0 SERVER_PORT=8080 \

@@ -126,11 +126,13 @@ Designed for the phone first; bigger screens get more room, never different feat
 |---|---|---|---|
 | Phone, under 640px | One column; stash grid 5 slots wide | Bottom sheet over the page | Bottom tab bar |
 | Tablet, 640–1023px | One column, content up to 720px; grid 8 wide | Bottom sheet | Bottom tab bar |
-| Desktop, 1024px and up | Sidebar, content and a docked details panel (like a character pane beside your bags); max width 1280px | Docked panel on the right. **Hovering** or focusing a slot previews it there, and a click keeps it | Left sidebar with labels |
+| Desktop, 1024px and up | Sidebar, content and a docked details panel (like a character pane beside your bags); max width 1280px | Docked panel on the right. **Hovering** or focusing a slot previews it there. A click keeps it, with its buttons, until another click or Esc: passing other slots doesn't replace it | Left sidebar with labels |
+
+The stash opens as a list. The Grid/List switch beside Sort is remembered on that device. Search results and the wishlist are always lists. In a list, the docked panel shows the facts without buttons, because the rows have them.
 
 Desktop-only extras, all optional, since every action also works by click and touch:
 - Hover previews follow WCAG 2.2 SC 1.4.13: they appear on focus too, stay while hovered, and close with Esc.
-- Keyboard: `/` jumps to search, arrow keys move between slots, Enter opens a bottle, Esc closes it.
+- Keyboard: arrow keys move between slots, Enter opens a bottle, Esc closes it.
 - The Stats page shows its charts two per row.
 
 Built with Tailwind's `sm` / `lg` breakpoints (640 / 1024). The `ux-reviewer` takes screenshots at 375px and 1280px (already in its brief).
@@ -175,14 +177,15 @@ Built with Tailwind's `sm` / `lg` breakpoints (640 / 1024). The `ux-reviewer` ta
 **Errors (plain)**
 - "That date's in the future. Pick today or earlier."
 - "The finished date can't be before the opened date."
-- "Photos must be images under 5 MB."
+- "This browser can't open that file as a photo. Choose a JPEG or PNG."
+- "Couldn't send your photo. Check your connection and try again."
 - "Couldn't save the bottle. Check your connection and try again."
 - "That email is already registered. Log in instead."
 
 **Toasts**
 - "Added to your stash"
 - "Weller Special Reserve opened" (with *Undo*)
-- "Last bottle finished. Moved to Tasted." (with *Undo*)
+- "Last bottle of Blanton's finished. Moved to Tasted." (with *Undo*)
 - "Found it. Blanton's moved to your stash." (from the wishlist)
 - Later: "Achievement: Bonded — taste 10 bottled-in-bonds"
 

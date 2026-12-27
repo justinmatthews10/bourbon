@@ -1,17 +1,31 @@
 use laravel::auth::{Authenticatable, RememberToken, policy};
 use laravel::hash::PasswordHash;
 use laravel::mail::Address;
-use laravel::model::{Faker, IntoCreate, create, factory, model, update};
+use laravel::model::{Faker, HasMany, IntoCreate, create, factory, model, update};
 use laravel::prelude::*;
 use laravel::time::Timestamp;
 use laravel::time::civil::Date;
 use serde::{Deserialize, Serialize};
+
+use crate::models::{Bottle, Photo, ShelfEntry, Tasting};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Enum)]
 #[serde(rename_all = "snake_case")]
 pub enum Role {
     User,
     Admin,
+}
+
+/// How someone's shelf is sorted (story 1.3).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Enum)]
+#[serde(rename_all = "snake_case")]
+pub enum ShelfSort {
+    RecentlyAdded,
+    Name,
+    MyRating,
+    Rarity,
+    Proof,
+    OpenFirst,
 }
 
 #[model]
@@ -34,8 +48,19 @@ pub struct User {
     pub google_id: Option<String>,
     #[serde(skip)]
     pub remember_token: Option<RememberToken>,
+    #[default]
+    pub shelf_sort: ShelfSort,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
+
+    #[has_many]
+    pub shelf_entries: HasMany<ShelfEntry>,
+    #[has_many]
+    pub bottles: HasMany<Bottle>,
+    #[has_many]
+    pub tastings: HasMany<Tasting>,
+    #[has_many]
+    pub photos: HasMany<Photo>,
 }
 
 impl User {

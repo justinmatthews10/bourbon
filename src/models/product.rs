@@ -101,17 +101,32 @@ impl Product {
                 & Product::submission.exists_where(Submission::submitter_id.eq(user.id)))
     }
 
-    /// Bourbons where every word typed is in the name, brand, distillery or an alias. Best matches come first:
-    /// the exact name, then names starting with the text, then the rest. Chain it after `visible_to`.
-    pub fn matching(query: Builder<Product>, text: &str) -> Builder<Product> {
-        let query = text.split_whitespace().fold(query, |query, word| {
-            query.filter(db::raw!(
+    /// In the order people see them.
+    pub async fn load_releases(&mut self) -> laravel::Result<()> {
+        let by_label = Product::releases.query(|releases| releases.order_by(Release::label).order_by(Release::id));
+        self.load(by_label).await?;
+        Ok(())
+    }
+
+    /// Every word typed is in the name, brand, distillery or an alias.
+    pub fn has_words(text: &str) -> Condition {
+        db::all(text.split_whitespace().map(|word| {
+            Condition::from(db::raw!(
                 "products.search_text like '%' || search_key({word}::text) || '%' or exists (
                     select 1 from product_aliases
                     where product_id = products.id and name_key like '%' || search_key({word}::text) || '%'
                 )"
             ))
-        });
+        }))
+    }
+
+    /// Bourbons that match what was typed, best matches first. Chain it after `visible_to`.
+    pub fn matching(query: Builder<Product>, text: &str) -> Builder<Product> {
+        Self::best_match_first(query.filter(Self::has_words(text)), text)
+    }
+
+    /// The exact name, then names starting with the text, then the rest.
+    pub fn best_match_first(query: Builder<Product>, text: &str) -> Builder<Product> {
         query
             .order_by(db::raw!(
                 "case

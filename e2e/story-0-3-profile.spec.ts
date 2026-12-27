@@ -54,6 +54,8 @@ test('story 0.3: rename, get the password wrong, delete, and nothing private is 
         await page.getByTestId('profile-delete').click();
         await expect(page.getByText("This can't be undone.")).toBeVisible();
         await expect(page.getByTestId('delete-email')).toHaveText(account.email);
+        for (const lost of ['your stash and wishlist', 'your ratings and notes', 'your photos'])
+            await expect(page.getByRole('listitem').filter({ hasText: lost })).toBeVisible();
         await password.fill('not the password');
         await page.getByTestId('delete-form-submit').click();
         await expect(page.getByTestId('password-error')).toHaveText("That's not your password.");

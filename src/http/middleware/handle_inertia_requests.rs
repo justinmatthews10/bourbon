@@ -3,6 +3,7 @@ use laravel::prelude::*;
 use serde_json::json;
 
 use crate::models::{AdminPolicy, User};
+use crate::photos;
 
 pub struct HandleInertiaRequests;
 
@@ -13,15 +14,19 @@ impl inertia::Middleware for HandleInertiaRequests {
         Ok(props! {
             name => laravel::config().app.name.clone(),
             auth => json!({
-                "user": user.map(|user| json!({ "name": user.name, "email": user.email })),
+                "user": user.map(|user| json!({ "id": user.id, "name": user.name, "email": user.email })),
                 // Only for showing the link. The admin routes check for themselves.
                 "admin": request.can(AdminPolicy::access, ()).await?,
             }),
+            // Tells which saved pages are from before a change (resources/js/lib/refresh-on-back.ts).
+            made_at => laravel::now().timestamp().as_millisecond(),
+            // Without storage settings there's nowhere to keep them, so pages leave them out.
+            photos => photos::enabled().then(|| json!({ "most_bytes": photos::MOST_BYTES })),
             status => request.session().ok().and_then(|session| session.get::<String>("status")),
         })
     }
 
-    /// With `clear_history` at logout, the back button can't bring back a logged-out user's pages.
+    /// With `clear_history` at logout and on the login page, the back button can't bring back a logged-out user's pages.
     fn configure(&self, config: inertia::Config) -> inertia::Config {
         config.encrypt_history(true)
     }

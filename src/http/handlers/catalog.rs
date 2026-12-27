@@ -5,11 +5,13 @@ use laravel::prelude::*;
 use laravel::storage;
 use serde::Serialize;
 
+use super::{bottles, tastings};
 use crate::catalog::photo_license::license_url;
 use crate::catalog::{kept_product, search_text};
 use crate::models::{
-    Availability, Image, ImageKind, PriceRange, Product, ProductAlias, ProductStatus, Release, ReleaseKind, Style, User,
+    Availability, Image, ImageKind, PriceRange, Product, ProductAlias, ProductStatus, ReleaseKind, Style, User,
 };
+use crate::stash::shelf_lines;
 
 const PER_PAGE: u64 = 20;
 
@@ -17,6 +19,9 @@ const PER_PAGE: u64 = 20;
 pub struct Search {
     #[default]
     q: String,
+    /// To rate one instead of adding one.
+    #[default]
+    rate: bool,
 }
 
 /// Where a suggestion stands. Only the person who sent it ever sees one that isn't approved.
@@ -38,7 +43,7 @@ impl Review {
 }
 
 #[derive(Serialize)]
-struct ProductSummary {
+pub struct ProductSummary {
     id: u64,
     name: String,
     brand: String,
@@ -52,7 +57,7 @@ struct ProductSummary {
 }
 
 impl ProductSummary {
-    fn new(product: &Product, photo_url: Option<String>) -> Self {
+    pub fn new(product: &Product, photo_url: Option<String>) -> Self {
         Self {
             id: product.id,
             name: product.name.clone(),
@@ -68,11 +73,23 @@ impl ProductSummary {
 }
 
 #[derive(Serialize)]
-struct Mashbill {
+pub struct Mashbill {
     corn: i16,
     rye: i16,
     wheat: i16,
     barley: i16,
+}
+
+impl Mashbill {
+    /// `None` means undisclosed.
+    pub fn of(product: &Product) -> Option<Self> {
+        Some(Self {
+            corn: product.corn_percent?,
+            rye: product.rye_percent?,
+            wheat: product.wheat_percent?,
+            barley: product.barley_percent?,
+        })
+    }
 }
 
 #[derive(Serialize)]
@@ -84,7 +101,7 @@ struct PhotoCredit {
 }
 
 #[derive(Serialize)]
-struct ReleaseLine {
+pub struct ReleaseLine {
     id: u64,
     kind: ReleaseKind,
     label: String,
@@ -122,6 +139,17 @@ async fn photo_url(product: &Product) -> laravel::Result<Option<String>> {
     }
 }
 
+/// The licensed photos, by bourbon id. The bourbons' images have to be loaded.
+pub async fn photo_urls(products: &[Product]) -> laravel::Result<HashMap<u64, String>> {
+    let mut urls = HashMap::new();
+    for product in products {
+        if let Some(url) = photo_url(product).await? {
+            urls.insert(product.id, url);
+        }
+    }
+    Ok(urls)
+}
+
 pub async fn index(user: Authenticated<User>, Query(search): Query<Search>) -> laravel::Result<Response> {
     let q = search_text::clean(&search.q);
     let products = Product::query()
@@ -131,65 +159,62 @@ pub async fn index(user: Authenticated<User>, Query(search): Query<Search>) -> l
         .paginate(PER_PAGE)
         .await?
         .appends([("q", &q)]);
+    let rate = search.rate;
 
     // The list can shrink after a page was bookmarked or left open.
     if products.current_page() > products.last_page() {
         return Ok(Redirect::to(products.url(products.last_page())).into_response());
     }
 
-    let mut photo_urls = HashMap::new();
-    for product in products.items() {
-        if let Some(url) = photo_url(product).await? {
-            photo_urls.insert(product.id, url);
-        }
-    }
+    let ids: Vec<_> = products.items().iter().map(|product| product.id).collect();
+    let mine = shelf_lines(&user, &ids).await?;
+    let my_ratings = tastings::latest(&user, &ids).await?;
+    let mut photo_urls = photo_urls(products.items()).await?;
     let products = products.map(|product| {
         let photo_url = photo_urls.remove(&product.id);
         ProductSummary::new(&product, photo_url)
     });
 
-    Ok(inertia::render("Catalog/Index", props! { q, products }).into_response())
+    Ok(inertia::render("Catalog/Index", props! { q, rate, products, mine, my_ratings }).into_response())
 }
 
-pub async fn show(user: Authenticated<User>, Params(id): Params<i64>) -> laravel::Result<Response> {
+pub async fn show(user: Authenticated<User>, Params(id): Params<i64>, session: Session) -> laravel::Result<Response> {
     let visible = Product::query().filter(Product::visible_to(&user));
 
     if let Some(kept_id) = kept_product::kept_id(id).await? {
         let kept = visible.find_or_fail(kept_id).await?;
-        return Ok(redirect!(show, kept.id)
-            .with("status", "That one was a duplicate. This is the one we kept.")
-            .into_response());
+        let duplicate = "That one was a duplicate. This is the one we kept.";
+        // After a change on the old page, it says first what came of that.
+        let status = match session.get::<String>("status") {
+            Some(outcome) => format!("{outcome} {duplicate}"),
+            None => duplicate.to_owned(),
+        };
+        return Ok(redirect!(show, kept.id).with("status", status).into_response());
     }
 
-    let product = visible
+    let mut product = visible
         .with((
             Product::image,
             Product::submission,
             Product::aliases.query(|aliases| aliases.order_by(ProductAlias::name)),
-            Product::releases.query(|releases| releases.order_by(Release::label).order_by(Release::id)),
         ))
         .find_or_fail(id)
         .await?;
+    product.load_releases().await?;
     let photo_url = photo_url(&product).await?;
 
-    Ok(inertia::render("Catalog/Show", props! { product => details(&product, photo_url) }).into_response())
+    Ok(inertia::render(
+        "Catalog/Show",
+        props! {
+            product => details(&product, photo_url),
+            mine => bottles::on_shelf(&user, &product).await?,
+            tastings => tastings::history(&user, product.id).await?,
+        },
+    )
+    .into_response())
 }
 
 fn details(product: &Product, photo_url: Option<String>) -> ProductDetails {
-    let mashbill = match (
-        product.corn_percent,
-        product.rye_percent,
-        product.wheat_percent,
-        product.barley_percent,
-    ) {
-        (Some(corn), Some(rye), Some(wheat), Some(barley)) => Some(Mashbill {
-            corn,
-            rye,
-            wheat,
-            barley,
-        }),
-        _ => None,
-    };
     let rejection_reason = match (product.status, product.submission.as_ref()) {
         (ProductStatus::Rejected, Some(submission)) => submission.rejection_reason.clone(),
         _ => None,
@@ -198,21 +223,11 @@ fn details(product: &Product, photo_url: Option<String>) -> ProductDetails {
     ProductDetails {
         summary: ProductSummary::new(product, photo_url),
         distillery: product.distillery_name.clone(),
-        mashbill,
+        mashbill: Mashbill::of(product),
         price_range: product.price_range,
         description: product.description.clone(),
         aliases: product.aliases.iter().map(|alias| alias.name.clone()).collect(),
-        releases: product
-            .releases
-            .iter()
-            .map(|release| ReleaseLine {
-                id: release.id,
-                kind: release.kind,
-                label: release.label.clone(),
-                proof: release.proof.as_ref().map(|proof| proof.normalized().to_string()),
-                availability: release.availability,
-            })
-            .collect(),
+        releases: release_lines(product),
         photo_credit: photo(product).map(|photo| PhotoCredit {
             credit: photo.credit.clone(),
             source_url: photo.source_url.clone(),
@@ -221,4 +236,19 @@ fn details(product: &Product, photo_url: Option<String>) -> ProductDetails {
         }),
         rejection_reason,
     }
+}
+
+/// The product's releases have to be loaded.
+pub fn release_lines(product: &Product) -> Vec<ReleaseLine> {
+    product
+        .releases
+        .iter()
+        .map(|release| ReleaseLine {
+            id: release.id,
+            kind: release.kind,
+            label: release.label.clone(),
+            proof: release.proof.as_ref().map(|proof| proof.normalized().to_string()),
+            availability: release.availability,
+        })
+        .collect()
 }
