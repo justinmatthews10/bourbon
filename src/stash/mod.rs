@@ -6,6 +6,7 @@
 pub mod bottles;
 pub mod dates;
 mod lines;
+pub mod listing;
 pub mod lock;
 pub mod merge;
 mod new_bottles;

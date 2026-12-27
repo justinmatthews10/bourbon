@@ -1,14 +1,12 @@
-import { Link, router } from '@inertiajs/react';
-import { useEffect, useRef, useState } from 'react';
+import { Link } from '@inertiajs/react';
 
 import { BottleImage } from '@/components/bottle-image';
 import { PageLinks } from '@/components/page-links';
 import { Rarity } from '@/components/rarity';
 import { ReviewBadge } from '@/components/review-badge';
+import { SearchBox } from '@/components/search-box';
 import { describeStars } from '@/components/stars';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { AppLayout } from '@/layouts/app-layout';
 import { describeAge } from '@/lib/bourbon';
 import { addAddress as shelfAddress, describeShelf, rateAddress } from '@/lib/shelf';
@@ -22,8 +20,6 @@ interface Results {
     last_page: number;
 }
 
-const TYPING_PAUSE_MS = 250;
-
 const address = ({ q, rate }: Pick<CatalogProps, 'q' | 'rate'>, page = 1) => {
     const query = new URLSearchParams({
         ...(q && { q }),
@@ -36,56 +32,6 @@ const address = ({ q, rate }: Pick<CatalogProps, 'q' | 'rate'>, page = 1) => {
 
 /** What was searched for becomes the name on the form. */
 const addAddress = (q: string) => `/suggestions/create${q && `?${new URLSearchParams({ name: q })}`}`;
-
-function SearchBox({ q, rate }: Pick<CatalogProps, 'q' | 'rate'>) {
-    const [typed, setTyped] = useState(q);
-    const pause = useRef<number>(undefined);
-
-    useEffect(() => {
-        const stop = () => window.clearTimeout(pause.current);
-        // Tapping a result right after typing opens it: a search still waiting must not take over.
-        const stopListening = router.on('start', stop);
-
-        return () => {
-            stop();
-            stopListening();
-        };
-    }, []);
-
-    // Replaces the address, so Back leaves the search instead of undoing it letter by letter.
-    const search = (text: string) =>
-        router.get(address({ q: text.trim(), rate }), {}, { replace: true, preserveState: true, preserveScroll: true });
-
-    return (
-        <form
-            role="search"
-            onSubmit={(event) => {
-                event.preventDefault();
-                search(typed);
-            }}
-            className="grid gap-1.5"
-        >
-            <Label htmlFor="q">Search by name, brand or distillery</Label>
-            <Input
-                id="q"
-                name="q"
-                type="search"
-                value={typed}
-                maxLength={100}
-                autoComplete="off"
-                autoCorrect="off"
-                spellCheck={false}
-                enterKeyHint="search"
-                onChange={(event) => {
-                    const text = event.target.value;
-                    setTyped(text);
-                    window.clearTimeout(pause.current);
-                    pause.current = window.setTimeout(() => search(text), TYPING_PAUSE_MS);
-                }}
-            />
-        </form>
-    );
-}
 
 interface ResultProps {
     product: Product;
@@ -167,7 +113,7 @@ export default function CatalogIndex({ q, rate, products, mine, my_ratings: myRa
             <div className="mx-auto max-w-[720px]">
                 <h1 className="mb-4 text-2xl font-medium">Catalog</h1>
                 {rate && <p className="mb-4">Find the bourbon you tasted, then rate it.</p>}
-                <SearchBox q={q} rate={rate} />
+                <SearchBox label="Search by name, brand or distillery" q={q} address={(q) => address({ q, rate })} />
                 <p
                     role="status"
                     data-testid="result-count"

@@ -43,7 +43,7 @@ impl Review {
 }
 
 #[derive(Serialize)]
-struct ProductSummary {
+pub struct ProductSummary {
     id: u64,
     name: String,
     brand: String,
@@ -57,7 +57,7 @@ struct ProductSummary {
 }
 
 impl ProductSummary {
-    fn new(product: &Product, photo_url: Option<String>) -> Self {
+    pub fn new(product: &Product, photo_url: Option<String>) -> Self {
         Self {
             id: product.id,
             name: product.name.clone(),
@@ -127,6 +127,17 @@ async fn photo_url(product: &Product) -> laravel::Result<Option<String>> {
     }
 }
 
+/// The licensed photos, by bourbon id. The bourbons' images have to be loaded.
+pub async fn photo_urls(products: &[Product]) -> laravel::Result<HashMap<u64, String>> {
+    let mut urls = HashMap::new();
+    for product in products {
+        if let Some(url) = photo_url(product).await? {
+            urls.insert(product.id, url);
+        }
+    }
+    Ok(urls)
+}
+
 pub async fn index(user: Authenticated<User>, Query(search): Query<Search>) -> laravel::Result<Response> {
     let q = search_text::clean(&search.q);
     let products = Product::query()
@@ -146,12 +157,7 @@ pub async fn index(user: Authenticated<User>, Query(search): Query<Search>) -> l
     let ids: Vec<_> = products.items().iter().map(|product| product.id).collect();
     let mine = shelf_lines(&user, &ids).await?;
     let my_ratings = tastings::latest(&user, &ids).await?;
-    let mut photo_urls = HashMap::new();
-    for product in products.items() {
-        if let Some(url) = photo_url(product).await? {
-            photo_urls.insert(product.id, url);
-        }
-    }
+    let mut photo_urls = photo_urls(products.items()).await?;
     let products = products.map(|product| {
         let photo_url = photo_urls.remove(&product.id);
         ProductSummary::new(&product, photo_url)
