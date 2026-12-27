@@ -60,3 +60,18 @@ test('story 6.1: download your data, and log out all phones', async ({ page, req
     await expect(page.getByTestId('phone-logins')).toHaveCount(0);
     expect((await request.get('/api/me/export', { headers })).status()).toBe(401);
 });
+
+test('story 6.1: phone logins at the same moment all work', async ({ page, request }) => {
+    const { email, password } = newAccount();
+    await signUpNew(page, { name: 'Sam Taster', email, password });
+    for (let round = 0; round < 4; round++) {
+        const logins = await Promise.all(
+            [1, 2, 3, 4].map(() => request.post('/api/login', { data: { email, password } })),
+        );
+        for (const login of logins) {
+            const { token } = await login.json();
+            const headers = { Authorization: `Bearer ${token}` };
+            expect((await request.get('/api/me/export', { headers })).status()).toBe(200);
+        }
+    }
+});

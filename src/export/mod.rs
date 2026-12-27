@@ -86,7 +86,7 @@ pub struct Rating {
 pub struct ExportedRelease {
     pub kind: ReleaseKind,
     pub label: String,
-    /// Only when it differs from the bourbon's own.
+    /// `None` means the bourbon's proof.
     pub proof: Option<f64>,
 }
 
@@ -94,7 +94,7 @@ pub struct ExportedRelease {
 pub async fn of(user: &User) -> laravel::Result<Export> {
     let user = user.clone();
     db::transaction(async move |_| {
-        // Nothing on the shelf changes between the queries, so the file can't contradict itself.
+        // The person can't change their shelf between the queries, so the file doesn't contradict itself.
         lock::person(&user).await?;
         let entries = user.shelf_entries().get().await?;
         let bottles = user.bottles().with(Bottle::release).order_by(Bottle::id).get().await?;

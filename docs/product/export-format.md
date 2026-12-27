@@ -55,12 +55,14 @@ meaning of one raises it.
 - `shelf`: `owned`, `tasted`, `wishlist`, or `null` when only ratings are left.
 - `status`: `sealed`, `open`, `finished`. `release.kind`: `batch`, `year`, `pick`.
 - `rarity`: `common`, `uncommon`, `rare`, `epic`, `legendary`.
-- `release.proof` is there only when it differs from the bourbon's own.
+- `release.proof` is `null` when nobody entered one for the release. Then the bourbon's own applies.
 - Bourbons are by name, bottles by when they were added, ratings from oldest to newest.
-- **Left out:** name, email, date of birth, photos, and bourbons the person suggested. So the file can go to another tool
+- **Left out:** name, email, date of birth, photos, and bourbons the person only suggested. One they
+  suggested and also added or rated is in the file. So the file can go to another tool
   without saying whose it is, except for what someone wrote in their notes or store names.
 
-The CSV files hold the same data as tables: `stash.csv`, `bottles.csv` and `ratings.csv`. A cell that a spreadsheet would run
+The CSV files are tables of the same data: `stash.csv`, `bottles.csv` and `ratings.csv`. A few details are only in the JSON,
+such as the kind and proof of a release. A cell that a spreadsheet would run
 as a formula gets a `'` in front.
 
 ## With a phone app

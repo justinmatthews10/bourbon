@@ -73,3 +73,4 @@ app (SEC-2): one always stayed, and both went once the lock was taken out.
 Deleting an account happens in one place: `src/actions/accounts.rs`. Anything new that belongs to a person is deleted there.
 - [ ] **Not urgent: let an admin take an approved bourbon out of the catalog.** Asked for by the user on 2026-12-26. Decide first what people who have it on their shelf see (Phase 4 adds shelves). Hiding it, so it can come back, is safer than deleting. Rule 4 in `../product/catalog.md` changes with it.
 - [ ] **When photos arrive: merging leaves the merged entry's image behind.** Decide whether the kept one takes it when it has none.
+- [ ] An admin merging two bourbons at the very moment someone downloads their data can split one bourbon over two lines of the file. Nothing is lost, and downloading again fixes it. (Phase 5, BUG-5)

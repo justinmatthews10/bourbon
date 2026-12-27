@@ -7,7 +7,7 @@ interface HistoryPlaces extends EventTarget {
 type MovedEvent = Event & { from: { key: string } };
 
 let form: HTMLFormElement | null = null;
-/** What they already said may go. Leaving can take a second step, such as a full page load, which then doesn't ask again. */
+/** What they said may go, until that one attempt to leave ends. It can take a second step, such as a full page load. */
 let givenUp: string | undefined;
 
 const contents = (from: HTMLFormElement) => JSON.stringify([...new FormData(from)]);
@@ -40,6 +40,8 @@ function mayLeave() {
 
     return true;
 }
+
+const stillHere = () => (givenUp = undefined);
 
 /** Asks about this form from now on. What comes back stops that. */
 export function watchForm(watched: HTMLFormElement) {
@@ -77,7 +79,19 @@ function askOnBack() {
 export function askBeforeLeaving() {
     askOnBack();
     // Saving is never a `get`. An `async` one only refreshes the page they're on.
-    router.on('before', ({ detail: { visit } }) => visit.method !== 'get' || visit.async || mayLeave());
+    router.on('before', (event) => {
+        const { visit } = event.detail;
+        if (visit.method !== 'get' || visit.async) return;
+        if (!mayLeave()) return false;
+        // Another question, such as the one about a photo, can still keep them here.
+        window.setTimeout(() => event.defaultPrevented && stillHere());
+    });
+    let loadingFully = false;
+    router.on('location', () => void (loadingFully = true));
+    // The next page is there by now, or it couldn't be loaded.
+    router.on('finish', ({ detail: { visit } }) => {
+        if (visit.method === 'get' && !visit.async && !visit.interrupted && !loadingFully) stillHere();
+    });
     window.addEventListener('beforeunload', (event) => {
         if (isUnsaved()) event.preventDefault();
     });

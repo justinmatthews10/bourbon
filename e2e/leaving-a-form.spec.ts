@@ -177,3 +177,39 @@ test('leaving a form: saving a bottle that was removed elsewhere goes on without
     await expect(page.getByTestId('status')).toHaveText('That was removed already, so nothing was changed.');
     expect(answers.asked).toEqual([]);
 });
+
+test('leaving a form: staying after all, because of the photo, still protects the text', async ({ page }) => {
+    await openEditBottle(page);
+    // The photo stays "sending".
+    await page.route('http://127.0.0.1:8333/**', () => {});
+    const asked: string[] = [];
+    const answers = [true, false, false];
+    page.on('dialog', (dialog) => {
+        asked.push(dialog.message());
+        void (answers.shift() ? dialog.accept() : dialog.dismiss());
+    });
+    await page.getByLabel('Store').fill('Corner Shop');
+    await page.getByTestId('photo-file').setInputFiles('tests/fixtures/photos/bottle.jpg');
+    await expect(page.getByText('Sending your photo…')).toBeVisible();
+
+    await backLink(page).click();
+    await expect.poll(() => asked).toEqual([QUESTION, "Your photo isn't saved yet. Leave anyway?"]);
+    await backLink(page).click();
+    await expect.poll(() => asked.slice(2)).toEqual([QUESTION]);
+    await expect(page.getByLabel('Store')).toHaveValue('Corner Shop');
+});
+
+test('leaving a form: when the next page fails to load, the text is still protected', async ({ page }) => {
+    await openEditBottle(page);
+    const answers = answer(page);
+    answers.leave = true;
+    await page.getByLabel('Store').fill('Corner Shop');
+    await page.route(/\/catalog\/\d+$/, (route) => route.abort(), { times: 1 });
+    await backLink(page).click();
+    await expect(page.getByTestId('request-problem')).not.toBeEmpty();
+
+    answers.leave = false;
+    await backLink(page).click();
+    await expect.poll(() => answers.asked).toEqual([QUESTION, QUESTION]);
+    await expect(page.getByLabel('Store')).toHaveValue('Corner Shop');
+});
