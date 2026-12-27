@@ -68,8 +68,8 @@ test('story 2.3: after adding, the new bottle is ready to open', async ({ page }
 });
 
 test('story 2.7: nothing with keyboard focus is behind the notice or the tab bar', async ({ page }) => {
-    // WebKit's Tab key skips links and buttons unless the person turned that on.
-    test.skip(test.info().project.name.startsWith('webkit'));
+    // WebKit's Tab key skips links. With Alt it doesn't.
+    const tab = test.info().project.name.startsWith('webkit') ? 'Alt+Tab' : 'Tab';
     await signUpNew(page);
     await openBourbon(page, NAME);
     await addBottles(page, 6);
@@ -80,7 +80,7 @@ test('story 2.7: nothing with keyboard focus is behind the notice or the tab bar
 
     await last.getByRole('link', { name: /^Change or remove/ }).focus();
     for (let step = 0; step < 18; step++) {
-        await page.keyboard.press('Shift+Tab');
+        await page.keyboard.press(`Shift+${tab}`);
         const focused = page.locator(':focus');
         await expect(focused).toBeInViewport();
         expect(await topIsUncovered(focused), await focused.innerText()).toBe(true);
@@ -89,7 +89,7 @@ test('story 2.7: nothing with keyboard focus is behind the notice or the tab bar
     await page.goto('/catalog');
     await page.getByRole('searchbox').focus();
     for (let step = 0; step < 18; step++) {
-        await page.keyboard.press('Tab');
+        await page.keyboard.press(tab);
         expect(await isUncovered(page.locator(':focus'))).toBe(true);
     }
 });
