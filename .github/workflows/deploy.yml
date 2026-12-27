@@ -58,6 +58,9 @@ jobs:
               run: bin/deploy staging "$IMAGE"
               env:
                   IMAGE: ${{ vars.GCP_IMAGE_REPO }}/app@${{ steps.build.outputs.digest }}
+                  # Empty until set up: the login button stays hidden and emails go to the log.
+                  GOOGLE_CLIENT_ID: ${{ vars.GOOGLE_CLIENT_ID_STAGING }}
+                  MAIL_FROM_ADDRESS: ${{ vars.MAIL_FROM_ADDRESS_STAGING }}
 
             - name: Mark the image as good on staging
               if: github.ref == 'refs/heads/main'

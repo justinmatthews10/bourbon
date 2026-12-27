@@ -52,6 +52,9 @@ jobs:
               run: bin/deploy production "$IMAGE"
               env:
                   IMAGE: ${{ steps.image.outputs.ref }}
+                  # Empty until set up: the login button stays hidden and emails go to the log.
+                  GOOGLE_CLIENT_ID: ${{ vars.GOOGLE_CLIENT_ID_PRODUCTION }}
+                  MAIL_FROM_ADDRESS: ${{ vars.MAIL_FROM_ADDRESS_PRODUCTION }}
 
             - name: Protect the live image from cleanup
               run: gcloud artifacts docker tags add "$IMAGE" "$REPO/app:production"

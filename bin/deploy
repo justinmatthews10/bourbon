@@ -21,15 +21,28 @@ esac
 url="https://$service-$project_number.$region.run.app"
 common=(--project "$project" --region "$region" --quiet)
 
-# R2, Resend and Google login settings join this list in the phase that first uses them.
+# Photo storage settings join this list later (docs/tech/before-production.md, step 12).
 settings=(
     "APP_NAME=Bourbon" "APP_URL=$url"
     "DB_CONNECTION=postgres" "DB_MAX_CONNECTIONS=5"
     "TRUST_HOSTING_PROXY=true"
     "CACHE_STORE=database" "QUEUE_CONNECTION=sync"
 )
+secret_settings=("APP_KEY=$secrets-app-key:latest" "DATABASE_URL=$secrets-database-url:latest")
+
+# Google login and email are off until their GitHub variable is set, because a deploy fails when a secret it names is missing.
+# So first bin/setup-secrets, then the variable.
+if [[ -n "${GOOGLE_CLIENT_ID:-}" ]]; then
+    settings+=("GOOGLE_CLIENT_ID=$GOOGLE_CLIENT_ID")
+    secret_settings+=("GOOGLE_CLIENT_SECRET=$secrets-google-client-secret:latest")
+fi
+if [[ -n "${MAIL_FROM_ADDRESS:-}" ]]; then
+    settings+=("MAIL_MAILER=resend" "MAIL_FROM_NAME=Bourbon" "MAIL_FROM_ADDRESS=$MAIL_FROM_ADDRESS")
+    secret_settings+=("RESEND_API_KEY=bourbon-resend-api-key:latest")
+fi
+
 env_vars=$(IFS=,; echo "${settings[*]}")
-secret_vars="APP_KEY=$secrets-app-key:latest,DATABASE_URL=$secrets-database-url:latest"
+secret_vars=$(IFS=,; echo "${secret_settings[*]}")
 runtime=(
     --image "$image"
     --service-account "$account@$project.iam.gserviceaccount.com"
@@ -41,6 +54,15 @@ runtime=(
 echo "▶ migrate ($env)"
 gcloud run jobs deploy "$service-migrate" "${common[@]}" "${runtime[@]}" \
     --args=migrate,--force --max-retries 0 --task-timeout 5m --execute-now --wait
+
+if [[ "$env" == staging ]]; then
+    # Both skip what is already there, so every deploy can run them. Production gets its catalog by hand (step 9).
+    for command in catalog:import catalog:approve; do
+        echo "▶ $command"
+        gcloud run jobs execute "$service-migrate" "${common[@]}" --args="$command" --wait ||
+            echo "::warning::$command had a problem, see the job's log. The deploy goes on: the app works without it."
+    done
+fi
 
 revision="$service-$(date -u +%Y%m%d-%H%M%S)"
 serve=(

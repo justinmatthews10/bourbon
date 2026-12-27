@@ -11,18 +11,18 @@ None of it matters while production has no release and no data.
 3. **Replace the production secrets** (app key, database password, R2 key), since they existed before steps 1 and 2.
 4. **Give the web app a database role that can't change tables.** Migrations keep the owner role; backups get a read-only one.
 5. **Turn on nightly backups** in `backup.yml`: `schedule: [{ cron: '17 8 * * *' }]` (3:17 am Eastern, 4:17 in summer).
-6. **Turn on email (story 0.4).** In `bin/deploy`: `MAIL_MAILER=resend`, `MAIL_FROM_ADDRESS` at a domain verified in Resend,
-   and `RESEND_API_KEY` from the `bourbon-resend-api-key` secret. Without them, reset emails are only written to the log.
+6. **Turn on email (story 0.4).** Set the GitHub variable `MAIL_FROM_ADDRESS_PRODUCTION` to an address at a domain verified in
+   Resend. The key is stored already. Without it, reset emails are only written to the log.
    Reset emails go out just after the page answers, and Cloud Run stops the processor at that moment. Add
    `--no-cpu-throttling` to the service (check the cost first), or emails can be minutes late. A failed send isn't retried:
    the person asks again.
 7. **Keep reset links out of the hosting logs.** Cloud Run logs every address, and a reset link's address is its secret for
    up to an hour. Exclude `httpRequest.requestUrl:"/reset-password/"` from the `_Default` log sink. The app's own log
    leaves addresses out in production, except on warnings and errors.
-8. **Turn on Google login.** `bin/deploy` doesn't pass `GOOGLE_CLIENT_ID` or `GOOGLE_CLIENT_SECRET` yet, so staging and
-   production hide the button. Run `bin/setup-secrets google`, then add both to `bin/deploy`.
-9. **Put the bourbon catalog on the hosted site.** The container has the drafts and the approved list. After a deploy, run the
-   migrate job twice with other arguments: `catalog:import`, then `catalog:approve`. Both are safe to run again.
+8. **Turn on Google login.** As in `staging-setup.md`, with a `bourbon-prod` client, the production address, and the GitHub
+   variable `GOOGLE_CLIENT_ID_PRODUCTION`.
+9. **Put the bourbon catalog on the hosted site.** The container has the drafts and the approved list. Staging does this
+   by itself. For production: after a deploy, run the migrate job twice with other arguments: `catalog:import`, then `catalog:approve`. Both are safe to run again.
 10. **Give stock photos a public home.** The bourbon page reads them from the `public` disk, which on Cloud Run is wiped with
    the container. Before adding the first licensed photo, point that disk at `bourbon-public` and allow its address in
    `img-src` (`src/http/middleware/browser_protections.rs`). Until then every bourbon shows our drawing.
