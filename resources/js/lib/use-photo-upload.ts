@@ -1,4 +1,4 @@
-import { router } from '@inertiajs/react';
+import { router, usePage } from '@inertiajs/react';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 
 import { PhotoProblem, preparePhoto } from '@/lib/prepare-photo';
@@ -19,6 +19,7 @@ interface Attempt {
  * server check it. After a failure `retry` sends the same photo again: one that was just taken may not be saved anywhere.
  */
 export function usePhotoUpload(bottle: number, shown: number | null) {
+    const mostBytes = usePage().props.photos?.most_bytes ?? 0;
     const [step, setStep] = useState<string | null>(null);
     const [problem, setProblem] = useState('');
     const [attempt, setAttempt] = useState<Attempt | null>(null);
@@ -112,7 +113,7 @@ export function usePhotoUpload(bottle: number, shown: number | null) {
         setProblem('');
         setStep('Getting your photo ready…');
         try {
-            const next = { photo: await preparePhoto(file), shown };
+            const next = { photo: await preparePhoto(file, mostBytes), shown };
             setAttempt(next);
             send(next);
         } catch (error) {

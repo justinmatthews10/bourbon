@@ -48,6 +48,15 @@ async fn story_2_6_only_owner_sees(app: Application) -> laravel::Result<()> {
         .assert_inertia()
         .satisfies("bourbons.data.0.my_photo_url", |url: String| url.contains(&photo.name));
 
+    // The catalog has its own pictures, so it doesn't hand out a link nobody sees.
+    app.get("/catalog")
+        .acting_as(&person)
+        .await
+        .assert_inertia()
+        .satisfies("mine", |mine: Value| {
+            !mine.to_string().contains(&photo.name) && mine.to_string().contains("sealed")
+        });
+
     let shown = client::get(&link).await?;
     assert_eq!((shown.status().as_u16(), shown.bytes().as_ref()), (200, PICTURE));
     // Without its signature, or with a changed one, the address shows nothing.
@@ -333,7 +342,7 @@ async fn story_2_6_works_without_storage(app: Application) -> laravel::Result<()
             .await
             .assert_ok()
             .assert_inertia()
-            .equals("photos", false);
+            .equals("photos", Value::Null);
     }
     let path = format!("/bottles/{}/photo/uploads", bottle.id);
     send(&app, &person, ("POST", &path), "/shelf", json!({ "size": 1000 }))

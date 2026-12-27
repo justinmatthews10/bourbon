@@ -7,6 +7,8 @@ import type { BottleStatus, ShelfLine, ShelfState } from '@/types/shelf';
 export interface StashBourbon extends Product, ShelfLine {
     /** Their latest. `null` without one. */
     my_rating: string | null;
+    /** Their own photo of one of their bottles. */
+    my_photo_url: string | null;
     /** `null` means undisclosed. */
     mashbill: Mashbill | null;
 }

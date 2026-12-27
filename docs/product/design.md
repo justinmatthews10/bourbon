@@ -185,7 +185,7 @@ Built with Tailwind's `sm` / `lg` breakpoints (640 / 1024). The `ux-reviewer` ta
 **Toasts**
 - "Added to your stash"
 - "Weller Special Reserve opened" (with *Undo*)
-- "Last bottle finished. Moved to Tasted." (with *Undo*)
+- "Last bottle of Blanton's finished. Moved to Tasted." (with *Undo*)
 - "Found it. Blanton's moved to your stash." (from the wishlist)
 - Later: "Achievement: Bonded — taste 10 bottled-in-bonds"
 

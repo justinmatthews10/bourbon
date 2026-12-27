@@ -1,4 +1,3 @@
-use laravel::db;
 use laravel::inertia::{self, Page, props};
 use laravel::prelude::*;
 use laravel::time::Timestamp;
@@ -85,9 +84,7 @@ pub async fn on_shelf(user: &User, product: &Product) -> laravel::Result<OnShelf
         user.bottles()
             .filter(Bottle::product_id.eq(product.id))
             .with(Bottle::release)
-            .order_by(db::raw!(
-                "case status when 'open' then 0 when 'sealed' then 1 else 2 end"
-            ))
+            .order_by(bottles::open_first())
             .order_by(Bottle::finished_on.desc())
             .order_by(Bottle::id.desc())
             .paginate(PER_PAGE)

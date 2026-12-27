@@ -45,7 +45,10 @@ pub async fn update(
     };
 
     let status = match bottle.status {
-        _ if was_last => "Last bottle finished. Moved to Tasted.".to_owned(),
+        _ if was_last => {
+            let bourbon = bottle.product().first_or_fail().await?.name;
+            format!("Last bottle of {bourbon} finished. Moved to Tasted.")
+        }
         BottleStatus::Finished => format!("{} finished.", name(&bottle).await?),
         _ => format!("{} opened.", name(&bottle).await?),
     };

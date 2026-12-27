@@ -1,11 +1,13 @@
 //! Which bourbons the stash page lists, and in what order: one of its tabs, or a search of the whole shelf.
 
-use laravel::db::{self, Builder, Condition};
+use laravel::db::{self, Builder, Condition, Raw};
+use laravel::numeric::Decimal;
 use laravel::prelude::*;
 use serde::{Deserialize, Serialize};
 
 use crate::catalog::search_text;
 use crate::models::{Availability, BottleStatus, Product, ShelfSort, ShelfState, Style, User};
+use crate::stash::tastings;
 
 /// At least this many stars, going by the latest rating.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Enum)]
@@ -78,6 +80,7 @@ impl Asked {
     }
 }
 
+// Serde decides how this is called. See "Phase 4" in docs/tech/followups.md.
 #[allow(clippy::trivially_copy_pass_by_ref, reason = "serde passes a reference")]
 fn is_first_tab(tab: &ShelfState) -> bool {
     *tab == ShelfState::Owned
@@ -130,13 +133,9 @@ fn sorted(query: Builder<Product>, user: &User) -> Builder<Product> {
             )
             .desc(),
         ),
-        ShelfSort::MyRating => query.order_by(
-            db::raw!(
-                "coalesce((select stars from tastings where user_id = {user_id} and product_id = products.id
-                    order by tasted_on desc, id desc limit 1), 0)"
-            )
-            .desc(),
-        ),
+        ShelfSort::MyRating => query
+            .order_by(is_unrated(user))
+            .order_by(tastings::latest_stars(user).desc()),
         ShelfSort::Rarity => query.in_order_of(
             Product::availability,
             [
@@ -148,10 +147,9 @@ fn sorted(query: Builder<Product>, user: &User) -> Builder<Product> {
             ],
         ),
         ShelfSort::Proof => query.order_by(Product::proof.desc()),
-        ShelfSort::OpenFirst => query.order_by(db::raw!(
-            "coalesce((select min(case status when 'open' then 0 when 'sealed' then 1 else 2 end) from bottles
-                where user_id = {user_id} and product_id = products.id), 2)"
-        )),
+        ShelfSort::OpenFirst => query
+            .order_by(has_bottle(user, BottleStatus::Open).desc())
+            .order_by(has_bottle(user, BottleStatus::Sealed).desc()),
     };
     // The search key doesn't mind capitals and apostrophes.
     query.order_by(db::raw!("products.name_key")).order_by(Product::id)
@@ -169,28 +167,26 @@ fn is_on_shelf(user: &User, state: Option<ShelfState>) -> Condition {
     .into()
 }
 
-fn has_rating(user: &User, rating: RatingChoice) -> Condition {
+fn is_unrated(user: &User) -> Raw {
     let user_id = user.id;
+    db::raw!("products.id not in (select product_id from tastings where user_id = {user_id})")
+}
+
+fn has_rating(user: &User, rating: RatingChoice) -> Condition {
     let least = match rating {
-        RatingChoice::Unrated => {
-            return db::raw!("products.id not in (select product_id from tastings where user_id = {user_id})").into();
-        }
+        RatingChoice::Unrated => return is_unrated(user).into(),
         RatingChoice::One => 1,
         RatingChoice::Two => 2,
         RatingChoice::Three => 3,
         RatingChoice::Four => 4,
         RatingChoice::Five => 5,
     };
-    db::raw!(
-        "(select stars from tastings where user_id = {user_id} and product_id = products.id
-            order by tasted_on desc, id desc limit 1) >= {least}"
-    )
-    .into()
+    db::expr(tastings::latest_stars(user)).ge(least)
 }
 
-fn has_bottle(user: &User, status: BottleStatus) -> Condition {
+fn has_bottle(user: &User, status: BottleStatus) -> Raw {
     let user_id = user.id;
-    db::raw!("products.id in (select product_id from bottles where user_id = {user_id} and status = {status})").into()
+    db::raw!("products.id in (select product_id from bottles where user_id = {user_id} and status = {status})")
 }
 
 /// Collectors say "killed". Only as the whole search: with more words it's part of a name.
@@ -214,12 +210,14 @@ pub struct Choices {
 
 pub async fn choices(user: &User) -> laravel::Result<Choices> {
     let user_id = user.id;
+    let latest = db::table("products")
+        .filter(is_on_shelf(user, None))
+        .select([tastings::latest_stars(user).alias("stars")]);
+    let best: Option<Decimal> = db::table(db::sub(latest, "latest")).max("stars").await?;
+    let best = best.map(|stars| stars.normalized().to_string());
     let choices = db::query!(
         "with mine as (
-            select products.id, distillery_name, styles,
-                (select stars from tastings where user_id = {user_id} and product_id = products.id
-                    order by tasted_on desc, tastings.id desc limit 1) as rating
-            from products
+            select id, distillery_name, styles from products
             where id in (select product_id from shelf_entries where user_id = {user_id})
         )
         select
@@ -229,8 +227,10 @@ pub async fn choices(user: &User) -> laravel::Result<Choices> {
                 select distillery_name from mine group by distillery_name
                 order by search_key(distillery_name), distillery_name
             )) as distilleries,
-            (select trim_scale(max(rating))::text from mine) as best_rating,
-            exists (select 1 from mine where rating is null) as unrated"
+            {best}::text as best_rating,
+            exists (select 1 from mine where id not in (
+                select product_id from tastings where user_id = {user_id}
+            )) as unrated"
     )
     .select_one_as::<Choices>()
     .await?;

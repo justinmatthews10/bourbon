@@ -6,6 +6,7 @@ use serde::Serialize;
 use super::catalog::{self, Mashbill, ProductSummary};
 use super::tastings;
 use crate::models::{Product, ShelfState, User};
+use crate::photos;
 use crate::stash::listing::{self, Asked};
 use crate::stash::{ShelfLine, shelf_lines};
 
@@ -26,6 +27,8 @@ struct Row {
     mashbill: Option<Mashbill>,
     /// The person's latest rating, 0.5 to 5. `None` without one.
     my_rating: Option<String>,
+    /// A link to their own photo of one of their bottles.
+    my_photo_url: Option<String>,
     #[serde(flatten)]
     line: Option<ShelfLine>,
 }
@@ -50,9 +53,11 @@ pub async fn index(user: Authenticated<User>, Query(asked): Query<Asked>) -> lar
     let ids: Vec<_> = page.items().iter().map(|product| product.id).collect();
     let mut lines = shelf_lines(&user, &ids).await?;
     let mut ratings = tastings::latest(&user, &ids).await?;
+    let mut my_photos = photos::of_bourbons(&user, &ids).await?;
     let mut photo_urls = catalog::photo_urls(page.items()).await?;
     let bourbons = page.map(|product| Row {
         my_rating: ratings.remove(&product.id),
+        my_photo_url: my_photos.remove(&product.id),
         line: lines.remove(&product.id),
         mashbill: Mashbill::of(&product),
         product: ProductSummary::new(&product, photo_urls.remove(&product.id)),

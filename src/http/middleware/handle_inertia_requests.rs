@@ -19,7 +19,7 @@ impl inertia::Middleware for HandleInertiaRequests {
                 "admin": request.can(AdminPolicy::access, ()).await?,
             }),
             // Without storage settings there's nowhere to keep them, so pages leave them out.
-            photos => photos::enabled(),
+            photos => photos::enabled().then(|| json!({ "most_bytes": photos::MOST_BYTES })),
             status => request.session().ok().and_then(|session| session.get::<String>("status")),
         })
     }

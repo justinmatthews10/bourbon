@@ -57,8 +57,7 @@ pub async fn history(user: &User, product_id: u64) -> laravel::Result<History> {
     let newest_first = || {
         tastings::of_bourbon(user, product_id)
             .with((Tasting::release, Tasting::flavor_tags))
-            .order_by(Tasting::tasted_on.desc())
-            .order_by(Tasting::id.desc())
+            .scope(tastings::latest_first)
             .paginate(PER_PAGE)
             .page_name("tastings")
     };

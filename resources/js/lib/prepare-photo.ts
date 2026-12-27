@@ -1,6 +1,5 @@
-/** As in src/photos/jpeg.rs and src/photos/files.rs, which refuse anything larger. */
+/** As in src/photos/jpeg.rs, which refuses anything larger. */
 const LONGEST_SIDE = 1600;
-const MOST_BYTES = 2_000_000;
 
 const CANT_OPEN = "This browser can't open that file as a photo. Choose a JPEG or PNG.";
 
@@ -68,14 +67,14 @@ export function pictureOnly(jpeg: Uint8Array<ArrayBuffer>) {
 }
 
 /** Makes a small, upright JPEG that holds nothing but the picture: not where or when it was taken, or with what. */
-export async function preparePhoto(file: Blob) {
+export async function preparePhoto(file: Blob, mostBytes: number) {
     const canvas = draw(await open(file));
     for (const quality of [0.85, 0.7, 0.5]) {
         const drawn = await new Promise<Blob | null>((done) => canvas.toBlob(done, TYPE, quality));
         // A browser that can't make a JPEG makes something else.
         if (drawn?.type !== TYPE) throw new PhotoProblem(CANT_OPEN);
         const photo = pictureOnly(new Uint8Array(await drawn.arrayBuffer()));
-        if (photo.size <= MOST_BYTES) return photo;
+        if (photo.size <= mostBytes) return photo;
     }
     throw new PhotoProblem('That photo is too big. Try another one.');
 }
