@@ -110,3 +110,16 @@ export async function openEntry(page: Page, name: string) {
     await entry.click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
 }
+
+/** A new person each time, so no other test's shelf gets in the way. */
+export async function signUpNew(page: Page) {
+    await signUp(page, newAccount());
+    await expect(page.getByTestId('user-name')).toBeVisible();
+}
+
+/** Opens the page of a seeded bourbon. */
+export async function openBourbon(page: Page, name: string) {
+    await page.goto(`/catalog?q=${encodeURIComponent(name)}`);
+    await page.getByTestId('result').filter({ hasText: name }).first().click();
+    await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
+}

@@ -1,25 +1,12 @@
 import { randomUUID } from 'node:crypto';
 import { expect, test, type Page } from '@playwright/test';
 
-import {
-    collectConsoleErrors,
-    expectAccessible,
-    expectNoSidewaysScroll,
-    logInAsDemo,
-    newAccount,
-    signUp,
-} from './support';
+import { collectConsoleErrors, expectAccessible, expectNoSidewaysScroll, logInAsDemo, signUpNew } from './support';
 
 const SAMPLE = 'Lantern Moth Barrel Proof';
 
 const field = (page: Page, label: string) => page.getByLabel(label, { exact: true });
 const send = (page: Page) => page.getByTestId('suggestion-submit');
-
-/** A new person each time, so nobody else's catalog changes while the other tests run. */
-async function signUpNew(page: Page) {
-    await signUp(page, newAccount());
-    await expect(page.getByTestId('user-name')).toBeVisible();
-}
 
 async function fillIn(page: Page, name: string, brand = name) {
     await field(page, 'Name').fill(name);
