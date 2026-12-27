@@ -150,6 +150,9 @@ export function TastingForm({
     onSaved,
     cancel,
 }: TastingFormProps) {
+    /** The messages that were there when stars were chosen. Not clearErrors: that moves focus to the next message. */
+    const [answered, setAnswered] = React.useState<Errors>();
+
     return (
         // noValidate: the server writes the messages, shown next to each field.
         <Form
@@ -169,12 +172,12 @@ export function TastingForm({
                     {Object.entries(shown).map(([field, value]) => (
                         <input key={field} type="hidden" name={field} value={value} />
                     ))}
-                    <Field name="stars" label="Your rating" error={errors.stars}>
+                    <Field name="stars" label="Your rating" error={errors === answered ? undefined : errors.stars}>
                         {(control) => (
                             <StarRating
                                 {...control}
                                 defaultValue={tasting?.stars}
-                                onChoose={() => clearErrors('stars')}
+                                onChoose={() => setAnswered(errors)}
                             />
                         )}
                     </Field>
