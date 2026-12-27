@@ -10,6 +10,7 @@ pub mod google_relogin;
 pub mod password_reset;
 pub mod photo_uploads;
 pub mod profile;
+pub mod recommendations;
 pub mod registration;
 pub mod reset_link;
 pub mod session;
