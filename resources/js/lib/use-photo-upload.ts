@@ -44,7 +44,11 @@ export function usePhotoUpload(bottle: number, shown: number | null) {
 
         return true;
     });
-    useEffect(() => router.on('before', ({ detail: { visit } }) => askBeforeLeaving(visit.url)), []);
+    useEffect(
+        // Someone who just chose to stay, because of what they typed, isn't asked about the photo too.
+        () => router.on('before', (event) => event.defaultPrevented || askBeforeLeaving(event.detail.visit.url)),
+        [],
+    );
     // Leaving the page stops it. The server deletes what already arrived.
     useEffect(() => () => current.current?.abort(LEFT), []);
 
