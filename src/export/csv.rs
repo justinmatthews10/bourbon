@@ -1,0 +1,159 @@
+//! The same data as tables for a spreadsheet, one row per bourbon, bottle or rating.
+
+use serde::Serialize;
+
+use super::{Bourbon, Export, ExportedRelease};
+
+pub fn stash(export: &Export) -> String {
+    let header = [
+        "Bourbon",
+        "Brand",
+        "Distillery",
+        "Proof",
+        "Age (years)",
+        "Rarity",
+        "On your shelf",
+        "Bottles",
+        "Latest rating",
+    ];
+    let on_shelf = export.bourbons.iter().filter(|bourbon| bourbon.shelf.is_some());
+    table(
+        &header,
+        on_shelf.map(|bourbon| {
+            vec![
+                bourbon.name.clone(),
+                bourbon.brand.clone(),
+                bourbon.distillery.clone(),
+                text(bourbon.proof),
+                text(bourbon.age_years),
+                text(bourbon.rarity),
+                word(bourbon.shelf),
+                bourbon.bottles.len().to_string(),
+                text(bourbon.ratings.last().and_then(|rating| rating.stars)),
+            ]
+        }),
+    )
+}
+
+pub fn bottles(export: &Export) -> String {
+    let header = [
+        "Bourbon",
+        "Brand",
+        "Release",
+        "Status",
+        "Price",
+        "Store",
+        "Bought on",
+        "Size (ml)",
+        "Opened on",
+        "Finished on",
+    ];
+    let rows = export.bourbons.iter().flat_map(|bourbon| {
+        bourbon.bottles.iter().map(|bottle| {
+            let mut row = named(bourbon, bottle.release.as_ref());
+            row.extend([
+                word(Some(bottle.status)),
+                text(bottle.price),
+                text(bottle.store.as_ref()),
+                text(bottle.purchased_on),
+                bottle.size_ml.to_string(),
+                text(bottle.opened_on),
+                text(bottle.finished_on),
+            ]);
+            row
+        })
+    });
+    table(&header, rows)
+}
+
+pub fn ratings(export: &Export) -> String {
+    let header = [
+        "Bourbon",
+        "Brand",
+        "Release",
+        "Tasted on",
+        "Stars",
+        "Nose",
+        "Palate",
+        "Finish",
+        "Flavors",
+    ];
+    let rows = export.bourbons.iter().flat_map(|bourbon| {
+        bourbon.ratings.iter().map(|rating| {
+            let mut row = named(bourbon, rating.release.as_ref());
+            row.extend([
+                rating.tasted_on.to_string(),
+                text(rating.stars),
+                text(rating.nose.as_ref()),
+                text(rating.palate.as_ref()),
+                text(rating.finish.as_ref()),
+                rating.flavors.join(", "),
+            ]);
+            row
+        })
+    });
+    table(&header, rows)
+}
+
+fn named(bourbon: &Bourbon, release: Option<&ExportedRelease>) -> Vec<String> {
+    vec![
+        bourbon.name.clone(),
+        bourbon.brand.clone(),
+        text(release.map(|release| &release.label)),
+    ]
+}
+
+fn text(value: Option<impl ToString>) -> String {
+    value.map(|value| value.to_string()).unwrap_or_default()
+}
+
+/// The word the JSON uses, such as `sealed`.
+fn word(value: Option<impl Serialize>) -> String {
+    let json = value.and_then(|value| serde_json::to_value(value).ok());
+    json.and_then(|json| json.as_str().map(str::to_owned))
+        .unwrap_or_default()
+}
+
+fn table(header: &[&str], rows: impl Iterator<Item = Vec<String>>) -> String {
+    // Without this mark, Excel garbles letters like é.
+    let mut csv = String::from("\u{feff}");
+    let header = header.iter().map(|name| (*name).to_owned()).collect();
+    for row in std::iter::once(header).chain(rows) {
+        let cells: Vec<_> = row.iter().map(|value| cell(value)).collect();
+        csv.push_str(&cells.join(","));
+        csv.push_str("\r\n");
+    }
+    csv
+}
+
+/// A spreadsheet runs a cell that starts with one of these as a formula, and other people suggest bourbon names. The
+/// quote in front makes it plain text.
+fn cell(value: &str) -> String {
+    let runs = value.trim_start().starts_with(['=', '+', '-', '@']) || value.starts_with(['\t', '\r', '\n']);
+    let safe = if runs { format!("'{value}") } else { value.to_owned() };
+    if safe.contains([',', '"', '\n', '\r']) {
+        return format!("\"{}\"", safe.replace('"', "\"\""));
+    }
+    safe
+}
+
+#[cfg(test)]
+mod tests {
+    use super::cell;
+
+    #[test]
+    fn sec_6_1_no_cell_runs_as_a_formula() {
+        for value in ["=1+1", "+1", "-1", "@A1", " =1", "\t=1", "\r=1"] {
+            let written = cell(value);
+            let start = written.trim_start_matches('"');
+            assert!(start.starts_with('\''), "{value:?} became {written:?}");
+        }
+    }
+
+    #[test]
+    fn story_6_1_cells_keep_commas_quotes_and_lines() {
+        assert_eq!(cell("plain"), "plain");
+        assert_eq!(cell("oak, \"sweet\"\nlong"), "\"oak, \"\"sweet\"\"\nlong\"");
+        assert_eq!(cell("4-year"), "4-year");
+    }
+}

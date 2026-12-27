@@ -1,13 +1,16 @@
 pub mod account_deletion;
 pub mod admin;
+pub mod api;
 pub mod bottle_photos;
 pub mod bottle_status;
 pub mod bottles;
 pub mod catalog;
+pub mod exports;
 pub mod google_login;
 pub mod google_registration;
 pub mod google_relogin;
 pub mod password_reset;
+pub mod phone_logins;
 pub mod photo_uploads;
 pub mod profile;
 pub mod registration;

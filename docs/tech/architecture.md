@@ -42,6 +42,8 @@ src/
   actions/               changes across several tables (accounts.rs: delete an account)
   rules/                 our own validation rules (age 21+, breached passwords)
   catalog/               bourbon label rules (27 CFR Part 5), the draft file format, search text cleanup, adding a suggestion, reviewing and merging entries, following merges
+  export/                everything someone keeps in the app, as JSON or CSV
+  api_tokens.rs          logins of a phone app
   stash/                 people's shelves: adding bottles, opening and finishing them, the state that follows, and what a merge does to them
   config/                database.rs, services.rs (Google OAuth), filesystems.rs (R2)
   console/               our commands: catalog:import
@@ -75,7 +77,8 @@ A product's `updated_at` is its version in the review queue: anything that chang
 ## Auth
 - **Web:** built-in session auth. Google login through the built-in OAuth support. Registration requires a date of birth showing age 21+.
 - **Admin:** `role = admin` checked by a `#[policy]` and an admin middleware.
-- **Phone app / API (later):** no built-in token system exists. Use the documented pattern: implement `RequestGuard`, store a SHA-256 hash of each token in `api_tokens`, and read `Authorization: Bearer`. We write the token issue/revoke endpoints ourselves.
+- **Phone app / API:** `src/api_tokens.rs`, routes in `routes/api.rs`. `POST /api/login` takes the same email and password as the login page, through the same check and the same limits (`session::prove`), and gives a random token. `api_tokens` keeps its SHA-256 and a mark of the password it was made with, so a changed or removed password ends every token without anyone having to remember to. They also end after 90 days, on `DELETE /api/login`, with `Log out all phones` on the profile, and with the account. `/api` ignores cookies.
+- **Export:** `src/export/` gathers one person's data. The files on the profile page and `GET /api/me/export` use the same function. Shape: `docs/product/export-format.md`.
 
 ## Photos
 - **Sending:** the page draws the photo again as an upright JPEG of at most 1600 pixels a side (`lib/prepare-photo.ts`), which
@@ -130,7 +133,7 @@ Each item has a named test (see `harness.md`):
   - After upload, the server checks the file's size, signature and contents, and keeps its own copy.
   - The client strips EXIF/GPS and resizes first.
   - Random object keys; private bucket with short-lived signed URLs.
-- API tokens: SHA-256 hashed, shown once, revocable.
+- API tokens: SHA-256 hashed, shown once, end with the password, after 90 days, or when the person ends them. At most 20 each.
 
 ## Cost caps
 Cloud Run `max-instances=2` per service; per-user upload rate limit; $1 Google Cloud budget alert.

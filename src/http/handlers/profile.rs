@@ -3,6 +3,7 @@ use laravel::model::update;
 use laravel::prelude::*;
 use serde_json::json;
 
+use crate::api_tokens;
 use crate::models::User;
 use crate::rules::SingleLine;
 
@@ -24,10 +25,12 @@ pub fn is_account_shown(user: &User, shown_email: Option<&str>) -> bool {
 pub const OTHER_ACCOUNT: &str =
     "You're logged in to a different account now, so nothing was changed. Check that this is the right one.";
 
-pub async fn show(user: Authenticated<User>) -> Page {
+pub async fn show(user: Authenticated<User>) -> laravel::Result<Page> {
     let logs_in_with = json!({ "password": user.password.is_some(), "google": user.google_id.is_some() });
 
-    inertia::render("Profile/Show", props! { logs_in_with })
+    let phone_logins = api_tokens::count(&user).await?;
+
+    Ok(inertia::render("Profile/Show", props! { logs_in_with, phone_logins }))
 }
 
 pub async fn update(user: Authenticated<User>, Valid(form): Valid<Profile>) -> laravel::Result<Redirect> {
