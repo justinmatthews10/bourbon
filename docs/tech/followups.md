@@ -64,8 +64,9 @@ app (SEC-2): one always stayed, and both went once the lock was taken out.
 - [ ] Each of the 44 files in `tests/` builds its own copy of the app (about 150 MB each), which filled GitHub's disk on 2026-12-27. `check.yml` now
   makes room first. Building them as one test program would save the space and time, here and on GitHub.
 - [ ] **Turn the browser tests back on in GitHub** (`gh variable set BROWSER_TESTS -b on`). Paused by the user on 2026-12-27 because they took over 20
-  minutes. They had just caught a login that logging out didn't end, because the hosting lacked a setting the Mac has. First look at three that failed
-  once on GitHub's slow computer: the start of `story-2-8-change-a-bottle`, `story-2-7-regression-tomorrow` and the last test of `story-2-1-bourbon-page-order`.
+  minutes. First look at three that failed once on GitHub's slow computer:
+  the start of `story-2-8-change-a-bottle`, `story-2-7-regression-tomorrow` and the last test of `story-2-1-bourbon-page-order`.
+- [ ] Until email is set up on staging, a password reset writes its working link to staging's private log. Set up email before real people use staging.
 
 ## For later phases
 Deleting an account happens in one place: `src/actions/accounts.rs`. Anything new that belongs to a person is deleted there.

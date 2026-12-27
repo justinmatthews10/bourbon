@@ -100,6 +100,16 @@ pub async fn reject(mut product: Product, reason: Option<&str>) -> laravel::Resu
 
 async fn set_rejection_reason(product: &Product, reason: Option<&str>) -> laravel::Result<()> {
     update!(Submission::query().filter(Submission::product_id.eq(product.id)) { rejection_reason: reason }).await?;
+    mark_handled(product).await
+}
+
+/// Notes that an admin worked on the entry, so `catalog:approve` leaves it alone from now on.
+pub async fn mark_handled(product: &Product) -> laravel::Result<()> {
+    let submission = Submission::query().filter(Submission::product_id.eq(product.id));
+    update!(submission {
+        updated_at: laravel::now()
+    })
+    .await?;
     Ok(())
 }
 

@@ -16,8 +16,8 @@ const address = `10.${(process.pid >> 16) & 255}.${(process.pid >> 8) & 255}.${p
 // Debug build in CI too: it reuses the test build, keeping CI under its 15-minute budget.
 const binary = 'cargo run --quiet --';
 
-// The hosted app has no `.env`, only what bin/deploy passes. So nothing from `.env` counts here either, except the key:
-// a setting missing online must be missing in these tests too. To the app, an empty setting is a missing one.
+// The hosted app has no `.env`, and neither has GitHub's computer. So nothing from `.env` counts here either, except the
+// key: a setting only this Mac has can't hide a problem. To the app, an empty setting is a missing one.
 const dotenv = existsSync('.env') ? parseEnv(readFileSync('.env', 'utf8')) : {};
 const withoutDotenv = Object.fromEntries(
     Object.keys(dotenv).map((name) => [name, name === 'APP_KEY' ? dotenv[name]! : '']),

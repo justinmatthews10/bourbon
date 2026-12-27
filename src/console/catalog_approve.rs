@@ -12,12 +12,15 @@ use crate::models::{Availability, Product, ProductStatus, Release, Submission};
 
 enum Outcome {
     Approved,
+    /// Approved from the list earlier, and the list says something else now.
+    Changed,
     /// Someone approved, changed, rejected or merged it since the import. Their decision stands.
     Decided,
     Refused(String),
 }
 
-/// Approve imported bourbons that the owner already said yes to, each with its availability.
+/// Approve imported bourbons that the owner already said yes to, each with its availability. A changed availability on
+/// the list also reaches bourbons approved from it earlier, unless an admin has worked on them since.
 #[command("catalog:approve")]
 pub async fn catalog_approve(
     /// The list: the name of each draft file, and the availability it was approved with.
@@ -35,10 +38,11 @@ pub async fn catalog_approve(
             }
         };
 
-    let (mut approved, mut decided, mut refused) = (0, 0, 0);
+    let (mut approved, mut changed, mut decided, mut refused) = (0, 0, 0, 0);
     for (file, availability) in entries {
         match approve(&file, availability).await {
             Ok(Outcome::Approved) => approved += 1,
+            Ok(Outcome::Changed) => changed += 1,
             Ok(Outcome::Decided) => decided += 1,
             Ok(Outcome::Refused(problem)) => {
                 refused += 1;
@@ -55,7 +59,7 @@ pub async fn catalog_approve(
     }
 
     console.line(format!(
-        "Approved {approved}. Already decided: {decided}. With problems: {refused}."
+        "Approved {approved}. Availability changed: {changed}. Already decided: {decided}. With problems: {refused}."
     ));
     Ok(u8::from(refused > 0))
 }
@@ -71,6 +75,15 @@ async fn approve(file: &str, availability: Availability) -> laravel::Result<Outc
             .lock_for_update()
             .find_or_fail(submission.product_id)
             .await?;
+        let handled = submission.updated_at != submission.created_at;
+        if product.status == ProductStatus::Approved && !handled && product.availability != Some(availability) {
+            update!(product {
+                availability: availability,
+                updated_at: laravel::now(),
+            })
+            .await?;
+            return Ok(Outcome::Changed);
+        }
         if product.status != ProductStatus::Draft || product.updated_at != product.created_at {
             return Ok(Outcome::Decided);
         }

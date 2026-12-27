@@ -122,6 +122,21 @@ jobs:
               env:
                   PART: ${{ matrix.part }}
 
+            # deploy.yml looks for this name. A pull request's check runs on a trial merge, so only the files themselves say what was checked.
+            - name: Write down which files were checked
+              if: matrix.part == 'checks'
+              run: |
+                  git rev-parse 'HEAD^{tree}' | tee checked-files
+                  echo "CHECKED_FILES=$(cat checked-files)" >> "$GITHUB_ENV"
+
+            - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+              if: matrix.part == 'checks'
+              with:
+                  name: checked-${{ env.CHECKED_FILES }}
+                  path: checked-files
+                  overwrite: true
+                  retention-days: 7
+
             - name: Room left on the disk
               if: always()
               run: df -h / | tail -1

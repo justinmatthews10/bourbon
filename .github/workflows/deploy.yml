@@ -30,13 +30,11 @@ jobs:
               run: |
                   already=false
                   tree=$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$GITHUB_SHA" --jq .tree.sha)
-                  for parent in $(gh api "repos/$GITHUB_REPOSITORY/git/commits/$GITHUB_SHA" --jq '.parents[].sha'); do
-                      [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$parent" --jq .tree.sha)" == "$tree" ]] || continue
-                      # The newest run counts, so a failed one after a passed one isn't overlooked.
-                      result=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/check.yml/runs?head_sha=$parent&per_page=1" \
-                          --jq '.workflow_runs[0].conclusion // "none"')
-                      echo "$parent has the same files, and its check says: $result"
-                      [[ "$result" == success ]] && already=true
+                  # check.yml leaves a note named after the exact files it checked. The whole run must have passed too.
+                  for run in $(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=checked-$tree" --jq '.artifacts[].workflow_run.id'); do
+                      result=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq '[.path, .conclusion] | join(" ")')
+                      echo "Run $run checked exactly these files: $result"
+                      [[ "$result" == ".github/workflows/check.yml success" ]] && already=true
                   done
                   echo "already=$already" | tee -a "$GITHUB_OUTPUT"
 
