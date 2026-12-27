@@ -14,7 +14,7 @@ function describe({ q, filters }: Asked, total: number) {
 }
 
 /** How many bourbons a search or filter leaves, and the way out of the filters. */
-export function MatchCount({ asked, total }: { asked: Asked; total: number }) {
+export function MatchCount({ asked, wanted, total }: { asked: Asked; wanted: Asked; total: number }) {
     const filtered = countFilters(asked.filters) > 0;
     const counts = !!asked.q || filtered;
 
@@ -26,7 +26,7 @@ export function MatchCount({ asked, total }: { asked: Asked; total: number }) {
             </p>
             {filtered && (
                 <ClearFilters
-                    asked={asked}
+                    asked={wanted}
                     label="Clear filters"
                     className="inline-flex min-h-11 items-center text-sm underline"
                 />

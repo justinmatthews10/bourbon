@@ -1,4 +1,5 @@
 import { Link } from '@inertiajs/react';
+import { useState } from 'react';
 
 import { MatchCount } from '@/components/match-count';
 import { PageLinks } from '@/components/page-links';
@@ -80,6 +81,9 @@ function NoneLeft() {
 
 export default function ShelfIndex({ tab, q, filters, sort, choices, totals, bourbons }: ShelfProps) {
     const asked = { tab, q, filters };
+    const [typed, setTyped] = useState(q);
+    /** With the search that may still be loading. What's chosen meanwhile has to keep it. */
+    const wanted = { ...asked, q: typed.trim() };
     const filtered = countFilters(filters) > 0;
     const isEmpty = states.every((state) => totals[state] === 0);
     const found = bourbons.data;
@@ -114,26 +118,31 @@ export default function ShelfIndex({ tab, q, filters, sort, choices, totals, bou
                         )}
                     </div>
                     {!isEmpty && (
-                        <SearchBox label="Search your shelf" q={q} address={(q) => stashAddress({ ...asked, q })} />
+                        <SearchBox
+                            label="Search your shelf"
+                            q={q}
+                            address={(q) => stashAddress({ ...asked, q })}
+                            onType={setTyped}
+                        />
                     )}
                     {!q && <Tabs asked={asked} totals={totals} />}
                     {(q || filtered || found.length > 0) && (
                         <StashFilters
-                            asked={asked}
+                            asked={wanted}
                             choices={choices}
-                            count={<MatchCount asked={asked} total={bourbons.total} />}
+                            count={<MatchCount asked={asked} wanted={wanted} total={bourbons.total} />}
                         >
                             {/* A search is always a plain list with the best match first. */}
                             {!q && (
                                 <>
-                                    <StashSort asked={asked} sort={sort} />
+                                    <StashSort asked={wanted} sort={sort} />
                                     {!onWishlist && <StashViewSwitch view={view} onChoose={chooseView} />}
                                 </>
                             )}
                         </StashFilters>
                     )}
                     {q ? (
-                        <StashSearchResults asked={asked} bourbons={found} />
+                        <StashSearchResults asked={asked} wanted={wanted} bourbons={found} />
                     ) : inGrid ? (
                         <StashGrid bourbons={found} details={details} />
                     ) : browsing && onWishlist ? (

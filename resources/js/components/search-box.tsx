@@ -19,10 +19,11 @@ interface SearchBoxProps {
     /** The search that the page shows the answer to. */
     q: string;
     address: (q: string) => string;
+    onType?: (text: string) => void;
 }
 
 /** Searches while the person types. */
-export function SearchBox({ label, q, address }: SearchBoxProps) {
+export function SearchBox({ label, q, address, onType }: SearchBoxProps) {
     const [typed, setTyped] = useState(q);
     const pause = useRef<number>(undefined);
     /** A search that's taking long, or got no answer at all. */
@@ -33,10 +34,16 @@ export function SearchBox({ label, q, address }: SearchBoxProps) {
         const stop = () => window.clearTimeout(pause.current);
         // Tapping a result right after typing opens it: a search still waiting must not take over.
         const stopListening = router.on('start', stop);
+        // Any answer, because a filter chosen meanwhile asks for the search too.
+        const stopWaiting = router.on('success', () => {
+            window.clearTimeout(lateTimer.current);
+            setLate(undefined);
+        });
 
         return () => {
             stop();
             stopListening();
+            stopWaiting();
             window.clearTimeout(lateTimer.current);
         };
     }, []);
@@ -52,10 +59,6 @@ export function SearchBox({ label, q, address }: SearchBoxProps) {
                 replace: true,
                 preserveState: true,
                 preserveScroll: true,
-                onSuccess: () => {
-                    window.clearTimeout(lateTimer.current);
-                    setLate(undefined);
-                },
             },
         );
     };
@@ -83,6 +86,7 @@ export function SearchBox({ label, q, address }: SearchBoxProps) {
                 onChange={(event) => {
                     const text = event.target.value;
                     setTyped(text);
+                    onType?.(text);
                     window.clearTimeout(pause.current);
                     pause.current = window.setTimeout(() => search(text), TYPING_PAUSE_MS);
                 }}

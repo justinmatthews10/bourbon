@@ -27,8 +27,15 @@ function Result({ bourbon, alwaysFinished }: { bourbon: StashBourbon; alwaysFini
     );
 }
 
+interface StashSearchResultsProps {
+    asked: Asked;
+    /** With what's in the search box by now. */
+    wanted: Asked;
+    bourbons: StashBourbon[];
+}
+
 /** The store lookup: every match on the whole shelf, in a plain list. */
-export function StashSearchResults({ asked, bourbons }: { asked: Asked; bourbons: StashBourbon[] }) {
+export function StashSearchResults({ asked, wanted, bourbons }: StashSearchResultsProps) {
     const { q, filters } = asked;
     const filtered = countFilters(filters) > 0;
     if (bourbons.length === 0) {
@@ -38,7 +45,7 @@ export function StashSearchResults({ asked, bourbons }: { asked: Asked; bourbons
                 <div className="mt-4 flex flex-wrap gap-2">
                     {filtered && (
                         <Button asChild size="touch">
-                            <ClearFilters asked={asked} label="Search without filters" />
+                            <ClearFilters asked={wanted} label="Search without filters" />
                         </Button>
                     )}
                     <Button asChild size="touch" variant={filtered ? 'outline' : 'default'}>
