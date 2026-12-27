@@ -11,6 +11,14 @@ export interface ShelfLine extends BottleCounts {
     /** Ids of the bottles the one-tap buttons are about. */
     next_to_open: number | null;
     next_to_finish: number | null;
+    /** Their own photo of one of these bottles. For the stash only, never the catalog. */
+    my_photo_url: string | null;
+}
+
+/** Someone's own photo of a bottle. The address works for a few minutes. */
+export interface Photo {
+    id: number;
+    url: string;
 }
 
 /** What a person can fill in or change about one physical bottle. Days are written as `2026-05-20`. */
@@ -24,6 +32,7 @@ export interface BottleDetails {
     size_ml: number;
     opened_on: string | null;
     finished_on: string | null;
+    photo: Photo | null;
 }
 
 /** One bottle on the bourbon's page. */

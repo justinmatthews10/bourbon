@@ -1,6 +1,7 @@
 import { Form, Link } from '@inertiajs/react';
 
 import { BottleFields } from '@/components/bottle-fields';
+import { BottlePhotoControl } from '@/components/bottle-photo-control';
 import { ClearOnSubmit } from '@/components/clear-on-submit';
 import { ConfirmRemove } from '@/components/confirm-remove';
 import { FocusFirstError } from '@/components/focus-first-error';
@@ -73,6 +74,7 @@ export default function BottlesEdit({ product, releases, bottle }: EditProps) {
                         </>
                     )}
                 </Form>
+                <BottlePhotoControl bottle={bottle} />
                 <section className="mt-8 border-t pt-6">
                     <h2 className="font-medium">Added by mistake?</h2>
                     <p className="mt-1 mb-3 text-sm text-muted-foreground">
@@ -87,7 +89,8 @@ export default function BottlesEdit({ product, releases, bottle }: EditProps) {
                         title="Remove this bottle?"
                         data-testid="remove-bottle"
                     >
-                        Its price, store and dates are deleted. This can't be undone.
+                        Its price, store{bottle.photo ? ', dates and photo' : ' and dates'} are deleted. This can't be
+                        undone.
                     </ConfirmRemove>
                 </section>
             </div>

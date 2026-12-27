@@ -4,8 +4,9 @@ use laravel::prelude::*;
 use laravel::rate_limit::Limit;
 
 use crate::http::handlers::{
-    account_deletion, admin, bottle_status, bottles, catalog, google_login, google_registration, google_relogin,
-    password_reset, profile, registration, reset_link, session, shelf, shelf_entries, suggestions, tastings, welcome,
+    account_deletion, admin, bottle_photos, bottle_status, bottles, catalog, google_login, google_registration,
+    google_relogin, password_reset, photo_uploads, profile, registration, reset_link, session, shelf, shelf_entries,
+    suggestions, tastings, welcome,
 };
 use crate::http::middleware::{
     never_cached, no_referrer, no_reset_while_logged_in, only_the_person_shown, require_admin,
@@ -82,6 +83,9 @@ pub fn routes(route: &mut Router) {
             route.delete("/bottles/{bottle}", bottles::destroy);
             route.put("/bottles/{bottle}/status", bottle_status::update);
             route.delete("/bottles/{bottle}/status", bottle_status::destroy);
+            route.post("/bottles/{bottle}/photo/uploads", photo_uploads::store);
+            route.put("/bottles/{bottle}/photo", bottle_photos::update);
+            route.delete("/bottles/{bottle}/photo", bottle_photos::destroy);
             route.put("/tastings/{tasting}", tastings::update);
             route.delete("/tastings/{tasting}", tastings::destroy);
         });

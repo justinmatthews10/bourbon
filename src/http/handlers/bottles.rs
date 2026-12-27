@@ -10,6 +10,7 @@ use serde_json::json;
 use super::catalog;
 use crate::http::Id;
 use crate::models::{Bottle, BottleStatus, Product, ShelfState, User};
+use crate::photos::{self, PhotoLink};
 use crate::stash::bottles::{self, Changes};
 use crate::stash::{as_typed, shelf, shelf_lines};
 
@@ -27,10 +28,11 @@ struct BottleDetails {
     size_ml: i16,
     opened_on: Option<Date>,
     finished_on: Option<Date>,
+    photo: Option<PhotoLink>,
 }
 
 impl BottleDetails {
-    fn new(bottle: &Bottle) -> Self {
+    fn new(bottle: &Bottle, photo: Option<PhotoLink>) -> Self {
         Self {
             id: bottle.id,
             status: bottle.status,
@@ -40,6 +42,7 @@ impl BottleDetails {
             size_ml: bottle.size_ml,
             opened_on: bottle.opened_on,
             finished_on: bottle.finished_on,
+            photo,
         }
     }
 }
@@ -98,6 +101,9 @@ pub async fn on_shelf(user: &User, product: &Product) -> laravel::Result<OnShelf
     let line = shelf_lines(user, &[product.id]).await?.remove(&product.id);
     let count = |of: fn(&crate::stash::ShelfLine) -> i64| line.as_ref().map_or(0, of);
 
+    let ids: Vec<_> = found.items().iter().map(|bottle| bottle.id).collect();
+    let mut photos = photos::of_bottles(user, &ids).await?;
+
     Ok(OnShelf {
         state: line.as_ref().map(|line| line.state),
         has_history: shelf::has_history(user, product.id).await?,
@@ -108,7 +114,7 @@ pub async fn on_shelf(user: &User, product: &Product) -> laravel::Result<OnShelf
             .items()
             .iter()
             .map(|bottle| BottleLine {
-                details: BottleDetails::new(bottle),
+                details: BottleDetails::new(bottle, photos.remove(&bottle.id)),
                 release: bottle.release.as_ref().map(|release| release.label.clone()),
             })
             .collect(),
@@ -121,6 +127,7 @@ pub async fn edit(user: Authenticated<User>, Params(Id(id)): Params<Id>) -> lara
     let bottle = user.bottles().with(Bottle::product).find_or_fail(id).await?;
     let mut product = (*bottle.product).clone();
     product.load_releases().await?;
+    let photo = photos::of_bottles(&user, &[id]).await?.remove(&id);
 
     Ok(inertia::render(
         "Bottles/Edit",
@@ -128,7 +135,7 @@ pub async fn edit(user: Authenticated<User>, Params(Id(id)): Params<Id>) -> lara
             product => json!({ "id": product.id, "name": product.name }),
             releases => catalog::release_lines(&product),
             bottle => EditedBottle {
-                details: BottleDetails::new(&bottle),
+                details: BottleDetails::new(&bottle, photo),
                 release_id: bottle.release_id,
                 version: bottle.updated_at,
             },
