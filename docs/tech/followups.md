@@ -60,6 +60,7 @@ app (SEC-2): one always stayed, and both went once the lock was taken out.
 
 - [ ] On a small phone, the tab bar partly covers a button at some scroll positions. A short scroll shows it, and what has keyboard focus is never covered. (UX-9)
 - [ ] A few functions are over the size guide of about 60 lines: `Actions` in `bottle-row.tsx`, `ConfirmRemove`, `usePhotoUpload`, `StashFilters`, `ShelfIndex` and `BottlesEdit`. (STD-9)
+- [ ] Opening or finishing a bottle in the stash list while a filter is still loading probably drops that filter. Seen in the code, not tried.
 
 ## For later phases
 Deleting an account happens in one place: `src/actions/accounts.rs`. Anything new that belongs to a person is deleted there.

@@ -34,7 +34,7 @@ Deliberately breaking the code to see if the tests notice was done on the risky 
 have them rechecked.
 
 ## Checks
-388 server tests and 492 browser tests pass, with every other step of `bin/check`. Every test named in `../harness.md` 6b exists.
+388 server tests and 507 browser tests pass, with every other step of `bin/check`. Every test named in `../harness.md` 6b exists.
 With 500 bourbons on a development build, a search took 0.44 seconds from typing to the result.
 
 ## Decided for now, not by the user
