@@ -46,6 +46,15 @@ test('story 1.2: filters combine, and Back takes the last one off again', async 
     expect(errors).toEqual([]);
 });
 
+test('story 1.2: on a phone, a choice shows what it leaves', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 667 });
+    await openFilters(page);
+    await choose(page, 'Style', 'Wheated');
+    await expect(count(page)).toContainText('Wheated');
+    await expect(count(page)).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole('link', { name: 'Clear filters' })).toBeInViewport({ ratio: 1 });
+});
+
 test('story 1.2: filters narrow a search down, by state too', async ({ page }) => {
     await openFilters(page);
     await expect(page.getByLabel('On my shelf as')).toHaveCount(0);

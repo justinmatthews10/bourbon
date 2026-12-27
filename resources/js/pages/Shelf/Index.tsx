@@ -118,7 +118,11 @@ export default function ShelfIndex({ tab, q, filters, sort, choices, totals, bou
                     )}
                     {!q && <Tabs asked={asked} totals={totals} />}
                     {(q || filtered || found.length > 0) && (
-                        <StashFilters asked={asked} choices={choices}>
+                        <StashFilters
+                            asked={asked}
+                            choices={choices}
+                            count={<MatchCount asked={asked} total={bourbons.total} />}
+                        >
                             {/* A search is always a plain list with the best match first. */}
                             {!q && (
                                 <>
@@ -128,7 +132,6 @@ export default function ShelfIndex({ tab, q, filters, sort, choices, totals, bou
                             )}
                         </StashFilters>
                     )}
-                    <MatchCount asked={asked} total={bourbons.total} />
                     {q ? (
                         <StashSearchResults asked={asked} bourbons={found} />
                     ) : inGrid ? (

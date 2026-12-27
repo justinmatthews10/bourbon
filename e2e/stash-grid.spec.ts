@@ -287,6 +287,8 @@ for (const colorScheme of ['light', 'dark'] as const) {
                 .getByTestId('stash-grid')
                 .evaluate((grid) => getComputedStyle(grid).gridTemplateColumns.split(' ').length);
             expect(columns).toBeGreaterThanOrEqual(perRow);
+            for (const name of ['Grid', 'List'] as const)
+                expect((await view(page, name).boundingBox())!.height).toBeGreaterThanOrEqual(44);
             await expectNoSidewaysScroll(page);
             await expectAccessible(page, errors);
             await slot(page, MOTH).click();

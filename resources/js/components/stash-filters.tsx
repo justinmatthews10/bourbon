@@ -57,10 +57,12 @@ interface StashFiltersProps {
     choices: Choices;
     /** What goes beside the Filters button. */
     children?: React.ReactNode;
+    /** What the filters leave. Above what they open, so a choice there shows it on a small screen too. */
+    count: React.ReactNode;
 }
 
 /** The Filters button, and what it opens. A choice counts at once. */
-export function StashFilters({ asked, choices, children }: StashFiltersProps) {
+export function StashFilters({ asked, choices, children, count }: StashFiltersProps) {
     const [open, setOpen] = React.useState(false);
     const { filters, q } = asked;
     const active = countFilters(filters);
@@ -88,6 +90,7 @@ export function StashFilters({ asked, choices, children }: StashFiltersProps) {
                 </Button>
                 {children}
             </div>
+            {count}
             <div
                 id="filters"
                 role="group"

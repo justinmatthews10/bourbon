@@ -77,14 +77,6 @@ function Tooltip({ product }: { product: ProductDetails }) {
         <div className="min-w-0 rounded-lg border-2 bg-tip">
             {/* The panel is dark in light mode too, so everything on it uses the dark colors. */}
             <div data-testid="bourbon" className="dark p-4 text-tip-ink">
-                <h1
-                    className={cn(
-                        'font-display text-xl font-medium wrap-anywhere max-lg:hidden',
-                        availability && rarityColor(availability),
-                    )}
-                >
-                    {product.name}
-                </h1>
                 {availability && <Rarity availability={availability} />}
                 {product.styles.length > 0 && <p>{product.styles.map((style) => styleNames[style]).join(', ')}</p>}
                 <p>
@@ -172,13 +164,20 @@ interface ShowProps {
     tastings: TastingHistory;
 }
 
-/** On phones the page starts with this. The item panel, with the name on it, comes further down. */
+/** What the page starts with. A wide screen has the picture in full further down. */
 function NameAndPicture({ product }: { product: ProductDetails }) {
     return (
-        <header className="flex items-center gap-3 lg:hidden">
-            <BottleImage product={product} small className="h-20 w-12 shrink-0" />
+        <header className="flex items-center gap-3">
+            <BottleImage product={product} small className="h-20 w-12 shrink-0 lg:hidden" />
             <div className="min-w-0">
-                <h1 className="font-display text-xl font-medium wrap-anywhere">{product.name}</h1>
+                <h1
+                    className={cn(
+                        'font-display text-xl font-medium wrap-anywhere lg:text-2xl',
+                        product.availability && rarityColor(product.availability),
+                    )}
+                >
+                    {product.name}
+                </h1>
                 {product.brand !== product.name && (
                     <p className="text-sm wrap-anywhere text-muted-foreground">{product.brand}</p>
                 )}

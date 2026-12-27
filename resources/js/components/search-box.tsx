@@ -5,9 +5,18 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
 const TYPING_PAUSE_MS = 250;
+/** Most answers are there before this, and then there's nothing to say. */
+const LATE_MS = 600;
+
+function describeLate(text: string, q: string) {
+    if (!text) return `This is still the answer for "${q}".`;
+
+    return `No answer for "${text}" yet.${q && ` This is still the one for "${q}".`}`;
+}
 
 interface SearchBoxProps {
     label: string;
+    /** The search that the page shows the answer to. */
     q: string;
     address: (q: string) => string;
 }
@@ -16,6 +25,9 @@ interface SearchBoxProps {
 export function SearchBox({ label, q, address }: SearchBoxProps) {
     const [typed, setTyped] = useState(q);
     const pause = useRef<number>(undefined);
+    /** A search that's taking long, or got no answer at all. */
+    const [late, setLate] = useState<string>();
+    const lateTimer = useRef<number>(undefined);
 
     useEffect(() => {
         const stop = () => window.clearTimeout(pause.current);
@@ -25,12 +37,28 @@ export function SearchBox({ label, q, address }: SearchBoxProps) {
         return () => {
             stop();
             stopListening();
+            window.clearTimeout(lateTimer.current);
         };
     }, []);
 
     // Replaces the address, so Back leaves the search instead of undoing it letter by letter.
-    const search = (text: string) =>
-        router.get(address(text.trim()), {}, { replace: true, preserveState: true, preserveScroll: true });
+    const search = (text: string) => {
+        window.clearTimeout(lateTimer.current);
+        lateTimer.current = window.setTimeout(() => setLate(text.trim()), LATE_MS);
+        router.get(
+            address(text.trim()),
+            {},
+            {
+                replace: true,
+                preserveState: true,
+                preserveScroll: true,
+                onSuccess: () => {
+                    window.clearTimeout(lateTimer.current);
+                    setLate(undefined);
+                },
+            },
+        );
+    };
 
     return (
         <form
@@ -59,6 +87,10 @@ export function SearchBox({ label, q, address }: SearchBoxProps) {
                     pause.current = window.setTimeout(() => search(text), TYPING_PAUSE_MS);
                 }}
             />
+            {/* Always there, so a screen reader notices when it says something. */}
+            <p role="status" data-testid="late-answer" className="text-sm wrap-anywhere empty:sr-only">
+                {late !== undefined && describeLate(late, q)}
+            </p>
         </form>
     );
 }

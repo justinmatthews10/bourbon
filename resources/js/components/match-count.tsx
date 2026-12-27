@@ -1,7 +1,5 @@
-import { Link } from '@inertiajs/react';
-
-import { FILTERS_BUTTON_ID } from '@/components/stash-filters';
-import { countFilters, describeFilters, meansFinished, NO_FILTERS, stashAddress, type Asked } from '@/lib/stash';
+import { ClearFilters } from '@/components/clear-filters';
+import { countFilters, describeFilters, meansFinished, type Asked } from '@/lib/stash';
 import { cn } from '@/lib/utils';
 
 function describe({ q, filters }: Asked, total: number) {
@@ -27,16 +25,11 @@ export function MatchCount({ asked, total }: { asked: Asked; total: number }) {
                 {counts && describe(asked, total)}
             </p>
             {filtered && (
-                <Link
-                    href={stashAddress({ ...asked, filters: NO_FILTERS })}
-                    preserveState
-                    preserveScroll
-                    // The link is gone by then.
-                    onSuccess={() => document.getElementById(FILTERS_BUTTON_ID)?.focus()}
+                <ClearFilters
+                    asked={asked}
+                    label="Clear filters"
                     className="inline-flex min-h-11 items-center text-sm underline"
-                >
-                    Clear filters
-                </Link>
+                />
             )}
         </div>
     );

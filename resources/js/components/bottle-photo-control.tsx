@@ -22,7 +22,7 @@ export function BottlePhotoControl({ bottle: { id, photo } }: { bottle: Pick<Bot
             <p className="mt-1 mb-3 text-sm text-muted-foreground">
                 Only you can see it. It's saved without the place and time it was taken.
             </p>
-            {photo && <BottlePhoto photo={photo} className="mb-3 h-80" />}
+            {photo && <BottlePhoto photo={photo} size="large" />}
             <input
                 ref={picker}
                 type="file"
