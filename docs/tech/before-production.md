@@ -4,7 +4,8 @@
 None of it matters while production has no release and no data.
 
 1. **Give backups their own storage.** A separate `bourbon-backups` bucket (30-day lock, 31-day expiry), its own R2 key, and
-   its own Google service account for the backup job. Remove `bourbon-run-staging`'s access to the two `bourbon-r2-*` secrets.
+   its own Google service account for the backup job. (`bourbon-run-staging` can't read the two
+   `bourbon-r2-*` secrets any more: removed on 2026-12-27.)
    **Do this before turning on photos (step 12):** a locked bucket would refuse to delete a photo for 30 days.
 2. **Separate the staging and production deployers.** Two Google service accounts: production's usable only from `main` and
    `v*` tags, staging's only from `main` and `staging/**`. Today any branch can sign in as the one deployer.
