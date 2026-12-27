@@ -41,6 +41,7 @@ pub enum Availability {
     Wide,
     Limited,
     Allocated,
+    /// The top step, Legendary. Also for bourbons still made that almost nobody finds, so never show this name.
     Discontinued,
 }
 

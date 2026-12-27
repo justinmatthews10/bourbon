@@ -65,7 +65,7 @@ The genre influences are classic fantasy MMOs: item rarity tiers, tooltip line o
 | Uncommon | Most good stores carry it | Single barrels, BiB lines |
 | Rare | Limited or seasonal release | Annual small batches |
 | Epic | Allocated: lottery, waitlist, one per customer | Famous allocated names |
-| Legendary | Discontinued, dusty or one-off | Old bottlings, one-off releases |
+| Legendary | Nearly impossible: no longer made, made once, or a yearly release almost nobody finds | Old bottlings, one-off releases, Old Forester Birthday Bourbon (the user's choice) |
 
 Store and barrel picks inherit the product's rarity unless the admin sets the release higher.
 

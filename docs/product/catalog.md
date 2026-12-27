@@ -13,7 +13,7 @@ Our own database of bourbons (see `decisions.md` A).
 | Age | years, or "NAS" (no age statement) |
 | Mashbill | corn/rye/wheat/barley %, or "undisclosed" |
 | Price range | $, $$, $$$, $$$$ (approximate retail) |
-| Availability | everyday / wide / limited / allocated / discontinued. Set by the admin on approval; drives the rarity shown in the app (Common → Legendary, `design.md` section 3). Never derived from price |
+| Availability | everyday / wide / limited / allocated / discontinued. Set by the admin on approval; drives the rarity shown in the app (Common → Legendary, `design.md` section 3). `discontinued` is the top step, Legendary. It also covers yearly releases almost nobody finds, so the app never shows that word. Never derived from price |
 | Description | 2–3 sentences, our own words |
 | Stock image | see Images below |
 | Aliases | alternate names for search and duplicate detection ("Weller SR") |
