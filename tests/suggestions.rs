@@ -1,5 +1,6 @@
 mod common;
 
+use app::http::middleware::SHOWN_PERSON;
 use app::models::{Product, ProductStatus, Submission, User};
 use common::{PASSWORD, stored, suggest, suggested_by, user_with_password};
 use laravel::model::create;
@@ -36,9 +37,11 @@ async fn sec_suggesting_needs_a_login(app: Application) -> laravel::Result<()> {
 
 #[laravel::test]
 async fn sec_a_suggestion_from_another_site_is_refused(app: Application) -> laravel::Result<()> {
+    let person = person().await?;
     app.post("/suggestions")
         .form(json!({ "name": "Zinc Heron", "brand": "Zinc", "distillery_name": "Zinc", "proof": "90" }))
-        .acting_as(&person().await?)
+        .acting_as(&person)
+        .header(SHOWN_PERSON, person.id.to_string())
         .header("sec-fetch-site", "cross-site")
         .await
         .assert_forbidden();

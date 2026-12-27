@@ -43,11 +43,11 @@ async function openOwnGrid(page: Page, size: typeof PHONE, names: string[], bott
 }
 
 test('story_1_3_sort_applies_to_grid_and_list', async ({ page }) => {
-    await openOwnGrid(page, PHONE, ['Velvet Plough', 'Hollow Drum', 'Tin Rooster Full Crow']);
+    await openOwnGrid(page, PHONE, ['Velvet Plough', 'Ninth Fence', 'Tin Rooster Full Crow']);
     const inGrid = () => slots(page).evaluateAll((all) => all.map((one) => one.ariaLabel!.split(',')[0]));
-    await expect.poll(inGrid).toEqual(['Hollow Drum', 'Tin Rooster Full Crow', 'Velvet Plough']);
+    await expect.poll(inGrid).toEqual(['Ninth Fence', 'Tin Rooster Full Crow', 'Velvet Plough']);
     await page.getByLabel('Sort', { exact: true }).selectOption({ label: 'Proof' });
-    const byProof = ['Tin Rooster Full Crow', 'Velvet Plough', 'Hollow Drum'];
+    const byProof = ['Tin Rooster Full Crow', 'Velvet Plough', 'Ninth Fence'];
     await expect.poll(inGrid).toEqual(byProof);
     await view(page, 'List').click();
     const rows = page.getByTestId('shelf-row');
@@ -96,28 +96,28 @@ test('stash grid: on a phone, a slot opens a sheet with the facts', async ({ pag
 });
 
 test('stash grid: opening and finishing from the sheet makes way for the message and its Undo', async ({ page }) => {
-    await openOwnGrid(page, PHONE, ['Hollow Drum']);
-    await slot(page, 'Hollow Drum').click();
-    await sheet(page).getByRole('button', { name: 'Open: Hollow Drum' }).click();
-    await expect(page.getByTestId('status')).toHaveText('Hollow Drum opened.');
+    await openOwnGrid(page, PHONE, ['Ninth Fence']);
+    await slot(page, 'Ninth Fence').click();
+    await sheet(page).getByRole('button', { name: 'Open: Ninth Fence' }).click();
+    await expect(page.getByTestId('status')).toHaveText('Ninth Fence opened.');
     await expect(sheet(page)).toHaveCount(0);
     await expect(page.getByTestId('status')).toBeFocused();
 
     // The last one leaves this tab. Undo brings it back, without opening it again.
-    await slot(page, 'Hollow Drum').click();
-    await sheet(page).getByRole('button', { name: 'Finish: Hollow Drum' }).click();
+    await slot(page, 'Ninth Fence').click();
+    await sheet(page).getByRole('button', { name: 'Finish: Ninth Fence' }).click();
     await expect(page.getByTestId('status')).toHaveText('Last bottle finished. Moved to Tasted.');
     await expect(page.getByTestId('shelf-empty')).toBeVisible();
     await page.getByTestId('undo').click();
-    await expect(slot(page, 'Hollow Drum')).toBeVisible();
+    await expect(slot(page, 'Ninth Fence')).toBeVisible();
     await expect(sheet(page)).toHaveCount(0);
 });
 
 test('stash grid: without a connection, the sheet says so', async ({ page, context }) => {
-    await openOwnGrid(page, PHONE, ['Hollow Drum']);
-    await slot(page, 'Hollow Drum').click();
+    await openOwnGrid(page, PHONE, ['Ninth Fence']);
+    await slot(page, 'Ninth Fence').click();
     await context.setOffline(true);
-    await sheet(page).getByRole('button', { name: 'Open: Hollow Drum' }).click();
+    await sheet(page).getByRole('button', { name: 'Open: Ninth Fence' }).click();
     await expect(sheet(page).getByTestId('request-problem')).toContainText("Couldn't reach Bourbon.");
     await context.setOffline(false);
 });
@@ -125,6 +125,8 @@ test('stash grid: without a connection, the sheet says so', async ({ page, conte
 test('stash grid: on a wide screen, pointing previews and a click keeps', async ({ page }) => {
     const errors = collectConsoleErrors(page);
     await openGrid(page, DESKTOP);
+    // Off the list, which the pointer may have been on since the login button.
+    await page.getByTestId('user-name').hover();
     await expect(details(page)).toContainText('Point at a bottle');
     await slot(page, MOTH).hover();
     await expect(details(page).getByRole('heading')).toHaveText(MOTH);
@@ -181,7 +183,7 @@ test('stash grid: everything works with the keyboard', async ({ page }) => {
 
 test('stash grid: up and down follow the rows', async ({ page }) => {
     await openOwnGrid(page, PHONE, [
-        'Hollow Drum',
+        'Velvet Plough',
         'Ninth Fence',
         'Paper Heron',
         'Salt Owl',

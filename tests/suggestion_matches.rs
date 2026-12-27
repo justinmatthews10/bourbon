@@ -2,6 +2,7 @@
 
 mod common;
 
+use app::http::middleware::SHOWN_PERSON;
 use app::models::{Product, ProductAlias, ProductStatus, User};
 use common::{stored, suggest, suggested_by, suggestion};
 use laravel::model::create;
@@ -21,6 +22,7 @@ async fn send_and_follow(app: &Application, person: &User, changes: Value) -> Te
     app.post("/suggestions")
         .acting_as(person)
         .from(FORM)
+        .header(SHOWN_PERSON, person.id.to_string())
         .header("content-type", "application/json")
         .body(suggestion(changes).to_string())
         .follow_redirects()
