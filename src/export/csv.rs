@@ -126,15 +126,29 @@ fn table(header: &[&str], rows: impl Iterator<Item = Vec<String>>) -> String {
     csv
 }
 
-/// A spreadsheet runs a cell that starts with one of these as a formula, and other people suggest bourbon names. The
-/// quote in front makes it plain text.
+/// A spreadsheet runs a cell that starts with one of these as a formula, and other people suggest bourbon names. A quote
+/// in front makes it plain text. Some spreadsheets also start a new cell at a semicolon or a tab.
 fn cell(value: &str) -> String {
-    let runs = value.trim_start().starts_with(['=', '+', '-', '@']) || value.starts_with(['\t', '\r', '\n']);
-    let safe = if runs { format!("'{value}") } else { value.to_owned() };
-    if safe.contains([',', '"', '\n', '\r']) {
+    let mut safe = String::with_capacity(value.len());
+    let mut starts = true;
+    for (position, letter) in value.char_indices() {
+        if starts && value[position..].trim_start_matches(skipped).starts_with(FORMULA_SIGNS) {
+            safe.push('\'');
+        }
+        safe.push(letter);
+        starts = matches!(letter, ';' | '\t');
+    }
+    if safe.contains([',', '"', ';', '\t', '\n', '\r']) {
         return format!("\"{}\"", safe.replace('"', "\"\""));
     }
     safe
+}
+
+/// The second four are the wide ones of East Asian keyboards.
+const FORMULA_SIGNS: [char; 8] = ['=', '+', '-', '@', '＝', '＋', '－', '＠'];
+
+fn skipped(letter: char) -> bool {
+    letter.is_whitespace() || letter == '\u{feff}'
 }
 
 #[cfg(test)]
@@ -143,11 +157,18 @@ mod tests {
 
     #[test]
     fn sec_6_1_no_cell_runs_as_a_formula() {
-        for value in ["=1+1", "+1", "-1", "@A1", " =1", "\t=1", "\r=1"] {
+        for value in ["=1+1", "+1", "-1", "@A1", " =1", "\t=1", "\r=1", "＝1", "\u{feff}=1"] {
             let written = cell(value);
             let start = written.trim_start_matches('"');
             assert!(start.starts_with('\''), "{value:?} became {written:?}");
         }
+    }
+
+    #[test]
+    fn sec_6_1_no_formula_after_a_semicolon_or_tab() {
+        assert_eq!(cell("a;=1"), "\"a;'=1\"");
+        assert_eq!(cell("a; \t+1"), "\"a;' \t'+1\"");
+        assert_eq!(cell("oak; sweet"), "\"oak; sweet\"");
     }
 
     #[test]
