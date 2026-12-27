@@ -1,6 +1,6 @@
 # Phase 4 report: your stash
 
-Built 2026-12-26 and 2026-12-27 on `phase/4`. Waiting for the user's approval; not merged into `develop`, not pushed, not deployed.
+Built 2026-12-26 and 2026-12-27 on `phase/4`, approved and merged into `develop` on 2026-12-27. Not deployed.
 
 ## Stories
 | Story | What it adds | How it was built |
