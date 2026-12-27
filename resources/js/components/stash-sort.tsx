@@ -1,5 +1,4 @@
 import { router } from '@inertiajs/react';
-import { useState } from 'react';
 
 import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select';
@@ -7,16 +6,12 @@ import { sortNames, stashAddress, type Asked, type Sort } from '@/lib/stash';
 
 /** The server keeps the choice in the profile, so it's the same next time and on every device. */
 export function StashSort({ asked, sort }: { asked: Asked; sort: Sort }) {
-    /** Until the answer comes back. */
-    const [chosen, setChosen] = useState<Sort>();
-
     function choose(sort: Sort) {
-        setChosen(sort);
         // With the rest of the address, so the page comes back with the same tab and filters.
         router.put(
             stashAddress(asked).replace('/shelf', '/shelf/sort'),
             { sort },
-            { preserveState: true, preserveScroll: true, onFinish: () => setChosen(undefined) },
+            { preserveState: true, preserveScroll: true },
         );
     }
 
@@ -25,7 +20,7 @@ export function StashSort({ asked, sort }: { asked: Asked; sort: Sort }) {
             <Label htmlFor="sort">Sort</Label>
             <Select
                 id="sort"
-                value={chosen ?? sort}
+                value={sort}
                 onChange={(event) => choose(event.target.value as Sort)}
                 className="min-w-36 grow sm:w-auto"
             >

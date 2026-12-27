@@ -66,6 +66,17 @@ export function stashAddress({ tab, q, filters }: Asked, page = 1) {
     return query ? `/shelf?${query}` : '/shelf';
 }
 
+/** What an address from `stashAddress` asks for. */
+export function askedIn({ searchParams }: URL): Asked {
+    const filters = Object.keys(NO_FILTERS).map((name) => [name, searchParams.get(name)]);
+
+    return {
+        tab: (searchParams.get('tab') ?? 'owned') as ShelfState,
+        q: searchParams.get('q') ?? '',
+        filters: Object.fromEntries(filters) as Filters,
+    };
+}
+
 /** The words that find finished bottles, as in `means_finished` in src/stash/listing.rs. */
 export const meansFinished = (q: string) => ['killed', 'finished'].includes(q.toLowerCase());
 
