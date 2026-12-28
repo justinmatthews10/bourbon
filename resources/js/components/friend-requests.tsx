@@ -2,7 +2,7 @@ import { ChangeButton } from '@/components/add-friend';
 import { BlockButton } from '@/components/friend-list';
 import type { FriendRequest } from '@/types/friends';
 
-function Request({ request: { id, person_id: personId, name, username } }: { request: FriendRequest }) {
+function Request({ request: { id, person_id: personId, name, username, shown } }: { request: FriendRequest }) {
     const answer = (choice: 'accept' | 'decline') => ({
         method: 'put' as const,
         address: `/friends/requests/${id}`,
@@ -20,7 +20,7 @@ function Request({ request: { id, person_id: personId, name, username } }: { req
                 <ChangeButton {...answer('decline')} variant="outline" aria-label={`Decline ${name}`}>
                     Decline
                 </ChangeButton>
-                <BlockButton id={personId} name={name} />
+                <BlockButton id={personId} name={name} shown={shown} />
             </div>
         </li>
     );

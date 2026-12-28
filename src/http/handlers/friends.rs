@@ -25,7 +25,7 @@ pub async fn index(user: Authenticated<User>, Query(asked): Query<Asked>) -> lar
             share_url => user.username.as_ref().map(|name| share_url(name)),
             requests => requests::waiting_for(&user).await?,
             blocked => blocks::blocked_by(&user).await?,
-            friends,
+            friends => blocks::listed(&user, &friends)?,
             feed,
         },
     ))

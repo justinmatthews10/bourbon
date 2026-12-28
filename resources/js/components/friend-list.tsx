@@ -4,7 +4,7 @@ import type { ComponentProps, ReactNode } from 'react';
 import { ChangeButton } from '@/components/add-friend';
 import { ConfirmDialog } from '@/components/confirm-dialog';
 import { Button } from '@/components/ui/button';
-import type { BlockedPerson, Friend } from '@/types/friends';
+import type { BlockedPerson, ListedFriend } from '@/types/friends';
 
 interface AskFirstProps {
     /** On the button that asks, and on the one that does it. */
@@ -39,13 +39,21 @@ function AskFirst({ label, name, change, children }: AskFirstProps) {
     );
 }
 
+interface BlockButtonProps {
+    id: number;
+    name: string;
+    /** What came with them, so it counts even if they ended it since. */
+    shown: string;
+    isFriend?: boolean;
+}
+
 /** For a friend, or someone who asked. */
-export function BlockButton({ id, name, isFriend = false }: { id: number; name: string; isFriend?: boolean }) {
+export function BlockButton({ id, name, shown, isFriend = false }: BlockButtonProps) {
     return (
         <AskFirst
             label="Block"
             name={name}
-            change={{ method: 'post', address: '/friends/blocks', data: { person: id } }}
+            change={{ method: 'post', address: '/friends/blocks', data: { person: id, shown } }}
         >
             {isFriend
                 ? "You're no longer friends then: neither of you sees the other's stash, wishlist or news."
@@ -55,7 +63,7 @@ export function BlockButton({ id, name, isFriend = false }: { id: number; name: 
     );
 }
 
-function FriendRow({ friend: { id, name, username } }: { friend: Friend }) {
+function FriendRow({ friend: { id, name, username, shown } }: { friend: ListedFriend }) {
     return (
         <li
             data-testid="friend"
@@ -75,7 +83,7 @@ function FriendRow({ friend: { id, name, username } }: { friend: Friend }) {
                     Neither of you sees the other's stash, wishlist or news anymore. They aren't told. Either of you can
                     ask again.
                 </AskFirst>
-                <BlockButton id={id} name={name} isFriend />
+                <BlockButton id={id} name={name} shown={shown} isFriend />
             </span>
         </li>
     );
@@ -103,7 +111,7 @@ function BlockedRow({ blocked: { id, username } }: { blocked: BlockedPerson }) {
 }
 
 /** The friends, and whoever is blocked (story 8.3). */
-export function FriendList({ friends, blocked }: { friends: Friend[]; blocked: BlockedPerson[] }) {
+export function FriendList({ friends, blocked }: { friends: ListedFriend[]; blocked: BlockedPerson[] }) {
     return (
         <>
             {friends.length > 0 && (

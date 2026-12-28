@@ -11,11 +11,12 @@ use laravel::{cache, now};
 use serde::Serialize;
 
 use super::access::not_blocked;
+use super::blocks::Shown;
 use super::lock;
 use crate::models::{Friendship, FriendshipState, User};
 
-/// New requests by one person, in the 24 hours from the first one on.
-pub const MOST_A_DAY: u32 = 20;
+/// New requests by one person in any 24 hours.
+pub const MOST_A_DAY: usize = 20;
 const DAY: Duration = Duration::from_secs(24 * 60 * 60);
 const SHORTEST_SEARCH: usize = 3;
 const MOST_FOUND: u64 = 10;
@@ -184,18 +185,17 @@ pub async fn ask(user: &User, username: &str) -> laravel::Result<Asked> {
 async fn count_new_request(user: &User) -> laravel::Result<Option<Duration>> {
     let key = format!("friend-requests-a-day:{}", user.id);
     let now = now().timestamp().as_millisecond();
-    let counted: Option<(i64, u32)> = cache::get(&key).await?;
-    let (began, count) = counted.unwrap_or((now, 0));
-    let passed = Duration::from_millis(now.saturating_sub(began).unsigned_abs());
-    let left = DAY.saturating_sub(passed);
-    if left.is_zero() {
-        cache::put(&key, (now, 1), DAY).await?;
-        return Ok(None);
+    let left_of_day =
+        |asked_at: i64| DAY.saturating_sub(Duration::from_millis(now.saturating_sub(asked_at).unsigned_abs()));
+
+    // When they asked, oldest first.
+    let mut asked: Vec<i64> = cache::get(&key).await?.unwrap_or_default();
+    asked.retain(|&at| !left_of_day(at).is_zero());
+    if asked.len() >= MOST_A_DAY {
+        return Ok(asked.first().map(|&oldest| left_of_day(oldest)));
     }
-    if count >= MOST_A_DAY {
-        return Ok(Some(left));
-    }
-    cache::put(&key, (began, count + 1), left).await?;
+    asked.push(now);
+    cache::put(&key, asked, DAY).await?;
     Ok(None)
 }
 
@@ -307,6 +307,8 @@ pub struct Waiting {
     person_id: u64,
     name: String,
     username: Option<String>,
+    /// For blocking them (`Shown`).
+    shown: String,
 }
 
 /// Newest first.
@@ -320,14 +322,16 @@ pub async fn waiting_for(user: &User) -> laravel::Result<Vec<Waiting>> {
     let people = User::query().filter(User::id.is_in(ids)).get().await?;
     let waiting = rows.into_iter().filter_map(|row| {
         let person = people.iter().find(|person| person.id == row.asked_by)?;
-        Some(Waiting {
+        let shown = Shown::seal(user, person.id, &person.name, person.username.as_deref());
+        Some(shown.map(|shown| Waiting {
             id: row.id,
             person_id: person.id,
             name: person.name.clone(),
             username: person.username.clone(),
-        })
+            shown,
+        }))
     });
-    Ok(waiting.collect())
+    waiting.collect()
 }
 
 fn waits_for(user: &User) -> Condition {

@@ -48,6 +48,21 @@ async fn shown(app: &Application, person: &User, page: &str, prop: &str) -> Valu
     found
 }
 
+/// Without the sealed proof, which is another text every time.
+fn unsealed(mut people: Value) -> Value {
+    for person in people.as_array_mut().into_iter().flatten() {
+        let sealed = person.as_object_mut().and_then(|person| person.remove("shown"));
+        assert!(sealed.is_some_and(|sealed| sealed.is_string()));
+    }
+    people
+}
+
+/// Presses Block on a page that was opened earlier, with the proof it got there.
+async fn send_shown_block(app: &Application, person: &User, other: u64, sealed: &Value) -> TestResponse {
+    let form = json!({ "person": other, "shown": sealed });
+    send(app, person, ("POST", "/friends/blocks"), "/friends", form).await
+}
+
 /// Who blocked whom.
 async fn blocks() -> laravel::Result<Vec<(u64, u64)>> {
     let blocks = Block::query().order_by(Block::id).get().await?;
@@ -66,7 +81,7 @@ async fn story_8_3_friends_are_listed_with_their_names(app: Application) -> lara
     befriend(&me, &alex).await?;
     between(&with_username("waiting").await?, &me, Waiting).await?;
     assert_eq!(
-        shown(&app, &me, "/friends", "friends").await,
+        unsealed(shown(&app, &me, "/friends", "friends").await),
         json!([
             { "id": alex.id, "name": "alex reed", "username": null },
             { "id": robin.id, "name": "Robin Ashdown", "username": "robin" },
@@ -318,5 +333,89 @@ async fn sec_friends_a_new_username_stays_unknown_to_whoever_blocked_them(app: A
     let page = app.get("/friends").acting_as(&me).await;
     page.assert_ok();
     page.assert_inertia().equals("blocked.0.username", "Old_Name");
+    Ok(())
+}
+
+#[laravel::test]
+async fn story_8_3_a_block_counts_after_the_other_one_ended_it(app: Application) -> laravel::Result<()> {
+    let me = with_username("samr").await?;
+    let mut robin = create!(User::factory() { name: "Robin Ashdown", username: "robin" }).await?;
+    for (asker, prop) in [(&me, "friends"), (&robin, "requests")] {
+        let state = if prop == "friends" { Accepted } else { Waiting };
+        let row = between(asker, if prop == "friends" { &robin } else { &me }, state).await?;
+        let sealed = shown(&app, &me, "/friends", prop).await[0]["shown"].clone();
+        row.delete().await?;
+
+        // Twice, as from two old tabs.
+        for _ in 0..2 {
+            send_shown_block(&app, &me, robin.id, &sealed)
+                .await
+                .assert_redirect_to("/friends")
+                .assert_session_has(
+                    "status",
+                    "Robin Ashdown is blocked. They can't find you or ask you, and they aren't told.",
+                );
+        }
+        assert_eq!(blocks().await?, [(me.id, robin.id)], "{prop}");
+        Block::query().delete().await?;
+    }
+
+    // Under the names I knew, not the ones they took since. And whatever became of my new request, it's over.
+    befriend(&me, &robin).await?.delete().await?;
+    let row = befriend(&me, &robin).await?;
+    let sealed = shown(&app, &me, "/friends", "friends").await[0]["shown"].clone();
+    row.delete().await?;
+    update!(robin {
+        name: "Someone New",
+        username: "hidden_now"
+    })
+    .await?;
+    for state in [Waiting, Declined] {
+        between(&me, &robin, state).await?;
+        send_shown_block(&app, &me, robin.id, &sealed)
+            .await
+            .assert_session_where("status", |status: String| {
+                status.starts_with("Robin Ashdown is blocked.")
+            });
+        assert_eq!(Friendship::query().count().await?, 0);
+        assert_eq!(shown(&app, &me, "/friends", "blocked").await[0]["username"], "robin");
+        Block::query().delete().await?;
+    }
+    Ok(())
+}
+
+/// Or else anyone could go through all ids and read the names in the answers.
+#[laravel::test]
+async fn sec_friends_a_block_needs_someone_who_was_shown(app: Application) -> laravel::Result<()> {
+    let me = with_username("samr").await?;
+    let (robin, third) = (with_username("robin").await?, with_username("third").await?);
+    let mine = befriend(&me, &robin).await?;
+    let theirs = befriend(&third, &robin).await?;
+    let sealed_for_me = shown(&app, &me, "/friends", "friends").await[0]["shown"].clone();
+    let sealed_for_third = shown(&app, &third, "/friends", "friends").await[0]["shown"].clone();
+    mine.delete().await?;
+    theirs.delete().await?;
+    let changed = sealed_for_me
+        .as_str()
+        .map(|sealed| format!("{}A", &sealed[..sealed.len() - 1]));
+
+    for (person, sealed, why) in [
+        (robin.id, Value::Null, "nothing"),
+        (robin.id, json!("made up"), "made up"),
+        (robin.id, json!(changed), "changed"),
+        (robin.id, sealed_for_third, "someone else's"),
+        (third.id, sealed_for_me.clone(), "about someone else"),
+        (999_999_999, sealed_for_me.clone(), "about nobody"),
+    ] {
+        let response = send_shown_block(&app, &me, person, &sealed).await;
+        response.assert_not_found();
+        assert!(!response.text().contains("robin"), "{why}");
+    }
+    assert!(blocks().await?.is_empty());
+
+    // Their account is gone since.
+    let id = robin.id;
+    robin.delete().await?;
+    send_shown_block(&app, &me, id, &sealed_for_me).await.assert_not_found();
     Ok(())
 }

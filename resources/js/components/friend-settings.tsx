@@ -56,7 +56,10 @@ export function FriendSettingsForm({ settings }: { settings: FriendSettings }) {
                 method="put"
                 noValidate
                 options={{ preserveScroll: 'errors' }}
-                transform={(data) => ({ username: data.username, ...changedSwitches(data, settings) })}
+                transform={(data) => ({
+                    ...(data.username === (username ?? '') ? { keep_username: true } : { username: data.username }),
+                    ...changedSwitches(data, settings),
+                })}
                 className="grid max-w-sm gap-4"
                 data-testid="friend-settings"
             >

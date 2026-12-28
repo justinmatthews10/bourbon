@@ -4,7 +4,7 @@ mod common;
 
 use app::friends::{friend, friends};
 use app::models::{Friendship, User};
-use laravel::model::create;
+use laravel::model::{create, update};
 use laravel::prelude::*;
 use laravel::testing::TestResponse;
 use laravel::testing::prelude::*;
@@ -279,6 +279,16 @@ async fn sec_8_1_a_missing_switch_stays_as_it_is(app: Application) -> laravel::R
             .await
             .assert_valid(&[]);
         assert_eq!(switches_of(&person).await?, stored);
+    }
+
+    // The same for the username, also when it was removed since.
+    for stored in [Some("samr"), None] {
+        update!(person { username: stored }).await?;
+        let form = json!({ "keep_username": true, "shares_notes": true });
+        send(&app, &person, ("PUT", "/friends/settings"), "/profile", form)
+            .await
+            .assert_valid(&[]);
+        assert_eq!(username_of(&person).await?.as_deref(), stored);
     }
     Ok(())
 }

@@ -173,9 +173,10 @@ async fn story_8_2_nothing_shared_until_accepted(app: Application) -> laravel::R
         .assert_session_has("status", "You asked Robin_A. You're friends once they accept.");
     let id = row(&me, &robin).await?.map(|row| row.id).unwrap_or_default();
     assert_eq!(standing(&app, &me, "robin_a").await, (json!("requested"), Some(id)));
+    let request = shown(&app, &robin, "/friends", "requests").await[0].clone();
     assert_eq!(
-        shown(&app, &robin, "/friends", "requests").await,
-        json!([{ "id": id, "person_id": me.id, "name": "Sam Porter", "username": "samr" }])
+        request,
+        json!({ "id": id, "person_id": me.id, "name": "Sam Porter", "username": "samr", "shown": request["shown"] })
     );
     assert_eq!(shown(&app, &me, "/friends", "requests").await, json!([]));
     assert_not_found(friend(&me, robin.id).await);
@@ -625,5 +626,28 @@ async fn story_8_2_regression_asking_back_does_not_tell_about_a_no(app: Applicat
             });
     }
     assert_eq!(outcomes[1], outcomes[0], "after a no | never answered");
+    Ok(())
+}
+
+/// Also when most of them come late: a day that starts over would let 39 through in a few minutes.
+#[laravel::test]
+async fn story_8_2_day_limit_holds_for_any_24_hours(app: Application) -> laravel::Result<()> {
+    app.freeze_time();
+    let me = with_username("samr").await?;
+    for number in 0..22 {
+        with_username(&format!("person_{number}")).await?;
+    }
+    ask(&app, &me, "person_0").await;
+    app.travel(23.hours());
+    for number in 1..20 {
+        ask(&app, &me, &format!("person_{number}")).await;
+    }
+    app.travel(61.minutes());
+    // The first one is over a day ago, so there's room for one.
+    ask(&app, &me, "person_20").await;
+    assert_eq!(standing(&app, &me, "person_20").await.0, "requested");
+    let too_many = "You asked 20 people today, the most there is. You can ask again in 23 hours.";
+    ask(&app, &me, "person_21").await.assert_session_has("status", too_many);
+    assert_eq!(standing(&app, &me, "person_21").await.0, "none");
     Ok(())
 }

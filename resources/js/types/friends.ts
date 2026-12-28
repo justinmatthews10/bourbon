@@ -8,6 +8,12 @@ export interface Friend {
     username: string | null;
 }
 
+/** In the friend list. */
+export interface ListedFriend extends Friend {
+    /** The server's proof that this page showed them, for blocking them. */
+    shown: string;
+}
+
 /** The person's own username, and what their friends see (story 8.1). */
 export interface FriendSettings {
     /** `null` means nobody can find or ask them. */
@@ -25,6 +31,8 @@ export interface FriendRequest {
     person_id: number;
     name: string;
     username: string | null;
+    /** The server's proof that this page showed them, for blocking them. */
+    shown: string;
 }
 
 export interface BlockedPerson {
@@ -100,7 +108,7 @@ export interface FriendsProps {
     share_url: string | null;
     requests: FriendRequest[];
     blocked: BlockedPerson[];
-    friends: Friend[];
+    friends: ListedFriend[];
     feed: Feed;
 }
 

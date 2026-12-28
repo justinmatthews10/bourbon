@@ -24,4 +24,11 @@ test("story 8.1 regression: a form left open elsewhere doesn't turn sharing on a
     await expect(old.getByTestId('status')).toContainText('saved');
     expect(stored()).toBe(`${username}_2|f|t|t`);
     await expect(old.getByLabel('Your stash', { exact: true })).not.toBeChecked();
+
+    // A username that was removed doesn't come back either. The first page still has the one from before.
+    sql("update users set username = null where email = :'email'", { email });
+    await page.getByLabel('Your written notes', { exact: true }).check();
+    await page.getByTestId('friend-settings-submit').click();
+    await expect(page.getByLabel('Username', { exact: true })).toHaveValue('');
+    expect(stored()).toBe('|f|t|t');
 });

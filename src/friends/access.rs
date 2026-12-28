@@ -1,7 +1,7 @@
 //! Who is whose friend. Asked again for every page, so being removed or blocked, or a switch that's turned off, counts
 //! from the next request on.
 
-use laravel::db::{self, Raw};
+use laravel::db::{self, Builder, Raw};
 use serde::Serialize;
 
 use crate::models::User;
@@ -65,19 +65,13 @@ impl Friend {
 
 /// The person's friend with this id. A 404 for anyone else, the same as for someone who doesn't exist.
 pub async fn friend(viewer: &User, id: u64) -> laravel::Result<Friend> {
-    let friend = User::query()
-        .filter(is_friend_of(viewer))
-        .filter(not_blocked(viewer))
-        .find_or_fail(id)
-        .await?;
+    let friend = friends_of(viewer).find_or_fail(id).await?;
     Ok(Friend::new(friend))
 }
 
 /// All of the person's friends, by name.
 pub async fn friends(viewer: &User) -> laravel::Result<Vec<Friend>> {
-    let friends = User::query()
-        .filter(is_friend_of(viewer))
-        .filter(not_blocked(viewer))
+    let friends = friends_of(viewer)
         .order_by(db::raw!("lower(users.name)"))
         .order_by(User::id)
         .get()
@@ -85,16 +79,17 @@ pub async fn friends(viewer: &User) -> laravel::Result<Vec<Friend>> {
     Ok(friends.into_iter().map(Friend::new).collect())
 }
 
-/// Always with `not_blocked`. Blocking someone deletes the friendship, but then a row left behind can't show anything.
-fn is_friend_of(viewer: &User) -> Raw {
+/// Blocking someone deletes the friendship. Looking at blocks here too means a row left behind can't show anything.
+fn friends_of(viewer: &User) -> Builder<User> {
     let viewer_id = viewer.id;
-    db::raw!(
+    let is_friend = db::raw!(
         "users.id in (
             select high_user_id from friendships where low_user_id = {viewer_id} and state = 'accepted'
             union all
             select low_user_id from friendships where high_user_id = {viewer_id} and state = 'accepted'
         )"
-    )
+    );
+    User::query().filter(is_friend).filter(not_blocked(viewer))
 }
 
 /// Whoever the person didn't block, and wasn't blocked by.

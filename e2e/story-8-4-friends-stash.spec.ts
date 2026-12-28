@@ -1,6 +1,14 @@
 import { expect, test, type Page } from '@playwright/test';
 
-import { befriend, demoFriends, logInWithFriends, signUpWithUsername, sql, userId } from './friends-support';
+import {
+    anotherPhone,
+    befriend,
+    demoFriends,
+    logInWithFriends,
+    signUpWithUsername,
+    sql,
+    userId,
+} from './friends-support';
 import {
     addBottles,
     collectConsoleErrors,
@@ -27,7 +35,7 @@ const openFriend = (page: Page, email: string, asked = '') => page.goto(`/friend
 /** Someone new on `page`, and their friend, who's logged in elsewhere. */
 async function twoFriends(page: Page) {
     const me = await signUpWithUsername(page);
-    const other = await (await page.context().browser()!.newContext()).newPage();
+    const other = await anotherPhone(page.context().browser()!);
     const friend = await signUpWithUsername(other);
     befriend(me.email, friend.email);
 

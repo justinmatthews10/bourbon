@@ -31,8 +31,10 @@ pub struct Choices {
     /// Empty takes it away.
     #[validate(Username)]
     username: Option<String>,
-    // Only the switches they changed. The others stay as they are, so a form that was left open somewhere can't turn
-    // sharing on again.
+    /// They didn't change it on this form. As with a switch that isn't sent, it stays as it is by now. So a form that was
+    /// left open somewhere can't turn sharing on again, or bring back a username they removed.
+    #[serde(default)]
+    keep_username: bool,
     shares_stash: Option<bool>,
     shares_wishlist: Option<bool>,
     shares_notes: Option<bool>,
@@ -40,7 +42,12 @@ pub struct Choices {
 
 /// Goes back to the page it was saved on: Friends, the profile, or someone's share link.
 pub async fn update(user: Authenticated<User>, Valid(choices): Valid<Choices>) -> laravel::Result<Redirect> {
-    let status = match choices.username {
+    let username = if choices.keep_username {
+        user.username.clone()
+    } else {
+        choices.username
+    };
+    let status = match username {
         Some(_) => "Your username and what friends see are saved.",
         None => "Saved. Without a username, nobody can find you or ask you.",
     };
@@ -48,7 +55,7 @@ pub async fn update(user: Authenticated<User>, Valid(choices): Valid<Choices>) -
     let mut user = (*user).clone();
     let (stash, wishlist, notes) = (user.shares_stash, user.shares_wishlist, user.shares_notes);
     let saved = update!(user {
-        username: choices.username,
+        username: username,
         shares_stash: choices.shares_stash.unwrap_or(stash),
         shares_wishlist: choices.shares_wishlist.unwrap_or(wishlist),
         shares_notes: choices.shares_notes.unwrap_or(notes),

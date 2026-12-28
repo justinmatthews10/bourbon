@@ -10,11 +10,14 @@ use crate::models::User;
 pub struct Person {
     /// A friend's id, or that of someone who asked.
     person: i64,
+    /// What the page got with that friend or request.
+    #[serde(default)]
+    shown: Option<String>,
 }
 
 pub async fn store(user: Authenticated<User>, Valid(form): Valid<Person>) -> laravel::Result<Redirect> {
     let person = u64::try_from(form.person).ok().or_abort(404)?;
-    let name = blocks::block(&user, person).await?;
+    let name = blocks::block(&user, person, form.shown.as_deref()).await?;
     to_friends(format!(
         "{name} is blocked. They can't find you or ask you, and they aren't told."
     ))
