@@ -1,14 +1,16 @@
-use laravel::db::{self, col};
+use std::collections::HashMap;
+
+use laravel::db::Builder;
 use laravel::inertia::{self, Page, props};
+use laravel::pagination::Paginator;
 use laravel::prelude::*;
 use serde::Serialize;
 
 use super::catalog::{self, Mashbill, ProductSummary};
-use super::tastings;
 use crate::models::{Product, ShelfState, User};
 use crate::photos;
-use crate::stash::listing::{self, Asked};
-use crate::stash::{ShelfLine, shelf_lines};
+use crate::stash::ShelfLine;
+use crate::stash::listing::{Asked, Shelf};
 
 /// The same in the list and the grid, so changing the view keeps the place. It fills rows of 5 and of 8.
 const PER_PAGE: u64 = 40;
@@ -20,14 +22,17 @@ pub fn stay_put(status: impl Into<String>) -> laravel::Result<Redirect> {
     Ok(Redirect::back().with("status", status.into()))
 }
 
+/// A bourbon in someone's stash: one's own, or a friend's.
 #[derive(Serialize)]
-struct Row {
+pub(super) struct Row {
+    #[serde(skip)]
+    pub(super) product_id: u64,
     #[serde(flatten)]
     product: ProductSummary,
     mashbill: Option<Mashbill>,
-    /// The person's latest rating, 0.5 to 5. `None` without one.
+    /// The latest rating of whoever's stash it is, 0.5 to 5. `None` without one.
     my_rating: Option<String>,
-    /// A link to their own photo of one of their bottles.
+    /// A link to their own photo of one of their bottles. Friends never get one.
     my_photo_url: Option<String>,
     #[serde(flatten)]
     line: Option<ShelfLine>,
@@ -43,25 +48,11 @@ struct Totals {
 #[laravel::auth::page(home)]
 pub async fn index(user: Authenticated<User>, Query(asked): Query<Asked>) -> laravel::Result<Page> {
     let asked = asked.tidied();
-    let bourbons = || listing::bourbons(&user, &asked).with(Product::image).paginate(PER_PAGE);
-    let mut page = bourbons().await?;
-    // The last one on the last page can move to another tab. Not a redirect, which would lose the message about it.
-    if page.current_page() > page.last_page() {
-        page = bourbons().page(page.last_page()).await?;
-    }
+    let shelf = Shelf::own(&user);
+    let page = one_page(&shelf.bourbons(&asked)).await?;
 
-    let ids: Vec<_> = page.items().iter().map(|product| product.id).collect();
-    let mut lines = shelf_lines(&user, &ids).await?;
-    let mut ratings = tastings::latest(&user, &ids).await?;
-    let mut my_photos = photos::of_bourbons(&user, &ids).await?;
-    let mut photo_urls = catalog::photo_urls(page.items()).await?;
-    let bourbons = page.map(|product| Row {
-        my_rating: ratings.remove(&product.id),
-        my_photo_url: my_photos.remove(&product.id),
-        line: lines.remove(&product.id),
-        mashbill: Mashbill::of(&product),
-        product: ProductSummary::new(&product, photo_urls.remove(&product.id)),
-    });
+    let my_photos = photos::of_bourbons(&user, &ids_on(&page)).await?;
+    let bourbons = rows(&shelf, page, my_photos).await?;
 
     Ok(inertia::render(
         "Shelf/Index",
@@ -69,23 +60,52 @@ pub async fn index(user: Authenticated<User>, Query(asked): Query<Asked>) -> lar
             tab => asked.tab,
             q => &asked.q,
             filters => asked.filters(),
-            sort => user.shelf_sort,
-            choices => listing::choices(&user).await?,
-            totals => totals(&user).await?,
+            sort => shelf.sort(),
+            choices => shelf.choices().await?,
+            totals => totals(&shelf).await?,
             bourbons,
         },
     ))
 }
 
-async fn totals(user: &User) -> laravel::Result<Totals> {
-    let counts: Vec<(ShelfState, i64)> = db::table("shelf_entries")
-        .filter(col("user_id").eq(user.id))
-        .select(("state", col("*").count()))
-        .group_by(["state"])
-        .get()
-        .await?;
+/// What one page says about each bourbon on it.
+pub(super) async fn rows(
+    shelf: &Shelf,
+    page: Paginator<Product>,
+    mut own_photos: HashMap<u64, String>,
+) -> laravel::Result<Paginator<Row>> {
+    let ids = ids_on(&page);
+    let mut lines = shelf.lines(&ids).await?;
+    let mut ratings = shelf.latest_ratings(&ids).await?;
+    let mut photo_urls = catalog::photo_urls(page.items()).await?;
+    Ok(page.map(|product| Row {
+        product_id: product.id,
+        my_rating: ratings.remove(&product.id),
+        my_photo_url: own_photos.remove(&product.id),
+        line: lines.remove(&product.id),
+        mashbill: Mashbill::of(&product),
+        product: ProductSummary::new(&product, photo_urls.remove(&product.id)),
+    }))
+}
+
+pub(super) fn ids_on(page: &Paginator<Product>) -> Vec<u64> {
+    page.items().iter().map(|product| product.id).collect()
+}
+
+/// With their pictures, the page that the address asks for.
+pub(super) async fn one_page(bourbons: &Builder<Product>) -> laravel::Result<Paginator<Product>> {
+    let bourbons = || bourbons.clone().with(Product::image).paginate(PER_PAGE);
+    let page = bourbons().await?;
+    // The last one on the last page can move to another tab. Not a redirect, which would lose the message about it.
+    if page.current_page() > page.last_page() {
+        return bourbons().page(page.last_page()).await;
+    }
+    Ok(page)
+}
+
+async fn totals(shelf: &Shelf) -> laravel::Result<Totals> {
     let mut totals = Totals::default();
-    for (state, count) in counts {
+    for (state, count) in shelf.totals().await? {
         match state {
             ShelfState::Owned => totals.owned = count,
             ShelfState::Tasted => totals.tasted = count,

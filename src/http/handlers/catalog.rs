@@ -8,6 +8,7 @@ use serde::Serialize;
 use super::{bottles, tastings};
 use crate::catalog::photo_license::license_url;
 use crate::catalog::{kept_product, search_text};
+use crate::friends::on_bourbon;
 use crate::models::{
     Availability, Image, ImageKind, PriceRange, Product, ProductAlias, ProductStatus, ReleaseKind, Style, User,
 };
@@ -209,6 +210,7 @@ pub async fn show(user: Authenticated<User>, Params(id): Params<i64>, session: S
             product => details(&product, photo_url),
             mine => bottles::on_shelf(&user, &product).await?,
             tastings => tastings::history(&user, product.id).await?,
+            friends => on_bourbon::friends_on(&user, product.id).await?,
         },
     )
     .into_response())

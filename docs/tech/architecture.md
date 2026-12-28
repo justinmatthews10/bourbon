@@ -45,7 +45,7 @@ src/
   export/                everything someone keeps in the app, as JSON or CSV
   api_tokens.rs          logins of a phone app
   stash/                 people's shelves: adding bottles, opening and finishing them, the state that follows, and what a merge does to them
-  friends/               (Phase 7, planned) who may see what of whom (access.rs), requests and blocks, the feed
+  friends/               who may see what of whom (access.rs), requests and blocks, the feed
   config/                database.rs, services.rs (Google OAuth), filesystems.rs (R2)
   console/               our commands: catalog:import
 database/migrations/     forward-only Rust migrations
@@ -62,7 +62,7 @@ Our additions: `e2e/` (Playwright), `docker/` (Dockerfile, compose), `bin/check`
 | Catalog | search, bourbon detail, add-missing form | 2.1, 2.2, 2.5 |
 | Shelf | My Shelf (tabs Owned/Tasted/Wishlist, search, filters), owned details, bottle status | 1.x, 2.3, 2.4, 2.6, 2.7 |
 | Tastings | rate/review on bourbon page, history | 3.x |
-| Friends (Phase 7, planned) | feed, requests, search, a friend's profile and stash, friends on the bourbon page | 8.x |
+| Friends | feed, requests, search, a friend's profile and stash, friends on the bourbon page | 8.x |
 | Analytics | one page: summary tiles + 6 charts, each with a table view; aggregates computed in SQL, scoped to the current user | 7.x |
 | Export | download JSON/CSV; `/api/me/export` | 6.1 |
 | Admin | catalog approval queue, merge | A.x |
@@ -115,6 +115,7 @@ Secrets live in Google Secret Manager and are mounted into Cloud Run as env vars
 ## Backups
 - Neon Free keeps only 6 hours of history and 1 manual snapshot, so we keep our own backups.
 - `backup.yml` (nightly once the GitHub variable `NIGHTLY_BACKUPS` is `on`) starts a Cloud Run job (`docker/backup`): `pg_dump` → `db-backups/backups/` in R2 → restore that copy into an empty Postgres and compare row counts. Sessions and cache are left out. The bucket locks backups for 30 days and deletes them after 31.
+- Don't count on the nightly start yet: GitHub's timer missed its first night. Phase 8 (`harness.md`) replaces it.
 - `bin/restore-drill` restores the newest backup into a throwaway Postgres inside the job. Run it in Phase 1, then monthly.
 - `bin/setup-monitoring` creates the email alerts (server errors, failed jobs) and, once production is live, its uptime check. Run it again after the first release.
 

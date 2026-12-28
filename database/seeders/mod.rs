@@ -1,4 +1,5 @@
 mod catalog;
+mod friends;
 mod review_queue;
 mod stash;
 
@@ -18,14 +19,11 @@ pub async fn database() -> laravel::Result<()> {
         return Err(laravel::Error::msg("demo data is never seeded in production"));
     }
 
-    // `demo` owns the demo shelf. `demo2` is the second user for ownership checks.
+    // `demo` owns the demo shelf and has three friends (`friends`). `demo2` is the second user for ownership checks, and
+    // nobody's friend.
     // `admin` is the only admin.
-    for (name, email) in [
-        ("Demo User", "demo@example.test"),
-        ("Second Demo User", "demo2@example.test"),
-    ] {
-        create!(User::factory() { name: name, email: email }).await?;
-    }
+    create!(User::factory() { name: "Demo User", email: "demo@example.test", username: "demo_user" }).await?;
+    create!(User::factory() { name: "Second Demo User", email: "demo2@example.test" }).await?;
     create!(User::factory() {
         name: "Admin User",
         email: "admin@example.test",
@@ -34,6 +32,10 @@ pub async fn database() -> laravel::Result<()> {
     .await?;
     catalog().await?;
     review_queue::seed().await?;
-    stash::seed().await?;
+    let demo = User::first_where(User::email.eq("demo@example.test"))
+        .await?
+        .ok_or_else(|| laravel::Error::msg("the demo person is missing"))?;
+    stash::seed(&demo).await?;
+    friends::seed(&demo).await?;
     Ok(())
 }

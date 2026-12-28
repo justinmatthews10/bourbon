@@ -1,5 +1,8 @@
 import type { BottleCounts, BottleStatus, ShelfState } from '@/types/shelf';
 
+/** In the order of the tabs. */
+export const shelfStates: ShelfState[] = ['owned', 'tasted', 'wishlist'];
+
 export const stateNames: Record<ShelfState, string> = { owned: 'Owned', tasted: 'Tasted', wishlist: 'Wishlist' };
 
 export const statusNames: Record<BottleStatus, string> = { sealed: 'Sealed', open: 'Open', finished: 'Finished' };
@@ -17,8 +20,11 @@ export function describeBottles({ sealed, open, finished }: BottleCounts, always
 }
 
 /** "Owned · 2 sealed · 1 open". */
-export const describeShelf = (state: ShelfState, counts: BottleCounts, alwaysFinished = false) =>
-    [state === 'wishlist' ? 'On your wishlist' : stateNames[state], describeBottles(counts, alwaysFinished)]
+export const describeShelf = (state: ShelfState, counts: BottleCounts, alwaysFinished = false, theirs = false) =>
+    [
+        state === 'wishlist' ? `On ${theirs ? 'their' : 'your'} wishlist` : stateNames[state],
+        describeBottles(counts, alwaysFinished),
+    ]
         .filter(Boolean)
         .join(' · ');
 

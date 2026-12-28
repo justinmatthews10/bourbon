@@ -5,12 +5,13 @@ import { Rarity, rarityColor } from '@/components/rarity';
 import { RequestProblem } from '@/components/request-problem';
 import { ReviewBadge } from '@/components/review-badge';
 import { StashActions } from '@/components/stash-actions';
+import { YourSide } from '@/components/stash-list';
 import { StashPicture } from '@/components/stash-picture';
 import { describeStars, Stars } from '@/components/stars';
 import { Button } from '@/components/ui/button';
 import { describeAge, describeMashbill, styleNames } from '@/lib/bourbon';
 import { describeShelf } from '@/lib/shelf';
-import type { StashBourbon } from '@/lib/stash';
+import { MINE, type StashBourbon, type Whose } from '@/lib/stash';
 import { slotId, type StashDetails } from '@/lib/stash-details';
 import { cn } from '@/lib/utils';
 
@@ -18,12 +19,15 @@ interface FactsProps {
     bourbon: StashBourbon;
     /** Not beside a list: the same buttons are in its rows. */
     withActions: boolean;
+    whose: Whose;
     headingId: string;
 }
 
 /** Only what's on the label or in the person's own records, in the order of design.md. */
-function Facts({ bourbon, withActions, headingId }: FactsProps) {
+function Facts({ bourbon, withActions, whose, headingId }: FactsProps) {
     const { availability, my_rating: rating } = bourbon;
+    // The whiskey's own page shows the bottles and tastings of whoever looks.
+    const more = whose.theirs ? 'More about this whiskey' : 'Bottles, tastings and more';
 
     return (
         <>
@@ -54,20 +58,25 @@ function Facts({ bourbon, withActions, headingId }: FactsProps) {
             )}
             <div className="mt-3 border-t pt-3">
                 <p data-testid="details-shelf" className="font-medium text-tip-gold">
-                    {describeShelf(bourbon.state, bourbon)}
+                    {describeShelf(bourbon.state, bourbon, false, whose.theirs)}
                 </p>
-                <p className="mt-1 flex items-center gap-2">
-                    {rating && <Stars stars={Number(rating)} />}
-                    {rating ? `Your rating: ${describeStars(rating)}` : 'Not rated yet'}
-                </p>
+                {whose.showsStash && (
+                    <p className="mt-1 flex items-center gap-2">
+                        {rating && <Stars stars={Number(rating)} />}
+                        {rating
+                            ? `${whose.theirs ? 'Their' : 'Your'} rating: ${describeStars(rating)}`
+                            : 'Not rated yet'}
+                    </p>
+                )}
+                <YourSide bourbon={bourbon} />
                 <div className="mt-3 grid gap-2">
                     {withActions && <StashActions bourbon={bourbon} />}
                     <Link
                         href={`/catalog/${bourbon.id}`}
-                        aria-label={`Bottles, tastings and more: ${bourbon.name}`}
+                        aria-label={`${more}: ${bourbon.name}`}
                         className="inline-flex min-h-11 items-center underline"
                     >
-                        Bottles, tastings and more
+                        {more}
                     </Link>
                 </div>
             </div>
@@ -78,8 +87,15 @@ function Facts({ bourbon, withActions, headingId }: FactsProps) {
     );
 }
 
+interface DockedDetailsProps {
+    details: StashDetails;
+    /** In the grid, where a click keeps one here. */
+    canKeep: boolean;
+    whose?: Whose;
+}
+
 /** On a wide screen: always there, beside the stash. Dark in light mode too, so everything on it uses the dark colors. */
-export function DockedDetails({ details, withActions }: { details: StashDetails; withActions: boolean }) {
+export function DockedDetails({ details, canKeep, whose = MINE }: DockedDetailsProps) {
     const id = React.useId();
     const { shown, kept } = details;
 
@@ -98,16 +114,21 @@ export function DockedDetails({ details, withActions }: { details: StashDetails;
                         aria-labelledby={id}
                         className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                     >
-                        <Facts bourbon={shown} withActions={withActions && !!kept} headingId={id} />
-                        {withActions && !kept && (
+                        <Facts
+                            bourbon={shown}
+                            withActions={canKeep && !!kept && !whose.theirs}
+                            whose={whose}
+                            headingId={id}
+                        />
+                        {canKeep && !kept && (
                             <p className="mt-2 text-sm text-muted-foreground">
-                                Click it to keep it here and get its buttons.
+                                Click it to keep it here{!whose.theirs && ' and get its buttons'}.
                             </p>
                         )}
                     </div>
                 ) : (
                     <p className="text-sm text-muted-foreground">
-                        {withActions
+                        {canKeep
                             ? 'Point at a bottle to see it here. Click it to keep it here, and again to let it go. With the keyboard, the arrow keys move between bottles, Enter keeps one, and Esc lets it go.'
                             : 'Point at a whiskey to see it here.'}
                     </p>
@@ -119,8 +140,14 @@ export function DockedDetails({ details, withActions }: { details: StashDetails;
 
 export const DOCKED_ID = 'docked-details';
 
+interface DetailsSheetProps {
+    bourbon: StashBourbon;
+    whose?: Whose;
+    onClose: () => void;
+}
+
 /** On a phone or tablet: over the page, from the bottom. */
-export function DetailsSheet({ bourbon, onClose }: { bourbon: StashBourbon; onClose: () => void }) {
+export function DetailsSheet({ bourbon, whose = MINE, onClose }: DetailsSheetProps) {
     const id = React.useId();
     const dialog = React.useRef<HTMLDialogElement>(null);
     const answered = React.useRef(false);
@@ -162,7 +189,7 @@ export function DetailsSheet({ bourbon, onClose }: { bourbon: StashBourbon; onCl
                 </div>
                 {/* The page behind can't be read while this is open. */}
                 <RequestProblem />
-                <Facts bourbon={bourbon} withActions headingId={id} />
+                <Facts bourbon={bourbon} withActions={!whose.theirs} whose={whose} headingId={id} />
             </div>
         </dialog>
     );

@@ -1,6 +1,6 @@
 # Phase 7 plan: friends
 
-Stories 8.1 to 8.6 (`../product/story-map.md`), rules in `../product/decisions.md` M. Runs before Phase 6. Nothing is built yet.
+Stories 8.1 to 8.6 (`../product/story-map.md`), rules in `../product/decisions.md` M. Runs before Phase 6. The groundwork is built (2026-12-28).
 P1 of `implement-phase` starts from this file: copy the graph and the table of files into `.graph/phase-7/plan.md`.
 
 ## The graph
@@ -96,11 +96,17 @@ from then on it belongs to its lane.
 - `tests/common/friends.rs` +
 - `tests/friends_private.rs` +
 - `e2e/friends-support.ts` +
+- `e2e/friends-page.spec.ts` +
+- `e2e/friends-journey.spec.ts` + (after the merges)
+- `e2e/story-6-2-coming-soon.spec.ts` (lists the places in the navigation)
+- `.env.example`
+- `database/seeders/stash.rs`
 - `resources/js/types/friends.ts` +
 - `resources/js/types/index.ts`
 - `resources/js/components/main-nav.tsx`
 - `resources/js/pages/Catalog/Show.tsx`
 - `resources/js/pages/Friends/Index.tsx` +
+- `resources/js/pages/Profile/Delete.tsx` (after lane 1: what else is deleted)
 
 **Lane 1: 8.1, then 8.6, then the privacy page**
 - `src/http/handlers/friend_settings.rs` +
@@ -145,6 +151,7 @@ from then on it belongs to its lane.
 - `src/http/handlers/friend_stash.rs` +
 - `src/stash/listing.rs`
 - `src/stash/lines.rs`
+- `src/stash/tastings.rs` (only `latest_stars`, which takes an id instead of a `User`)
 - `src/stash/mod.rs`
 - `src/http/handlers/shelf.rs`
 - `src/http/handlers/shelf_sort.rs`
@@ -182,12 +189,14 @@ These touch more than one lane, or are easy to get wrong.
 **Requests (lane 2)**
 - One row per pair, whoever asks. Asking someone who is waiting for my answer accepts. Asking twice changes nothing.
 - Taking back a waiting request deletes the row. Taking back a declined one sets `taken_back`, so the person who asked sees Add again and, after asking
-  again, Requested, while the other person sees nothing. If the one who declined asks, the row becomes a fresh request from them.
+  again, Requested, while the other person sees nothing. If the one who declined asks, both asked, so they're friends at once. If it was taken back
+  by then, the row becomes a fresh request from them.
 - Only the person who was asked can accept or decline; only the one who asked can take it back. Anything else is a 404.
 - Removing a friend deletes the row. Blocking deletes it too, in the same transaction.
 - Every change locks both people's rows, the lower id first (`src/friends/lock.rs`, after the model of `src/stash/lock.rs`), and runs with
   `db::transaction_with_attempts(3, …)`: deleting an account locks people in another order (`src/actions/accounts.rs`).
-- Requests per day are counted with the framework's rate limiter, not from rows, because taking one back deletes it.
+- Requests per day are counted in the cache, not from rows, because taking one back deletes it. The framework's rate limiter hands one back every 72 minutes,
+  so almost 40 would fit in a day.
 
 **Search and links (lanes 1 and 2)**
 - Compare in lower case with the framework's `starts_with`. It escapes `_`, which is allowed in a username and means "any letter" in a plain `like`.
@@ -211,6 +220,38 @@ These touch more than one lane, or are easy to get wrong.
 - "Found": the friend's first bottle of a whiskey whose entry has `state_before_bottles = 'wishlist'`. It gets a line of its own, outside the day's group. With the wishlist switched off it is an ordinary "added", so the word gives nothing away.
 - Moving a tasted whiskey to the wishlist doesn't make news: its entry keeps its old `created_at`. Accepted.
 - One query for all friends, not one per friend. Opening Friends sets `friends_seen_at`; loading any other page only asks whether there is something newer.
+
+## Settled while building the groundwork
+Found against the real code. The types file and the empty server files already have these shapes.
+
+**For everyone**
+- `Friend` can be sent to a page as it is: id, name and username. Its switches never leave the server. `shares_notes()` is only true when the stash is shared too, because a note belongs to a rating.
+- Friends see a whiskey's state from its shelf entry. With the stash off: no Owned, no Tasted, no stars, no flavors, no notes, no ratings in the feed. With the wishlist off, a whiskey on it isn't mentioned at all, even if it was rated once. With only the wishlist on, it shows without stars.
+- Browser tests make friendships with `e2e/friends-support.ts`, which writes to the test database with `psql`. The seeded friends of `demo` are to look at, never to change.
+- The routes also limit people per minute: 60 searches or opened share links, 30 saved settings, 30 requests.
+- `friends_news` is worked out after the page's own work, so opening Friends takes the dot away on that same page.
+
+**Requests, search and blocks (lane 2)**
+- `POST /friends/requests` takes a `username`. Search shows nobody's id, only the request's own.
+- `PUT /friends/requests/{id}` takes `answer`: `accept` or `decline`. `DELETE` takes the request back.
+- `POST /friends/blocks` takes `person`, an id. It has to be a friend, or someone who asked: anyone else is a 404, unless the page
+  sends back the sealed proof (`Shown`) that it had this person as one of those. So a block counts when the other one ended it a moment earlier.
+- The database refuses `taken_back` on anything but a declined row.
+- `GET /add/{username}` is `friend_requests::create`.
+
+**The feed (lane 4)**
+- A page number of its own, `?page=`, 30 lines a page.
+- Finished bottles don't count, as everywhere else: neither in "added 24 bottles" nor for "found". A line without anything left is gone.
+- Lines carry the day, not the time.
+
+**A friend's stash (lane 3)**
+- "In common" is a filter like the others: it narrows the Owned or Tasted tab, or a search. Not on the wishlist, and not with the stash off. The numbers on the tabs stay the full ones.
+- On their side it goes by the state friends see. On my side a rating of mine counts too, even if I moved the whiskey to my wishlist since.
+- With only the wishlist shared, nothing hints at ratings or bottles: no such filters, and a sort by rating or open bottles goes by name.
+- "Recently added" doesn't look at a friend's finished bottles.
+
+**On a whiskey's page (lane 1)**
+- The note is the one written with their latest rating, next to its stars.
 
 ## What every builder gets
 The shared brief (`.graph/phase-2/builder-brief.md` is the model) plus: its lane's list of files, its stories, "Settled before the lanes start", and the types file. Then:

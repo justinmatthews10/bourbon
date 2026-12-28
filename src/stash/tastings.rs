@@ -190,9 +190,9 @@ pub fn latest_first(tastings: Builder<Tasting>) -> Builder<Tasting> {
 }
 
 /// Inside a query about bourbons: the person's latest rating of each, null without one.
-pub(super) fn latest_stars(user: &User) -> Builder {
+pub(super) fn latest_stars(user_id: u64) -> Builder {
     Tasting::query()
-        .filter(Tasting::user_id.eq(user.id) & Tasting::product_id.eq(Product::id))
+        .filter(Tasting::user_id.eq(user_id) & Tasting::product_id.eq(Product::id))
         .scope(latest_first)
         .limit(1)
         .select_column(Tasting::stars)

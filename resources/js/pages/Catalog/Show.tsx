@@ -2,6 +2,7 @@ import { usePage } from '@inertiajs/react';
 import * as React from 'react';
 
 import { BottleImage } from '@/components/bottle-image';
+import { FriendsOnBourbon } from '@/components/friends-on-bourbon';
 import { MyBottles } from '@/components/my-bottles';
 import { MyTastings } from '@/components/my-tastings';
 import { Rarity, rarityColor } from '@/components/rarity';
@@ -11,6 +12,7 @@ import { AppLayout } from '@/layouts/app-layout';
 import { describeAge, describeMashbill, releaseKinds, styleNames } from '@/lib/bourbon';
 import { cn } from '@/lib/utils';
 import type { Mashbill, PriceRange, Product, Release } from '@/types';
+import type { FriendOnBourbon } from '@/types/friends';
 import type { OnShelf } from '@/types/shelf';
 import type { TastingHistory } from '@/types/tasting';
 
@@ -162,6 +164,7 @@ interface ShowProps {
     product: ProductDetails;
     mine: OnShelf;
     tastings: TastingHistory;
+    friends: FriendOnBourbon[];
 }
 
 /** What the page starts with. A wide screen has the picture in full further down. */
@@ -216,7 +219,7 @@ const pageAddress = (product: number, bottles: number, tastings: number) => {
     return `/catalog/${product}${query && `?${query}`}`;
 };
 
-export default function CatalogShow({ product, mine, tastings }: ShowProps) {
+export default function CatalogShow({ product, mine, tastings, friends }: ShowProps) {
     const { url } = usePage();
     const [rating, setRating] = React.useState(() => new URLSearchParams(url.split('?')[1]).get('rate') === 'true');
     const cameToRate = React.useRef(rating);
@@ -251,6 +254,7 @@ export default function CatalogShow({ product, mine, tastings }: ShowProps) {
                         heading={tastingsHeading}
                         address={(page) => pageAddress(product.id, mine.page, page)}
                     />
+                    <FriendsOnBourbon friends={friends} />
                     {mine.has_history && mine.state !== 'wishlist' && (
                         <p className="text-sm text-muted-foreground">
                             To take it off your shelf, remove its bottles and tastings first.

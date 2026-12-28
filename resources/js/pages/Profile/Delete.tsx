@@ -88,6 +88,7 @@ export default function ProfileDelete({ proof, only_admin: onlyAdmin }: ProfileD
                 </p>
                 <ul className="my-3 list-disc pl-6">
                     <li>your name, email and date of birth</li>
+                    <li>your username, friends, friend requests and blocks</li>
                     <li>how you log in</li>
                     <li>your stash and wishlist, with every bottle</li>
                     <li>your ratings and notes</li>

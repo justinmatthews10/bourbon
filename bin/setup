@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 missing=()
-for tool in docker cargo node npm jq gitleaks cargo-nextest cargo-audit cargo-deny; do
+for tool in docker cargo node npm jq psql gitleaks cargo-nextest cargo-audit cargo-deny; do
     command -v "$tool" >/dev/null || missing+=("$tool")
 done
 if (( ${#missing[@]} )); then
