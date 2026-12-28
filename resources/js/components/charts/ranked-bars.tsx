@@ -38,7 +38,7 @@ export function RankedBars({ name, bars, accent = null }: RankedBarsProps) {
                     key={bar.name}
                     {...mark(place)}
                     aria-label={`${bar.name}: ${bar.value}`}
-                    className="group relative grid min-h-9 grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-center gap-3"
+                    className="group relative grid min-h-9 grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-center gap-3 py-0.5"
                 >
                     <span className="text-sm leading-tight wrap-anywhere">{bar.name}</span>
                     {/* The room on the right is for the label of the longest one. */}

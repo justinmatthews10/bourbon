@@ -7,7 +7,7 @@ export function FlavorsChart({ flavors }: { flavors: Flavors }) {
     return (
         <EmptyChart
             id="flavors"
-            title="What I love tastes like"
+            title="What you love tastes like"
             line="Rate 3 bourbons 4 stars or more and add flavor tags to see what you love."
         />
     );

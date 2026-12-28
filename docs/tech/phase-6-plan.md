@@ -86,3 +86,15 @@ has no bottle on the shelf, the sentence still shows and no bar is highlighted. 
 - Every test named in 6b for 7.1 to 7.7 exists and passes.
 - `docs/tech/analytics-expected.md` is still word for word what was written before the code, or the report says what changed and why.
 - `docs/tech/phases/phase-6.md`, and `architecture.md`, `harness.md`, `design.md` and `stack-options.md` say what is true now.
+
+
+## Settled while building the groundwork
+- **"Today" is `laravel::time::today()`**, used where it's needed. `src/analytics/mod.rs` holds no shared code: no two lanes needed the same.
+- **Gravel Moon has no style**, and the database refuses an approved whiskey without one. So the loader makes it the person's own suggestion, still
+  waiting for review. That also tests that review status doesn't matter. No expected number changes.
+- **The fixture is compiled into the app** with the seeders, so the `Dockerfile` copies it too.
+- **One chart is one stop for the Tab key** (`lib/use-marks.ts`): arrow keys, a tap or the mouse go through its marks. With 12 months on a small
+  phone, a button per month would be narrower than the 24 pixels people need to hit it.
+- **Marks are a list box with options.** Each option's name says it all: "March 2026: $120, 2 bottles". `MarkTooltip` shows the same, value first.
+- `lib/money.ts` writes amounts, `lib/count.ts` writes "1 bottle" and "2 bottles".
+- The heading is "What you love tastes like", because the page says "you" everywhere.

@@ -29,6 +29,9 @@ export function ColumnChart({ name, columns, accent = null }: ColumnChartProps) 
     const highest = Math.max(...columns.map(({ size }) => size));
     const isCrowded = columns.length > 8;
     const middle = (place: number) => ((place + 0.5) / columns.length) * 100;
+    // Centered, except that a label wider than its narrow column moves inward near an edge, as the tooltip does.
+    const isNearEdge = (place: number) => isCrowded && (place < 2 || place >= columns.length - 2);
+    const labelAt = (place: number) => (isNearEdge(place) ? middle(place) : 50);
 
     return (
         <div
@@ -46,9 +49,8 @@ export function ColumnChart({ name, columns, accent = null }: ColumnChartProps) 
                 >
                     <span className="flex h-44 flex-col items-center justify-end border-b pt-6">
                         {column.label && (
-                            // Near an edge it moves inward, as the tooltip does.
                             <span
-                                style={{ left: `${middle(place)}%`, transform: `translateX(-${middle(place)}%)` }}
+                                style={{ left: `${labelAt(place)}%`, transform: `translateX(-${labelAt(place)}%)` }}
                                 className="relative mb-0.5 shrink-0 self-start text-sm font-medium whitespace-nowrap"
                             >
                                 {column.label}
@@ -67,8 +69,9 @@ export function ColumnChart({ name, columns, accent = null }: ColumnChartProps) 
                     </span>
                     <span
                         className={cn(
-                            'pt-1 text-center text-xs leading-tight text-muted-foreground',
+                            'px-1 pt-1 text-center text-xs leading-tight text-muted-foreground',
                             // Room for every second one only.
+                            isCrowded && 'px-0',
                             isCrowded && place % 2 === 0 && 'max-sm:invisible',
                         )}
                     >

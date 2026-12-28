@@ -63,6 +63,7 @@ test('story_7_page_words: nothing on the page is about what a bottle would sell 
     for (const summary of await page.getByText('Show as table').all()) await summary.click();
     expect(await words()).not.toMatch(forbidden);
     await page.getByTestId('logout').click();
+    await expect(page.getByTestId('user-name')).toHaveCount(0);
     await logInAsDemo(page);
     await page.goto('/analytics');
     await expect(page.getByTestId('empty').first()).toBeVisible();
