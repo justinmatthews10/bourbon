@@ -87,7 +87,8 @@ async fn best_rated(user: &User) -> laravel::Result<Option<BestRated>> {
         where tastings.user_id = {user_id}
         group by 1
         having count(*) >= 2
-        order by avg(tastings.stars) desc, count(*) desc, 1
+        -- 10 decimals: the database writes the same average with more or fewer digits, which then isn't a tie.
+        order by round(avg(tastings.stars), 10) desc, count(*) desc, 1
         limit 1"
     )
     .select_one_as::<Best>()

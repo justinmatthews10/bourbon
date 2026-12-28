@@ -39,7 +39,7 @@ test('story 7.6: bottles by proof, with the best-rated range standing out', asyn
         '120–129 proof: 3 bottles',
         '130+ proof: 0 bottles',
     ]);
-    await expect(card.getByRole('option').nth(2).locator('.bg-primary')).toHaveCount(1);
+    await expect(card.getByRole('option').nth(2).locator('..').locator('.bg-primary')).toHaveCount(1);
     await expect(bars(page, 'primary')).toHaveCount(1);
     await expect(bars(page, 'chart-context')).toHaveCount(3);
 

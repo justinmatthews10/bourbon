@@ -221,3 +221,14 @@ async fn sec_7_6_only_my_bottles_and_tastings(app: Application) -> laravel::Resu
     assert_eq!(chart(&app, &person).await, expected);
     Ok(())
 }
+
+/// 13 / 12 both times, which the database writes with more or fewer digits.
+#[laravel::test]
+async fn story_7_6_regression_the_same_average_of_more_tastings_is_a_tie(app: Application) -> laravel::Result<()> {
+    let person = owner().await?;
+    let six = ["1.5", "1", "1", "1", "1", "1"];
+    rate(&person, "95", &six).await?;
+    rate(&person, "115", &[six, six].concat()).await?;
+    assert_eq!(chart(&app, &person).await["best_rated"]["bin"], 3);
+    Ok(())
+}

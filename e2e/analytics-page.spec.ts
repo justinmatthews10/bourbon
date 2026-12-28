@@ -64,7 +64,14 @@ test('stats: two charts beside each other on a wide screen, one on a smaller one
 
 // decisions.md J: only what someone paid, never what a bottle would bring.
 test('story_7_page_words: nothing on the page is about what a bottle would sell for', async ({ page }) => {
-    const words = async () => (await page.getByRole('main').innerText()).toLowerCase();
+    const words = async () => {
+        const main = page.getByRole('main');
+        const names = await main
+            .locator('[aria-label]')
+            .evaluateAll((all) => all.map((one) => one.getAttribute('aria-label')).join(' '));
+
+        return `${await main.innerText()} ${names}`.toLowerCase();
+    };
     const forbidden = /worth|market|resale|\bvalue\b/;
 
     await openDemoStats(page);

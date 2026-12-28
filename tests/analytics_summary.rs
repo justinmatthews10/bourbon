@@ -2,9 +2,6 @@
 
 mod common;
 
-use std::fs;
-use std::path::Path;
-
 use app::models::{Bottle, BottleStatus, Product, User};
 use laravel::model::create;
 use laravel::numeric::Decimal;
@@ -169,7 +166,7 @@ async fn story_7_1_only_my_bottles(app: Application) -> laravel::Result<()> {
     Ok(())
 }
 
-/// The app only knows what someone paid (`decisions.md` J).
+/// The app only knows what someone paid (`decisions.md` J). The browser test `story_7_page_words` reads the page's own words.
 #[laravel::test]
 async fn story_7_1_no_market_wording(app: Application) -> laravel::Result<()> {
     let person = fixture_person(&app).await?;
@@ -186,47 +183,7 @@ async fn story_7_1_no_market_wording(app: Application) -> laravel::Result<()> {
             assert_eq!(forbidden_word(&text), None, "{part}: {text}");
         }
     }
-
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("resources/js");
-    let mut files = 0;
-    for folder in ["pages/Analytics", "components/charts"] {
-        for file in fs::read_dir(root.join(folder))? {
-            let path = file?.path();
-            for text in words_people_see(&fs::read_to_string(&path)?) {
-                assert_eq!(forbidden_word(&text), None, "{}: {text}", path.display());
-            }
-            files += 1;
-        }
-    }
-    assert!(files >= 12);
     Ok(())
-}
-
-#[test]
-fn story_7_1_the_wording_check_tells_words_from_code() {
-    let found = |source: &str| words_people_see(source).iter().find_map(|text| forbidden_word(text));
-    for words in [
-        "<p>Your bottles are worth a lot</p>",
-        "<dt className=\"text-sm\">\n    What's on your shelf, by value\n</dt>",
-        "<p>\n    The value of {count(3, 'bottle')}\n</p>",
-        "<p>{money(paid)} in market prices</p>",
-        "<Tile label=\"Value\" />",
-        "line=\"What's the resale price?\"",
-        "const line = `Your ${name} has a value of ${paid}`;",
-        "const line = 'Value: $30';",
-    ] {
-        assert!(found(words).is_some(), "{words}");
-    }
-    for code in [
-        "export function Tip({ at, value, label }: Props) {\n    return <p>{value}</p>;\n}",
-        "interface Bar {\n    /** What it's the value of. */\n    value: string;\n}",
-        "const names = bars.map(({ value }) => value).filter((value) => value !== null);",
-        "<Tip at={50} value={bar.value} label={bar.name} />",
-        "const name = `${bar.name}: ${bar.value}`; // its value",
-        "type Part = 'value' | 'name';",
-    ] {
-        assert_eq!(found(code), None, "{code}");
-    }
 }
 
 fn texts(shown: &Value) -> Vec<String> {
@@ -247,77 +204,4 @@ fn forbidden_word(text: &str) -> Option<&'static str> {
         word => text.contains(word),
     };
     ["worth", "market", "resale", "value"].into_iter().find(is_there)
-}
-
-/// The strings and the text between tags in a page's source, without its comments and names. A string that's a single
-/// word in small letters is a name too.
-fn words_people_see(source: &str) -> Vec<String> {
-    let (code, strings) = split_strings(&without_comments(source));
-    let is_name = |text: &String| text.chars().all(|letter| letter.is_lowercase() || letter == '-');
-    let mut words: Vec<_> = strings.into_iter().filter(|text| !is_name(text)).collect();
-
-    // Text comes after a tag or a `}`, and goes on until the next tag or `{`. Code there has signs that text hasn't.
-    let code = code.replace("=>", "=").replace(" > ", "=");
-    let mut before = ' ';
-    let mut run = String::new();
-    for letter in code.chars() {
-        if !"<>{}".contains(letter) {
-            run.push(letter);
-            continue;
-        }
-        let is_text = ">}".contains(before) && "<{".contains(letter) && !run.contains([';', '=', '&', '|']);
-        if is_text {
-            words.push(run.clone());
-        }
-        run.clear();
-        before = letter;
-    }
-    words
-}
-
-fn without_comments(source: &str) -> String {
-    let mut kept = String::new();
-    let mut rest = source;
-    while let Some(start) = rest.find("/*") {
-        kept.push_str(&rest[..start]);
-        rest = rest[start..].split_once("*/").map_or("", |(_, after)| after);
-    }
-    kept.push_str(rest);
-    let lines = kept.lines().map(|line| match line.split_once("// ") {
-        Some((code, _)) => code,
-        None => line,
-    });
-    lines.collect::<Vec<_>>().join("\n")
-}
-
-/// The code with its strings taken out, and the strings. What's inside `${…}` is left out of both.
-fn split_strings(source: &str) -> (String, Vec<String>) {
-    let (mut code, mut strings) = (String::new(), Vec::new());
-    let mut letters = source.chars().peekable();
-    let mut last = ' ';
-    while let Some(letter) = letters.next() {
-        // As in "what's".
-        let is_apostrophe = letter == '\'' && last.is_alphanumeric();
-        last = letter;
-        if !"'\"`".contains(letter) || is_apostrophe {
-            code.push(letter);
-            continue;
-        }
-        let mut text = String::new();
-        while let Some(next) = letters.next() {
-            if next == letter {
-                break;
-            }
-            if letter == '`' && next == '$' && letters.peek() == Some(&'{') {
-                letters.by_ref().take_while(|inner| *inner != '}').for_each(drop);
-                text.push(' ');
-            } else {
-                text.push(next);
-            }
-        }
-        // Something has to stay there: `className=>` would look like an arrow.
-        code.push('"');
-        strings.push(text);
-    }
-    (code, strings)
 }

@@ -36,24 +36,30 @@ export function RankedBars({ name, bars, accent = null }: RankedBarsProps) {
             {bars.map((bar, place) => (
                 <div
                     key={bar.name}
-                    {...mark(place)}
-                    aria-label={`${bar.name}: ${bar.value}`}
                     className="group relative grid min-h-9 grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-center gap-3 py-0.5"
                 >
-                    <span className="text-sm leading-tight wrap-anywhere">{bar.name}</span>
+                    {/* Over the drawing instead of around it: its name says in full what the drawing says in short. */}
+                    <div
+                        {...mark(place)}
+                        aria-label={`${bar.name}: ${bar.value}`}
+                        className="absolute inset-0 z-1 scroll-my-20"
+                    />
+                    <span aria-hidden="true" className="text-sm leading-tight wrap-anywhere">
+                        {bar.name}
+                    </span>
                     {/* The room on the right is for the label of the longest one. */}
-                    <span className="flex items-center gap-2 border-l py-1 pr-12">
+                    <span aria-hidden="true" className="flex items-center gap-2 border-l py-1 pr-12">
                         <span
                             data-testid="bar"
                             style={{ width: `${(bar.size / longest) * 100}%` }}
                             className={cn(
-                                'h-5 min-w-0.5 shrink-0 rounded-r-sm outline-offset-1 outline-foreground group-aria-selected:outline-2 forced-colors:bg-[CanvasText]',
+                                'h-5 min-w-0.5 shrink-0 rounded-r-sm outline-offset-1 outline-foreground group-has-aria-selected:outline-2 forced-colors:bg-[CanvasText]',
                                 accent === null || accent === place ? 'bg-primary' : 'bg-chart-context',
                             )}
                         />
                         <span className="text-sm font-medium">{bar.label}</span>
                     </span>
-                    {active === place && <MarkTooltip at={50} value={bar.value} label={bar.name} />}
+                    {active === place && <MarkTooltip at={100} value={bar.value} label={bar.name} />}
                 </div>
             ))}
         </div>
