@@ -81,6 +81,7 @@ app (SEC-2): one always stayed, and both went once the lock was taken out.
 
 ## Phase 6
 - [ ] **Decide with the user:** the empty spending card says "Add prices and purchase dates", also to someone who has those but bought everything in one month. "Purchases in 2 different months" would be clearer. The words come from story 7.2. (UX-5)
+- [ ] The names of the half-star buttons (rating form) and of some stash slots leave out the text they show, which can trip voice control. Fix them, then take `label-content-name-mismatch` out of `disableRules` in `e2e/support.ts`.
 - [ ] At 320px each month of the spending chart is 21px wide to tap, under the 24px we want. The arrow keys and the table work. (UX-4)
 - [ ] A whiskey name in a right-to-left script scrambles the price and stars in the best-buy sentence. `<bdi>` around names should fix it. (QA-4)
 - [ ] `summary-tiles.tsx` repeats the markup of `Card` in `chart-card.tsx`. (STD-3)
