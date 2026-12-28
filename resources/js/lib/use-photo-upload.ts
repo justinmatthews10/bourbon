@@ -1,6 +1,7 @@
 import { router, usePage } from '@inertiajs/react';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 
+import { watchPhoto } from '@/lib/ask-before-leaving';
 import { PhotoProblem, preparePhoto } from '@/lib/prepare-photo';
 
 /** Why an attempt was called off, so nothing of it goes on. */
@@ -34,8 +35,9 @@ export function usePhotoUpload(bottle: number, shown: number | null) {
     const refused = useRef(false);
     const address = `/bottles/${bottle}/photo`;
 
-    const askBeforeLeaving = useEffectEvent((url: URL) => {
-        if (step === null || refused.current || url.pathname.startsWith(address)) return true;
+    const isMoving = useEffectEvent(() => step !== null && !refused.current);
+    const askBeforeLeaving = useEffectEvent((url?: URL) => {
+        if (!isMoving() || url?.pathname.startsWith(address)) return true;
 
         if (!window.confirm("Your photo isn't saved yet. Leave anyway?")) return false;
         // Now, not once the next page is there: until then this would still go on, and stop that page from loading.
@@ -44,7 +46,13 @@ export function usePhotoUpload(bottle: number, shown: number | null) {
 
         return true;
     });
-    useEffect(() => router.on('before', ({ detail: { visit } }) => askBeforeLeaving(visit.url)), []);
+    useEffect(
+        // Someone who just chose to stay, because of what they typed, isn't asked about the photo too.
+        () => router.on('before', (event) => event.defaultPrevented || askBeforeLeaving(event.detail.visit.url)),
+        [],
+    );
+    // Back, reloading and closing the tab.
+    useEffect(() => watchPhoto({ isMoving: () => isMoving(), mayLeave: () => askBeforeLeaving() }), []);
     // Leaving the page stops it. The server deletes what already arrived.
     useEffect(() => () => current.current?.abort(LEFT), []);
 

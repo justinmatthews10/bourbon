@@ -65,6 +65,7 @@ export function StarRating({ defaultValue = '0', onChoose, ...control }: StarRat
                     max={MOST}
                     step={STEP}
                     value={stars}
+                    data-start={Number(defaultValue)}
                     aria-valuetext={words}
                     onChange={(event) => rate(Number(event.target.value))}
                     className="pointer-events-none absolute inset-0 size-full opacity-0"

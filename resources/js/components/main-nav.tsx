@@ -13,6 +13,11 @@ const places = [
         label: 'Catalog',
         icon: 'M10 3h4v4l2 3v11H8V10l2-3zM8 14h8',
     },
+    {
+        href: '/recommendations',
+        label: 'For you',
+        icon: 'M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z',
+    },
 ];
 
 export function useCurrent() {

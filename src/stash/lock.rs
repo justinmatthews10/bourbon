@@ -48,7 +48,7 @@ pub(super) async fn tasting(user: &User, tasting_id: u64) -> laravel::Result<Tas
     }
 }
 
-async fn person(user: &User) -> laravel::Result<()> {
+pub(crate) async fn person(user: &User) -> laravel::Result<()> {
     User::query().lock_for_update().find_or_fail(user.id).await?;
     Ok(())
 }

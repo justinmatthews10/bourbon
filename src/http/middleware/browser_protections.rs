@@ -50,3 +50,13 @@ pub async fn no_referrer(request: Request, next: Next) -> Response {
 pub async fn never_cached(request: Request, next: Next) -> Response {
     next.run(request).await.with_header("cache-control", "no-store")
 }
+
+/// For the phone app's login: a website could otherwise have its visitors' browsers guess passwords. Every browser
+/// names the website with an `Origin`, and a phone app has none.
+#[middleware]
+pub async fn no_websites(request: Request, next: Next) -> Response {
+    if request.headers().contains_key("origin") {
+        return StatusCode::FORBIDDEN.into_response();
+    }
+    next.run(request).await
+}
