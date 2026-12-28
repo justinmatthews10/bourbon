@@ -234,7 +234,8 @@ Found against the real code. The types file and the empty server files already h
 **Requests, search and blocks (lane 2)**
 - `POST /friends/requests` takes a `username`. Search shows nobody's id, only the request's own.
 - `PUT /friends/requests/{id}` takes `answer`: `accept` or `decline`. `DELETE` takes the request back.
-- `POST /friends/blocks` takes `person`, an id. It has to be a friend, or someone who asked: anyone else is a 404.
+- `POST /friends/blocks` takes `person`, an id. It has to be a friend, or someone who asked: anyone else is a 404, unless the page
+  sends back the sealed proof (`Shown`) that it had this person as one of those. So a block counts when the other one ended it a moment earlier.
 - The database refuses `taken_back` on anything but a declined row.
 - `GET /add/{username}` is `friend_requests::create`.
 

@@ -75,6 +75,8 @@ app (SEC-2): one always stayed, and both went once the lock was taken out.
 - [ ] When removing a bottle or tasting fails without a connection, the keyboard loses its place in the question. Remove and Block of friends have the fix: `aria-disabled` in `ChangeButton`. (UX-9)
 - [ ] On Back, a former friend's page can show for a moment, until the server answers. Without a connection it stays.
 - [ ] A new page with something of a friend's has to be added to `showsFriends` in `resources/js/lib/refresh-on-back.ts`, or Back shows it as it was. (STD-13)
+- [ ] On a slow connection, what someone types in the friend search right after tapping Add is lost. (QA-5)
+- [ ] If a switch was changed on another device while the settings form was open, and the username is then refused, the form starts afresh without saying why. Nothing wrong is saved. (BUG-6)
 - [ ] `StashBrowser` is about 90 lines, over the size guide of about 60. (STD-12)
 
 ## For later phases

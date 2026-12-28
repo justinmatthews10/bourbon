@@ -328,9 +328,11 @@ async fn story_8_2_day_limit(app: Application) -> laravel::Result<()> {
     assert_eq!(standing(&app, &asked_me, "person_20").await.0, "requested");
 
     // Not one by one during the day.
-    app.travel(23.hours());
-    let too_many = "You asked 20 people today, the most there is. You can ask again in 60 minutes.";
-    ask(&app, &me, "person_20").await.assert_session_has("status", too_many);
+    for (later, wait) in [(1_350.minutes(), "90 minutes"), (30.minutes(), "60 minutes")] {
+        app.travel(later);
+        let too_many = format!("You asked 20 people today, the most there is. You can ask again in {wait}.");
+        ask(&app, &me, "person_20").await.assert_session_has("status", too_many);
+    }
     app.travel(61.minutes());
     ask(&app, &me, "person_20").await;
     assert_eq!(standing(&app, &me, "person_20").await.0, "requested");
