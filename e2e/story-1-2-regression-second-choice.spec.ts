@@ -55,7 +55,7 @@ test('story 1.2 regression: a search keeps the filter that still loads', async (
     await openFilters(page);
     await chooseSlowly(page, () => status(page).selectOption('sealed'));
     await box(page).fill('lantern');
-    await expect(count(page)).toHaveText('1 bourbon matches "lantern": Sealed bottles');
+    await expect(count(page)).toHaveText('1 whiskey matches "lantern": Sealed bottles');
     await page.goBack();
     await expect(count(page)).toBeEmpty();
     await expect(box(page)).toHaveValue('');
@@ -73,7 +73,7 @@ test('story 1.2 regression: another tab keeps the filter and the search that sti
     await expect(count(page)).toBeEmpty();
     await chooseSlowly(page, () => box(page).fill('owl'));
     await page.getByRole('link', { name: /^Owned/ }).click();
-    await expect(count(page)).toHaveText('1 bourbon matches "owl"');
+    await expect(count(page)).toHaveText('1 whiskey matches "owl"');
     await expect(box(page)).toHaveValue('owl');
 });
 
@@ -97,7 +97,7 @@ test('story 1.3 regression: an order and a filter keep each other while one load
 
     await chooseSlowly(page, () => status(page).selectOption('sealed'));
     await sort(page).selectOption('name');
-    await expect(count(page)).toHaveText('2 bourbons match: Sealed bottles');
+    await expect(count(page)).toHaveText('2 whiskeys match: Sealed bottles');
     await expect(sort(page)).toHaveValue('name');
 
     await chooseSlowly(page, () => sort(page).selectOption('proof'));

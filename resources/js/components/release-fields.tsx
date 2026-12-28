@@ -45,7 +45,7 @@ export function ReleaseFields({ releases, errors, clearErrors }: ReleaseFieldsPr
                     Releases
                 </h3>
                 <p className="mt-1 text-sm text-muted-foreground">
-                    Batches, years and barrel picks. Leave the proof empty if it's the same as the bourbon's.
+                    Batches, years and barrel picks. Leave the proof empty if it's the same as the whiskey's.
                 </p>
             </div>
             {rows.map(({ key, release }, index) => {
@@ -78,7 +78,7 @@ export function ReleaseFields({ releases, errors, clearErrors }: ReleaseFieldsPr
                         <AvailabilityField
                             name={name('availability')}
                             value={release?.availability}
-                            empty="Same as the bourbon"
+                            empty="Same as the whiskey"
                             error={error('availability')}
                         />
                         {release?.in_use ? (

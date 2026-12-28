@@ -33,7 +33,7 @@ async function expectSaid(page: Page, words: string) {
 }
 
 async function expectSearched(page: Page) {
-    await expect(count(page)).toHaveText('1 bourbon matches "lantern"');
+    await expect(count(page)).toHaveText('1 whiskey matches "lantern"');
     await expect(page.getByTestId('shelf-result')).toContainText(SEARCHED);
     await expect(box(page)).toHaveValue('lantern');
     expect(asked(page)).toEqual({ q: 'lantern' });
@@ -79,7 +79,7 @@ test('story 2.7 regression: opening a bottle while a filter loads keeps the filt
     const bottles = page.getByLabel("Has a bottle that's");
     await chooseSlowly(page, () => bottles.selectOption('sealed'));
     await tap(page, /^Open/);
-    await expect(count(page)).toHaveText('1 bourbon matches: Sealed bottles');
+    await expect(count(page)).toHaveText('1 whiskey matches: Sealed bottles');
     await expect(rows(page)).toContainText(SEARCHED);
     await expect(bottles).toHaveValue('sealed');
     expect(asked(page)).toEqual({ status: 'sealed' });

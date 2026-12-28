@@ -5,7 +5,7 @@ import { AppLayout } from '@/layouts/app-layout';
 function describeWaiting(count: number) {
     if (count === 0) return 'Nothing to review right now.';
 
-    return count === 1 ? '1 bourbon is waiting for review.' : `${count} bourbons are waiting for review.`;
+    return count === 1 ? '1 whiskey is waiting for review.' : `${count} whiskeys are waiting for review.`;
 }
 
 export default function AdminIndex({ waiting }: { waiting: number }) {

@@ -148,8 +148,8 @@ function ReviewNotice({ product }: { product: ProductDetails }) {
             <ReviewBadge review={product.review} />
             <p className="mt-2">
                 {product.review === 'pending'
-                    ? "Only you can see this bourbon until it's approved."
-                    : 'Only you can see this bourbon.'}
+                    ? "Only you can see this whiskey until it's approved."
+                    : 'Only you can see this whiskey.'}
             </p>
             {product.rejection_reason && (
                 <p className="mt-2 wrap-anywhere whitespace-pre-line">Reason: {product.rejection_reason}</p>

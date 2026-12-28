@@ -198,7 +198,7 @@ pub async fn update(product: Product, request: Request) -> laravel::Result<Redir
 
     let saved = match saved {
         Err(error) if review::is_name_taken(&error) => {
-            invalid!(name => "The catalog already has an approved bourbon with this brand and name. Merge the two, or change the name.");
+            invalid!(name => "The catalog already has an approved whiskey with this brand and name. Merge the two, or change the name.");
         }
         saved => saved?,
     };

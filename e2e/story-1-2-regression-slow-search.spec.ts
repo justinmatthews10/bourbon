@@ -24,23 +24,23 @@ test('story 1.2 regression: a filter chosen while a search loads keeps the searc
     await searchSlowly(page, 'lantern');
     await expect(page.getByTestId('late-answer')).toContainText('No answer for "lantern" yet.');
     await page.getByLabel("Has a bottle that's").selectOption('sealed');
-    await expect(count(page)).toHaveText('1 bourbon matches "lantern": Sealed bottles');
+    await expect(count(page)).toHaveText('1 whiskey matches "lantern": Sealed bottles');
     await expect(box(page)).toHaveValue('lantern');
     await expect(page.getByTestId('late-answer')).toBeEmpty();
 
     await searchSlowly(page, 'owl');
     await page.getByRole('link', { name: 'Clear filters' }).click();
-    await expect(count(page)).toHaveText('1 bourbon matches "owl"');
+    await expect(count(page)).toHaveText('1 whiskey matches "owl"');
 });
 
 test('story 1.2 regression: a search that was just emptied stays away', async ({ page }) => {
     await page.getByRole('button', { name: /^Filters/ }).click();
     const status = page.getByLabel("Has a bottle that's");
     await box(page).fill('owl');
-    await expect(count(page)).toHaveText('1 bourbon matches "owl"');
+    await expect(count(page)).toHaveText('1 whiskey matches "owl"');
     await searchSlowly(page, '');
     await status.selectOption('open');
-    await expect(count(page)).toHaveText('2 bourbons match: Open bottles');
+    await expect(count(page)).toHaveText('2 whiskeys match: Open bottles');
     await expect(box(page)).toHaveValue('');
 
     // Not even sent yet.
@@ -56,6 +56,6 @@ test('story 1.2 regression: another order chosen while a search loads keeps the 
     await searchSlowly(page, 'lantern');
     // The one it has already: other tests look at this person's stash at the same moment.
     await page.getByLabel('Sort', { exact: true }).dispatchEvent('change');
-    await expect(count(page)).toHaveText('1 bourbon matches "lantern"');
+    await expect(count(page)).toHaveText('1 whiskey matches "lantern"');
     await expect(box(page)).toHaveValue('lantern');
 });

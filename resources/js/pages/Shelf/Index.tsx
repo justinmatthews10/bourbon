@@ -36,7 +36,7 @@ const emptyWords: Record<ShelfState, { title: string; text: string; button: stri
     tasted: { title: 'No tastings yet.', text: 'Rate a pour to start your notes.', button: 'Rate a pour' },
     wishlist: {
         title: 'Your wishlist is empty.',
-        text: "Add a bourbon you're looking for and it'll wait here.",
+        text: "Add a whiskey you're looking for and it'll wait here.",
         button: 'Add to wishlist',
     },
 };

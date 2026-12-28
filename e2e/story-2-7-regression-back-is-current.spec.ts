@@ -48,7 +48,7 @@ test('story 2.7 regression: Back to the stash shows a bottle opened and a rating
     await expect(page.getByTestId('bottle-counts')).toHaveText('1 sealed · 1 open');
     await expect(row(page)).toContainText('4 of 5 stars');
     await expect(page).toHaveURL(/\/shelf\?status=sealed$/);
-    await expect(page.getByTestId('match-count')).toHaveText('1 bourbon matches: Sealed bottles');
+    await expect(page.getByTestId('match-count')).toHaveText('1 whiskey matches: Sealed bottles');
 
     // Nothing changed since, so Forward and Back again are as quick as before.
     const asked: string[] = [];

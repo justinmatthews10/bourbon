@@ -39,7 +39,7 @@ test('stories 3.1, 3.2 and 3.3: rate a bourbon, then see it in the history and i
     });
     await expect(page.getByLabel('Date tasted')).toHaveValue(today);
     await page.getByTestId('tasting-submit').click();
-    await expect(page.getByTestId('status')).toHaveText('Rating saved. This bourbon is on your shelf as Tasted now.');
+    await expect(page.getByTestId('status')).toHaveText('Rating saved. This whiskey is on your shelf as Tasted now.');
     await expect(page.getByTestId('tasting')).toHaveCount(1);
 
     // Everything filled in, on an earlier day.

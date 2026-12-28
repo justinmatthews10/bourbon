@@ -24,7 +24,7 @@ test('story 1.1: three letters find it on the whole shelf, with its state, ratin
     const errors = collectConsoleErrors(page);
     await openDemoStash(page);
     await search(page).pressSequentially('mot');
-    await expect(count(page)).toHaveText('1 bourbon matches "mot"');
+    await expect(count(page)).toHaveText('1 whiskey matches "mot"');
     await expect(results(page)).toContainText('Lantern Moth Barrel Proof');
     await expect(results(page).getByTestId('on-shelf')).toHaveText('Owned · 2 sealed · 1 open');
     await expect(results(page).getByTestId('my-rating')).toHaveText('Your rating: 4.5 of 5 stars');
@@ -53,7 +53,7 @@ test('story 1.1: three letters find it on the whole shelf, with its state, ratin
 test('story 1.2: "killed" finds what I finished', async ({ page }) => {
     await openDemoStash(page);
     await search(page).fill('killed');
-    await expect(count(page)).toHaveText('2 bourbons match "killed", finished bottles included');
+    await expect(count(page)).toHaveText('2 whiskeys match "killed", finished bottles included');
     await expect(results(page).filter({ hasText: 'Tin Rooster' })).toContainText('Tasted · 1 finished');
     await expect(results(page).filter({ hasText: 'Paper Heron' })).toContainText('Owned · 1 open · 1 finished');
 });

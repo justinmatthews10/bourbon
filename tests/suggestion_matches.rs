@@ -176,7 +176,7 @@ async fn story_2_5_at_most_20_wait_per_person(app: Application) -> laravel::Resu
         .assert_redirect_to(FORM)
         .assert_session_has(
             "status",
-            "You have 20 bourbons waiting for review, the most at one time. This one wasn't sent. Try again when one has been checked.",
+            "You have 20 whiskeys waiting for review, the most at one time. This one wasn't sent. Try again when one has been checked.",
         );
     app.assert_database_count("products", 22).await;
     Ok(())

@@ -90,7 +90,7 @@ function Result({ product, mine, myRating, rate }: ResultProps) {
 
 function describeCount(q: string, total: number) {
     if (total === 0) return q ? `Nothing in the catalog matches "${q}".` : 'The catalog is empty for now.';
-    const bourbons = total === 1 ? '1 bourbon' : `${total} bourbons`;
+    const bourbons = total === 1 ? '1 whiskey' : `${total} whiskeys`;
     if (!q) return `${bourbons}, by name`;
 
     return `${bourbons} ${total === 1 ? 'matches' : 'match'} "${q}"`;
@@ -112,7 +112,7 @@ export default function CatalogIndex({ q, rate, products, mine, my_ratings: myRa
         <AppLayout title="Catalog">
             <div className="mx-auto max-w-[720px]">
                 <h1 className="mb-4 text-2xl font-medium">Catalog</h1>
-                {rate && <p className="mb-4">Find the bourbon you tasted, then rate it.</p>}
+                {rate && <p className="mb-4">Find the whiskey you tasted, then rate it.</p>}
                 <SearchBox label="Search by name, brand or distillery" q={q} address={(q) => address({ q, rate })} />
                 <p
                     role="status"
@@ -139,10 +139,10 @@ export default function CatalogIndex({ q, rate, products, mine, my_ratings: myRa
                         <p>Check the spelling, or try fewer words.</p>
                         <div className="mt-4 flex flex-wrap gap-3">
                             <Button asChild size="touch">
-                                <Link href={addAddress(q)}>Add this bourbon</Link>
+                                <Link href={addAddress(q)}>Add this whiskey</Link>
                             </Button>
                             <Button asChild variant="outline" size="touch">
-                                <Link href={address({ q: '', rate })}>Show all bourbons</Link>
+                                <Link href={address({ q: '', rate })}>Show all whiskeys</Link>
                             </Button>
                         </div>
                     </div>
@@ -157,7 +157,7 @@ export default function CatalogIndex({ q, rate, products, mine, my_ratings: myRa
                     <p className="mt-4 text-sm text-muted-foreground">
                         Can't find it?{' '}
                         <Link href={addAddress(q)} className="inline-flex min-h-11 items-center underline">
-                            Add a missing bourbon
+                            Add a missing whiskey
                         </Link>
                     </p>
                 )}
