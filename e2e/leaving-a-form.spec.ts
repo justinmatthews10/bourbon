@@ -213,3 +213,35 @@ test('leaving a form: when the next page fails to load, the text is still protec
     await expect.poll(() => answers.asked).toEqual([QUESTION, QUESTION]);
     await expect(page.getByLabel('Store')).toHaveValue('Corner Shop');
 });
+
+test('leaving a form: Back, reloading and closing ask about a photo that is still sending', async ({ page }) => {
+    await openEditBottle(page);
+    const answers = answer(page);
+    await page.route('http://127.0.0.1:8333/**', () => {});
+    const upload = page.waitForRequest('http://127.0.0.1:8333/**');
+    await page.getByTestId('photo-file').setInputFiles('tests/fixtures/photos/bottle.jpg');
+    await upload;
+    await expect(page.getByText('Sending your photo…')).toBeVisible();
+
+    const photoQuestion = "Your photo isn't saved yet. Leave anyway?";
+    await goBack(page);
+    await expect.poll(() => answers.asked).toEqual([photoQuestion]);
+    await expect(page).toHaveURL(/\/bottles\/\d+\/edit/);
+    await expect(page.getByText('Sending your photo…')).toBeVisible();
+    await page.evaluate(() => window.location.reload());
+    await expect.poll(() => answers.asked).toEqual([photoQuestion, 'the browser']);
+
+    answers.leave = true;
+    await goBack(page);
+    await heading(page, 'Paper Heron');
+    await expect(page).toHaveURL(/\/catalog\/\d+/);
+});
+
+test('leaving a form: only spaces typed is nothing to lose', async ({ page }) => {
+    const answers = answer(page);
+    await openEditBottle(page);
+    await page.getByLabel('Store').fill('   ');
+    await backLink(page).click();
+    await heading(page, 'Paper Heron');
+    expect(answers.asked).toEqual([]);
+});

@@ -36,10 +36,9 @@ function Downloads() {
             <ul className="mt-2">
                 {files.map(({ file, label, kind }) => (
                     <li key={file}>
-                        {/* Not a page of the app, so a plain link. */}
+                        {/* A plain link, not a `download` one: that would save whatever comes back, such as an error page. */}
                         <a
                             href={`/profile/export/${file}`}
-                            download
                             data-testid={`download-${file}`}
                             className="inline-flex min-h-11 items-center text-primary underline"
                         >

@@ -2,7 +2,8 @@
 
 use serde::Serialize;
 
-use super::{Bourbon, Export, ExportedRelease};
+use super::{Bourbon, Export, ExportedBottle, ExportedRelease};
+use crate::models::BottleStatus;
 
 pub fn stash(export: &Export) -> String {
     let header = [
@@ -13,7 +14,8 @@ pub fn stash(export: &Export) -> String {
         "Age (years)",
         "Rarity",
         "On your shelf",
-        "Bottles",
+        "Added on",
+        "Bottles left",
         "Latest rating",
     ];
     let on_shelf = export.bourbons.iter().filter(|bourbon| bourbon.shelf.is_some());
@@ -28,7 +30,8 @@ pub fn stash(export: &Export) -> String {
                 text(bourbon.age_years),
                 text(bourbon.rarity),
                 word(bourbon.shelf),
-                bourbon.bottles.len().to_string(),
+                text(bourbon.on_shelf_since).chars().take("2026-01-31".len()).collect(),
+                bottles_left(bourbon).to_string(),
                 text(bourbon.ratings.last().and_then(|rating| rating.stars)),
             ]
         }),
@@ -93,6 +96,12 @@ pub fn ratings(export: &Export) -> String {
         })
     });
     table(&header, rows)
+}
+
+/// Sealed and open ones, as the app counts them.
+fn bottles_left(bourbon: &Bourbon) -> usize {
+    let left = |bottle: &&ExportedBottle| bottle.status != BottleStatus::Finished;
+    bourbon.bottles.iter().filter(left).count()
 }
 
 fn named(bourbon: &Bourbon, release: Option<&ExportedRelease>) -> Vec<String> {

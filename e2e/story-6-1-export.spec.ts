@@ -31,7 +31,7 @@ test('story 6.1: download your data, and log out all phones', async ({ page, req
     await page.goto('/profile');
     const names = {
         'bourbon.json': '"stars": 4.5',
-        'stash.csv': ',owned,1,4.5',
+        'stash.csv': ',1,4.5',
         'bottles.csv': ',sealed,',
         'ratings.csv': ',4.5,',
     };
@@ -74,4 +74,18 @@ test('story 6.1: phone logins at the same moment all work', async ({ page, reque
             expect((await request.get('/api/me/export', { headers })).status()).toBe(200);
         }
     }
+});
+
+test('story 6.1: a download after the login ended leads through the login page to the profile', async ({ page }) => {
+    const account = newAccount();
+    await signUpNew(page, account);
+    await page.goto('/profile');
+    await page.context().clearCookies();
+
+    await page.getByTestId('download-stash.csv').click();
+    await page.getByLabel('Email', { exact: true }).fill(account.email);
+    await page.getByLabel('Password', { exact: true }).fill(account.password);
+    await page.getByTestId('login-submit').click();
+    await expect(page).toHaveURL(/\/profile$/);
+    await expect(page.getByTestId('download-stash.csv')).toBeVisible();
 });

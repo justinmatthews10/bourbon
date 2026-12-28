@@ -99,7 +99,8 @@ async fn story_6_1_spreadsheet_files(app: Application) -> laravel::Result<()> {
     let stash = download(&app, &person, "stash.csv").await;
     assert!(stash.starts_with("\u{feff}Bourbon,Brand,"));
     assert!(
-        stash.contains("\r\nZinc Heron,") && stash.contains(",owned,2,4.5\r\n"),
+        stash.contains("\r\nZinc Heron,")
+            && stash.contains(&format!(",owned,{},1,4.5\r\n", laravel::now().strftime("%Y-%m-%d"))),
         "{stash}"
     );
 
@@ -184,7 +185,7 @@ async fn sec_export_needs_a_login_and_a_known_file(app: Application) -> laravel:
     for file in FILES {
         app.get(format!("/profile/export/{file}"))
             .await
-            .assert_redirect_to("/login");
+            .assert_redirect_to("/profile");
     }
     let person = User::factory().create().await?;
     app.get("/profile/export/users.csv")

@@ -61,8 +61,8 @@ meaning of one raises it.
   suggested and also added or rated is in the file. So the file can go to another tool
   without saying whose it is, except for what someone wrote in their notes or store names.
 
-The CSV files are tables of the same data: `stash.csv`, `bottles.csv` and `ratings.csv`. A few details are only in the JSON,
-such as the kind and proof of a release. A cell that a spreadsheet would run
+The CSV files are tables of the same data: `stash.csv`, `bottles.csv` and `ratings.csv`. Some details are only in the JSON,
+such as styles, mashbill, price range, and the kind and proof of a release. `Bottles left` counts sealed and open ones. A cell that a spreadsheet would run
 as a formula gets a `'` in front.
 
 ## With a phone app
