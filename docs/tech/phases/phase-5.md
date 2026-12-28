@@ -28,7 +28,7 @@ of the 15 deliberate mistakes that compiled were caught. Nobody independent has 
 failing test is now one of ours, and passes.
 
 ## Checks
-417 server tests and 603 browser tests pass, with every other step of `bin/check`. Every test named in `../harness.md` 6b for Phase 5 exists.
+417 server tests and 606 browser tests pass, with every other step of `bin/check`. Every test named in `../harness.md` 6b for Phase 5 exists.
 
 ## Decided for now, not by the user
 - The files leave out name, email, date of birth and photos.
