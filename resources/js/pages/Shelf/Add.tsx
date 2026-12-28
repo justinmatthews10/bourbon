@@ -6,17 +6,21 @@ import { BottleFields } from '@/components/bottle-fields';
 import { ClearOnSubmit } from '@/components/clear-on-submit';
 import { Field } from '@/components/field';
 import { FocusFirstError } from '@/components/focus-first-error';
+import { StopperPicker } from '@/components/stopper-picker';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { WholeFormError } from '@/components/whole-form-error';
 import { AppLayout } from '@/layouts/app-layout';
 import { stateNames } from '@/lib/shelf';
+import type { StopperLetter } from '@/lib/stoppers';
 import type { Release } from '@/types';
 import type { ShelfState } from '@/types/shelf';
 
 interface AddProps {
     product: { id: number; name: string };
     releases: Release[];
+    /** Letters the person has already. `null` when this whiskey's stopper has none. */
+    stoppers: StopperLetter[] | null;
     /** `null` means it isn't on the shelf yet. */
     shown: ShelfState | null;
     shown_newest: number;
@@ -71,8 +75,14 @@ function StateChoices({ chosen, shown, error, onChoose }: StateChoicesProps) {
     );
 }
 
+interface DetailsProps {
+    releases: Release[];
+    errors: Record<string, string>;
+    onCount: (count: number) => void;
+}
+
 /** Closed at first, so saving stays one tap away. */
-function Details({ releases, errors }: { releases: Release[]; errors: Record<string, string> }) {
+function Details({ releases, errors, onCount }: DetailsProps) {
     const [open, setOpen] = useState(false);
     const fields = useRef<HTMLDivElement>(null);
 
@@ -97,17 +107,32 @@ function Details({ releases, errors }: { releases: Release[]; errors: Record<str
     return (
         <div ref={fields} className="grid gap-5">
             <Field name="count" label="How many?" hint="Up to 24 that share everything below." error={errors.count}>
-                {(control) => <Input {...control} inputMode="numeric" autoComplete="off" defaultValue="1" />}
+                {(control) => (
+                    <Input
+                        {...control}
+                        inputMode="numeric"
+                        autoComplete="off"
+                        defaultValue="1"
+                        onChange={(event) => onCount(Number(event.target.value))}
+                    />
+                )}
             </Field>
             <BottleFields releases={releases} errors={errors} />
         </div>
     );
 }
 
-export default function ShelfAdd({ product, releases, shown, shown_newest: newest, start }: AddProps) {
+export default function ShelfAdd({ product, releases, stoppers, shown, shown_newest: newest, start }: AddProps) {
     // A sealed or open bottle keeps it Owned, so then there's nothing to choose.
     const owned = shown === 'owned';
     const [chosen, setChosen] = useState<ShelfState | null>(owned ? 'owned' : start);
+    const [several, setSeveral] = useState(false);
+
+    function choose(state: ShelfState) {
+        setChosen(state);
+        // The bottle's fields start over, "How many?" included.
+        setSeveral(false);
+    }
 
     return (
         <AppLayout title={`Add ${product.name}`} tabBarAtEnd>
@@ -141,9 +166,24 @@ export default function ShelfAdd({ product, releases, shown, shown_newest: newes
                             {owned ? (
                                 <input type="hidden" name="state" value="owned" />
                             ) : (
-                                <StateChoices chosen={chosen} shown={shown} error={errors.state} onChoose={setChosen} />
+                                <StateChoices chosen={chosen} shown={shown} error={errors.state} onChoose={choose} />
                             )}
-                            {chosen === 'owned' && <Details releases={releases} errors={errors} />}
+                            {chosen === 'owned' && stoppers && (
+                                <div>
+                                    <StopperPicker has={stoppers} error={errors.stopper_letter} hidden={several} />
+                                    <p role="status" className="text-sm">
+                                        {several &&
+                                            'Each bottle has its own letter. After you save, add it with "Change or remove" next to each one.'}
+                                    </p>
+                                </div>
+                            )}
+                            {chosen === 'owned' && (
+                                <Details
+                                    releases={releases}
+                                    errors={errors}
+                                    onCount={(count) => setSeveral(count > 1)}
+                                />
+                            )}
                             <Button type="submit" size="touch" disabled={processing} data-testid="add-submit">
                                 {processing ? 'Saving…' : 'Save'}
                             </Button>

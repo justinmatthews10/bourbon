@@ -32,7 +32,8 @@ meaning of one raises it.
                     "purchased_on": "2026-11-01",
                     "size_ml": 750,
                     "opened_on": "2026-11-20",
-                    "finished_on": null
+                    "finished_on": null,
+                    "stopper_letter": null
                 }
             ],
             "ratings": [
@@ -54,6 +55,8 @@ meaning of one raises it.
 - `null` means not known or not filled in. A price of `0` is a gift.
 - `shelf`: `owned`, `tasted`, `wishlist`, or `null` when only ratings are left.
 - `status`: `sealed`, `open`, `finished`. `release.kind`: `batch`, `year`, `pick`.
+- `stopper_letter`: the letter on a Blanton's stopper, `B`, `L`, `A`, `N`, `T`, `O`, `N:` or `S`. `N:` is the second N, which
+  has a colon on the stopper too.
 - `rarity`: `common`, `uncommon`, `rare`, `epic`, `legendary`.
 - `release.proof` is `null` when nobody entered one for the release. Then the bourbon's own applies.
 - Bourbons are by name, bottles by when they were added, ratings from oldest to newest.

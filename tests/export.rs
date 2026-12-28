@@ -80,6 +80,7 @@ async fn story_6_1_includes_bottle_status_dates(app: Application) -> laravel::Re
             "status": "finished", "release": { "kind": "batch", "label": "Batch 7", "proof": 101.0 },
             "price": 45.5, "store": "=Corner, \"Spirits\"", "purchased_on": "2026-01-02", "size_ml": 750,
             "opened_on": "2026-02-03", "finished_on": "2026-03-04",
+            "stopper_letter": null,
         })
     );
     assert_eq!(
@@ -105,9 +106,9 @@ async fn story_6_1_spreadsheet_files(app: Application) -> laravel::Result<()> {
     );
 
     let bottles = download(&app, &person, "bottles.csv").await;
-    let finished = ",Batch 7,finished,45.5,\"'=Corner, \"\"Spirits\"\"\",2026-01-02,750,2026-02-03,2026-03-04\r\n";
+    let finished = ",Batch 7,finished,45.5,\"'=Corner, \"\"Spirits\"\"\",2026-01-02,750,2026-02-03,2026-03-04,\r\n";
     assert!(bottles.contains(finished), "{bottles}");
-    assert!(bottles.contains(",,sealed,,,,750,,\r\n"), "{bottles}");
+    assert!(bottles.contains(",,sealed,,,,750,,,\r\n"), "{bottles}");
 
     let ratings = download(&app, &person, "ratings.csv").await;
     assert!(ratings.ends_with(",,2026-02-03,4.5,Toffee,,,Caramel\r\n"), "{ratings}");

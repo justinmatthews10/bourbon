@@ -33,6 +33,7 @@ pub async fn show(
     let page = shelf::one_page(&stash::bourbons(&user, &shelf, &asked)).await?;
 
     let mut mine = stash::mine(&user, &shelf::ids_on(&page)).await?;
+    let stoppers = shelf::stoppers_for(&shelf, &page).await?;
     // Friends never see each other's photos.
     let rows = shelf::rows(&shelf, page, HashMap::new()).await?;
     let bourbons = rows.map(|theirs| FriendsRow {
@@ -52,6 +53,7 @@ pub async fn show(
             choices => shelf.choices().await?,
             totals,
             bourbons,
+            stoppers,
         },
     ))
 }

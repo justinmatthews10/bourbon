@@ -11,6 +11,7 @@ use crate::catalog::search_text;
 use crate::friends::Friend;
 use crate::models::{Availability, BottleStatus, Product, ProductStatus, ShelfSort, ShelfState, Style, User};
 use crate::stash::lines::{ShelfLine, lines_of};
+use crate::stash::stoppers::{self, Stopper};
 use crate::stash::tastings;
 
 /// At least this many stars, going by the latest rating.
@@ -301,6 +302,14 @@ impl Shelf {
             lines.values_mut().for_each(ShelfLine::keep_to_what_friends_see);
         }
         Ok(lines)
+    }
+
+    /// The letters of their Blanton's stoppers. `None` if whoever looks may not see bottles.
+    pub async fn stoppers(&self) -> laravel::Result<Option<Vec<Stopper>>> {
+        if !self.shows_stash {
+            return Ok(None);
+        }
+        stoppers::found(self.owner_id, None, !self.is_a_friends).await.map(Some)
     }
 
     /// How many are in each state. One without any is left out.

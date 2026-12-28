@@ -16,6 +16,20 @@ pub enum BottleStatus {
     Finished,
 }
 
+/// The letter on a Blanton's stopper. The name has two Ns, and the second one's stopper has a colon beside it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Enum)]
+pub enum StopperLetter {
+    B,
+    L,
+    A,
+    N,
+    T,
+    O,
+    #[serde(rename = "N:")]
+    SecondN,
+    S,
+}
+
 /// One physical bottle someone owns or owned. Change it through `stash`, which keeps the shelf entry right too.
 #[model]
 pub struct Bottle {
@@ -35,6 +49,8 @@ pub struct Bottle {
     /// Also empty for a finished bottle that was never opened, such as a gift.
     pub opened_on: Option<Date>,
     pub finished_on: Option<Date>,
+    /// `None` for every other brand, for one without a letter, and when it isn't filled in.
+    pub stopper_letter: Option<StopperLetter>,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
 
