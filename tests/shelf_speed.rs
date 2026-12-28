@@ -5,12 +5,14 @@ mod common;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-use app::models::User;
+use app::models::{Product, StopperLetter, User};
+use app::stash::NewBottles;
 use laravel::db;
+use laravel::model::create;
 use laravel::prelude::*;
 use laravel::testing::prelude::*;
 
-use common::{add_one, bourbon};
+use common::add_bottles;
 
 #[laravel::test]
 async fn story_1_1_a_big_stash_takes_no_more_queries(app: Application) -> laravel::Result<()> {
@@ -24,7 +26,14 @@ async fn story_1_1_a_big_stash_takes_no_more_queries(app: Application) -> larave
     for size in [2, 45] {
         let person = User::factory().create().await?;
         for number in 0..size {
-            add_one(&person, &bourbon(&format!("Zinc Heron {size} {number}")).await?).await?;
+            let name = format!("Zinc Heron {size} {number}");
+            // Blanton's, so the stash works out the set of letters too.
+            let product = create!(Product::factory().approved() { name: name, brand: "Blanton's" }).await?;
+            let new = NewBottles {
+                stopper_letter: Some(StopperLetter::B),
+                ..NewBottles::default()
+            };
+            add_bottles(&person, &product, &new).await?;
         }
         for path in ["/shelf", "/shelf?q=zinc", "/shelf?status=sealed&rating=none"] {
             queries.store(0, Ordering::Relaxed);

@@ -133,7 +133,7 @@ pub async fn edit(user: Authenticated<User>, Params(Id(id)): Params<Id>) -> lara
         props! {
             product => json!({ "id": product.id, "name": product.name }),
             releases => catalog::release_lines(&product),
-            stoppers => other_stoppers(&user, &product, Some(id)).await?,
+            stoppers => stoppers::letters_for(&user, &product, Some(id)).await?,
             bottle => EditedBottle {
                 details: BottleDetails::new(&bottle, photo),
                 release_id: bottle.release_id,
@@ -141,19 +141,6 @@ pub async fn edit(user: Authenticated<User>, Params(Id(id)): Params<Id>) -> lara
             },
         },
     ))
-}
-
-/// The letters someone has already, for choosing the one of another bottle. `None` if this whiskey's has none.
-pub(super) async fn other_stoppers(
-    user: &User,
-    product: &Product,
-    bottle_id: Option<u64>,
-) -> laravel::Result<Option<Vec<StopperLetter>>> {
-    if !stoppers::has_letter(product) {
-        return Ok(None);
-    }
-    let found = stoppers::of(user, bottle_id).await?;
-    Ok(Some(found.into_iter().map(|stopper| stopper.letter).collect()))
 }
 
 #[laravel::input]

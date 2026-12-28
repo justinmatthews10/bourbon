@@ -67,7 +67,7 @@ test('story 2.9: a letter picked with a new bottle starts the set', async ({ pag
     await expectAccessible(page, errors);
     await page.getByTestId('add-submit').click();
     await expect(page.getByTestId('status')).toHaveText('Added to your stash.');
-    await expect(page.getByText('Stopper N:')).toBeVisible();
+    await expect(page.getByText('Stopper second N')).toBeVisible();
 
     await openDetails(page);
     await expect(slot(page)).toHaveAccessibleName(`${NAME}, Epic, Owned · 1 sealed, stoppers 1 of 8`);
@@ -93,7 +93,7 @@ test('story 2.9: the picker works with the arrow keys, and knows a spare', async
     // Several bottles can't share a letter.
     await page.getByRole('button', { name: /^Add (release|price)/ }).click();
     await page.getByLabel('How many?').fill('2');
-    await expect(page.getByTestId('stopper-picker')).toHaveCount(0);
+    await expect(page.getByTestId('stopper-picker')).toBeHidden();
     await page.getByTestId('add-submit').click();
     await expect(page.getByTestId('status')).toHaveText('Added 2 bottles to your stash.');
 });
@@ -143,11 +143,37 @@ test('story 2.9: a letter can be changed on the page of its bottle', async ({ pa
     await withLetters(page, ['B']);
     await openBourbon(page, NAME);
     await page.getByRole('link', { name: /^Change/ }).click();
-    await expect(page.getByRole('radio', { name: 'B, need it' })).toBeChecked();
+    await expect(page.getByRole('radio', { name: 'B, have it' })).toBeChecked();
+    await expect(picked(page)).toHaveText('The letter saved for this bottle.');
     await page.getByRole('radio', { name: 'T, need it' }).check();
     await page.getByTestId('bottle-submit').click();
     await expect(page.getByTestId('status')).toHaveText('The bottle is saved.');
     await expect(page.getByText('Stopper T')).toBeVisible();
+});
+
+test('story 2.9: a letter waits while several bottles are added at once', async ({ page }) => {
+    await signUpNew(page);
+    await openBourbon(page, NAME);
+    await page.getByRole('link', { name: 'Add bottle' }).click();
+    const picker = page.getByTestId('stopper-picker');
+    await page.getByRole('radio', { name: 'L, need it' }).check();
+    await page.getByRole('button', { name: /^Add (release|price)/ }).click();
+    await page.getByLabel('How many?').fill('2');
+    await expect(picker).toBeHidden();
+    await expect(page.getByText('Each bottle has its own letter.')).toBeVisible();
+    await page.getByLabel('How many?').fill('1');
+    await expect(page.getByRole('radio', { name: 'L, need it' })).toBeChecked();
+
+    await page.getByLabel('How many?').fill('2');
+    await page.getByRole('radio', { name: /^Wishlist/ }).check();
+    await page.getByRole('radio', { name: /^Owned/ }).check();
+    await expect(picker).toBeVisible();
+    await page.getByRole('radio', { name: 'L, need it' }).check();
+    await page.getByRole('button', { name: /^Add (release|price)/ }).click();
+    await page.getByLabel('How many?').fill('2');
+    await page.getByTestId('add-submit').click();
+    await expect(page.getByTestId('status')).toContainText('2');
+    await expect(page.getByText('Stopper L')).toHaveCount(0);
 });
 
 test('story 2.9: a friend sees the letters of sealed and open bottles', async ({ page, browser }) => {

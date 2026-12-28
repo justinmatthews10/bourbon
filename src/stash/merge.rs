@@ -20,7 +20,8 @@ pub async fn move_to_kept(from: &Product, kept: &Product) -> laravel::Result<()>
     move_entries(from.id, kept.id).await?;
     move_bottles_and_tastings(from.id, kept.id).await?;
     if !stoppers::has_letter(kept) {
-        update!(Bottle::query().filter(Bottle::product_id.eq(kept.id)) { stopper_letter: None }).await?;
+        let lettered = Bottle::product_id.eq(kept.id) & !Bottle::stopper_letter.is_null();
+        update!(Bottle::query().filter(lettered) { stopper_letter: None }).await?;
     }
     shelf::follow_bottles(ShelfEntry::query().filter(ShelfEntry::product_id.eq(kept.id))).await
 }

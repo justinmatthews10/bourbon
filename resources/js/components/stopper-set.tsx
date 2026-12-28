@@ -101,7 +101,8 @@ export function StopperSet({ stoppers, whose = MINE }: { stoppers: Stopper[]; wh
     function describe() {
         if (stopper) return capitalized(describeFrom(stopper));
         if (chosen) return `${capitalized(spokenLetter(chosen))}: not found yet.`;
-        if (stoppers.length === 0) return "Add a bottle's letter to start the set.";
+        if (stoppers.length === 0)
+            return 'Add a letter with a new bottle, or with "Change or remove" next to one you have.';
 
         return complete ? 'All eight letters.' : `Still to find: ${missingLetters(stoppers)}.`;
     }
@@ -113,7 +114,8 @@ export function StopperSet({ stoppers, whose = MINE }: { stoppers: Stopper[]; wh
                     ? "Blanton's set complete"
                     : `Blanton's stoppers (${countStoppers(stoppers) ?? `0 of ${stopperLetters.length}`})`}
             </h3>
-            <div className="relative mt-1">
+            {/* Wider than the text, so each one is easy to tap on a phone. */}
+            <div className="relative -mx-2 mt-1">
                 {complete && <Stave />}
                 <div role="group" aria-labelledby={id} className="grid grid-cols-8">
                     {stopperLetters.map((letter) => (

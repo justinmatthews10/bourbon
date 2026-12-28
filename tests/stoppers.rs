@@ -277,7 +277,7 @@ async fn story_2_9_a_merge_keeps_letters_only_on_a_blantons(app: Application) ->
 }
 
 #[laravel::test]
-async fn story_2_9_are_in_the_export(app: Application) -> laravel::Result<()> {
+async fn story_2_9_the_export_has_the_letter(_app: Application) -> laravel::Result<()> {
     let person = User::factory().create().await?;
     add(&person, &blantons("Blanton's Original").await?, StopperLetter::SecondN).await?;
     let export = serde_json::to_value(app::export::of(&person).await?)?;
@@ -287,6 +287,20 @@ async fn story_2_9_are_in_the_export(app: Application) -> laravel::Result<()> {
         csv.contains("Stopper letter\r\n") && csv.trim_end().ends_with(",N:"),
         "{csv}"
     );
-    drop(app);
+    Ok(())
+}
+
+#[laravel::test]
+async fn story_2_9_regression_a_corrected_brand_leaves_the_set(app: Application) -> laravel::Result<()> {
+    let person = User::factory().create().await?;
+    let product = blantons("Corrected Barrel").await?;
+    add(&person, &product, StopperLetter::T).await?;
+
+    let form = common::review_form(&product, json!({ "brand": "Zinc Heron" })).await?;
+    let path = format!("/admin/catalog/{}", product.id);
+    submit(&app, &admin().await?, "PUT", &path, &form)
+        .await
+        .assert_session_has("status", "Your changes are saved.");
+    assert_eq!(stoppers::of(&person, None).await?, []);
     Ok(())
 }

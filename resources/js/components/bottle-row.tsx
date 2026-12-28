@@ -9,6 +9,7 @@ import { TodayField } from '@/components/today-field';
 import { Button } from '@/components/ui/button';
 import { describeDay, localToday } from '@/lib/dates';
 import { statusNames } from '@/lib/shelf';
+import { spokenLetter } from '@/lib/stoppers';
 import type { Bottle } from '@/types/shelf';
 
 /** Every date stays in one piece when the line is too long. */
@@ -37,7 +38,7 @@ function Facts({ bottle }: { bottle: Bottle }) {
         `${bottle.size_ml} ml`,
         bottle.price && `$${bottle.price}`,
         bottle.store,
-        bottle.stopper_letter && `Stopper ${bottle.stopper_letter}`,
+        bottle.stopper_letter && `Stopper ${spokenLetter(bottle.stopper_letter)}`,
     ].filter(Boolean);
 
     return (

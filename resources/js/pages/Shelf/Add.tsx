@@ -128,6 +128,12 @@ export default function ShelfAdd({ product, releases, stoppers, shown, shown_new
     const [chosen, setChosen] = useState<ShelfState | null>(owned ? 'owned' : start);
     const [several, setSeveral] = useState(false);
 
+    function choose(state: ShelfState) {
+        setChosen(state);
+        // The bottle's fields start over, "How many?" included.
+        setSeveral(false);
+    }
+
     return (
         <AppLayout title={`Add ${product.name}`} tabBarAtEnd>
             <div className="mx-auto max-w-[480px]">
@@ -160,15 +166,16 @@ export default function ShelfAdd({ product, releases, stoppers, shown, shown_new
                             {owned ? (
                                 <input type="hidden" name="state" value="owned" />
                             ) : (
-                                <StateChoices chosen={chosen} shown={shown} error={errors.state} onChoose={setChosen} />
+                                <StateChoices chosen={chosen} shown={shown} error={errors.state} onChoose={choose} />
                             )}
-                            {chosen === 'owned' && stoppers && !several && (
-                                <StopperPicker has={stoppers} error={errors.stopper_letter} />
-                            )}
-                            {chosen === 'owned' && stoppers && several && (
-                                <p className="text-sm">
-                                    Add each stopper's letter on the bottle's own page after you save.
-                                </p>
+                            {chosen === 'owned' && stoppers && (
+                                <div>
+                                    <StopperPicker has={stoppers} error={errors.stopper_letter} hidden={several} />
+                                    <p role="status" className="text-sm">
+                                        {several &&
+                                            'Each bottle has its own letter. After you save, add it with "Change or remove" next to each one.'}
+                                    </p>
+                                </div>
                             )}
                             {chosen === 'owned' && (
                                 <Details

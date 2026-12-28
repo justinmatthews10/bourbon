@@ -81,7 +81,7 @@ function Slot({ bourbon, stoppers, details, whose }: SlotProps) {
                 <span
                     aria-hidden="true"
                     data-testid="stopper-tag"
-                    className="absolute -top-2 -right-2 rounded-sm bg-gold px-1 text-[11px] leading-[18px] font-medium text-panel"
+                    className="absolute -top-2 -right-1 rounded-sm bg-gold px-1 text-[11px] leading-[18px] font-medium text-panel"
                 >
                     {stoppers?.length}/{stopperLetters.length}
                 </span>

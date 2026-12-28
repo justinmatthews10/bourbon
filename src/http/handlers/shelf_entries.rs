@@ -3,13 +3,12 @@ use laravel::prelude::*;
 use laravel::validation::InvalidInput;
 use serde_json::json;
 
-use super::bottles::other_stoppers;
 use super::catalog;
 use super::shelf::stay_put;
 use crate::catalog::kept_product;
 use crate::models::{Product, ShelfState, User};
 use crate::stash::shelf::{self, Chosen, TakenOff};
-use crate::stash::{NewBottles, as_typed, bottles};
+use crate::stash::{NewBottles, as_typed, bottles, stoppers};
 
 const CHANGED: &str = "Your shelf changed after you opened that page, so nothing was changed. This is how it is now.";
 
@@ -36,7 +35,7 @@ pub async fn create(
         props! {
             product => json!({ "id": product.id, "name": product.name }),
             releases => catalog::release_lines(&product),
-            stoppers => other_stoppers(&user, &product, None).await?,
+            stoppers => stoppers::letters_for(&user, &product, None).await?,
             shown,
             shown_newest => bottles::newest(&user, product.id).await?,
             start => start.state,

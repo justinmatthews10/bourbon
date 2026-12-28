@@ -29,6 +29,21 @@ pub async fn of(user: &User, except: Option<u64>) -> laravel::Result<Vec<Stopper
     found(user.id, except, true).await
 }
 
+/// The letters to choose the one of another bottle by. `None` if this whiskey's stopper has none.
+pub async fn letters_for(
+    user: &User,
+    product: &Product,
+    except: Option<u64>,
+) -> laravel::Result<Option<Vec<StopperLetter>>> {
+    if !has_letter(product) {
+        return Ok(None);
+    }
+    let found = of(user, except).await?;
+    Ok(Some(found.into_iter().map(|stopper| stopper.letter).collect()))
+}
+
+/// Only a Blanton's counts, because an admin can correct the brand of a whiskey whose bottles have letters already.
+///
 /// A friend's set has only the letters of sealed and open bottles. With more letters than bottles, it would say that
 /// they finished some.
 pub(super) async fn found(owner_id: u64, except: Option<u64>, shows_all: bool) -> laravel::Result<Vec<Stopper>> {
@@ -39,6 +54,7 @@ pub(super) async fn found(owner_id: u64, except: Option<u64>, shows_all: bool) -
             count(*) over (partition by bottles.stopper_letter) - 1 as spares
         from bottles join products on products.id = bottles.product_id
         where bottles.user_id = {owner_id} and bottles.stopper_letter is not null and bottles.id <> {except}
+            and lower(regexp_replace(products.brand, '[^[:alnum:]]', '', 'g')) = 'blantons'
             and ({shows_all}::bool or (bottles.status <> 'finished' and products.status = 'approved'))
         order by bottles.stopper_letter,
             case bottles.status when 'open' then 0 when 'sealed' then 1 else 2 end, bottles.id"
