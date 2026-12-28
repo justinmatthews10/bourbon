@@ -1,6 +1,6 @@
 # Phase 7 plan: friends
 
-Stories 8.1 to 8.6 (`../product/story-map.md`), rules in `../product/decisions.md` M. Runs before Phase 6. Nothing is built yet.
+Stories 8.1 to 8.6 (`../product/story-map.md`), rules in `../product/decisions.md` M. Runs before Phase 6. The groundwork is built (2026-12-28).
 P1 of `implement-phase` starts from this file: copy the graph and the table of files into `.graph/phase-7/plan.md`.
 
 ## The graph
@@ -96,6 +96,10 @@ from then on it belongs to its lane.
 - `tests/common/friends.rs` +
 - `tests/friends_private.rs` +
 - `e2e/friends-support.ts` +
+- `e2e/friends-page.spec.ts` +
+- `e2e/story-6-2-coming-soon.spec.ts` (lists the places in the navigation)
+- `.env.example`
+- `database/seeders/stash.rs`
 - `resources/js/types/friends.ts` +
 - `resources/js/types/index.ts`
 - `resources/js/components/main-nav.tsx`
@@ -211,6 +215,31 @@ These touch more than one lane, or are easy to get wrong.
 - "Found": the friend's first bottle of a whiskey whose entry has `state_before_bottles = 'wishlist'`. It gets a line of its own, outside the day's group. With the wishlist switched off it is an ordinary "added", so the word gives nothing away.
 - Moving a tasted whiskey to the wishlist doesn't make news: its entry keeps its old `created_at`. Accepted.
 - One query for all friends, not one per friend. Opening Friends sets `friends_seen_at`; loading any other page only asks whether there is something newer.
+
+## Settled while building the groundwork
+Found against the real code. The types file and the empty server files already have these shapes.
+
+**For everyone**
+- `Friend` can be sent to a page as it is: id, name and username. Its switches never leave the server. `shares_notes()` is only true when the stash is shared too, because a note belongs to a rating.
+- Friends see a whiskey's state from its shelf entry. With the stash off: no Owned, no Tasted, no stars, no flavors, no notes, no ratings in the feed. With the wishlist off, a whiskey on it isn't mentioned at all, even if it was rated once. With only the wishlist on, it shows without stars.
+- Browser tests make friendships with `e2e/friends-support.ts`, which writes to the test database with `psql`. The seeded friends of `demo` are to look at, never to change.
+- The routes also limit people per minute: 60 searches or opened share links, 30 saved settings, 30 requests.
+- `friends_news` is worked out after the page's own work, so opening Friends takes the dot away on that same page.
+
+**Requests, search and blocks (lane 2)**
+- `POST /friends/requests` takes a `username`. Search shows nobody's id, only the request's own.
+- `PUT /friends/requests/{id}` takes `answer`: `accept` or `decline`. `DELETE` takes the request back.
+- `POST /friends/blocks` takes `person`, an id. It has to be a friend, or someone who asked: anyone else is a 404.
+- The database refuses `taken_back` on anything but a declined row.
+- `GET /add/{username}` is `friend_requests::create`.
+
+**The feed (lane 4)**
+- A page number of its own, `?page=`, 30 lines a page.
+- Finished bottles don't count, as everywhere else: neither in "added 24 bottles" nor for "found". A line without anything left is gone.
+- Lines carry the day, not the time.
+
+**On a whiskey's page (lane 1)**
+- The note is the one written with their latest rating, next to its stars.
 
 ## What every builder gets
 The shared brief (`.graph/phase-2/builder-brief.md` is the model) plus: its lane's list of files, its stories, "Settled before the lanes start", and the types file. Then:

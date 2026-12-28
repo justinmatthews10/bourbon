@@ -1,6 +1,8 @@
 mod api_token;
+mod block;
 mod bottle;
 mod flavor_tag;
+mod friendship;
 mod image;
 mod photo;
 mod product;
@@ -12,8 +14,10 @@ mod tasting;
 mod user;
 
 pub use api_token::ApiToken;
+pub use block::Block;
 pub use bottle::{Bottle, BottleFactory, BottleStatus};
 pub use flavor_tag::{FlavorFamily, FlavorTag};
+pub use friendship::{Friendship, FriendshipState};
 pub use image::{Image, ImageFactory, ImageKind};
 pub use photo::Photo;
 pub use product::{Availability, PriceRange, Product, ProductFactory, ProductStatus, Style};

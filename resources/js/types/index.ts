@@ -71,6 +71,8 @@ declare module '@inertiajs/core' {
             /** The app's name. Not `name`, which a page's own value would replace. */
             app_name: string;
             auth: { user: User | null; admin: boolean };
+            /** Whether a request waits, or friends did something since Friends was last opened. */
+            friends_news: boolean;
             /** When the server made this page, in milliseconds. */
             made_at: number;
             /** A one-time message from the page before, such as why Google login didn't work. */

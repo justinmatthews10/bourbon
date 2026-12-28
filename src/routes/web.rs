@@ -4,10 +4,10 @@ use laravel::prelude::*;
 use laravel::rate_limit::Limit;
 
 use crate::http::handlers::{
-    account_deletion, admin, bottle_photos, bottle_status, bottles, catalog, exports, google_login,
-    google_registration, google_relogin, password_reset, phone_logins, photo_uploads, profile, public_pages,
-    recommendations, registration, reset_link, session, shelf, shelf_entries, shelf_sort, suggestions, tastings,
-    welcome,
+    account_deletion, admin, bottle_photos, bottle_status, bottles, catalog, exports, friend_blocks, friend_removal,
+    friend_requests, friend_search, friend_settings, friend_stash, friends, google_login, google_registration,
+    google_relogin, password_reset, phone_logins, photo_uploads, profile, public_pages, recommendations, registration,
+    reset_link, session, shelf, shelf_entries, shelf_sort, suggestions, tastings, welcome,
 };
 use crate::http::middleware::{
     never_cached, no_referrer, no_reset_while_logged_in, only_the_person_shown, require_admin,
@@ -77,6 +77,15 @@ pub fn routes(route: &mut Router) {
         route.get("/tastings/{tasting}/edit", tastings::edit);
         route.get("/suggestions/create", suggestions::create);
         route.get("/recommendations", recommendations::index);
+        route.get("/friends", friends::index);
+        // Per person, so nobody can go through all usernames.
+        route
+            .middleware(Throttle::per_minute(60).bucket("find-friends"))
+            .group(|route| {
+                route.get("/friends/find", friend_search::index);
+                route.get("/add/{username}", friend_requests::create);
+            });
+        route.get("/friends/{friend}", friend_stash::show);
         route.get("/profile", profile::show);
         route.put("/profile", profile::update);
         route.delete("/profile/phone-logins", phone_logins::destroy);
@@ -84,7 +93,7 @@ pub fn routes(route: &mut Router) {
         route.post("/profile/delete", account_deletion::store);
         route.post("/profile/delete/google-login", google_relogin::store);
 
-        // Everything that changes someone's own shelf, bottles, tastings or suggestions goes in this group.
+        // Everything that changes someone's own shelf, bottles, tastings, suggestions or friends goes in this group.
         route.middleware(only_the_person_shown).group(|route| {
             // Per person. Typing in a whole collection in one evening never gets near it.
             route
@@ -105,6 +114,20 @@ pub fn routes(route: &mut Router) {
             route.delete("/bottles/{bottle}/photo", bottle_photos::destroy);
             route.put("/tastings/{tasting}", tastings::update);
             route.delete("/tastings/{tasting}", tastings::destroy);
+            // Per person. A refused username says that it's taken.
+            route
+                .put("/friends/settings", friend_settings::update)
+                .middleware(Throttle::per_minute(30).bucket("friend-settings"));
+            // The handler also limits how many people someone asks in a day.
+            route
+                .post("/friends/requests", friend_requests::store)
+                .middleware(Throttle::per_minute(30).bucket("friend-requests"));
+            route.put("/friends/requests/{request}", friend_requests::update);
+            route.delete("/friends/requests/{request}", friend_requests::destroy);
+            route.post("/friends/blocks", friend_blocks::store);
+            route.delete("/friends/blocks/{block}", friend_blocks::destroy);
+            route.put("/friends/{friend}/sort", friend_stash::update);
+            route.delete("/friends/{friend}", friend_removal::destroy);
         });
     });
 

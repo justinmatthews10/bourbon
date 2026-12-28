@@ -6,17 +6,12 @@ use crate::models::{BottleStatus, FlavorTag, Product, Release, Tasting, User};
 use crate::stash::{NewBottles, bottles, shelf};
 
 /// The demo person's shelf, with every state and every bottle status. `demo2`'s stays empty.
-pub async fn seed() -> laravel::Result<()> {
-    let demo = User::query()
-        .filter(User::email.eq("demo@example.test"))
-        .first_or_fail()
-        .await?;
-
-    several_of_one_release(&demo).await?;
-    finished_but_one_left(&demo).await?;
+pub async fn seed(demo: &User) -> laravel::Result<()> {
+    several_of_one_release(demo).await?;
+    finished_but_one_left(demo).await?;
 
     let sealed = named("Ninth Fence").await?;
-    bottles::add(&demo, sealed.id, &NewBottles::default()).await?;
+    bottles::add(demo, sealed.id, &NewBottles::default()).await?;
 
     let last_one = named("Tin Rooster").await?;
     let gift = NewBottles {
@@ -24,16 +19,16 @@ pub async fn seed() -> laravel::Result<()> {
         purchase_date: Some(date(2025, 12, 24)),
         ..NewBottles::default()
     };
-    for bottle in added(&demo, &last_one, &gift).await? {
-        bottles::finish(&demo, bottle, BottleStatus::Sealed, date(2026, 2, 14)).await?;
+    for bottle in added(demo, &last_one, &gift).await? {
+        bottles::finish(demo, bottle, BottleStatus::Sealed, date(2026, 2, 14)).await?;
     }
 
     let tasted = named("Salt Owl High Rye").await?;
-    shelf::mark_tasted(&demo, tasted.id, None).await?;
-    rate(&demo, &tasted, date(2026, 5, 2), "2.5", &["Rye spice", "Mint"]).await?;
+    shelf::mark_tasted(demo, tasted.id, None).await?;
+    rate(demo, &tasted, date(2026, 5, 2), "2.5", &["Rye spice", "Mint"]).await?;
 
     for name in ["Marble Goose Last Winter", "Crooked Ladder Top Rung"] {
-        shelf::put_on_wishlist(&demo, named(name).await?.id, None).await?;
+        shelf::put_on_wishlist(demo, named(name).await?.id, None).await?;
     }
     Ok(())
 }
@@ -60,7 +55,8 @@ async fn several_of_one_release(demo: &User) -> laravel::Result<()> {
         "4.5",
         &["Caramel", "Cherry", "Leather"],
     )
-    .await
+    .await?;
+    Ok(())
 }
 
 async fn finished_but_one_left(demo: &User) -> laravel::Result<()> {
@@ -79,22 +75,29 @@ async fn finished_but_one_left(demo: &User) -> laravel::Result<()> {
     if let Some(first) = ids.first() {
         bottles::finish(demo, *first, BottleStatus::Open, date(2026, 1, 30)).await?;
     }
-    rate(demo, &product, date(2025, 9, 5), "3.5", &["Vanilla"]).await
+    rate(demo, &product, date(2025, 9, 5), "3.5", &["Vanilla"]).await?;
+    Ok(())
 }
 
-async fn named(name: &str) -> laravel::Result<Product> {
+pub(super) async fn named(name: &str) -> laravel::Result<Product> {
     Product::query().filter(Product::name.eq(name)).first_or_fail().await
 }
 
 /// The new bottles' ids.
-async fn added(demo: &User, product: &Product, new: &NewBottles) -> laravel::Result<Vec<u64>> {
+pub(super) async fn added(demo: &User, product: &Product, new: &NewBottles) -> laravel::Result<Vec<u64>> {
     let added = bottles::add(demo, product.id, new).await?;
     Ok(added.map_or_else(Vec::new, |added| added.bottles.iter().map(|bottle| bottle.id).collect()))
 }
 
-async fn rate(demo: &User, product: &Product, tasted_on: Date, stars: &str, tags: &[&str]) -> laravel::Result<()> {
+pub(super) async fn rate(
+    person: &User,
+    product: &Product,
+    tasted_on: Date,
+    stars: &str,
+    tags: &[&str],
+) -> laravel::Result<Tasting> {
     let tasting = create!(Tasting {
-        user: demo,
+        user: person,
         product: product,
         tasted_on: tasted_on,
         stars: stars.parse::<Decimal>()?,
@@ -104,5 +107,6 @@ async fn rate(demo: &User, product: &Product, tasted_on: Date, stars: &str, tags
         .filter(FlavorTag::name.is_in(tags.iter().copied()))
         .get()
         .await?;
-    tasting.flavor_tags().attach(&tags).await
+    tasting.flavor_tags().attach(&tags).await?;
+    Ok(tasting)
 }
