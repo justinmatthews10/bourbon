@@ -1,5 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 
+import { LegalLinks } from '@/components/legal-links';
 import { Button } from '@/components/ui/button';
 import { useAppName } from '@/lib/app-name';
 
@@ -16,6 +17,10 @@ export default function Welcome() {
                 >
                     <h1 className="font-display text-3xl font-medium tracking-wide">{name}</h1>
                     <p className="mt-3 text-muted-foreground">Your shelf, in your pocket.</p>
+                    <p className="mt-3">
+                        Keep track of the whiskey bottles you own, the ones you've tasted and the ones you want. Rate
+                        each one and note how it tasted. Free, for people 21 and older.
+                    </p>
                     <div className="mt-6 flex flex-wrap justify-center gap-3">
                         <Button asChild size="touch" className="px-6">
                             <Link href="/register" data-testid="welcome-register">
@@ -28,6 +33,7 @@ export default function Welcome() {
                             </Link>
                         </Button>
                     </div>
+                    <LegalLinks className="mt-4" />
                 </section>
             </main>
         </>

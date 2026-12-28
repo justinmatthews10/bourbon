@@ -53,6 +53,7 @@ jobs:
               env:
                   IMAGE: ${{ steps.image.outputs.ref }}
                   # Empty until set up: no Google button, emails go to the log, no photos (bin/deploy).
+                  CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
                   GOOGLE_CLIENT_ID: ${{ vars.GOOGLE_CLIENT_ID_PRODUCTION }}
                   MAIL_FROM_ADDRESS: ${{ vars.MAIL_FROM_ADDRESS_PRODUCTION }}
                   PHOTO_BUCKET: ${{ vars.PHOTO_BUCKET_PRODUCTION }}

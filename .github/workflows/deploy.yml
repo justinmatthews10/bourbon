@@ -89,6 +89,7 @@ jobs:
               env:
                   IMAGE: ${{ vars.GCP_IMAGE_REPO }}/app@${{ steps.build.outputs.digest }}
                   # Empty until set up: no Google button, emails go to the log, no photos (bin/deploy).
+                  CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
                   GOOGLE_CLIENT_ID: ${{ vars.GOOGLE_CLIENT_ID_STAGING }}
                   MAIL_FROM_ADDRESS: ${{ vars.MAIL_FROM_ADDRESS_STAGING }}
                   OWN_SECRETS: ${{ vars.OWN_SECRETS_STAGING }}
