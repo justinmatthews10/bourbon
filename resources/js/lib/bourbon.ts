@@ -9,6 +9,18 @@ export const styleNames: Record<Style, string> = {
     small_batch: 'Small batch',
     single_barrel: 'Single barrel',
     cask_strength: 'Cask strength',
+    rye_whiskey: 'Rye whiskey',
+    straight_rye: 'Straight rye',
+    tennessee: 'Tennessee whiskey',
+    wheat_whiskey: 'Wheat whiskey',
+    american_single_malt: 'American single malt',
+    american_whiskey: 'Other American whiskey',
+    scotch_single_malt: 'Scotch single malt',
+    scotch_blended: 'Blended Scotch',
+    irish: 'Irish whiskey',
+    canadian: 'Canadian whisky',
+    japanese: 'Japanese whisky',
+    world_whisky: 'Whisky from elsewhere',
 };
 
 export const releaseKinds: Record<ReleaseKind, string> = {
