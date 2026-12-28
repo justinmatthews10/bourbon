@@ -333,6 +333,6 @@ fn waits_for(user: &User) -> Condition {
 }
 
 /// For the dot in the navigation, so it runs on every page.
-pub async fn any_waiting(_user: &User) -> laravel::Result<bool> {
-    Ok(false)
+pub async fn any_waiting(user: &User) -> laravel::Result<bool> {
+    Friendship::query().filter(waits_for(user)).exists().await
 }

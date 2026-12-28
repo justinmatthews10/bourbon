@@ -1,7 +1,8 @@
 import { ChangeButton } from '@/components/add-friend';
+import { BlockButton } from '@/components/friend-list';
 import type { FriendRequest } from '@/types/friends';
 
-function Request({ request: { id, name, username } }: { request: FriendRequest }) {
+function Request({ request: { id, person_id: personId, name, username } }: { request: FriendRequest }) {
     const answer = (choice: 'accept' | 'decline') => ({
         method: 'put' as const,
         address: `/friends/requests/${id}`,
@@ -19,12 +20,13 @@ function Request({ request: { id, name, username } }: { request: FriendRequest }
                 <ChangeButton {...answer('decline')} variant="outline" aria-label={`Decline ${name}`}>
                     Decline
                 </ChangeButton>
+                <BlockButton id={personId} name={name} />
             </div>
         </li>
     );
 }
 
-/** People who asked, with Accept and Decline (story 8.2). */
+/** People who asked, with Accept and Decline (story 8.2), and Block (story 8.3). */
 export function FriendRequests({ requests }: { requests: FriendRequest[] }) {
     if (requests.length === 0) return null;
 
