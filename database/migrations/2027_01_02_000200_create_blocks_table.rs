@@ -10,6 +10,7 @@ pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
                 .index()
                 .references("users")
                 .cascade_on_delete();
+            table.string("username").nullable();
             table.timestamps();
 
             table.unique(["user_id", "blocked_id"]);

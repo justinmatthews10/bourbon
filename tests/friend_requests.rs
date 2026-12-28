@@ -551,3 +551,49 @@ async fn story_8_2_a_guest_with_google_lands_on_the_link(app: Application) -> la
         .assert_redirect_contains("/add/robin");
     Ok(())
 }
+
+#[laravel::test]
+async fn sec_friends_trying_usernames_has_a_limit_per_person(app: Application) -> laravel::Result<()> {
+    let me = with_username("me_myself").await?;
+    let other = with_username("Other").await?;
+    app.freeze_time();
+    let look = async |person, page: &str| app.get(page).acting_as(person).await;
+
+    // Search and share links count together.
+    for _ in 0..30 {
+        look(&me, "/friends/find?q=oth").await.assert_ok();
+        look(&me, "/add/other").await.assert_ok();
+    }
+    look(&me, "/friends/find?q=oth").await.assert_status(429);
+    look(&me, "/add/other").await.assert_status(429);
+
+    // Nobody has this one, so the limit of new requests a day doesn't count these.
+    for _ in 0..30 {
+        ask(&app, &me, "nobody_at_all").await.assert_redirect();
+    }
+    ask(&app, &me, "nobody_at_all").await.assert_status(429);
+
+    // A refused username says that it's taken.
+    let settings = json!({ "username": "Other", "shares_stash": true, "shares_wishlist": true, "shares_notes": false });
+    let pick = async |person| send(&app, person, ("PUT", "/friends/settings"), "/profile", settings.clone()).await;
+    for _ in 0..30 {
+        assert_ne!(pick(&me).await.status(), 429);
+    }
+    pick(&me).await.assert_status(429);
+
+    look(&other, "/friends/find?q=me_").await.assert_ok();
+    ask(&app, &other, "nobody_at_all").await.assert_redirect();
+    assert_ne!(pick(&other).await.status(), 429);
+    Ok(())
+}
+
+#[laravel::test]
+async fn story_8_2_an_at_sign_before_a_username_is_ignored(app: Application) -> laravel::Result<()> {
+    let me = with_username("me_myself").await?;
+    with_username("Sam_Sips").await?;
+
+    let found = shown(&app, &me, "/friends/find?q=%20@sam", "found").await;
+    assert_eq!(found[0]["username"], "Sam_Sips");
+    assert_eq!(shown(&app, &me, "/friends/find?q=%20@sam", "q").await, "sam");
+    Ok(())
+}

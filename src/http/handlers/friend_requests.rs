@@ -19,6 +19,7 @@ pub async fn create(user: Authenticated<User>, Params(username): Params<String>)
         "Friends/Add",
         props! {
             person => requests::by_username(&user, &username).await?,
+            is_me => user.username.as_ref().is_some_and(|own| own.eq_ignore_ascii_case(&username)),
             settings => friend_settings::of(&user),
         },
     ))

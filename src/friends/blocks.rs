@@ -33,12 +33,14 @@ pub async fn block(user: &User, person_id: u64) -> laravel::Result<String> {
             return Err(laravel::abort(404));
         };
         row.delete().await?;
+        let person = User::find_or_fail(person_id).await?;
         create!(Block {
             user_id: user.id,
             blocked_id: person_id,
+            username: person.username,
         })
         .await?;
-        Ok(User::find_or_fail(person_id).await?.name)
+        Ok(person.name)
     })
     .await
 }
@@ -60,6 +62,7 @@ pub async fn unblock(user: &User, id: u64) -> laravel::Result<()> {
 pub struct Blocked {
     /// The block's, for undoing it. Not the person's.
     id: u64,
+    /// As it was when they were blocked.
     username: Option<String>,
 }
 
@@ -67,13 +70,12 @@ pub struct Blocked {
 pub async fn blocked_by(user: &User) -> laravel::Result<Vec<Blocked>> {
     let blocks = Block::query()
         .filter(Block::user_id.eq(user.id))
-        .with(Block::blocked)
         .order_by(Block::id.desc())
         .get()
         .await?;
     let blocked = blocks.into_iter().map(|block| Blocked {
         id: block.id,
-        username: block.blocked.username.clone(),
+        username: block.username,
     });
     Ok(blocked.collect())
 }

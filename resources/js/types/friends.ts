@@ -55,6 +55,8 @@ export interface FindProps {
 export interface AddProps {
     /** `null` when nobody has that username, or one of the two blocked the other. */
     person: FoundPerson | null;
+    /** Whether it's their own link. */
+    is_me: boolean;
     /** Without a username of their own, they pick one here first. */
     settings: FriendSettings;
 }

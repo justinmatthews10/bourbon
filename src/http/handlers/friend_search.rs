@@ -12,7 +12,9 @@ pub struct Search {
 }
 
 pub async fn index(user: Authenticated<User>, Query(search): Query<Search>) -> laravel::Result<Page> {
-    let q: String = search.q.trim().chars().take(SEARCH_LENGTH).collect();
+    // Some write a username with an @, as on a friend's page.
+    let typed = search.q.trim().trim_start_matches('@');
+    let q: String = typed.chars().take(SEARCH_LENGTH).collect();
     let found = requests::search(&user, &q).await?;
     Ok(inertia::render("Friends/Find", props! { q, found }))
 }

@@ -21,7 +21,8 @@ pub async fn between(asker: &User, other: &User, state: FriendshipState) -> lara
 pub async fn block(person: &User, blocked: &User) -> laravel::Result<Block> {
     create!(Block {
         user_id: person.id,
-        blocked_id: blocked.id
+        blocked_id: blocked.id,
+        username: blocked.username.clone()
     })
     .await
 }

@@ -89,12 +89,13 @@ function Facts({ bourbon, withActions, whose, headingId }: FactsProps) {
 
 interface DockedDetailsProps {
     details: StashDetails;
-    withActions: boolean;
+    /** In the grid, where a click keeps one here. */
+    canKeep: boolean;
     whose?: Whose;
 }
 
 /** On a wide screen: always there, beside the stash. Dark in light mode too, so everything on it uses the dark colors. */
-export function DockedDetails({ details, withActions, whose = MINE }: DockedDetailsProps) {
+export function DockedDetails({ details, canKeep, whose = MINE }: DockedDetailsProps) {
     const id = React.useId();
     const { shown, kept } = details;
 
@@ -113,16 +114,21 @@ export function DockedDetails({ details, withActions, whose = MINE }: DockedDeta
                         aria-labelledby={id}
                         className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                     >
-                        <Facts bourbon={shown} withActions={withActions && !!kept} whose={whose} headingId={id} />
-                        {withActions && !kept && (
+                        <Facts
+                            bourbon={shown}
+                            withActions={canKeep && !!kept && !whose.theirs}
+                            whose={whose}
+                            headingId={id}
+                        />
+                        {canKeep && !kept && (
                             <p className="mt-2 text-sm text-muted-foreground">
-                                Click it to keep it here and get its buttons.
+                                Click it to keep it here{!whose.theirs && ' and get its buttons'}.
                             </p>
                         )}
                     </div>
                 ) : (
                     <p className="text-sm text-muted-foreground">
-                        {withActions
+                        {canKeep
                             ? 'Point at a bottle to see it here. Click it to keep it here, and again to let it go. With the keyboard, the arrow keys move between bottles, Enter keeps one, and Esc lets it go.'
                             : 'Point at a whiskey to see it here.'}
                     </p>

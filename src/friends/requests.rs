@@ -5,11 +5,12 @@
 
 use std::time::Duration;
 
-use laravel::db::{self, Condition, Raw};
+use laravel::db::{self, Condition};
 use laravel::model::{create, update};
 use laravel::rate_limit::{self, Limit};
 use serde::Serialize;
 
+use super::access::not_blocked;
 use super::lock;
 use crate::models::{Friendship, FriendshipState, User};
 
@@ -70,7 +71,8 @@ pub async fn search(viewer: &User, typed: &str) -> laravel::Result<Vec<Found>> {
     };
     let people = User::query()
         .filter(User::username.starts_with(start))
-        .filter(findable_by(viewer))
+        .filter(User::id.ne(viewer.id))
+        .filter(not_blocked(viewer))
         .order_by(db::raw!("lower(users.username)"))
         .limit(MOST_FOUND)
         .get()
@@ -81,7 +83,7 @@ pub async fn search(viewer: &User, typed: &str) -> laravel::Result<Vec<Found>> {
         | Friendship::high_user_id.eq(viewer.id) & Friendship::low_user_id.is_in(ids);
     let rows = Friendship::query().filter(with_me).get().await?;
     let found = people.into_iter().filter_map(|person| {
-        let row = rows.iter().find(|row| other(row, viewer) == person.id);
+        let row = rows.iter().find(|row| row.other(viewer.id) == person.id);
         Some(Found::new(person.username?, row, viewer.id))
     });
     Ok(found.collect())
@@ -102,8 +104,12 @@ async fn findable(viewer: &User, typed: &str) -> laravel::Result<Option<User>> {
     let Some(username) = as_username(typed) else {
         return Ok(None);
     };
-    let named = User::query().filter(db::raw!("lower(users.username) = {username}"));
-    named.filter(findable_by(viewer)).first().await
+    User::query()
+        .filter(db::raw!("lower(users.username) = {username}"))
+        .filter(User::id.ne(viewer.id))
+        .filter(not_blocked(viewer))
+        .first()
+        .await
 }
 
 /// In lower case. `None` if no username can have these characters.
@@ -113,28 +119,9 @@ fn as_username(typed: &str) -> Option<String> {
     typed.chars().all(allowed).then(|| typed.to_ascii_lowercase())
 }
 
-/// Everyone but the person themselves, and whoever they blocked or were blocked by.
-fn findable_by(viewer: &User) -> Raw {
-    let viewer_id = viewer.id;
-    db::raw!(
-        "users.id <> {viewer_id} and not exists (
-            select 1 from blocks
-            where (user_id = {viewer_id} and blocked_id = users.id) or (user_id = users.id and blocked_id = {viewer_id})
-        )"
-    )
-}
-
 pub(super) async fn between(one: u64, other: u64) -> laravel::Result<Option<Friendship>> {
     let rows = Friendship::query().filter(Friendship::is_between(one, other));
     rows.first().await
-}
-
-fn other(row: &Friendship, person: &User) -> u64 {
-    if row.low_user_id == person.id {
-        row.high_user_id
-    } else {
-        row.low_user_id
-    }
 }
 
 /// What came of asking someone.
@@ -285,12 +272,9 @@ async fn asked_of(user: &User, id: u64) -> laravel::Result<Friendship> {
 
 /// The person's own row, whoever asked, with both people locked. A 404 for anyone else's.
 async fn locked(user: &User, id: u64) -> laravel::Result<Friendship> {
-    let mine = || {
-        let mine = Friendship::low_user_id.eq(user.id) | Friendship::high_user_id.eq(user.id);
-        Friendship::query().filter(mine)
-    };
+    let mine = || Friendship::query().filter(Friendship::involves(user.id));
     let row = mine().find_or_fail(id).await?;
-    lock::both(user, other(&row, user)).await?;
+    lock::both(user, row.other(user.id)).await?;
     // Again, because it can have been answered, taken back or blocked while this waited.
     mine().find_or_fail(id).await
 }
@@ -328,8 +312,7 @@ pub async fn waiting_for(user: &User) -> laravel::Result<Vec<Waiting>> {
 }
 
 fn waits_for(user: &User) -> Condition {
-    let mine = Friendship::low_user_id.eq(user.id) | Friendship::high_user_id.eq(user.id);
-    mine & Friendship::asked_by.ne(user.id) & Friendship::state.eq(FriendshipState::Waiting)
+    Friendship::involves(user.id) & Friendship::asked_by.ne(user.id) & Friendship::state.eq(FriendshipState::Waiting)
 }
 
 /// For the dot in the navigation, so it runs on every page.

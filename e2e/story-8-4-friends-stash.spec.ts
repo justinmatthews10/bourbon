@@ -190,12 +190,14 @@ test('story 8.4: two quick choices on a friend both count', async ({ page }) => 
         await openFriend(page, friend.email);
     });
     // The first answer is still on its way when the second choice is made.
+    const { promise: secondChoice, resolve: chosen } = Promise.withResolvers<void>();
     await page.route('**/sort', async (route) => {
-        await new Promise((resolve) => setTimeout(resolve, 600));
+        await secondChoice;
         await route.continue().catch(() => {});
     });
     await page.getByLabel('Sort', { exact: true }).selectOption({ label: 'Proof' });
     await inCommon(page).click();
+    chosen();
     await expect(page).toHaveURL(/\/friends\/\d+\?common=true$/);
     await expect(page.getByTestId('none-left')).toBeVisible();
     await page.getByRole('link', { name: 'Clear filters' }).click();

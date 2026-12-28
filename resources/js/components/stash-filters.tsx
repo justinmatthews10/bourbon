@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select';
 import { styleNames } from '@/lib/bourbon';
-import { stateNames, statusNames } from '@/lib/shelf';
+import { shelfStates, stateNames, statusNames } from '@/lib/shelf';
 import {
     countFilters,
     describeRatingChoice,
@@ -20,8 +20,6 @@ import type { ShelfState } from '@/types/shelf';
 
 export const FILTERS_BUTTON_ID = 'filters-button';
 
-const allStates: ShelfState[] = ['owned', 'tasted', 'wishlist'];
-
 interface StashTabsProps {
     label: string;
     shown: ShelfState;
@@ -34,7 +32,7 @@ interface StashTabsProps {
 export function StashTabs({ label, shown, wanted, totals }: StashTabsProps) {
     return (
         <nav aria-label={label} className="mt-4 flex border-b">
-            {allStates.map(
+            {shelfStates.map(
                 (state) =>
                     totals[state] !== null && (
                         <Link
@@ -114,7 +112,14 @@ interface StashFiltersProps {
 }
 
 /** The Filters button, and what it opens. A choice counts at once. */
-export function StashFilters({ asked, choices, whose = MINE, states = allStates, children, count }: StashFiltersProps) {
+export function StashFilters({
+    asked,
+    choices,
+    whose = MINE,
+    states = shelfStates,
+    children,
+    count,
+}: StashFiltersProps) {
     const [open, setOpen] = React.useState(false);
     const { filters, q } = asked;
     const active = countFilters(filters);

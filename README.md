@@ -8,7 +8,8 @@ Rust ([Laravel for Rust](docs/tech/laravel-rust-notes.md)) with Inertia, React, 
 You need Docker, [Rust](https://rustup.rs), Node 22 and a few tools. On a Mac:
 
 ```bash
-brew install jq gitleaks cargo-nextest cargo-audit cargo-deny
+brew install jq gitleaks cargo-nextest cargo-audit cargo-deny libpq
+brew link --force libpq # puts psql, which the browser tests use, where the shell finds it
 ```
 
 Then, from the project folder:

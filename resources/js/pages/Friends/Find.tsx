@@ -1,4 +1,5 @@
 import { Link } from '@inertiajs/react';
+import { useState } from 'react';
 
 import { AddFriend, PersonActions } from '@/components/add-friend';
 import { AppLayout } from '@/layouts/app-layout';
@@ -16,17 +17,21 @@ function describe(q: string, count: number) {
 }
 
 export default function FriendsFind({ q, found }: FindProps) {
+    const [typed, setTyped] = useState(q);
+    // Until the answer is there, asking for more letters is out of date.
+    const enough = typed.trim().replace(/^@/, '').length >= SHORTEST;
+
     return (
         <AppLayout title="Add a friend" tabBarAtEnd>
             <div className="mx-auto max-w-[720px]">
                 <h1 className="mb-4 font-display text-2xl font-medium">Add a friend</h1>
-                <AddFriend q={q} />
+                <AddFriend q={q} onType={setTyped} />
                 <p
                     role="status"
                     data-testid="result-count"
                     className="mt-3 text-sm wrap-anywhere text-muted-foreground"
                 >
-                    {describe(q, found.length)}
+                    {!(enough && q.length < SHORTEST) && describe(q, found.length)}
                 </p>
                 {found.length > 0 && (
                     <ul data-testid="found" className="mt-3 rounded-lg border-2 bg-panel">

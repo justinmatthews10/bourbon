@@ -65,7 +65,11 @@ impl Friend {
 
 /// The person's friend with this id. A 404 for anyone else, the same as for someone who doesn't exist.
 pub async fn friend(viewer: &User, id: u64) -> laravel::Result<Friend> {
-    let friend = User::query().filter(is_friend_of(viewer)).find_or_fail(id).await?;
+    let friend = User::query()
+        .filter(is_friend_of(viewer))
+        .filter(not_blocked(viewer))
+        .find_or_fail(id)
+        .await?;
     Ok(Friend::new(friend))
 }
 
@@ -73,6 +77,7 @@ pub async fn friend(viewer: &User, id: u64) -> laravel::Result<Friend> {
 pub async fn friends(viewer: &User) -> laravel::Result<Vec<Friend>> {
     let friends = User::query()
         .filter(is_friend_of(viewer))
+        .filter(not_blocked(viewer))
         .order_by(db::raw!("lower(users.name)"))
         .order_by(User::id)
         .get()
@@ -80,7 +85,7 @@ pub async fn friends(viewer: &User) -> laravel::Result<Vec<Friend>> {
     Ok(friends.into_iter().map(Friend::new).collect())
 }
 
-/// Blocking someone deletes the friendship. Looking at blocks here too means a row left behind can't show anything.
+/// Always with `not_blocked`. Blocking someone deletes the friendship, but then a row left behind can't show anything.
 fn is_friend_of(viewer: &User) -> Raw {
     let viewer_id = viewer.id;
     db::raw!(
@@ -88,7 +93,15 @@ fn is_friend_of(viewer: &User) -> Raw {
             select high_user_id from friendships where low_user_id = {viewer_id} and state = 'accepted'
             union all
             select low_user_id from friendships where high_user_id = {viewer_id} and state = 'accepted'
-        ) and not exists (
+        )"
+    )
+}
+
+/// Whoever the person didn't block, and wasn't blocked by.
+pub(super) fn not_blocked(viewer: &User) -> Raw {
+    let viewer_id = viewer.id;
+    db::raw!(
+        "not exists (
             select 1 from blocks
             where (user_id = {viewer_id} and blocked_id = users.id) or (user_id = users.id and blocked_id = {viewer_id})
         )"

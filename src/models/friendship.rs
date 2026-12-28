@@ -49,4 +49,18 @@ impl Friendship {
         let (low, high) = Self::pair(one, other);
         Self::low_user_id.eq(low) & Self::high_user_id.eq(high)
     }
+
+    /// The person's own rows, whoever asked.
+    pub fn involves(person: u64) -> Condition {
+        Self::low_user_id.eq(person) | Self::high_user_id.eq(person)
+    }
+
+    /// The one of the two who isn't `person`.
+    pub fn other(&self, person: u64) -> u64 {
+        if self.low_user_id == person {
+            self.high_user_id
+        } else {
+            self.low_user_id
+        }
+    }
 }

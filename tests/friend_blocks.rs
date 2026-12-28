@@ -298,3 +298,25 @@ async fn story_8_3_dot_for_a_request(app: Application) -> laravel::Result<()> {
     }
     Ok(())
 }
+
+#[laravel::test]
+async fn sec_friends_a_new_username_stays_unknown_to_whoever_blocked_them(app: Application) -> laravel::Result<()> {
+    let me = with_username("me_myself").await?;
+    let mut other = with_username("Old_Name").await?;
+    befriend(&me, &other).await?;
+    send(
+        &app,
+        &me,
+        ("POST", "/friends/blocks"),
+        "/friends",
+        json!({ "person": other.id }),
+    )
+    .await
+    .assert_redirect();
+    update!(other { username: "New_Name" }).await?;
+
+    let page = app.get("/friends").acting_as(&me).await;
+    page.assert_ok();
+    page.assert_inertia().equals("blocked.0.username", "Old_Name");
+    Ok(())
+}

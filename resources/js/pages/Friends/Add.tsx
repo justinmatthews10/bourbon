@@ -1,4 +1,4 @@
-import { Link, usePage } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 
 import { PersonActions } from '@/components/add-friend';
 import { FriendSettingsForm } from '@/components/friend-settings';
@@ -51,14 +51,11 @@ function Nobody({ own }: { own: boolean }) {
 }
 
 /** Where a share link goes (story 8.2). */
-export default function FriendsAdd({ person, settings }: AddProps) {
-    const asked = usePage().url.split('?')[0]!.split('/').pop()!;
-    const own = settings.username !== null && asked.toLowerCase() === settings.username.toLowerCase();
-
+export default function FriendsAdd({ person, is_me: isMe, settings }: AddProps) {
     return (
         <AppLayout title="Add a friend" tabBarAtEnd>
             <div className="mx-auto grid max-w-[720px] gap-4">
-                {person ? <Person person={person} settings={settings} /> : <Nobody own={own} />}
+                {person ? <Person person={person} settings={settings} /> : <Nobody own={isMe} />}
                 <p>
                     <Link href="/friends" className="inline-flex min-h-11 items-center underline">
                         Go to Friends

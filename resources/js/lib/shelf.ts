@@ -1,5 +1,8 @@
 import type { BottleCounts, BottleStatus, ShelfState } from '@/types/shelf';
 
+/** In the order of the tabs. */
+export const shelfStates: ShelfState[] = ['owned', 'tasted', 'wishlist'];
+
 export const stateNames: Record<ShelfState, string> = { owned: 'Owned', tasted: 'Tasted', wishlist: 'Wishlist' };
 
 export const statusNames: Record<BottleStatus, string> = { sealed: 'Sealed', open: 'Open', finished: 'Finished' };

@@ -1,8 +1,8 @@
 import { Link } from '@inertiajs/react';
-import { useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 
 import { ChangeButton } from '@/components/add-friend';
-import { RequestProblem } from '@/components/request-problem';
+import { ConfirmDialog } from '@/components/confirm-dialog';
 import { Button } from '@/components/ui/button';
 import type { BlockedPerson, Friend } from '@/types/friends';
 
@@ -16,73 +16,26 @@ interface AskFirstProps {
     children: ReactNode;
 }
 
-/** A button that asks before it ends something with someone. The page that comes back no longer has them, or this. */
+/** A button that asks before it ends something with someone. */
 function AskFirst({ label, name, change, children }: AskFirstProps) {
-    const id = useId();
-    const [open, setOpen] = useState(false);
-    const dialog = useRef<HTMLDialogElement>(null);
-    const opener = useRef<HTMLButtonElement>(null);
-
-    // The browser's own dialog: it keeps focus inside and closes on Esc.
-    useEffect(() => {
-        if (open) dialog.current?.showModal();
-    }, [open]);
-
-    function closed() {
-        setOpen(false);
-        // Safari doesn't do this by itself, because it doesn't focus a button that's clicked.
-        opener.current?.focus();
-    }
-
     return (
-        <>
-            <Button
-                ref={opener}
-                type="button"
-                variant="outline"
-                size="touch"
-                aria-label={`${label} ${name}`}
-                aria-haspopup="dialog"
-                onClick={() => setOpen(true)}
-            >
-                {label}
-            </Button>
-            <dialog
-                ref={dialog}
-                role="alertdialog"
-                aria-labelledby={`${id}-title`}
-                aria-describedby={`${id}-text`}
-                onClose={closed}
-                className="m-auto w-[calc(100%-2rem)] max-w-md rounded-lg border-2 bg-panel p-5 text-foreground backdrop:bg-black/60"
-            >
-                {open && (
-                    <>
-                        <h2 id={`${id}-title`} className="text-lg font-medium wrap-anywhere">
-                            {label} {name}?
-                        </h2>
-                        <p id={`${id}-text`} className="mt-2 mb-5">
-                            {children}
-                        </p>
-                        {/* The page behind can't be read while this is open, so a failed try is explained here too. */}
-                        <RequestProblem />
-                        <div className="flex flex-wrap gap-3">
-                            {/* First, so it has focus when the dialog opens. */}
-                            <Button
-                                type="button"
-                                variant="outline"
-                                size="touch"
-                                onClick={() => dialog.current?.close()}
-                            >
-                                Cancel
-                            </Button>
-                            <ChangeButton {...change} variant="destructive" data-testid="confirm">
-                                {label}
-                            </ChangeButton>
-                        </div>
-                    </>
-                )}
-            </dialog>
-        </>
+        <ConfirmDialog
+            label={label}
+            name={`${label} ${name}`}
+            title={`${label} ${name}?`}
+            answers={({ cancel, onSending }) => (
+                <div className="flex flex-wrap gap-3">
+                    <Button type="button" variant="outline" size="touch" onClick={cancel}>
+                        Cancel
+                    </Button>
+                    <ChangeButton {...change} onSending={onSending} variant="destructive" data-testid="confirm">
+                        {label}
+                    </ChangeButton>
+                </div>
+            )}
+        >
+            {children}
+        </ConfirmDialog>
     );
 }
 
@@ -129,7 +82,7 @@ function FriendRow({ friend: { id, name, username } }: { friend: Friend }) {
 }
 
 function BlockedRow({ blocked: { id, username } }: { blocked: BlockedPerson }) {
-    const name = username ?? 'Someone who has no username now';
+    const name = username ?? 'Someone without a username';
 
     return (
         <li
@@ -154,7 +107,11 @@ export function FriendList({ friends, blocked }: { friends: Friend[]; blocked: B
     return (
         <>
             {friends.length > 0 && (
-                <section data-testid="friend-list" className="rounded-lg border-2 bg-panel p-4">
+                <section
+                    id="your-friends"
+                    data-testid="friend-list"
+                    className="scroll-mt-4 rounded-lg border-2 bg-panel p-4"
+                >
                     <h2 className="text-lg font-medium">Your friends</h2>
                     <ul>
                         {friends.map((friend) => (
