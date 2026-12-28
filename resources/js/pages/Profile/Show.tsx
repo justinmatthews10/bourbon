@@ -2,9 +2,11 @@ import { Link, usePage } from '@inertiajs/react';
 
 import { AccountForm } from '@/components/account-form';
 import { Field } from '@/components/field';
+import { FriendSettingsForm } from '@/components/friend-settings';
 import { LegalLinks } from '@/components/legal-links';
 import { Input } from '@/components/ui/input';
 import { AppLayout } from '@/layouts/app-layout';
+import type { FriendSettings } from '@/types/friends';
 
 interface LoginMethods {
     password: boolean;
@@ -73,9 +75,14 @@ function PhoneLogins({ count }: { count: number }) {
 interface ProfileShowProps {
     logs_in_with: LoginMethods;
     phone_logins: number;
+    settings: FriendSettings;
 }
 
-export default function ProfileShow({ logs_in_with: loginMethods, phone_logins: phoneLogins }: ProfileShowProps) {
+export default function ProfileShow({
+    logs_in_with: loginMethods,
+    phone_logins: phoneLogins,
+    settings,
+}: ProfileShowProps) {
     const { user } = usePage().props.auth;
 
     return (
@@ -109,6 +116,9 @@ export default function ProfileShow({ logs_in_with: loginMethods, phone_logins: 
                         </dd>
                     </div>
                 </dl>
+                <div className="mt-10">
+                    <FriendSettingsForm settings={settings} />
+                </div>
                 <Downloads />
                 {phoneLogins > 0 && <PhoneLogins count={phoneLogins} />}
                 <Link
