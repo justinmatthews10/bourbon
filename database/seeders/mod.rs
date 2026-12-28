@@ -1,3 +1,4 @@
+pub mod analytics_shelf;
 mod catalog;
 mod friends;
 mod review_queue;
@@ -21,6 +22,7 @@ pub async fn database() -> laravel::Result<()> {
 
     // `demo` owns the demo shelf and has three friends (`friends`). `demo2` is the second user for ownership checks, and
     // nobody's friend.
+    // `stats` has a shelf that fills every chart (`analytics_shelf`).
     // `admin` is the only admin.
     create!(User::factory() { name: "Demo User", email: "demo@example.test", username: "demo_user" }).await?;
     create!(User::factory() { name: "Second Demo User", email: "demo2@example.test" }).await?;
@@ -37,5 +39,6 @@ pub async fn database() -> laravel::Result<()> {
         .ok_or_else(|| laravel::Error::msg("the demo person is missing"))?;
     stash::seed(&demo).await?;
     friends::seed(&demo).await?;
+    analytics_shelf::seed().await?;
     Ok(())
 }

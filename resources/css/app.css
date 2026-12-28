@@ -25,6 +25,7 @@
     --gold-text: oklch(0.47 0.09 70);
     --primary: oklch(0.43 0.11 45);
     --on-primary: oklch(0.985 0.012 85);
+    --chart-context: oklch(0.62 0.02 60);
     --destructive: oklch(0.5 0.19 27);
     --tip-bg: oklch(0.2 0.025 280);
     --tip-ink: oklch(0.93 0.015 85);
@@ -62,6 +63,7 @@
     --gold-text: oklch(0.8 0.11 82);
     --primary: oklch(0.78 0.12 72);
     --on-primary: oklch(0.17 0.012 60);
+    --chart-context: oklch(0.55 0.02 70);
     --tip-bg: oklch(0.13 0.02 280);
     --tip-ink: oklch(0.93 0.015 85);
     --tip-gold: oklch(0.82 0.12 85);
@@ -85,6 +87,7 @@
         --gold-text: oklch(0.8 0.11 82);
         --primary: oklch(0.78 0.12 72);
         --on-primary: oklch(0.17 0.012 60);
+        --chart-context: oklch(0.55 0.02 70);
         --tip-bg: oklch(0.13 0.02 280);
         --tip-ink: oklch(0.93 0.015 85);
         --tip-gold: oklch(0.82 0.12 85);
@@ -121,6 +124,7 @@
     --color-ring: var(--gold-text);
 
     /* bourbon-specific */
+    --color-chart-context: var(--chart-context);
     --color-panel: var(--panel);
     --color-slot: var(--slot);
     --color-trim: var(--trim);

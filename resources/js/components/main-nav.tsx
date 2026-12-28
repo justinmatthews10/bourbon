@@ -19,6 +19,11 @@ const places = [
         icon: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0zM16 4.5a3.5 3.5 0 0 1 0 6.5M18 14.5a6.5 6.5 0 0 1 3.5 5.5',
     },
     {
+        href: '/analytics',
+        label: 'Stats',
+        icon: 'M4 20h16M6 20v-7h3v7M10.5 20V5h3v15M15 20V10h3v10',
+    },
+    {
         href: '/recommendations',
         label: 'For you',
         icon: 'M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z',

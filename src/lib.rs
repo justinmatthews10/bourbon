@@ -1,4 +1,5 @@
 mod actions;
+pub mod analytics;
 pub mod api_tokens;
 mod app;
 pub mod catalog;

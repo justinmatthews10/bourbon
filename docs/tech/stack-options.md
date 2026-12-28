@@ -10,7 +10,7 @@
 | UI library | React 19 + TypeScript | Default scaffold. The skills carry over to the Expo phone app later. |
 | Styling | Tailwind CSS v4 | Default scaffold. |
 | Components | shadcn/ui (copy-in components on Tailwind) | Buttons, forms, dialogs, tabs without a heavy dependency. Flux UI for React is still beta. |
-| Charts | shadcn/ui Charts (Recharts) | Already in our component set; follows the Tailwind theme and dark mode. Added 2026-12-22 for the analytics page. |
+| Charts | Drawn by hand, in `resources/js/components/charts/` | Chosen over shadcn/ui Charts (Recharts) in Phase 6: its wrapper puts a `<style>` into the page, which our security policy blocks. Bars are plain HTML and the one scatter chart is SVG, so there's no extra package. |
 | Build tool | Vite (scaffold default) | |
 
 Not chosen: server-rendered MiniJinja views + htmx. Simpler, but a worse fit for a rich interactive UI and the future React Native app.

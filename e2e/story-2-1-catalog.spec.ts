@@ -100,14 +100,14 @@ test('story 2.1: opening a result right after typing is not undone by the search
 test('story 2.1: more pages, no match, and a missing bourbon', async ({ page }) => {
     await openCatalog(page);
     const pages = page.getByRole('navigation', { name: 'Pages of results' });
-    await expect(pages).toContainText('Page 1 of 2');
+    // Two or three: the review tests approve bourbons while this runs. Theirs start with Z, after the last sample.
+    await expect(pages).toContainText(/Page 1 of [23]/);
     const firstName = await results(page).first().innerText();
     await pages.getByRole('link', { name: 'Next' }).click();
-    await expect(pages).toContainText('Page 2 of 2');
-    // Not a count: the review tests approve bourbons while this runs. Theirs start with Z, after the last sample.
+    await expect(pages).toContainText(/Page 2 of [23]/);
     await expect(results(page).filter({ hasText: 'Tin Rooster Full Crow' })).toHaveCount(1);
     await page.goBack();
-    await expect(pages).toContainText('Page 1 of 2');
+    await expect(pages).toContainText(/Page 1 of [23]/);
     expect(await results(page).first().innerText()).toBe(firstName);
 
     await search(page).fill('zzz');

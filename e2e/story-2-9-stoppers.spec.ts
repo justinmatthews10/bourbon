@@ -83,8 +83,9 @@ test('story 2.9: the picker works with the arrow keys, and knows a spare', async
     await withLetters(page, ['B']);
     await openBourbon(page, NAME);
     await page.getByRole('link', { name: 'Add bottle' }).click();
-    await page.getByRole('radio', { name: 'Not sure yet' }).focus();
-    await page.keyboard.press('ArrowRight');
+    // Not with an arrow from "Not sure yet": it's the last one, and Safari doesn't go round to the first.
+    await page.getByRole('radio', { name: 'B, have it' }).focus();
+    await page.keyboard.press('Space');
     await expect(page.getByRole('radio', { name: 'B, have it' })).toBeChecked();
     await expect(picked(page)).toHaveText('You have this letter already, so it counts as a spare.');
     await page.keyboard.press('ArrowRight');

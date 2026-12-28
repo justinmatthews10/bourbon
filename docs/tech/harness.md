@@ -54,6 +54,7 @@ Rule: **every MVP story gets at least one HTTP test named after it** (e.g. `stor
 - flavor tags
 - ~20 sample bourbons
 - a demo shelf with bottles in every status (sealed, open, finished, and one bourbon whose last bottle is finished), with prices, purchase dates over 12 months and tagged tastings, enough to draw every analytics chart, plus one bottle with no price
+- `stats@example.test`, whose shelf fills every analytics chart (`tests/fixtures/analytics_shelf`, with its dates moved to the present)
 - a demo user, a second demo user (for ownership checks) and an admin user (test-only credentials, stored in `.env.example`)
 - a big-shelf seed (200 bottles across every state and status) for volume testing, run on request
 
