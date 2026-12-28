@@ -245,3 +245,24 @@ test('leaving a form: only spaces typed is nothing to lose', async ({ page }) =>
     await heading(page, 'Paper Heron');
     expect(answers.asked).toEqual([]);
 });
+
+test('leaving a form: a save that interrupts a slow leave does not switch the question off', async ({ page }) => {
+    await openEditBottle(page);
+    const answers = answer(page);
+    answers.leave = true;
+    // The next page never arrives.
+    await page.route(/\/catalog\/\d+$/, () => {});
+    await page.getByLabel('Store').fill('x'.repeat(300));
+    await backLink(page).click();
+    await expect.poll(() => answers.asked).toEqual([QUESTION]);
+
+    const saved = page.waitForResponse((response) => response.request().method() === 'PUT');
+    await page.getByTestId('bottle-submit').click();
+    await saved;
+    await expect(page.getByTestId('bottle-submit')).toHaveText('Save');
+    await expect(page.getByRole('heading', { name: 'Change this bottle' })).toBeVisible();
+
+    answers.leave = false;
+    await backLink(page).click();
+    await expect.poll(() => answers.asked).toEqual([QUESTION, QUESTION]);
+});

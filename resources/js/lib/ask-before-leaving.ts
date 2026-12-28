@@ -106,15 +106,18 @@ function askOnBack() {
 /** Call it before the app starts, so it hears of Back before Inertia does. */
 export function askBeforeLeaving() {
     askOnBack();
+    let loadingFully = false;
     // Saving is never a `get`. An `async` one only refreshes the page they're on.
     router.on('before', (event) => {
         const { visit } = event.detail;
-        if (visit.method !== 'get' || visit.async) return;
+        if (visit.async) return;
+        loadingFully = false;
+        // Saving instead of leaving: if it's refused, they're still here.
+        if (visit.method !== 'get') return stillHere();
         if (!mayLeave()) return false;
         // Another question, such as the one about a photo, can still keep them here.
         window.setTimeout(() => event.defaultPrevented && stillHere());
     });
-    let loadingFully = false;
     router.on('location', () => void (loadingFully = true));
     // The next page is there by now, or it couldn't be loaded.
     router.on('finish', ({ detail: { visit } }) => {

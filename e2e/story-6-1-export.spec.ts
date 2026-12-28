@@ -64,11 +64,15 @@ test('story 6.1: download your data, and log out all phones', async ({ page, req
 test('story 6.1: phone logins at the same moment all work', async ({ page, request }) => {
     const { email, password } = newAccount();
     await signUpNew(page, { name: 'Sam Taster', email, password });
+    // An address of its own, because so many logins would use up the limit of the other tests.
+    const part = () => Math.floor(Math.random() * 250) + 1;
+    const from = { 'x-forwarded-for': `10.9.${part()}.${part()}` };
     for (let round = 0; round < 4; round++) {
         const logins = await Promise.all(
-            [1, 2, 3, 4].map(() => request.post('/api/login', { data: { email, password } })),
+            [1, 2, 3, 4].map(() => request.post('/api/login', { headers: from, data: { email, password } })),
         );
         for (const login of logins) {
+            expect(login.status()).toBe(200);
             const { token } = await login.json();
             const headers = { Authorization: `Bearer ${token}` };
             expect((await request.get('/api/me/export', { headers })).status()).toBe(200);

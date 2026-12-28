@@ -62,7 +62,8 @@ meaning of one raises it.
   without saying whose it is, except for what someone wrote in their notes or store names.
 
 The CSV files are tables of the same data: `stash.csv`, `bottles.csv` and `ratings.csv`. Some details are only in the JSON,
-such as styles, mashbill, price range, and the kind and proof of a release. `Bottles left` counts sealed and open ones. A cell that a spreadsheet would run
+such as styles, mashbill, price range, and the kind and proof of a release. `Added on (UTC)` can be a day later than
+where the person lives. `Bottles left` counts sealed and open ones. A cell that a spreadsheet would run
 as a formula gets a `'` in front.
 
 ## With a phone app

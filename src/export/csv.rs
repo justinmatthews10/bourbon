@@ -14,7 +14,7 @@ pub fn stash(export: &Export) -> String {
         "Age (years)",
         "Rarity",
         "On your shelf",
-        "Added on",
+        "Added on (UTC)",
         "Bottles left",
         "Latest rating",
     ];
