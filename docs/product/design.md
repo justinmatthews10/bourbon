@@ -33,6 +33,9 @@ The genre influences are classic fantasy MMOs: item rarity tiers, tooltip line o
 | Add bottle flow (2.1–2.3, 2.5) | Light | A form; only the confirmation toast is themed |
 | Bottle status: open / finish / undo (2.7) | Light | Fast taps; the word is the status |
 | Rate and review (3.1, 3.2) | Light | Writing notes needs calm, not chrome |
+| Friends: feed, requests, list, search (8.2, 8.3, 8.5) | Light | News and answers have to be quick to read |
+| A friend's stash (8.4) | As your own stash | The same grid, list and search, without buttons that change it |
+| Username and what friends see (8.1) | Plain | Principle 6: privacy |
 | Stats page (7.x) | Light | Gold-trimmed header; charts follow the dataviz rules, and rarity colors are never used for chart series |
 | Sign up, log in, age gate, reset (0.1–0.4) | Plain | Principle 6 |
 | Profile, export, delete account (0.3, 6.1) | Plain | Principle 6 |
@@ -163,6 +166,8 @@ Built with Tailwind's `sm` / `lg` breakpoints (640 / 1024). The `ux-reviewer` ta
 | Rarity: Common, Uncommon, Rare, Epic, Legendary | (shown only with pips) |
 | Your stats | Character sheet, Level, XP |
 | Sealed, Open, Finished | Killed, Emptied (killed is a search alias only) |
+| Friends; "Add", "Requested", "Accept", "Decline" | Party, Guild, Followers |
+| "Sam found Blanton's" (off the wishlist) | Loot, Drop |
 | Achievement (later) | Badge, Trophy |
 
 **Never use:** Blizzard or WoW names, places, factions or terms (Azeroth, Horde, Alliance, soulbound, "binds when picked up", hearthstone, "/roll", gold as a currency); anything about how much or how fast you drink (chug, streak, kill count, "drink up"); "please", "successfully", "simply".
@@ -171,6 +176,8 @@ Built with Tailwind's `sm` / `lg` breakpoints (640 / 1024). The `ux-reviewer` ta
 - Stash: "Your stash is empty." / "Add the first bottle you own." / button *Add bottle*
 - Wishlist: "Your wishlist is empty." / "Add a bourbon you're looking for and it'll wait here." / *Add to wishlist*
 - Search, no match: "Nothing in your shelf matches "blan"." / *Search the catalog*
+- Friends: "No friends here yet." / "Search for a username, or share yours." / *Share*
+- Friends feed: "Nothing new from your friends."
 - Tastings: "No tastings yet." / "Rate a pour to start your notes." / *Rate a pour*
 - Stats below the minimum: the story's own line, e.g. "Rate and price 5 bourbons to see whether price matches your taste."
 
@@ -181,6 +188,8 @@ Built with Tailwind's `sm` / `lg` breakpoints (640 / 1024). The `ux-reviewer` ta
 - "Couldn't send your photo. Check your connection and try again."
 - "Couldn't save the bottle. Check your connection and try again."
 - "That email is already registered. Log in instead."
+- "That username is taken. Try another."
+- "Nobody here has that username."
 
 **Toasts**
 - "Added to your stash"

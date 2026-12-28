@@ -33,7 +33,7 @@ Each record: the decision, why, and what it rules out. Date: 2026-12-12.
 ## F. Trust and legal
 - 21+ age gate at signup.
 - No selling, price brokering, or trading of bottles.
-- Shelves, bottles and tastings are private by default.
+- Shelves, bottles and tastings are private by default. Friends a person agreed to can see part of them (M).
 - Users can export and delete all their data.
 - Every catalog image has a recorded source and license (see `catalog.md`).
 
@@ -106,5 +106,18 @@ Each record: the decision, why, and what it rules out. Date: 2026-12-12.
 **Not renamed:** the repository, everything at Google, Neon and Cloudflare, the secrets, and `bourbon-export` in the export file, which other programs may read.
 **Nothing gets bought** (2026-12-27): no domain, and $0 a month is the aim. The live site uses the free address from Google, and reset emails start switched off (`docs/tech/before-production.md`).
 
+## M. Friends (2026-12-27)
+**Decided by the user:** friends only, no public profiles. Adding someone happens in the app. Friends is built before Analytics.
+**Decided in the plan, easy to change:** everything below.
+- **Usernames are how people are found.** Picking one is the choice to be findable, so nobody who already uses the app shows up by themselves. Search shows usernames only, never names, emails or numbers. Searching by name or email would tell strangers who has an account, which login and password reset avoid (story 0.1, 0.4).
+- **Both say yes.** One asks, the other accepts. A share link only opens the right username, so a forwarded one gives nothing away and it can be used again.
+- **What friends see:** name, username, and by switch: stash with stars and flavors (starts on), wishlist (on), written notes (off, because people wrote them when the app promised nobody could read them).
+- **Never, whatever the switches say:** price, store, every bottle date, finished bottles, photos, email, date of birth, whiskeys that aren't approved.
+- **Finished bottles stay private** because the app never shows how much or how fast someone drinks (`design.md` principle 4). For the same reason there are no leaderboards.
+- **Saying no is quiet.** Nobody is told they were declined, removed or blocked.
+- **No likes, comments, emails or phone notifications.** Friends has a dot.
+
+**Rules out:** followers, public profiles, contact upload, feeds of strangers.
+
 ## G. Social is a later phase
-**Decision:** Private at launch. Friends and sharing are in `optional-features.md`.
+**Decision:** Private at launch. *Since 2026-12-27:* friends are planned as Phase 7 (M), before Analytics.
