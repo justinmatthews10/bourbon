@@ -1,0 +1,13 @@
+{
+    "name": "Dad's Hat Pennsylvania Rye",
+    "brand": "Dad's Hat",
+    "distillery": "Mountain Laurel Spirits",
+    "styles": ["straight_rye"],
+    "proof": 95,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A Pennsylvania rye made in Bristol, in the old style of the state where American rye whiskey first grew. This is the straight rye at 95 proof.",
+    "aliases": ["Dads Hat Rye"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

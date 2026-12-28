@@ -1,0 +1,13 @@
+{
+    "name": "I.W. Harper 15 Year",
+    "brand": "I.W. Harper",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon"],
+    "proof": 86,
+    "age": 15,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A fifteen-year-old Kentucky bourbon in a cut-glass style decanter, bottled at 86 proof. The brand was a big export for decades before it came back to American shelves in 2015.",
+    "aliases": ["IW Harper 15"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

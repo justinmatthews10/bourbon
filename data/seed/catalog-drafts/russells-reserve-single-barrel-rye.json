@@ -1,0 +1,12 @@
+{
+    "name": "Russell's Reserve Single Barrel Rye",
+    "brand": "Russell's Reserve",
+    "distillery": "Wild Turkey",
+    "styles": ["straight_rye", "single_barrel"],
+    "proof": 104,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A single barrel rye from Wild Turkey, bottled at 104 proof without chill filtering.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

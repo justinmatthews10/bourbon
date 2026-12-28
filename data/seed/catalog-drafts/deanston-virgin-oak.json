@@ -1,0 +1,15 @@
+{
+    "name": "Deanston Virgin Oak",
+    "brand": "Deanston",
+    "distillery": "Deanston",
+    "styles": ["scotch_single_malt"],
+    "proof": 92.6,
+    "age": "NAS",
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$",
+    "description": "A Highland malt finished in new oak barrels, like those used for bourbon. The distillery is in an old cotton mill.",
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

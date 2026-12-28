@@ -8,6 +8,8 @@ const bands: [Style, string][] = [
     ['bottled_in_bond', 'fill-(--bottle-bonded)'],
     ['wheated', 'fill-(--bottle-wheated)'],
     ['high_rye', 'fill-(--bottle-high-rye)'],
+    ['straight_rye', 'fill-(--bottle-high-rye)'],
+    ['rye_whiskey', 'fill-(--bottle-high-rye)'],
     ['cask_strength', 'fill-(--bottle-cask-strength)'],
     ['single_barrel', 'fill-(--bottle-single-barrel)'],
     ['small_batch', 'fill-(--bottle-small-batch)'],

@@ -1,0 +1,13 @@
+{
+    "name": "WhistlePig 15 Year",
+    "brand": "WhistlePig",
+    "distillery": "WhistlePig",
+    "styles": ["straight_rye"],
+    "proof": 92,
+    "age": 15,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A fifteen-year-old rye finished in barrels made from oak that grew on WhistlePig's farm in Vermont. It is 92 proof.",
+    "aliases": ["WhistlePig Estate Oak 15"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186269", "https://data.iowa.gov/catalog/dataset/1029"]
+}

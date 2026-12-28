@@ -1,0 +1,13 @@
+{
+    "name": "W.L. Weller Single Barrel",
+    "brand": "W.L. Weller",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon", "wheated", "single_barrel"],
+    "proof": 97,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The Weller with the orange label: a wheated bourbon from one barrel at a time, bottled at 97 proof.",
+    "aliases": ["Weller Single Barrel"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178276", "https://data.iowa.gov/catalog/dataset/1029"]
+}

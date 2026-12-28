@@ -1,0 +1,16 @@
+{
+    "name": "Maker's Mark 101",
+    "brand": "Maker's Mark",
+    "distillery": "Maker's Mark",
+    "styles": ["straight_bourbon", "wheated"],
+    "proof": 101,
+    "age": "NAS",
+    "mashbill": { "corn": 70, "rye": 0, "wheat": 16, "barley": 14 },
+    "price_range": "$$",
+    "description": "Maker's Mark at 101 proof, a stronger bottling of the same wheated bourbon. It was first sold in airports and overseas.",
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/186914",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.makersmark.com/how-its-made"
+    ]
+}

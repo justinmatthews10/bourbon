@@ -1,0 +1,16 @@
+{
+    "name": "Ledaig 10 Year",
+    "brand": "Ledaig",
+    "distillery": "Tobermory",
+    "styles": ["scotch_single_malt"],
+    "proof": 92.6,
+    "age": 10,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$",
+    "description": "The smoky malt made at the Tobermory distillery on Mull. The name is said \"Led-chig\".",
+    "aliases": ["Ledaig 10"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

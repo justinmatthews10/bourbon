@@ -1,0 +1,13 @@
+{
+    "name": "Green River Rye",
+    "brand": "Green River",
+    "distillery": "Green River Distilling",
+    "styles": ["straight_rye"],
+    "proof": 95,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Kentucky straight rye from Owensboro with a very high share of rye. It is bottled at 95 proof.",
+    "aliases": ["Green River Kentucky Straight Rye"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,17 @@
+{
+    "name": "Rabbit Hole Heigold",
+    "brand": "Rabbit Hole",
+    "distillery": "Rabbit Hole",
+    "styles": ["straight_bourbon", "high_rye"],
+    "proof": 95,
+    "age": "NAS",
+    "mashbill": { "corn": 70, "rye": 25, "wheat": 0, "barley": 5 },
+    "price_range": "$$",
+    "description": "A high-rye bourbon in which the rye is malted, named after a German stonecutter whose carved house front still stands in Louisville.",
+    "aliases": ["Heigold"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/178738",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.rabbitholedistillery.com/pages/beyond-the-label"
+    ]
+}

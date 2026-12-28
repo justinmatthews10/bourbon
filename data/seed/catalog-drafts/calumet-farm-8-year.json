@@ -1,0 +1,12 @@
+{
+    "name": "Calumet Farm 8 Year",
+    "brand": "Calumet Farm",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon"],
+    "proof": 90,
+    "age": 8,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "An eight-year-old Kentucky bourbon that carries the name of Lexington's Calumet horse farm. It is bottled at 90 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/185731", "https://data.iowa.gov/catalog/dataset/1029"]
+}

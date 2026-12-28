@@ -1,0 +1,13 @@
+{
+    "name": "Wild Turkey Kentucky Spirit",
+    "brand": "Wild Turkey",
+    "distillery": "Wild Turkey",
+    "styles": ["straight_bourbon", "single_barrel"],
+    "proof": 101,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A single barrel version of Wild Turkey 101, picked by master distiller Jimmy Russell. For years its bottle stopper was shaped like a turkey's tail.",
+    "aliases": ["Kentucky Spirit"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/176255", "https://data.iowa.gov/catalog/dataset/1029"]
+}

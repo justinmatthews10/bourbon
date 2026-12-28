@@ -1,0 +1,12 @@
+{
+    "name": "Bulleit '87",
+    "brand": "Bulleit",
+    "distillery": "Bulleit",
+    "styles": ["american_whiskey"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A 90 proof whiskey from Bulleit named for the year the brand began, 1987.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/179689", "https://data.iowa.gov/catalog/dataset/1029"]
+}

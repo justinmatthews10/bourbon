@@ -1,0 +1,12 @@
+{
+    "name": "Clonakilty Single Pot Still",
+    "brand": "Clonakilty",
+    "distillery": "Clonakilty",
+    "styles": ["irish"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A single pot still whiskey from a family distillery on the coast of West Cork. It is 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

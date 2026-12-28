@@ -1,0 +1,12 @@
+{
+    "name": "Caribou Crossing 18 Year",
+    "brand": "Caribou Crossing",
+    "distillery": "sourced (Canada)",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": 18,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "An eighteen-year-old version of Sazerac's Canadian single barrel brand. It is much scarcer than the standard bottle.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

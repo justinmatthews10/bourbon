@@ -1,0 +1,13 @@
+{
+    "name": "Brother's Bond Bourbon",
+    "brand": "Brother's Bond",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["straight_bourbon"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A four-grain straight bourbon at 80 proof, started by actors Ian Somerhalder and Paul Wesley after they played brothers on television.",
+    "aliases": ["Brothers Bond"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/182817", "https://data.iowa.gov/catalog/dataset/1029"]
+}

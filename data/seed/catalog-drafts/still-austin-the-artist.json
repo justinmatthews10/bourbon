@@ -1,0 +1,13 @@
+{
+    "name": "Still Austin The Artist",
+    "brand": "Still Austin",
+    "distillery": "Still Austin",
+    "styles": ["straight_rye"],
+    "proof": 99.6,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A straight rye made from Texas grain in Austin, bottled at 99.6 proof. Its label shows a painter.",
+    "aliases": ["Still Austin Straight Rye", "The Artist"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

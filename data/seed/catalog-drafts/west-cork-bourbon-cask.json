@@ -1,0 +1,13 @@
+{
+    "name": "West Cork Bourbon Cask",
+    "brand": "West Cork",
+    "distillery": "West Cork Distillers",
+    "styles": ["irish"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A light, low-priced blend from Skibbereen in the far southwest of Ireland.",
+    "aliases": ["West Cork Irish Whiskey"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

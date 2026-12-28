@@ -1,0 +1,17 @@
+{
+    "name": "Aberlour 12 Year",
+    "brand": "Aberlour",
+    "distillery": "Aberlour",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": 12,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$",
+    "description": "A Speyside single malt aged in both bourbon and sherry casks. Its rich, fruity style makes it an easy first sherried Scotch.",
+    "aliases": ["Aberlour 12 Double Cask"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/178570",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

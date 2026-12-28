@@ -1,0 +1,13 @@
+{
+    "name": "Forty Creek Barrel Select",
+    "brand": "Forty Creek",
+    "distillery": "Forty Creek",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "An Ontario whisky in which corn, rye and barley are aged apart and blended later. A sherry cask finish ties them together.",
+    "aliases": ["Forty Creek"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Buchanan's 18 Year Special Reserve",
+    "brand": "Buchanan's",
+    "distillery": "Buchanan's",
+    "styles": ["scotch_blended"],
+    "proof": 80,
+    "age": 18,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The eighteen-year-old Buchanan's blend, richer than the twelve.",
+    "aliases": ["Buchanan's 18"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/157089", "https://data.iowa.gov/catalog/dataset/1029"]
+}

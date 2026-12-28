@@ -1,0 +1,16 @@
+{
+    "name": "Speyburn 10 Year",
+    "brand": "Speyburn",
+    "distillery": "Speyburn",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": 10,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$",
+    "description": "A light Speyside malt that is one of the cheapest with an age statement.",
+    "aliases": ["Speyburn 10"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

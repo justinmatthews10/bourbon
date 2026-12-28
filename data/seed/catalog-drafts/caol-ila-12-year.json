@@ -1,0 +1,16 @@
+{
+    "name": "Caol Ila 12 Year",
+    "brand": "Caol Ila",
+    "distillery": "Caol Ila",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": 12,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$",
+    "description": "A clean, smoky malt from the largest distillery on Islay. Much of what it makes goes into Johnnie Walker.",
+    "aliases": ["Caol Ila 12"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

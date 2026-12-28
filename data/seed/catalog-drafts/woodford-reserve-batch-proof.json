@@ -1,0 +1,16 @@
+{
+    "name": "Woodford Reserve Batch Proof",
+    "brand": "Woodford Reserve",
+    "distillery": "Woodford Reserve",
+    "styles": ["straight_bourbon", "cask_strength"],
+    "proof": 121,
+    "age": "NAS",
+    "mashbill": { "corn": 72, "rye": 18, "wheat": 0, "barley": 10 },
+    "price_range": "$$$$",
+    "description": "A yearly full-strength Woodford Reserve, part of the Master's Collection. The usual bourbon is cut to 90.4 proof, while this one stays above 118.",
+    "aliases": ["Woodford Batch Proof"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.woodfordreserve.com/whiskey/straight-bourbon-whiskey/"
+    ]
+}

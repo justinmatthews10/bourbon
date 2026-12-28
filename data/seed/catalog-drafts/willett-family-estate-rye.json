@@ -1,0 +1,13 @@
+{
+    "name": "Willett Family Estate Rye",
+    "brand": "Willett",
+    "distillery": "Willett",
+    "styles": ["straight_rye", "small_batch", "cask_strength"],
+    "proof": 110,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A small batch rye distilled by the Willett family in Bardstown and bottled at full strength. It is four years old and has a green capsule.",
+    "aliases": ["WFE Rye", "Willett 4 Year Rye"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/156578"]
+}

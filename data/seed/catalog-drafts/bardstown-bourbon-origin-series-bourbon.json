@@ -1,0 +1,13 @@
+{
+    "name": "Bardstown Bourbon Origin Series Bourbon",
+    "brand": "Bardstown Bourbon Company",
+    "distillery": "Bardstown Bourbon Company",
+    "styles": ["straight_bourbon"],
+    "proof": 96,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "The core bourbon made entirely by Bardstown Bourbon Company, which spent its early years distilling for other brands. It is aged six years and bottled at 96 proof.",
+    "aliases": ["Bardstown Origin Series Kentucky Straight Bourbon"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/182149", "https://data.iowa.gov/catalog/dataset/1029"]
+}

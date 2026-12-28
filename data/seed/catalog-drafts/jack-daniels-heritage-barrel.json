@@ -1,0 +1,13 @@
+{
+    "name": "Jack Daniel's Heritage Barrel",
+    "brand": "Jack Daniel's",
+    "distillery": "Jack Daniel's",
+    "styles": ["tennessee", "single_barrel"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": { "corn": 80, "rye": 8, "wheat": 0, "barley": 12 },
+    "price_range": "$$$",
+    "description": "A 100 proof single barrel Jack Daniel's aged in a barrel that was toasted more slowly and deeply than usual.",
+    "aliases": ["Jack Daniel's Single Barrel Heritage Barrel"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029", "https://www.jackdaniels.com/articles/our-mash"]
+}

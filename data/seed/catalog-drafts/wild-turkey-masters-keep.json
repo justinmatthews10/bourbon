@@ -1,0 +1,13 @@
+{
+    "name": "Wild Turkey Master's Keep",
+    "brand": "Wild Turkey",
+    "distillery": "Wild Turkey",
+    "styles": ["straight_bourbon"],
+    "proof": 100,
+    "age": 17,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A yearly special release from Wild Turkey with a new idea each time. This entry is based on the seventeen-year-old bonded one, and other years differ in age and proof.",
+    "aliases": ["Master's Keep", "Wild Turkey Master's Keep Bottled in Bond"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

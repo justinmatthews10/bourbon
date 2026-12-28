@@ -1,0 +1,13 @@
+{
+    "name": "Eagle Rare 17 Year",
+    "brand": "Eagle Rare",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon"],
+    "proof": 101,
+    "age": 17,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The older sibling of Eagle Rare 10 and part of the yearly Buffalo Trace Antique Collection. It is bottled at 101 proof, the strength Eagle Rare had when it first came out.",
+    "aliases": ["ER17"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Black Velvet 12 Year Signature Blend",
+    "brand": "Black Velvet",
+    "distillery": "Black Velvet",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A twelve-year-old blend from a brand better known for its bottom-shelf whisky. Few whiskies of that age cost less.",
+    "aliases": ["Black Velvet 12"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

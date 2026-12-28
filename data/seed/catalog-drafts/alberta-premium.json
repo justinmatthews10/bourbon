@@ -1,0 +1,13 @@
+{
+    "name": "Alberta Premium",
+    "brand": "Alberta Premium",
+    "distillery": "Alberta Distillers",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A Canadian whisky made entirely from rye in Calgary, sold at a low price.",
+    "aliases": ["Alberta Premium Rye"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

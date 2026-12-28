@@ -1,0 +1,13 @@
+{
+    "name": "Kessler",
+    "brand": "Kessler",
+    "distillery": "Jim Beam",
+    "styles": ["american_whiskey"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A cheap American blended whiskey sold for more than a century under the slogan Smooth as Silk.",
+    "aliases": ["Kessler Blended Whiskey"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

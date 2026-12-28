@@ -1,0 +1,13 @@
+{
+    "name": "Clyde May's Straight Bourbon",
+    "brand": "Clyde May's",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["straight_bourbon"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A 92 proof straight bourbon named after an Alabama moonshiner. The brand is better known for its apple-touched Alabama Style whiskey.",
+    "aliases": ["Clyde Mays Bourbon"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

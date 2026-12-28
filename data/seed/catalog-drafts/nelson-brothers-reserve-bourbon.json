@@ -1,0 +1,13 @@
+{
+    "name": "Nelson Brothers Reserve Bourbon",
+    "brand": "Nelson Brothers",
+    "distillery": "Nelson's Green Brier",
+    "styles": ["bourbon"],
+    "proof": 107.8,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A stronger blend of high-rye bourbons from the Nelson brothers of Nashville. It is 107.8 proof.",
+    "aliases": ["Nelson Bros Reserve"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

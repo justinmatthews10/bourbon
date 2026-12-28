@@ -1,0 +1,16 @@
+{
+    "name": "Naked Malt",
+    "brand": "Naked Malt",
+    "distillery": "Edrington",
+    "styles": ["scotch_blended"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$",
+    "description": "A mix of single malts finished in sherry casks. It was first sold as Naked Grouse.",
+    "aliases": ["Naked Grouse"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

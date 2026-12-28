@@ -1,0 +1,17 @@
+{
+    "name": "Highland Park 12 Year",
+    "brand": "Highland Park",
+    "distillery": "Highland Park",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": 12,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$",
+    "description": "A malt from Orkney, in Scotland's far north, with gentle heather smoke and honey. The bottle nods to the islands' Viking past.",
+    "aliases": ["Highland Park 12 Viking Honour"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/185361",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

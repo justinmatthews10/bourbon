@@ -1,0 +1,13 @@
+{
+    "name": "J.P. Wiser's 27 Year",
+    "brand": "J.P. Wiser's",
+    "distillery": "Hiram Walker",
+    "styles": ["canadian"],
+    "proof": 120,
+    "age": 27,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A twenty-seven-year-old Wiser's at about 120 proof, which is very strong for a Canadian whisky of that age.",
+    "aliases": ["Wiser's 27"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

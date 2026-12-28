@@ -1,0 +1,13 @@
+{
+    "name": "Redwood Empire Emerald Giant",
+    "brand": "Redwood Empire",
+    "distillery": "Redwood Empire",
+    "styles": ["rye_whiskey"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A California rye blended from Redwood Empire's own whiskey and older bought barrels. It is 90 proof and named after a tree.",
+    "aliases": ["Emerald Giant Rye"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/182342", "https://data.iowa.gov/catalog/dataset/1029"]
+}

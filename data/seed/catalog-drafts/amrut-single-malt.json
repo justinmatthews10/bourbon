@@ -1,0 +1,13 @@
+{
+    "name": "Amrut Single Malt",
+    "brand": "Amrut",
+    "distillery": "Amrut",
+    "styles": ["world_whisky"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A single malt from Bangalore, where the heat makes whisky age much faster than in Scotland.",
+    "aliases": ["Amrut Indian Single Malt"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

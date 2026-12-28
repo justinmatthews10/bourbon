@@ -1,0 +1,16 @@
+{
+    "name": "Still Austin Cask Strength Bourbon",
+    "brand": "Still Austin",
+    "distillery": "Still Austin",
+    "styles": ["straight_bourbon", "cask_strength", "high_rye"],
+    "proof": 118,
+    "age": "NAS",
+    "mashbill": { "corn": 70, "rye": 25, "wheat": 0, "barley": 5 },
+    "price_range": "$$$",
+    "description": "The Musician at full strength, about 118 proof. Still Austin adds water slowly during aging, a method borrowed from cognac.",
+    "aliases": ["Still Austin Cask Strength"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/177753",
+        "https://stillaustin.com/booze/straight-bourbon-whiskey/"
+    ]
+}

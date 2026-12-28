@@ -1,0 +1,13 @@
+{
+    "name": "Four Roses Small Batch Select",
+    "brand": "Four Roses",
+    "distillery": "Four Roses",
+    "styles": ["straight_bourbon", "small_batch", "high_rye"],
+    "proof": 104,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A blend of six of the ten Four Roses recipes, bottled at 104 proof without chill filtering. It joined the core line in 2019.",
+    "aliases": ["FRSBS"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/185961", "https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Slane",
+    "brand": "Slane",
+    "distillery": "Slane",
+    "styles": ["irish"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A blend aged in three kinds of casks, from a castle estate in County Meath known for its rock concerts.",
+    "aliases": ["Slane Irish Whiskey"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Old Potrero Straight Rye",
+    "brand": "Old Potrero",
+    "distillery": "Hotaling & Co.",
+    "styles": ["straight_rye"],
+    "proof": 97,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A San Francisco rye made from 100% malted rye. It was started in the 1990s by the owner of Anchor Brewing, long before craft rye was common.",
+    "aliases": ["Old Potrero"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

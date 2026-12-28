@@ -1,0 +1,12 @@
+{
+    "name": "Knob Creek 12 Year",
+    "brand": "Knob Creek",
+    "distillery": "Jim Beam",
+    "styles": ["straight_bourbon", "small_batch"],
+    "proof": 100,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Knob Creek's twelve-year-old bourbon, with the same 100 proof as the nine-year-old and three more years in oak.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/183046", "https://data.iowa.gov/catalog/dataset/1029"]
+}

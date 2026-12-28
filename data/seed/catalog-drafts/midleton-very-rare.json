@@ -1,0 +1,13 @@
+{
+    "name": "Midleton Very Rare",
+    "brand": "Midleton",
+    "distillery": "Midleton",
+    "styles": ["irish"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A yearly blend of Midleton's best older whiskeys, first made in 1984. Every bottle carries its year and a number.",
+    "aliases": ["Midleton VR"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

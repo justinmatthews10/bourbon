@@ -1,0 +1,13 @@
+{
+    "name": "Holladay Soft Red Wheat",
+    "brand": "Holladay",
+    "distillery": "Holladay Distillery",
+    "styles": ["bourbon", "bottled_in_bond", "wheated"],
+    "proof": 100,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The wheated partner of Ben Holladay's bourbon, also bonded and six years old. It comes from the same old Missouri distillery.",
+    "aliases": ["Holladay Soft Red Wheat Bourbon"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/182750", "https://data.iowa.gov/catalog/dataset/1029"]
+}

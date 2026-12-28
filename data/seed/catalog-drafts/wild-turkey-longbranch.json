@@ -1,0 +1,13 @@
+{
+    "name": "Wild Turkey Longbranch",
+    "brand": "Wild Turkey",
+    "distillery": "Wild Turkey",
+    "styles": ["straight_bourbon"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "An 86 proof bourbon made with actor Matthew McConaughey. It is filtered through charcoal from American oak and Texas mesquite.",
+    "aliases": ["Longbranch"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Kings County Straight Bourbon",
+    "brand": "Kings County",
+    "distillery": "Kings County Distillery",
+    "styles": ["straight_bourbon"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A Brooklyn-made bourbon from New York City's oldest whiskey distillery still running. It is made from organic corn and malted barley and bottled at 90 proof.",
+    "aliases": ["Kings County Bourbon"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

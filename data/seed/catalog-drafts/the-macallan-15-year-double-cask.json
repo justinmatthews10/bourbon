@@ -1,0 +1,17 @@
+{
+    "name": "The Macallan 15 Year Double Cask",
+    "brand": "The Macallan",
+    "distillery": "The Macallan",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": 15,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$$",
+    "description": "The fifteen-year-old in Macallan's Double Cask range.",
+    "aliases": ["Macallan 15"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/185359",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

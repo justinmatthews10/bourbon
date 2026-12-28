@@ -1,0 +1,13 @@
+{
+    "name": "Benchmark Full Proof",
+    "brand": "Benchmark",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon"],
+    "proof": 125,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "The strongest of Buffalo Trace's Benchmark bourbons at 125 proof. High strength at a low price is what it is known for.",
+    "aliases": ["McAfee's Benchmark Full Proof"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178263", "https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Bushmills 21 Year",
+    "brand": "Bushmills",
+    "distillery": "Bushmills",
+    "styles": ["irish"],
+    "proof": 80,
+    "age": 21,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A twenty-one-year-old single malt that ends its aging in Madeira casks. Only a small number is released each year.",
+    "aliases": ["Bushmills 21 Single Malt"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

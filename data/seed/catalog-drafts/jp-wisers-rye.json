@@ -1,0 +1,13 @@
+{
+    "name": "J.P. Wiser's Rye",
+    "brand": "J.P. Wiser's",
+    "distillery": "Hiram Walker",
+    "styles": ["canadian"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A low-priced Canadian rye that is a little stronger than most, at 90 proof.",
+    "aliases": ["JP Wisers Triple Barrel Rye"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

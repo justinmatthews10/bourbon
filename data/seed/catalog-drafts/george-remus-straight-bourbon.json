@@ -1,0 +1,13 @@
+{
+    "name": "George Remus Straight Bourbon",
+    "brand": "Remus",
+    "distillery": "Ross & Squibb (MGP)",
+    "styles": ["straight_bourbon", "high_rye"],
+    "proof": 94,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A high-rye bourbon from the big Lawrenceburg, Indiana distillery that supplies many other brands. It is named after a Cincinnati lawyer turned bootlegger.",
+    "aliases": ["Remus Bourbon"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

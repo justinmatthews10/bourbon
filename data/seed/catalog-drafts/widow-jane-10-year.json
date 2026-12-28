@@ -1,0 +1,13 @@
+{
+    "name": "Widow Jane 10 Year",
+    "brand": "Widow Jane",
+    "distillery": "sourced (several distilleries)",
+    "styles": ["straight_bourbon"],
+    "proof": 91,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A ten-year-old bourbon blended in Brooklyn and cut with mineral water from the Rosendale mines in New York. It is 91 proof.",
+    "aliases": ["Widow Jane"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/177642", "https://data.iowa.gov/catalog/dataset/1029"]
+}

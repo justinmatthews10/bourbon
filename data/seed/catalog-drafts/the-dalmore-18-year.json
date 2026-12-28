@@ -1,0 +1,16 @@
+{
+    "name": "The Dalmore 18 Year",
+    "brand": "The Dalmore",
+    "distillery": "The Dalmore",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": 18,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$$",
+    "description": "An eighteen-year-old Dalmore that spends its last years in Matusalem sherry casks.",
+    "aliases": ["Dalmore 18"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

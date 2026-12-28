@@ -1,0 +1,13 @@
+{
+    "name": "Penelope Architect",
+    "brand": "Penelope",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_bourbon"],
+    "proof": 104,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Penelope's bourbon finished with French oak staves from the Tonnellerie Radoux cooperage. Each build has its own mix of staves, and it is 104 proof.",
+    "aliases": ["Penelope Architect Bourbon"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/180681", "https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Bardstown Bourbon Origin Series High Wheat",
+    "brand": "Bardstown Bourbon Company",
+    "distillery": "Bardstown Bourbon Company",
+    "styles": ["straight_bourbon", "wheated"],
+    "proof": 106,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A six-year-old bourbon with a large share of wheat in its recipe, from Bardstown Bourbon Company in Kentucky. It is the strongest of the brand's core line at 106 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

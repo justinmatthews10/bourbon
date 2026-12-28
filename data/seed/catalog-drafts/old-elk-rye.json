@@ -1,0 +1,13 @@
+{
+    "name": "Old Elk Rye",
+    "brand": "Old Elk",
+    "distillery": "Old Elk Distillery",
+    "styles": ["straight_rye"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A 100 proof rye from Old Elk of Fort Collins, Colorado, made with 95% rye grain.",
+    "aliases": ["Old Elk Straight Rye"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

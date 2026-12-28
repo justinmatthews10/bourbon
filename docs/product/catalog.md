@@ -1,6 +1,6 @@
 # Bourbon catalog
 
-Our own database of bourbons (see `decisions.md` A).
+Our own database of bourbons and other whiskeys (see `decisions.md` A).
 
 ## Fields per product
 | Field | Notes |
@@ -8,11 +8,11 @@ Our own database of bourbons (see `decisions.md` A).
 | Name | e.g. "Weller Special Reserve" |
 | Brand | e.g. "W.L. Weller" |
 | Distillery | text, e.g. "Buffalo Trace" or "sourced (MGP)" for NDP brands. Becomes a link to a distillery record only if the parked map returns |
-| Style | one or more of: bourbon, straight bourbon, bottled-in-bond, wheated, high-rye, small batch, single barrel, cask strength |
+| Style | one or more of: bourbon, straight bourbon, bottled-in-bond, wheated, high-rye, small batch, single barrel, cask strength. A whiskey that isn't a bourbon also has one of: rye whiskey, straight rye, Tennessee whiskey, wheat whiskey, American single malt, other American whiskey, Scotch single malt, blended Scotch, Irish whiskey, Canadian whisky, Japanese whisky, whisky from elsewhere |
 | Proof | number; releases can override |
 | Age | years, or "NAS" (no age statement) |
 | Mashbill | corn/rye/wheat/barley %, or "undisclosed" |
-| Price range | $, $$, $$$, $$$$ (approximate retail) |
+| Price range | Approximate shelf price of a standard bottle: $ under $35, $$ $35 to $57.99, $$$ $58 to $100, $$$$ above $100 |
 | Availability | everyday / wide / limited / allocated / discontinued. Set by the admin on approval; drives the rarity shown in the app (Common → Legendary, `design.md` section 3). `discontinued` is the top step, Legendary. It also covers yearly releases almost nobody finds, so the app never shows that word. Never derived from price |
 | Description | 2–3 sentences, our own words |
 | Stock image | see Images below |
@@ -23,8 +23,10 @@ Our own database of bourbons (see `decisions.md` A).
 
 ## Validation rules (27 CFR Part 5)
 - Bottled-in-bond ⇒ exactly 100 proof, at least 4 years old.
-- Straight ⇒ at least 2 years old.
-- Bourbon ⇒ bottled at 80 proof or higher, and made from at least 51% corn.
+- Straight bourbon and straight rye ⇒ at least 2 years old.
+- Every whiskey ⇒ bottled at 80 proof or higher.
+- Bourbon and Tennessee whiskey ⇒ made from at least 51% corn.
+- An entry is a bourbon unless a style says it's another whiskey. It can't be both.
 - No age statement or an undisclosed mashbill passes: unknown isn't wrong.
 Entries that break a rule can't be approved without fixing.
 
@@ -39,7 +41,9 @@ Entries that break a rule can't be approved without fixing.
    availability keeps the one it had. Everyone's shelf entry, bottles and ratings move too. It can't be undone.
 6. Descriptions are written fresh, never copied from producer or retailer marketing text.
 
-**Seed target:** ~300 popular, widely available bourbons, then grow from user submissions.
+**Seed:** 50 approved bourbons, then about 600 more bourbons, ryes, Scotches, Irish and other whiskeys (December 2026), then grow from user submissions.
+
+Names, proofs, ages and prices of the second set were matched to two public state price lists: North Carolina ABC (exact proof and shelf price) and Iowa Liquor Products (CC BY 4.0, State of Iowa). Iowa's list drops the decimals of a proof and shows what stores pay, so its prices were raised by a third, the usual gap to North Carolina's. Descriptions are our own words and haven't all been checked.
 
 ## Images
 Every product shows an image, so users never have to upload one.

@@ -1,0 +1,13 @@
+{
+    "name": "Crown Royal Noble Collection Rye 16 Year",
+    "brand": "Crown Royal",
+    "distillery": "Crown Royal",
+    "styles": ["canadian"],
+    "proof": 90,
+    "age": 16,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A sixteen-year-old rye from the Noble Collection, Crown Royal's series of limited releases. It is bottled at 90 proof.",
+    "aliases": ["Crown Royal Rye 16"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

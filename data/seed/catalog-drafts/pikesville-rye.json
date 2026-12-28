@@ -1,0 +1,17 @@
+{
+    "name": "Pikesville Rye",
+    "brand": "Pikesville",
+    "distillery": "Heaven Hill",
+    "styles": ["straight_rye"],
+    "proof": 110,
+    "age": 6,
+    "mashbill": { "corn": 35, "rye": 51, "wheat": 0, "barley": 14 },
+    "price_range": "$$$",
+    "description": "A six-year-old rye at 110 proof, with a name that comes from Maryland. It is often seen as the big brother of Rittenhouse.",
+    "aliases": ["Pikesville 110", "Pikesville Straight Rye"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/185792",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://vinepair.com/articles/heaven-hill-mash-bill-guide/"
+    ]
+}

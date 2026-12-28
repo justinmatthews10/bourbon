@@ -1,0 +1,13 @@
+{
+    "name": "Stellum Single Barrel Rye",
+    "brand": "Stellum",
+    "distillery": "sourced (several distilleries)",
+    "styles": ["rye_whiskey", "single_barrel", "cask_strength"],
+    "proof": 120,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A rye bottled from one barrel at a time at cask strength, by the makers of Barrell. The proof changes with the barrel, and this entry uses 120.",
+    "aliases": ["Stellum Rye"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

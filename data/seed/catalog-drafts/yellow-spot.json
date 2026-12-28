@@ -1,0 +1,13 @@
+{
+    "name": "Yellow Spot",
+    "brand": "Spot Whiskeys",
+    "distillery": "Midleton",
+    "styles": ["irish"],
+    "proof": 92,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A twelve-year-old single pot still whiskey aged in bourbon, sherry and Malaga wine casks. It is 92 proof.",
+    "aliases": ["Yellow Spot 12 Year"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,16 @@
+{
+    "name": "Balblair 12 Year",
+    "brand": "Balblair",
+    "distillery": "Balblair",
+    "styles": ["scotch_single_malt"],
+    "proof": 92,
+    "age": 12,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$",
+    "description": "A Highland single malt from one of Scotland's older distilleries, founded in 1790. It is 92 proof.",
+    "aliases": ["Balblair 12"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

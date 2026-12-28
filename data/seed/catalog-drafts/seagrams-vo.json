@@ -1,0 +1,12 @@
+{
+    "name": "Seagram's VO",
+    "brand": "Seagram's",
+    "distillery": "Seagram's",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A light Canadian blend first made for a Seagram family wedding in 1913.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/157617", "https://data.iowa.gov/catalog/dataset/1029"]
+}

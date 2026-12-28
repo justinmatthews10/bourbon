@@ -1,0 +1,13 @@
+{
+    "name": "George Dickel Rye",
+    "brand": "George Dickel",
+    "distillery": "sourced (MGP)",
+    "styles": ["rye_whiskey"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A rye made with 95% rye grain in Indiana, then filtered through maple charcoal the way Dickel treats its Tennessee whisky. It is 90 proof.",
+    "aliases": ["Dickel Rye"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/174628", "https://data.iowa.gov/catalog/dataset/1029"]
+}

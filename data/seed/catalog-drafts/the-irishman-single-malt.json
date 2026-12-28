@@ -1,0 +1,13 @@
+{
+    "name": "The Irishman Single Malt",
+    "brand": "The Irishman",
+    "distillery": "Walsh Whiskey",
+    "styles": ["irish"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A triple-distilled single malt from Walsh Whiskey, the company behind Writers' Tears.",
+    "aliases": ["Irishman Single Malt"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

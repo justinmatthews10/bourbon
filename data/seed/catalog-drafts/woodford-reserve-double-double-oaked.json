@@ -1,0 +1,17 @@
+{
+    "name": "Woodford Reserve Double Double Oaked",
+    "brand": "Woodford Reserve",
+    "distillery": "Woodford Reserve",
+    "styles": ["straight_bourbon"],
+    "proof": 90.4,
+    "age": "NAS",
+    "mashbill": { "corn": 72, "rye": 18, "wheat": 0, "barley": 10 },
+    "price_range": "$$$$",
+    "description": "Double Oaked with twice the time in its second, deeply toasted barrel. It started as a distillery-only bottle and is still hard to find.",
+    "aliases": ["Double Double Oaked"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/183106",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.woodfordreserve.com/whiskey/straight-bourbon-whiskey/"
+    ]
+}

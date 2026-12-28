@@ -1,0 +1,13 @@
+{
+    "name": "Sagamore Spirit Double Oak Rye",
+    "brand": "Sagamore Spirit",
+    "distillery": "Sagamore Spirit",
+    "styles": ["straight_rye"],
+    "proof": 96.6,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Sagamore's rye moved into a second barrel with toasted staves for extra oak. It is 96.6 proof.",
+    "aliases": ["Sagamore Double Oak"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

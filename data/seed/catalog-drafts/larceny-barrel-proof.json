@@ -1,0 +1,16 @@
+{
+    "name": "Larceny Barrel Proof",
+    "brand": "Larceny",
+    "distillery": "Heaven Hill",
+    "styles": ["straight_bourbon", "wheated", "cask_strength"],
+    "proof": 128,
+    "age": "NAS",
+    "mashbill": { "corn": 68, "rye": 0, "wheat": 20, "barley": 12 },
+    "price_range": "$$$",
+    "description": "The uncut version of Heaven Hill's wheated Larceny, released three times a year. The letter in the batch code tells which release it is, and each has its own proof.",
+    "aliases": ["LBP"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://vinepair.com/articles/heaven-hill-mash-bill-guide/"
+    ]
+}

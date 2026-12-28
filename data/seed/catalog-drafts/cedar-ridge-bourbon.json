@@ -1,0 +1,13 @@
+{
+    "name": "Cedar Ridge Bourbon",
+    "brand": "Cedar Ridge",
+    "distillery": "Cedar Ridge",
+    "styles": ["bourbon"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "An Iowa bourbon from a family distillery and winery in Swisher, bottled at 86 proof. Corn from the family's home state is at its heart.",
+    "aliases": ["Cedar Ridge Iowa Bourbon"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

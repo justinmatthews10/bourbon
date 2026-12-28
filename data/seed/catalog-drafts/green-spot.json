@@ -1,0 +1,13 @@
+{
+    "name": "Green Spot",
+    "brand": "Spot Whiskeys",
+    "distillery": "Midleton",
+    "styles": ["irish"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A fresh, spicy single pot still whiskey made for the Mitchell family, Dublin wine merchants. It is one of the few merchant whiskeys that never went away.",
+    "aliases": ["Green Spot Single Pot Still"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178622", "https://data.iowa.gov/catalog/dataset/1029"]
+}

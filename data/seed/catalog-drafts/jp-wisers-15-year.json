@@ -1,0 +1,13 @@
+{
+    "name": "J.P. Wiser's 15 Year",
+    "brand": "J.P. Wiser's",
+    "distillery": "Hiram Walker",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": 15,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A fifteen-year-old Canadian whisky that costs far less than most whiskies of that age.",
+    "aliases": ["JP Wiser's 15"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

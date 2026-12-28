@@ -1,0 +1,12 @@
+{
+    "name": "Tullamore D.E.W.",
+    "brand": "Tullamore D.E.W.",
+    "distillery": "Tullamore",
+    "styles": ["irish"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A gentle, triple-distilled blend of all three kinds of Irish whiskey. The letters are the initials of Daniel E. Williams.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186058", "https://data.iowa.gov/catalog/dataset/1029"]
+}

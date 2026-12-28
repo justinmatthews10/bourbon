@@ -1,0 +1,13 @@
+{
+    "name": "Jefferson's Bourbon",
+    "brand": "Jefferson's",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon", "small_batch"],
+    "proof": 82.3,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A light Kentucky bourbon blended from a small number of barrels and bottled at 82.3 proof.",
+    "aliases": ["Jefferson's Very Small Batch", "Jefferson's Small Batch"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178660", "https://data.iowa.gov/catalog/dataset/1029"]
+}

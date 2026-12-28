@@ -1,0 +1,13 @@
+{
+    "name": "Canadian Club 1858",
+    "brand": "Canadian Club",
+    "distillery": "Hiram Walker",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A light Canadian whisky that began with Hiram Walker, a Detroit grocer who built his distillery across the river in 1858.",
+    "aliases": ["Canadian Club", "CC"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/179230", "https://data.iowa.gov/catalog/dataset/1029"]
+}

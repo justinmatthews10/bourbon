@@ -1,0 +1,13 @@
+{
+    "name": "Bulleit Bottled in Bond",
+    "brand": "Bulleit",
+    "distillery": "Bulleit",
+    "styles": ["straight_bourbon", "bottled_in_bond", "high_rye"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A 100 proof bottled-in-bond bourbon from Bulleit. It is a newer addition that sits above the brand's orange-label bourbon in strength.",
+    "aliases": ["Bulleit Bourbon Bottled in Bond"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/182079", "https://data.iowa.gov/catalog/dataset/1029"]
+}

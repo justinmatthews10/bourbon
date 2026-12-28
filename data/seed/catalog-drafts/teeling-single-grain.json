@@ -1,0 +1,12 @@
+{
+    "name": "Teeling Single Grain",
+    "brand": "Teeling",
+    "distillery": "Teeling",
+    "styles": ["irish"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A whiskey made mostly from corn and aged only in California red wine casks. It is 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

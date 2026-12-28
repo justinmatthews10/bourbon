@@ -1,0 +1,13 @@
+{
+    "name": "Michter's US*1 American Whiskey",
+    "brand": "Michter's",
+    "distillery": "Michter's",
+    "styles": ["american_whiskey", "small_batch"],
+    "proof": 83.4,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A whiskey aged in barrels that held bourbon before, so it can't be called bourbon itself. It is light and sweet at 83.4 proof.",
+    "aliases": ["Michter's Unblended American Whiskey"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178294", "https://data.iowa.gov/catalog/dataset/1029"]
+}

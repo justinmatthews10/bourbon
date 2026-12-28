@@ -1,0 +1,16 @@
+{
+    "name": "Glenmorangie Signet",
+    "brand": "Glenmorangie",
+    "distillery": "Glenmorangie",
+    "styles": ["scotch_single_malt"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$$",
+    "description": "A Glenmorangie made partly with roasted chocolate malt, the kind used in stout. It is dark, rich and 92 proof.",
+    "aliases": ["Signet"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

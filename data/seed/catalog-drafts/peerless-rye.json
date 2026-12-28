@@ -1,0 +1,13 @@
+{
+    "name": "Peerless Rye",
+    "brand": "Peerless",
+    "distillery": "Kentucky Peerless",
+    "styles": ["straight_rye", "small_batch", "cask_strength"],
+    "proof": 107,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A sweet mash Kentucky rye bottled without added water, from a family distillery in Louisville. It drew notice for tasting good at only two years old and has gotten older since.",
+    "aliases": ["Kentucky Peerless Rye", "Peerless Small Batch Rye"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

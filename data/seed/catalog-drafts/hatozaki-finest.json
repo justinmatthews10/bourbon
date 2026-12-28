@@ -1,0 +1,13 @@
+{
+    "name": "Hatozaki Finest",
+    "brand": "Hatozaki",
+    "distillery": "Kaikyo",
+    "styles": ["japanese"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A light blend from a family sake maker near Kobe, named after Japan's oldest stone lighthouse.",
+    "aliases": ["Hatozaki Japanese Whisky"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/187252", "https://data.iowa.gov/catalog/dataset/1029"]
+}

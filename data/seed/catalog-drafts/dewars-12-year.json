@@ -1,0 +1,13 @@
+{
+    "name": "Dewar's 12 Year",
+    "brand": "Dewar's",
+    "distillery": "John Dewar & Sons",
+    "styles": ["scotch_blended"],
+    "proof": 80,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A twelve-year-old Dewar's that goes back into casks after blending so the whiskies can settle together.",
+    "aliases": ["Dewar's 12 The Ancestor"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/173344", "https://data.iowa.gov/catalog/dataset/1029"]
+}

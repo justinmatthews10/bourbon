@@ -1,0 +1,17 @@
+{
+    "name": "The Glenlivet 14 Year Cognac Cask",
+    "brand": "The Glenlivet",
+    "distillery": "The Glenlivet",
+    "styles": ["scotch_single_malt"],
+    "proof": 80,
+    "age": 14,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$",
+    "description": "A Glenlivet that finishes partly in cognac casks. It is fourteen years old.",
+    "aliases": ["Glenlivet 14"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/176037",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

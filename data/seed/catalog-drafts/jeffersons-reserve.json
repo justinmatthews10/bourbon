@@ -1,0 +1,13 @@
+{
+    "name": "Jefferson's Reserve",
+    "brand": "Jefferson's",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon", "small_batch"],
+    "proof": 90.2,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A step up from Jefferson's Bourbon, blended from older barrels and bottled at 90.2 proof.",
+    "aliases": ["Jefferson's Reserve Very Old"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,17 @@
+{
+    "name": "Old Forester Single Barrel",
+    "brand": "Old Forester",
+    "distillery": "Old Forester",
+    "styles": ["straight_bourbon", "single_barrel"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": { "corn": 72, "rye": 18, "wheat": 0, "barley": 10 },
+    "price_range": "$$$",
+    "description": "Old Forester from one barrel at a time, often picked by a store. The standard bottling is 100 proof, and there is a barrel strength one too.",
+    "aliases": ["Old Forester Barrel Pick"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/178242",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.oldforester.com/products/old-forester-86-proof/"
+    ]
+}

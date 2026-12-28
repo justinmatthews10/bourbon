@@ -1,0 +1,13 @@
+{
+    "name": "Lord Calvert",
+    "brand": "Lord Calvert",
+    "distillery": "sourced (Canada)",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A very cheap Canadian whisky, light and mostly used in mixed drinks.",
+    "aliases": ["Lord Calvert Canadian"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

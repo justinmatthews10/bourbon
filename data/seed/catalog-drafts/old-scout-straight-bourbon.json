@@ -1,0 +1,13 @@
+{
+    "name": "Old Scout Straight Bourbon",
+    "brand": "Smooth Ambler",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_bourbon", "high_rye"],
+    "proof": 99,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A high-rye bourbon found and bottled by Smooth Ambler of West Virginia. The name says it plainly: they scouted it and did not distill it.",
+    "aliases": ["Smooth Ambler Old Scout"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

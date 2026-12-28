@@ -1,0 +1,13 @@
+{
+    "name": "Crown Royal XR",
+    "brand": "Crown Royal",
+    "distillery": "Crown Royal",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A limited Crown Royal blended with whisky from a distillery that has since closed. XR stands for Extra Rare.",
+    "aliases": ["Crown Royal Extra Rare"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Crown Royal Marquis",
+    "brand": "Crown Royal",
+    "distillery": "Crown Royal",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A newer Crown Royal blend that costs a little more than the standard one. It is bottled at 80 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/170709", "https://data.iowa.gov/catalog/dataset/1029"]
+}

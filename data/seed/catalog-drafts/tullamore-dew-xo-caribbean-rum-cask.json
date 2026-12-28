@@ -1,0 +1,13 @@
+{
+    "name": "Tullamore D.E.W. XO Caribbean Rum Cask",
+    "brand": "Tullamore D.E.W.",
+    "distillery": "Tullamore",
+    "styles": ["irish"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A Tullamore finished in casks that held Demerara rum.",
+    "aliases": ["Tullamore Dew Rum Cask"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/176094", "https://data.iowa.gov/catalog/dataset/1029"]
+}

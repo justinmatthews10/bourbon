@@ -1,0 +1,13 @@
+{
+    "name": "Smoke Wagon Uncut Unfiltered",
+    "brand": "Smoke Wagon",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_bourbon", "cask_strength"],
+    "proof": 114,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A high-rye bourbon blended in Las Vegas and bottled without water or chill filtering. The bottle shows an Old West revolver.",
+    "aliases": ["Smoke Wagon UCUF"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Glendalough Pot Still",
+    "brand": "Glendalough",
+    "distillery": "Glendalough",
+    "styles": ["irish"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A single pot still whiskey finished in casks made of oak from the Wicklow Mountains.",
+    "aliases": ["Glendalough Pot Still Irish Oak"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Ben Holladay Bottled in Bond",
+    "brand": "Ben Holladay",
+    "distillery": "Holladay Distillery",
+    "styles": ["bourbon", "bottled_in_bond"],
+    "proof": 100,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A six-year-old bonded bourbon from Weston, Missouri, made on the site where Ben Holladay began distilling in 1856.",
+    "aliases": ["Holladay Bourbon", "Ben Holladay Missouri Bourbon"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

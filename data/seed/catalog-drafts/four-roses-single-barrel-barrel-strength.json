@@ -1,0 +1,13 @@
+{
+    "name": "Four Roses Single Barrel Barrel Strength",
+    "brand": "Four Roses",
+    "distillery": "Four Roses",
+    "styles": ["straight_bourbon", "single_barrel", "cask_strength"],
+    "proof": 115,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A single barrel chosen by a store or club from any of the ten Four Roses recipes and bottled uncut. The proof and recipe are written on each bottle.",
+    "aliases": ["Four Roses Private Selection", "Four Roses Barrel Pick"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

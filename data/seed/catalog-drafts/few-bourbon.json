@@ -1,0 +1,13 @@
+{
+    "name": "FEW Bourbon",
+    "brand": "FEW",
+    "distillery": "FEW Spirits",
+    "styles": ["bourbon"],
+    "proof": 93,
+    "age": "NAS",
+    "mashbill": { "corn": 70, "rye": 20, "wheat": 0, "barley": 10 },
+    "price_range": "$$",
+    "description": "A craft bourbon from Evanston, Illinois, a town that stayed dry long after Prohibition ended. It uses a fair amount of rye and is bottled at 93 proof.",
+    "aliases": ["FEW Straight Bourbon"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029", "https://vinepair.com/articles/mash-bills-compared/"]
+}

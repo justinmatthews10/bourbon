@@ -1,0 +1,13 @@
+{
+    "name": "Calumet Farm Small Batch",
+    "brand": "Calumet Farm",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon", "small_batch"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A Kentucky bourbon named after the famous Thoroughbred farm in Lexington. It is a light, 86 proof small batch.",
+    "aliases": ["Calumet Farm"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/185730", "https://data.iowa.gov/catalog/dataset/1029"]
+}

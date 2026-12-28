@@ -1,0 +1,15 @@
+{
+    "name": "Angel's Envy Triple Oak",
+    "brand": "Angel's Envy",
+    "distillery": "Louisville Distilling Company",
+    "styles": ["straight_bourbon"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": { "corn": 72, "rye": 18, "wheat": 0, "barley": 10 },
+    "price_range": "$$$",
+    "description": "An Angel's Envy bourbon finished in three kinds of oak: Hungarian, French and Chinkapin. It is bottled at 92 proof and has no wine barrel involved.",
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.angelsenvy.com/us/en/guide/whiskey-content/the-story-behind-bourbons-traditional-mash-bill/"
+    ]
+}

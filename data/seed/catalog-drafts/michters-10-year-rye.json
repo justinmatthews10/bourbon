@@ -1,0 +1,13 @@
+{
+    "name": "Michter's 10 Year Rye",
+    "brand": "Michter's",
+    "distillery": "Michter's",
+    "styles": ["straight_rye", "single_barrel"],
+    "proof": 92.8,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A ten-year-old single barrel rye from Michter's at 92.8 proof. It comes out in small amounts, usually once a year.",
+    "aliases": ["Michter's 10 Rye"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/185747", "https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Bushmills Original",
+    "brand": "Bushmills",
+    "distillery": "Bushmills",
+    "styles": ["irish"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A light blended Irish whiskey from the north coast of the island. The area's license to distill dates from 1608.",
+    "aliases": ["Bushmills", "Bushmills White Label"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/172664", "https://data.iowa.gov/catalog/dataset/1029"]
+}

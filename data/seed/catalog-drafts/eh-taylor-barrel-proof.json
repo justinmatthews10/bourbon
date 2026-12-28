@@ -1,0 +1,13 @@
+{
+    "name": "E.H. Taylor Barrel Proof",
+    "brand": "E.H. Taylor",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon", "cask_strength"],
+    "proof": 128.1,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "An uncut bourbon from the E.H. Taylor line, named for the colonel who fought for the Bottled-in-Bond Act. It is not bonded itself, because its proof is well over 100 and changes by batch.",
+    "aliases": ["Colonel E.H. Taylor Barrel Proof", "EHTBP"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/170895"]
+}

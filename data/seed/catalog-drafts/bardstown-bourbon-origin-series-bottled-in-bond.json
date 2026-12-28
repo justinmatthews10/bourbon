@@ -1,0 +1,13 @@
+{
+    "name": "Bardstown Bourbon Origin Series Bottled in Bond",
+    "brand": "Bardstown Bourbon Company",
+    "distillery": "Bardstown Bourbon Company",
+    "styles": ["straight_bourbon", "bottled_in_bond", "wheated"],
+    "proof": 100,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A six-year-old bottled-in-bond bourbon from Bardstown Bourbon Company's own stills. This one swaps rye for wheat, which usually makes a softer bourbon.",
+    "aliases": ["Bardstown Origin Series Wheated"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/182150", "https://data.iowa.gov/catalog/dataset/1029"]
+}

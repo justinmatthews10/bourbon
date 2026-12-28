@@ -1,0 +1,12 @@
+{
+    "name": "Noah's Mill",
+    "brand": "Noah's Mill",
+    "distillery": "Willett",
+    "styles": ["bourbon", "small_batch"],
+    "proof": 114.3,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A 114.3 proof small batch bourbon from the Willett distillery in Bardstown. It is one of the strongest in Willett's small batch line.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/153293"]
+}

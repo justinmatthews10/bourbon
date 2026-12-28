@@ -1,0 +1,16 @@
+{
+    "name": "The Macallan 12 Year Sherry Oak",
+    "brand": "The Macallan",
+    "distillery": "The Macallan",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": 12,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$",
+    "description": "A Speyside malt aged only in sherry-seasoned oak casks from Spain. It is the style that built Macallan's name.",
+    "aliases": ["Macallan 12 Sherry Oak", "Macallan 12"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/185356",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

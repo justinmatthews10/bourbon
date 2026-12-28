@@ -1,0 +1,13 @@
+{
+    "name": "Chicken Cock Cotton Club Rye 20 Year",
+    "brand": "Chicken Cock",
+    "distillery": "sourced (Canada)",
+    "styles": ["canadian"],
+    "proof": 100,
+    "age": 20,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A twenty-year-old Canadian rye sold by a Kentucky brand. It is named after the Harlem nightclub where Chicken Cock was served during Prohibition.",
+    "aliases": ["Chicken Cock Cotton Club"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Van Winkle Family Reserve Rye 13 Year",
+    "brand": "Van Winkle",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_rye"],
+    "proof": 95.6,
+    "age": 13,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The only rye in the Van Winkle family, thirteen years old and 95.6 proof. It is released once a year and is very scarce.",
+    "aliases": ["Pappy Rye", "Van Winkle Rye"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178079", "https://data.iowa.gov/catalog/dataset/1029"]
+}

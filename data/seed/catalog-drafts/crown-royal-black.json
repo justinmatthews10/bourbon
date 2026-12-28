@@ -1,0 +1,12 @@
+{
+    "name": "Crown Royal Black",
+    "brand": "Crown Royal",
+    "distillery": "Crown Royal",
+    "styles": ["canadian"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A darker, stronger Crown Royal at 90 proof, with more taste from charred oak.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/179323", "https://data.iowa.gov/catalog/dataset/1029"]
+}

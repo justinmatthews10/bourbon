@@ -1,0 +1,16 @@
+{
+    "name": "Balcones Lineage",
+    "brand": "Balcones",
+    "distillery": "Balcones",
+    "styles": ["american_single_malt"],
+    "proof": 94,
+    "age": "NAS",
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$",
+    "description": "A gentler Texas single malt from Balcones, made with both Scottish and Texas barley. It is 94 proof.",
+    "aliases": ["Lineage Single Malt"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.ttb.gov/public-information/featured-stories/ttb-establishes-american-single-malt-whisky-standard-identity"
+    ]
+}

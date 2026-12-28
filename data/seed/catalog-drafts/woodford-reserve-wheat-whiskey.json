@@ -1,0 +1,17 @@
+{
+    "name": "Woodford Reserve Wheat Whiskey",
+    "brand": "Woodford Reserve",
+    "distillery": "Woodford Reserve",
+    "styles": ["wheat_whiskey"],
+    "proof": 90.4,
+    "age": "NAS",
+    "mashbill": { "corn": 20, "rye": 8, "wheat": 52, "barley": 20 },
+    "price_range": "$$",
+    "description": "A wheat whiskey made from four grains, with wheat a little over half. It is one of Woodford's four main bottles at 90.4 proof.",
+    "aliases": ["Woodford Reserve Wheat"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/175943",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.woodfordreserve.com/en-uk/whiskey/wheat-whiskey/"
+    ]
+}

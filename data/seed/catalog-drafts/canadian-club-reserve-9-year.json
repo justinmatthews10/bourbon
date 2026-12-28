@@ -1,0 +1,13 @@
+{
+    "name": "Canadian Club Reserve 9 Year",
+    "brand": "Canadian Club",
+    "distillery": "Hiram Walker",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": 9,
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A nine-year-old Canadian Club that sits just above the standard bottle. It costs only a little more.",
+    "aliases": ["Canadian Club Reserve", "Canadian Club Triple Aged"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/179228", "https://data.iowa.gov/catalog/dataset/1029"]
+}

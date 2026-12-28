@@ -1,0 +1,12 @@
+{
+    "name": "Nikka Days",
+    "brand": "Nikka",
+    "distillery": "Nikka",
+    "styles": ["japanese"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A light, fruity blend that Nikka made for easy drinking and highballs.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

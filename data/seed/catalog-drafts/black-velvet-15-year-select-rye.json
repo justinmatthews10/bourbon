@@ -1,0 +1,13 @@
+{
+    "name": "Black Velvet 15 Year Select Rye",
+    "brand": "Black Velvet",
+    "distillery": "Black Velvet",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": 15,
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A fifteen-year-old Canadian rye under the Black Velvet name, at a low price for its age.",
+    "aliases": ["Black Velvet 15"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

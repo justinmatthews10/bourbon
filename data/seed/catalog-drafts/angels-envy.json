@@ -1,0 +1,17 @@
+{
+    "name": "Angel's Envy",
+    "brand": "Angel's Envy",
+    "distillery": "Louisville Distilling Company",
+    "styles": ["straight_bourbon", "small_batch"],
+    "proof": 86.6,
+    "age": "NAS",
+    "mashbill": { "corn": 72, "rye": 18, "wheat": 0, "barley": 10 },
+    "price_range": "$$",
+    "description": "A Kentucky straight bourbon that spends extra time in port wine barrels after its regular aging. The brand was started by Lincoln Henderson, a longtime master distiller, and helped make finished bourbon popular.",
+    "aliases": ["Angel's Envy Port Finish", "Angel's Envy Bourbon"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/168100",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.angelsenvy.com/us/en/guide/whiskey-content/the-story-behind-bourbons-traditional-mash-bill/"
+    ]
+}

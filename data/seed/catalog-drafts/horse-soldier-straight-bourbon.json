@@ -1,0 +1,13 @@
+{
+    "name": "Horse Soldier Straight Bourbon",
+    "brand": "Horse Soldier",
+    "distillery": "sourced (Ohio)",
+    "styles": ["straight_bourbon"],
+    "proof": 87,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A bourbon started by Green Berets who rode on horseback in Afghanistan in 2001. The bottles are pressed in molds made with steel from the World Trade Center.",
+    "aliases": ["Horse Soldier Bourbon"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/185952", "https://data.iowa.gov/catalog/dataset/1029"]
+}

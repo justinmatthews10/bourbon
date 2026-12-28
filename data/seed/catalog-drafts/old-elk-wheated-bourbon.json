@@ -1,0 +1,12 @@
+{
+    "name": "Old Elk Wheated Bourbon",
+    "brand": "Old Elk",
+    "distillery": "Old Elk Distillery",
+    "styles": ["straight_bourbon", "wheated"],
+    "proof": 92,
+    "age": 5,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A wheated bourbon from Old Elk with far more wheat than most. It is about five years old and 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

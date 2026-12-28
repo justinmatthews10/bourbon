@@ -1,0 +1,13 @@
+{
+    "name": "W.L. Weller C.Y.P.B.",
+    "brand": "W.L. Weller",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon", "wheated"],
+    "proof": 95,
+    "age": 8,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A wheated bourbon whose recipe, proof and age were voted on by fans, so the letters stand for Craft Your Perfect Bourbon. It is 95 proof and comes once a year.",
+    "aliases": ["Weller CYPB", "Craft Your Perfect Bourbon"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/162071", "https://data.iowa.gov/catalog/dataset/1029"]
+}

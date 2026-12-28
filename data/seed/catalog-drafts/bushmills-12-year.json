@@ -1,0 +1,13 @@
+{
+    "name": "Bushmills 12 Year",
+    "brand": "Bushmills",
+    "distillery": "Bushmills",
+    "styles": ["irish"],
+    "proof": 80,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A twelve-year-old single malt finished in Marsala wine casks.",
+    "aliases": ["Bushmills 12 Single Malt"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

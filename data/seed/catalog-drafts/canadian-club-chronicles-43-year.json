@@ -1,0 +1,13 @@
+{
+    "name": "Canadian Club Chronicles 43 Year",
+    "brand": "Canadian Club",
+    "distillery": "Hiram Walker",
+    "styles": ["canadian"],
+    "proof": 90,
+    "age": 43,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A forty-three-year-old whisky from the Chronicles series, Canadian Club's run of very old releases. It is bottled at 90 proof.",
+    "aliases": ["Canadian Club 43"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Connemara Original",
+    "brand": "Connemara",
+    "distillery": "Cooley",
+    "styles": ["irish"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A smoky single malt from Ireland, where most whiskey is made without peat.",
+    "aliases": ["Connemara Peated Single Malt"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

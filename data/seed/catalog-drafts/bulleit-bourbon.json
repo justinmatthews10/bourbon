@@ -1,0 +1,17 @@
+{
+    "name": "Bulleit Bourbon",
+    "brand": "Bulleit",
+    "distillery": "Bulleit",
+    "styles": ["straight_bourbon", "high_rye"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": { "corn": 68, "rye": 28, "wheat": 0, "barley": 4 },
+    "price_range": "$",
+    "description": "A high-rye bourbon with 28% rye in the recipe, bottled at 90 proof. Its spicy side and orange label made it one of the most common bourbons behind the bar.",
+    "aliases": ["Bulleit", "Bulleit Frontier"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/179364",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://vinepair.com/articles/mash-bills-compared/"
+    ]
+}

@@ -1,0 +1,16 @@
+{
+    "name": "Courage & Conviction Sherry Cask",
+    "brand": "Courage & Conviction",
+    "distillery": "Virginia Distillery Company",
+    "styles": ["american_single_malt"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$",
+    "description": "The sherry cask version of Virginia Distillery Company's single malt. It is 92 proof.",
+    "aliases": ["Courage and Conviction Sherry Cask"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.ttb.gov/public-information/featured-stories/ttb-establishes-american-single-malt-whisky-standard-identity"
+    ]
+}

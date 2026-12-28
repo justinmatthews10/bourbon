@@ -1,0 +1,13 @@
+{
+    "name": "Mister Sam Tribute",
+    "brand": "Sazerac",
+    "distillery": "sourced (United States and Canada)",
+    "styles": ["american_whiskey", "cask_strength"],
+    "proof": 134,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A blend of old American and Canadian whiskeys in honor of Samuel Bronfman, who built Seagram. It is strong, at about 134 proof, and rare.",
+    "aliases": ["Mister Sam"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

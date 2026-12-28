@@ -1,0 +1,16 @@
+{
+    "name": "Arran 10 Year",
+    "brand": "Arran",
+    "distillery": "Lochranza",
+    "styles": ["scotch_single_malt"],
+    "proof": 92,
+    "age": 10,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$",
+    "description": "A fruity, unpeated single malt from the Isle of Arran, off Scotland's west coast. It is 92 proof.",
+    "aliases": ["Arran 10"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

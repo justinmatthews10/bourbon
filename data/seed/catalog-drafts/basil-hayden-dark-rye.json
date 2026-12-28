@@ -1,0 +1,13 @@
+{
+    "name": "Basil Hayden Dark Rye",
+    "brand": "Basil Hayden",
+    "distillery": "Jim Beam",
+    "styles": ["rye_whiskey"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A mix of Kentucky rye, Canadian rye and a small splash of port wine. The port gives it a deep color, and it is bottled at 80 proof.",
+    "aliases": ["Basil Hayden's Dark Rye"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}
