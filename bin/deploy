@@ -42,6 +42,11 @@ job_env_vars=$(IFS=,; echo "${settings[*]}")
 # Changing tables needs the database owner. The web app gets a role that can only read and write rows, and it can't read
 # the owner's secret, so a break-in there can't drop a table.
 owner_url="DATABASE_URL=$secrets-database-url:latest"
+case "$env:${DATABASE_ROLES:-}" in
+    *:on | staging:) ;;
+    production:*) echo "DATABASE_ROLES must be on: production's web app never runs as the database owner" >&2; exit 1 ;;
+    *) echo "DATABASE_ROLES must be on, or not set" >&2; exit 1 ;;
+esac
 if [[ "${DATABASE_ROLES:-}" == on ]]; then
     secret_settings+=("DATABASE_URL=$secrets-web-database-url:latest")
     migrator=migrate-$env

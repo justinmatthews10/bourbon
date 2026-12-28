@@ -18,12 +18,16 @@ they are safe to run again. `bin/setup-secrets` asks before it starts, and only 
    Run it again when the address of production changes (`SITE_HOST_PRODUCTION`).
 3. **Keep reset links out of the hosting logs.** `bin/setup-production logs`. Cloud Run logs every address, and a reset link's
    address is its secret for up to an hour. The app's own log leaves addresses out in production, except on warnings and errors.
-4. **Replace the production secrets** (app key, database password), since they existed before step 1. First reset the password
+   Not covered: Google's request traces, a sample of visits that only people with access to the project can see, may hold such an
+   address too. Look at that before turning on email (step 7).
+4. **Take the old deployer's rights, then replace the production secrets.** Deploy staging with the new accounts, then run
+   `bin/setup-production retire-deployer` (it refuses before that deploy) and remove the `GCP_DEPLOY_SA` variable on GitHub. Only
+   then replace the app key and the database password: until now any branch could reach them. First reset the password
    of `neondb_owner` on Neon's `main` branch. Then `REPLACE=bourbon-prod-database-url bin/setup-secrets core`, and the same
    with `bourbon-prod-app-key`.
 5. **Database roles.** `bin/setup-secrets database` makes `web` (rows only, can't change tables) and `backup` (can only read),
    from `docker/database/roles.sql`. Then set the GitHub variable `DATABASE_ROLES_STAGING` to `on`, deploy staging and try it. For
-   production set `DATABASE_ROLES_PRODUCTION`. A role's rights reach tables that later migrations make.
+   production set `DATABASE_ROLES_PRODUCTION`: a release refuses to run without it. A role's rights reach tables that later migrations make.
 6. **Backups.** Make an R2 key for `db-backups` only (read and write), run `bin/setup-secrets backup`, then start `backup.yml` by
    hand once. When that is green, set the GitHub variable `NIGHTLY_BACKUPS` to `on`: every night at 3:17 am Eastern (4:17 in summer).
 7. **Turn on email (story 0.4).** Needs a domain, so it waits for the app's name. Verify the domain in Resend, run
@@ -54,8 +58,8 @@ they are safe to run again. `bin/setup-secrets` asks before it starts, and only 
    - Deleting files happens just after the page answers. Cloud Run stops the processor then, so it can wait for the next visit.
    - Photos aren't in the nightly backups, which copy only the database. The owner chose that (`decisions.md` K).
 
-13. **Take the old rights away.** `bin/setup-production retire`, once staging has been deployed with steps 1 and 5. It refuses to run
-   while staging still uses the database's owner. Then remove the old `GCP_DEPLOY_SA` variable on GitHub.
+13. **Take the web app's old rights.** `bin/setup-production retire-owner`, after steps 5 and 6. It refuses while anything that
+   runs still needs them. After it, rolling back to a version from before step 5 no longer works.
 
 **The name.** `app_name` in `bin/project.sh` is the only place for the hosted app's name. An own domain goes in the GitHub variable
 `SITE_HOST_PRODUCTION`; the address that Google gave the app keeps working beside it. Accounts and buckets made here have neutral names.

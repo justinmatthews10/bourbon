@@ -7,7 +7,8 @@
 #   accounts   a sign-in of its own for each kind of deploy, the backups and the database changes
 #   storage    buckets for backups and photos
 #   logs       keeps password reset links out of Google's request log
-#   retire     takes away what the old shared deployer and accounts no longer need. Run it last.
+#   retire-deployer   takes the rights of the old deployer, which any branch can sign in as
+#   retire-owner      stops the web app and the backup from reading what they no longer need. Run it last.
 #
 # What is there already is skipped, so every step is safe to run again. It never reads or shows a secret.
 set -euo pipefail
@@ -228,6 +229,7 @@ logs() {
 take_away() { # what, policy file, role, member, command...
     local what=$1 file=$2 role=$3 member=$4
     shift 4
+    jq -e 'type == "object"' "$file" >/dev/null 2>&1 || die "couldn't read the current rights, so this isn't done: $what"
     if has_role "$file" "$role" "$member"; then change "$what" "$@" --member "$member" --role "$role" --format=none --quiet; else
         printf '• nothing to take away: %s\n' "$what"
     fi
@@ -240,41 +242,74 @@ no_secret() { # account, secret
         gcloud secrets remove-iam-policy-binding "$2" --project "$project"
 }
 
-retire() {
-    local name running compute="$project_number-compute@developer.gserviceaccount.com"
-    # A mistake here would stop the app from starting, so look at what runs now.
-    running=$(gcloud run services describe bourbon-staging --project "$project" --region "$region" --format=json) || die "couldn't look at staging"
-    if ! jq -e 'any(.spec.template.spec.containers[0].env[]?; .name == "DATABASE_URL" and .valueFrom.secretKeyRef.name == "bourbon-staging-web-database-url")' <<<"$running" >/dev/null; then
-        printf '✘ Staging still uses the owner of the database. First set DATABASE_ROLES_STAGING and deploy (before-production.md).\n' >&2
-        (( ! apply )) || exit 1
+not_yet() { # why. Shows the plan all the same, but never applies it.
+    printf '✘ Too early: %s\n' "$1" >&2
+    (( ! apply )) || exit 1
+}
+
+retire-deployer() {
+    local name file old last compute="$project_number-compute@developer.gserviceaccount.com"
+    old="serviceAccount:$(sa github-deployer)"
+    last=$(gcloud run services describe bourbon-staging --project "$project" --region "$region" --format=json |
+        jq -r '.metadata.annotations["serving.knative.dev/lastModifier"] // "nobody"') || die "couldn't look at staging"
+    [[ "$last" == "$(sa deploy-staging)" ]] || not_yet "the last deploy of staging wasn't by deploy-staging. Run accounts, then deploy staging."
+
+    # The way in goes first.
+    file=$(policy as-github-deployer gcloud iam service-accounts get-iam-policy "$(sa github-deployer)" --project "$project")
+    take_away "any branch can no longer sign in as the old deployer" "$file" \
+        roles/iam.workloadIdentityUser "principalSet://iam.googleapis.com/$pool/attribute.repository_id/1507943071" \
+        gcloud iam service-accounts remove-iam-policy-binding "$(sa github-deployer)" --project "$project"
+    for name in bourbon-run bourbon-run-staging; do
+        file=$(policy "as-$name" gcloud iam service-accounts get-iam-policy "$(sa "$name")" --project "$project")
+        take_away "the old deployer can no longer start things as $name" "$file" roles/iam.serviceAccountUser "$old" \
+            gcloud iam service-accounts remove-iam-policy-binding "$(sa "$name")" --project "$project"
+    done
+    file=$(policy images gcloud artifacts repositories get-iam-policy "${images[@]}")
+    take_away "the old deployer can no longer store images" "$file" roles/artifactregistry.writer "$old" \
+        gcloud artifacts repositories remove-iam-policy-binding "${images[@]}"
+    file=$(policy project gcloud projects get-iam-policy "$project")
+    take_away "the old deployer no longer manages Cloud Run" "$file" roles/run.admin "$old" \
+        gcloud projects remove-iam-policy-binding "$project" --condition=None
+    # Google makes this account with nearly every right in the project, and nothing here uses it.
+    take_away "Google's unused default account can no longer change everything" "$file" roles/editor "serviceAccount:$compute" \
+        gcloud projects remove-iam-policy-binding "$project" --condition=None
+}
+
+# Every version that gets visitors must have the web role's address: one that loses its secret stops at its next start.
+uses_web_role() { # service, web secret
+    local service revisions revision
+    service=$(gcloud run services describe "$1" --project "$project" --region "$region" --format=json) || die "couldn't look at $1"
+    revisions=$(jq -r '.status.traffic[]? | select((.percent // 0) > 0) | .revisionName' <<<"$service") || die "couldn't look at $1"
+    [[ -n "$revisions" ]] || return 1
+    for revision in $revisions; do
+        gcloud run revisions describe "$revision" --project "$project" --region "$region" --format=json >"$tmp/revision.json" ||
+            die "couldn't look at $revision"
+        jq -e --arg secret "$2" 'any(.spec.containers[0].env[]?; .name == "DATABASE_URL" and .valueFrom.secretKeyRef.name == $secret)' \
+            "$tmp/revision.json" >/dev/null || return 1
+    done
+}
+
+retire-owner() {
+    local services runs_as
+    services=$(gcloud run services list --project "$project" --region "$region" --format='value(metadata.name)') || die "couldn't list the services"
+    uses_web_role bourbon-staging bourbon-staging-web-database-url ||
+        not_yet "staging still uses the owner of the database. Set DATABASE_ROLES_STAGING and deploy."
+    if grep -qx bourbon <<<"$services"; then
+        uses_web_role bourbon bourbon-prod-web-database-url || not_yet "production still uses the owner of the database."
     fi
+    runs_as=$(gcloud run jobs describe bourbon-backup --project "$project" --region "$region" --format=json |
+        jq -r '.spec.template.spec.template.spec.serviceAccountName // "nobody"') || die "couldn't look at the backup"
+    [[ "$runs_as" == "$(sa backup-job)" ]] || not_yet "the backup still runs as the web app's account. Run backup.yml once."
+
     no_secret bourbon-run-staging bourbon-staging-database-url
     no_secret bourbon-run bourbon-prod-database-url
     no_secret bourbon-run bourbon-r2-access-key-id
     no_secret bourbon-run bourbon-r2-secret-access-key
     no_secret bourbon-run bourbon-resend-api-key
-
-    for name in bourbon-run bourbon-run-staging; do
-        take_away "the old deployer can no longer start things as $name" \
-            "$(policy "as-$name" gcloud iam service-accounts get-iam-policy "$(sa "$name")" --project "$project")" \
-            roles/iam.serviceAccountUser "serviceAccount:$(sa github-deployer)" \
-            gcloud iam service-accounts remove-iam-policy-binding "$(sa "$name")" --project "$project"
-    done
-    take_away "the old deployer can no longer store images" "$(policy images gcloud artifacts repositories get-iam-policy "${images[@]}")" \
-        roles/artifactregistry.writer "serviceAccount:$(sa github-deployer)" gcloud artifacts repositories remove-iam-policy-binding "${images[@]}"
-    take_away "the old deployer no longer manages Cloud Run" "$(policy project gcloud projects get-iam-policy "$project")" \
-        roles/run.admin "serviceAccount:$(sa github-deployer)" gcloud projects remove-iam-policy-binding "$project" --condition=None
-    take_away "any branch can no longer sign in as the old deployer" \
-        "$(policy as-github-deployer gcloud iam service-accounts get-iam-policy "$(sa github-deployer)" --project "$project")" \
-        roles/iam.workloadIdentityUser "principalSet://iam.googleapis.com/$pool/attribute.repository_id/1507943071" \
-        gcloud iam service-accounts remove-iam-policy-binding "$(sa github-deployer)" --project "$project"
-    # Google makes this account with nearly every right in the project, and nothing here uses it.
-    take_away "Google's unused default account can no longer change everything" "$(policy project gcloud projects get-iam-policy "$project")" \
-        roles/editor "serviceAccount:$compute" gcloud projects remove-iam-policy-binding "$project" --condition=None
 }
 
 case "$step" in
-    accounts | storage | logs | retire) "$step" ;;
+    accounts | storage | logs | retire-deployer | retire-owner) "$step" ;;
     *) sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac
 (( apply )) || printf '\nNothing was changed. To do it: bin/setup-production %s --apply\n' "$step"
