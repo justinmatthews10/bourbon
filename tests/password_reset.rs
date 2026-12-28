@@ -548,10 +548,13 @@ async fn sec_hosted_copies_make_everyone_wait_for_the_reset_email() {
 #[laravel::test]
 async fn story_0_4_a_live_site_without_email_promises_none() {
     for (mailer, can_email) in [("log", false), ("resend", true)] {
-        let app = app::testing::configure()
+        // Not `testing::configure()`: this is about how the live site behaves.
+        let app = app::configure()
+            .for_testing(env!("CARGO_MANIFEST_DIR"))
             .with_envs([
                 ("APP_ENV", "production"),
-                ("APP_URL", "http://localhost"),
+                ("CACHE_STORE", "memory"),
+                ("SESSION_DRIVER", "memory"),
                 ("MAIL_MAILER", mailer),
                 ("RESEND_API_KEY", "re_test"),
             ])
@@ -562,8 +565,8 @@ async fn story_0_4_a_live_site_without_email_promises_none() {
             .assert_inertia()
             .equals("can_email", can_email);
         if !can_email {
-            let answer = ask(&app, "sam@example.test").await;
-            answer
+            ask(&app, "sam@example.test")
+                .await
                 .assert_redirect_to("/forgot-password")
                 .assert_session_missing("status");
         }
