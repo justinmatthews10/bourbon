@@ -9,7 +9,6 @@ None of these are planned or scheduled. Pick any later and it gets its own stori
 | Badges / achievements | Reward variety, never volume (`design.md` principle 4): e.g. taste 10 bottled-in-bonds, taste all 8 styles, write 20 tasting notes |
 | Wishlist hunt mode | Note where and when you saw a wishlist bottle and its price |
 | Blind tasting / flights | Set up a flight, rate blind, then reveal |
-| Friends | Share your shelf, compare ratings |
 | CSV import | Bring in a collection from a spreadsheet or another app |
 | Offline lookup | Search your shelf in stores with no signal |
 

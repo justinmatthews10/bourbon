@@ -45,6 +45,7 @@ src/
   export/                everything someone keeps in the app, as JSON or CSV
   api_tokens.rs          logins of a phone app
   stash/                 people's shelves: adding bottles, opening and finishing them, the state that follows, and what a merge does to them
+  friends/               (Phase 7, planned) who may see what of whom (access.rs), requests and blocks, the feed
   config/                database.rs, services.rs (Google OAuth), filesystems.rs (R2)
   console/               our commands: catalog:import
 database/migrations/     forward-only Rust migrations
@@ -61,6 +62,7 @@ Our additions: `e2e/` (Playwright), `docker/` (Dockerfile, compose), `bin/check`
 | Catalog | search, bourbon detail, add-missing form | 2.1, 2.2, 2.5 |
 | Shelf | My Shelf (tabs Owned/Tasted/Wishlist, search, filters), owned details, bottle status | 1.x, 2.3, 2.4, 2.6, 2.7 |
 | Tastings | rate/review on bourbon page, history | 3.x |
+| Friends (Phase 7, planned) | feed, requests, search, a friend's profile and stash, friends on the bourbon page | 8.x |
 | Analytics | one page: summary tiles + 6 charts, each with a table view; aggregates computed in SQL, scoped to the current user | 7.x |
 | Export | download JSON/CSV; `/api/me/export` | 6.1 |
 | Admin | catalog approval queue, merge | A.x |
@@ -107,7 +109,7 @@ Secrets live in Google Secret Manager and are mounted into Cloud Run as env vars
 ## Staging, releases and rollback
 - Two Cloud Run services from the same image: `bourbon-staging` (Neon `staging` branch, its own R2 prefix) and `bourbon` (production). Both free tier.
 - Merge to `main` → deploy to staging. Push a git tag `v*` → promote **the same image** to production.
-- **Rollback:** shift traffic to the previous Cloud Run revision (`gcloud run services update-traffic`), well under 5 minutes.
+- **Rollback:** shift traffic to the previous Cloud Run revision (`gcloud run services update-traffic`), well under 5 minutes. Every release's image is kept (label `production-<sha>`), so older ones can also be deployed again.
 - **Expand/contract migrations** (migrations are forward-only): every migration must keep working with the previous app version. Add new columns or tables first, switch code over, and remove old columns only in a later release.
 
 ## Backups

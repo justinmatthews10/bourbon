@@ -33,6 +33,7 @@ step() {
 step "rustfmt"            cargo fmt --check
 step "clippy"             cargo clippy --quiet --all-targets -- -D warnings
 step "rust tests"         cargo nextest run --no-fail-fast
+step "script tests"       tests/scripts/mark-image.sh
 step "frontend check"     npm run --silent check
 step "types"              npm run --silent types:check
 step "secrets (gitleaks)" gitleaks dir . --config .gitleaks.files.toml --no-banner --redact --log-level error

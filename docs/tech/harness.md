@@ -105,8 +105,8 @@ Priority: security > bugs > UI/UX > standards > ease of development.
 | Workflow | When | Steps |
 |---|---|---|
 | `check.yml` | every `phase/`, `story/`, `fix/` push and every PR; also called by `deploy.yml` | With Postgres + SeaweedFS: `bin/check --no-browser`. Browser tests are off here for now; with the GitHub variable `BROWSER_TESTS` set to `on`, four more computers run a quarter each. Upload Playwright traces on failure. |
-| `deploy.yml` | push to `main` (or a `staging/<name>` branch, to try something before merging) | `check.yml` first, unless a merged commit with exactly the same files passed it already, then build the image → Artifact Registry → `bin/deploy staging`: migrate Job → new version with no traffic → `bin/smoke` on its `candidate---` address → switch traffic → smoke again. A failure leaves visitors on the old version. On `main`, tags the image `staging-ok-<sha>` |
-| `release.yml` | git tag `v*` | takes the image marked `staging-ok-<sha>` (refuses if there is none) → `bin/deploy production`, same steps. Rollback: shift traffic to the previous revision |
+| `deploy.yml` | push to `main` (or a `staging/<name>` branch, to try something before merging) | `check.yml` first, unless a merged commit with exactly the same files passed it already, then build the image → Artifact Registry → `bin/deploy staging`: migrate Job → new version with no traffic → `bin/smoke` on its `candidate---` address → switch traffic → smoke again. A failure leaves visitors on the old version. On `main`, labels the image `staging-ok-<sha>` (`bin/mark-image`). A re-run keeps the first label |
+| `release.yml` | git tag `v*` | takes the image marked `staging-ok-<sha>` (refuses if there is none) → `bin/deploy production`, same steps → labels the image `production-<sha>`, so the clean-up never deletes it. Labels are never moved. Rollback: shift traffic to the previous revision |
 | `backup.yml` | from `main` only: by hand, and nightly once the GitHub variable `NIGHTLY_BACKUPS` is `on` | `bin/backup-job`: a Cloud Run job dumps production → R2 `db-backups/backups/`, then downloads the copy, restores it into an empty Postgres and compares every table's row count. Bucket rules lock backups for 30 days and delete them after 31 |
 
 - GitHub signs in to Google Cloud via Workload Identity Federation (no stored service-account keys).
@@ -142,6 +142,8 @@ Each phase ends with `bin/check` green on the Mac and a merge into `develop`. CI
 **Parallel data track** (any time after Phase 1): Claude drafts catalog entries into `data/seed/catalog-drafts/` for admin approval.
 
 **Phase 6: Analytics**: the Analytics page, stories 7.1–7.7. First write `docs/tech/analytics-expected.md` by hand from the fixture shelf `tests/fixtures/analytics_shelf`, then write the tests against it, then the queries. Run the dataviz palette validator on the chart hue, accent and gray in light and dark mode.
+
+**Phase 7: Friends** (stories 8.1–8.6). **Runs before Phase 6** (the user, 2026-12-27), so the phase before it is 5. Groundwork first and alone, then four builders side by side, one shared review. The graph, who owns which file, and the rules settled up front are in `phase-7-plan.md`: P1 starts from that file. **Exit items:** `sec_friends_every_page_keeps_secrets` gets a 200 from every friend page, and the privacy page is changed.
 
 (The map and visits, formerly Phase 5, are parked: `docs/product/optional-features.md` → Parked.)
 
@@ -180,6 +182,13 @@ Every MVP story, the tables it touches, its planned test names (HTTP unless mark
 | 7.5 Bottle life | bottles | `story_7_5_median_and_bins`, `story_7_5_gifts_excluded` | 6 |
 | 7.6 Proof spread | bottles, releases, products, tastings | `story_7_6_release_proof_overrides`, `story_7_6_best_range_needs_2_tastings` | 6 |
 | 7.7 Style mix | bottles, products | `story_7_7_multi_style_counts_once_each` | 6 |
+| 8.x Friends groundwork | friendships, blocks, users | `sec_friends_strangers_get_404`, `sec_friends_every_page_keeps_secrets`, `sec_friends_unapproved_whiskey_stays_hidden` | 7 |
+| 8.1 Username and what friends see | users | `story_8_1_no_username_means_not_found`, `story_8_1_username_rules`, `story_8_1_capitals_do_not_make_it_different`, `story_8_1_notes_start_hidden`, `story_8_1_saving_goes_back`, `story_8_1_privacy_page_says_what_friends_see` | 7 |
+| 8.2 Add a friend | friendships, blocks, users | `story_8_2_search_shows_only_usernames`, `story_8_2_nothing_shared_until_accepted`, `story_8_2_both_asked_makes_friends`, `story_8_2_declined_stays_quiet`, `story_8_2_day_limit`, `sec_friends_only_the_asked_person_accepts`; e2e share link → sign up → username → Add (written after the merges), and two people asking at the same moment | 7 |
+| 8.3 See, remove, block | friendships, blocks | `story_8_3_removing_ends_both_sides`, `story_8_3_blocked_cannot_find_or_ask`, `story_8_3_dot_for_a_request`, `story_8_3_deleted_account_leaves_nothing` | 7 |
+| 8.4 Friend's profile and stash | users, shelf_entries, bottles, tastings, tasting_flavor_tags, products | `story_8_4_uses_my_sort`, `story_8_4_killed_is_an_ordinary_word`, `story_8_4_finished_shows_as_tasted`, `story_8_4_in_common`, `story_8_4_switched_off_tabs_are_gone`, `story_8_4_a_big_stash_takes_no_more_queries`; e2e no button changes anything | 7 |
+| 8.5 Feed | bottles, tastings, shelf_entries, users | `story_8_5_groups_a_day_of_bottles`, `story_8_5_found_needs_shared_wishlist`, `story_8_5_undo_removes_the_line`, `story_8_5_dot_until_opened`, `story_8_5_many_friends_take_no_more_queries` | 7 |
+| 8.6 Friends on a whiskey's page | shelf_entries, bottles, tastings | `story_8_6_only_friends_listed`, `story_8_6_notes_follow_the_switch`, `story_8_6_many_friends_take_no_more_queries` | 7 |
 
 Tables with no story of their own: `api_tokens` (Phase 5 API, needed by 6.1's `/api/me/export`), `sessions`/cache (infrastructure).
 

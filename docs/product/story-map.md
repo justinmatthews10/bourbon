@@ -4,7 +4,7 @@
 - Any story that touches a user's own data includes an **ownership test**: another user gets 404.
 - Test names carry the story number, e.g. `story_2_7_open_a_sealed_bottle`.
 
-Six jobs users hire the app for (numbers 4 and 5 are reserved for the parked map and visits, see `optional-features.md` → Parked). Under each: the stories, split at the **MVP line**. Every MVP story has acceptance criteria (AC); a feature with no story here is out of scope.
+Seven jobs users hire the app for (numbers 4 and 5 are reserved for the parked map and visits, see `optional-features.md` → Parked). Under each: the stories, split at the **MVP line**. Every MVP story has acceptance criteria (AC); a feature with no story here is out of scope.
 
 ---
 
@@ -184,6 +184,57 @@ One page, **Analytics**, built only from data the app already has (rules in `dec
   - Minimum: 3 bottles on the shelf. Empty state: "Add 3 bottles to see your style mix."
 
 **Later**: distillery breakdown, year-over-year spending, compare my flavor profile with my low-rated tastings.
+
+---
+
+## Job 8: Share with friends
+*When my friends drink something good, I want to know, so I find bottles I'd like and have something to talk about.*
+
+Friends only: nobody sees anything of mine until we both agreed (rules in `decisions.md` M). Built before Job 7, as Phase 7. Order, shared files and data: `../tech/phase-7-plan.md`.
+
+**Applies to every story in this job:**
+- AC (ownership): the profile and stash of someone who isn't my friend give the same 404 as a person who doesn't exist. That includes someone I asked, someone who asked me, a former friend and anyone blocked.
+- AC: no page, and nothing in the data sent with it, holds a friend's price, store, purchase, opening or finishing date, finished bottles, photo, email, date of birth, or a whiskey that isn't approved.
+- AC: turning one of my switches off, being removed or being blocked takes effect at the friend's next request.
+
+**MVP**
+- **8.1 Pick a username and what friends see**
+  - AC: Given I have no username, when I open Friends, then I'm asked to pick one, with the three switches below it: stash (on), wishlist (on), written notes (off). Nobody can find me or ask me before that, and the rest of the app works as before.
+  - AC: a username has 3 to 20 letters, numbers or underscores. "SamR" and "samr" are the same one, and a taken or reserved one is refused with a message on the field.
+  - AC: I can change or remove my username and set the switches on my profile page. Friends stay friends. The old name stops working in search and links, and someone else can take it.
+  - AC: saving goes back to the page I was on, so someone who came by a share link continues there.
+  - AC: the privacy page, the terms and the "Left out" line under Download your data say what friends can see and what is kept.
+- **8.2 Add a friend**
+  - AC: Given I know someone's username, when I type its first 3 letters, then I see at most 10 matches and can ask one in 1 tap. Each shows only the username and Add, Requested, Accept or Friends.
+  - AC: the other person sees my name and username under Friends, with Accept and Decline. Accepting makes us friends on both sides. If we both asked, we're friends at once.
+  - AC: declining isn't announced: I still see Requested. I can take it back and ask again, but the other person isn't shown it again. They can still ask me.
+  - AC: Share gives a link with my username that works for any number of people. Someone who isn't logged in logs in or signs up, with a password or Google, and lands on that username with Add.
+  - AC: a link to an unknown username, to someone who blocked me or to someone I blocked says "Nobody here has that username."
+  - AC: 20 requests a day per person; the next one says when I can ask again.
+- **8.3 See, remove and block friends**
+  - AC: Friends is a place in the navigation, between Catalog and For you. It has the feed, waiting requests, my friends, search and Share.
+  - AC: it has a dot, also read out by a screen reader, when a request waits or there is feed news since I last opened it.
+  - AC: removing a friend asks first and ends access on both sides. They aren't told. Either of us can ask again.
+  - AC: blocking also removes the friendship and any request. The blocked person can't find me or ask me. I can unblock them from a list, which doesn't make us friends again.
+  - AC: deleting an account deletes its friendships, requests, blocks and username.
+- **8.4 Look at a friend's profile and stash**
+  - AC: the page shows their name and username, how many whiskeys they own and have tasted, and up to 5 flavors they use most on tastings of 4 stars and up.
+  - AC: their stash has the tabs, list, grid, search, filters and sort of mine, and nothing that changes it. My own sort applies, and "My rating" reads "Their rating".
+  - AC: each whiskey shows their latest stars and whether I own it, tasted it or want it.
+  - AC: In common keeps only whiskeys we have both owned or tasted, with both latest ratings.
+  - AC: a whiskey with only finished bottles is just Tasted. There's no Finished filter, and "killed" and "finished" are ordinary search words.
+  - AC: with the stash or wishlist switched off, its tabs and counts are gone, and the page says that they keep it private.
+- **8.5 Friends feed**
+  - AC: Friends shows what friends did in the last 90 days, newest first: rated a whiskey, added bottles, added to the wishlist. My own things aren't in it.
+  - AC: everything one friend adds on one day (UTC) is one line: "Sam added 24 bottles", which opens to the whiskeys.
+  - AC: a first bottle of something that was on their wishlist reads "Sam found Blanton's", only while their wishlist is shared.
+  - AC: news is placed by when it was entered. A tasting from another day also shows its own date.
+  - AC: changing something changes its line where it stands. Removing or undoing it removes the line.
+- **8.6 Friends on a whiskey's page**
+  - AC: below my own bottles and tastings, I see which friends own, tasted or want this whiskey, with their latest stars, and their notes if they share those.
+  - AC: without any, nothing extra shows. The page asks the database the same number of questions for 1 friend as for 30.
+
+**Later**: a "Cheers" button, a public profile, "opened a bottle" in the feed (needs a stored time), hiding one whiskey, different switches per friend.
 
 ---
 

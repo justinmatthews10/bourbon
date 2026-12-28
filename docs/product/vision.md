@@ -20,7 +20,7 @@ Bourbon enthusiasts, from someone with a dozen bottles to a serious collector, w
 ## Non-goals (for now)
 - Buying, selling, trading or price brokering of bottles.
 - Fill levels or low-bottle alerts (bottle status is in; see `decisions.md` I).
-- Social features (friends, public profiles, feeds). Private by default; social is a later phase.
+- Public profiles, followers, likes and comments. Friends who agreed to it can see each other's stash from Phase 7 on (`decisions.md` M).
 - AI recommendations. Designed for, not built (see `decisions.md` E).
 - The distillery map and visit checklist: parked (`decisions.md` D, `optional-features.md` → Parked).
 - Anything listed in `optional-features.md` until it is explicitly chosen.
