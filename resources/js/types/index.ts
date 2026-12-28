@@ -96,6 +96,8 @@ declare module '@inertiajs/core' {
             matches?: unknown[];
             /** What the person tried to change was removed already (lib/already-gone.ts). */
             gone?: boolean;
+            /** They opened the page of someone who isn't a friend anymore. */
+            no_friend_page?: boolean;
         };
     }
 }

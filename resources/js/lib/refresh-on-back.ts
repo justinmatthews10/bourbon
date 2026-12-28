@@ -1,6 +1,8 @@
 import type { Page, SharedPageProps } from '@inertiajs/core';
 import { router } from '@inertiajs/react';
 
+import { leaveFormerFriend } from '@/lib/already-gone';
+
 /** When the server answered the last change, or `Infinity` while that isn't known. Every tab of the browser shares it. */
 const CHANGED_AT = 'changedAt';
 
@@ -8,9 +10,13 @@ const changedAt = () => Number(localStorage.getItem(CHANGED_AT) ?? 0);
 
 const personOn = ({ props }: Page<Partial<SharedPageProps>>) => props.auth?.user?.id;
 
+/** What a friend shares can end at any moment, and nothing in this browser hears of it. */
+const showsFriends = ({ component, props }: Page<{ friends?: unknown[] }>) =>
+    component === 'Friends/Show' || !!props.friends?.length;
+
 /**
  * Back shows a page as it was saved, which is quick, but wrong once something changed. So a page from before the last
- * change is shown at once and then asked for again. Times are the server's, because a phone's clock can be off.
+ * change is shown at once and then asked for again, and so is every page with something of a friend's. Times are the server's, because a phone's clock can be off.
  */
 export function refreshOnBack() {
     let stopRefreshing = () => {};
@@ -29,7 +35,8 @@ export function refreshOnBack() {
         if (changedAt() === Infinity) localStorage.setItem(CHANGED_AT, String(page.props.made_at));
     });
     router.on('navigate', ({ detail: { page, type } }) => {
-        if (type !== 'history' || page.props.made_at >= changedAt()) return;
+        if (type !== 'history') return;
+        if (page.props.made_at >= changedAt() && !showsFriends(page as Page<{ friends?: unknown[] }>)) return;
         // The "Add bottle" form stays as it was sent, so the server notices when it's sent again.
         if ('shown_newest' in page.props) return;
         const person = personOn(page);
@@ -48,9 +55,13 @@ export function refreshOnBack() {
                 onCancelToken: (token) => (cancel = token.cancel),
                 // Not before: its own start gets here first, and would stop it.
                 onStart: () => (stopRefreshing = cancel),
-                // The saved page stays: they may be offline, or it's about something that's gone, which they hear when
-                // they try to change it.
-                onHttpException: () => false,
+                // The saved page stays: they may be offline, or it's about something of theirs that's gone, which they
+                // hear when they try to change it. Only a former friend's goes.
+                onHttpException: ({ status }) => {
+                    if (page.component === 'Friends/Show' && status === 404) leaveFormerFriend();
+
+                    return false;
+                },
                 onNetworkError: () => false,
             },
         );

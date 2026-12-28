@@ -17,10 +17,14 @@ const TYPING = 'textarea, select, input:not([type=file])';
 /** A one-time message from the page before. It takes focus so screen readers read it out, but not from someone typing. */
 export function StatusMessage() {
     const { props, flash } = usePage();
-    const { undo, added, rate, gone } = flash;
-    const status = gone ? 'That was removed already, so nothing was changed.' : props.status;
+    const { undo, added, rate, gone, no_friend_page: noFriendPage } = flash;
+    const status = gone
+        ? 'That was removed already, so nothing was changed.'
+        : noFriendPage
+          ? "That page isn't there for you anymore."
+          : props.status;
     // It then sticks to the top of the screen, because the page isn't at its top.
-    const sticks = !!(undo || flash.stays || added || gone);
+    const sticks = !!(undo || flash.stays || added || gone || noFriendPage);
     const bar = useRef<HTMLDivElement>(null);
     const message = useRef<HTMLParagraphElement>(null);
     useRoomForBar(bar, sticks && !!status);
