@@ -9,6 +9,8 @@ export interface StashBourbon extends Product, ShelfLine {
     my_rating: string | null;
     /** Their own photo of one of their bottles. A friend's is always `null`. */
     my_photo_url: string | null;
+    /** Its stopper has a letter that counts toward the set. */
+    has_stopper_letter: boolean;
     /** `null` means undisclosed. */
     mashbill: Mashbill | null;
     /** Only in a friend's stash: what the person looking has of it. `null` when it isn't on their shelf. */

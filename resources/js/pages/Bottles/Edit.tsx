@@ -6,22 +6,26 @@ import { BottlePhotoControl } from '@/components/bottle-photo-control';
 import { ClearOnSubmit } from '@/components/clear-on-submit';
 import { ConfirmRemove } from '@/components/confirm-remove';
 import { FocusFirstError } from '@/components/focus-first-error';
+import { StopperPicker } from '@/components/stopper-picker';
 import { TodayField } from '@/components/today-field';
 import { Button } from '@/components/ui/button';
 import { WholeFormError } from '@/components/whole-form-error';
 import { AppLayout } from '@/layouts/app-layout';
 import { useFilledFrom } from '@/lib/filled-from';
 import { statusNames } from '@/lib/shelf';
+import type { StopperLetter } from '@/lib/stoppers';
 import type { Release } from '@/types';
 import type { BottleDetails } from '@/types/shelf';
 
 interface EditProps {
     product: { id: number; name: string };
     releases: Release[];
+    /** Letters of the person's other bottles. `null` when this whiskey's stopper has none. */
+    stoppers: StopperLetter[] | null;
     bottle: BottleDetails & { release_id: number | null; version: string };
 }
 
-export default function BottlesEdit({ product, releases, bottle }: EditProps) {
+export default function BottlesEdit({ product, releases, stoppers, bottle }: EditProps) {
     const { status } = bottle;
     const version = useFilledFrom(bottle.version);
 
@@ -54,6 +58,13 @@ export default function BottlesEdit({ product, releases, bottle }: EditProps) {
                             <FocusFirstError errors={errors} />
                             <WholeFormError errors={errors} />
                             <input type="hidden" name="shown_version" value={version} />
+                            {stoppers && (
+                                <StopperPicker
+                                    has={stoppers}
+                                    chosen={bottle.stopper_letter}
+                                    error={errors.stopper_letter}
+                                />
+                            )}
                             <BottleFields releases={releases} errors={errors} values={bottle} />
                             {status !== 'sealed' && (
                                 <TodayField

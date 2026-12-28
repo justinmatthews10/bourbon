@@ -119,5 +119,13 @@ Each record: the decision, why, and what it rules out. Date: 2026-12-12.
 
 **Rules out:** followers, public profiles, contact upload, feeds of strangers.
 
+## N. Blanton's letters (2026-12-28)
+**Decided by the user:** the set of letters lives in the details of a Blanton's, like a gear set in an RPG, with a small tag in the grid.
+**Decided while building, easy to change:** everything below.
+- **A letter belongs to a bottle,** so there's no list of loose stoppers. Every whiskey of the brand Blanton's fills the same set.
+- **The two Ns are different letters.** The second one has a colon on the stopper, so it's `N:` in the app too.
+- **Friends see only letters of sealed and open bottles.** More letters than bottles would tell them that some are finished (M).
+- **It counts letters, never bottles,** and nothing asks people to buy or swap (`design.md` principle 4, F).
+
 ## G. Social is a later phase
 **Decision:** Private at launch. *Since 2026-12-27:* friends are planned as Phase 7 (M), before Analytics.

@@ -9,9 +9,9 @@ use laravel::time::Timestamp;
 use laravel::time::civil::Date;
 use laravel::validation::{InvalidInput, Validate};
 
-use crate::models::{Bottle, BottleStatus, ShelfState, User};
+use crate::models::{Bottle, BottleStatus, Product, ShelfState, User};
 use crate::photos;
-use crate::stash::{NewBottles, dates, lock, releases, shelf};
+use crate::stash::{NewBottles, dates, lock, releases, shelf, stoppers};
 
 pub struct Added {
     pub bottles: Vec<Bottle>,
@@ -60,6 +60,7 @@ pub async fn add(user: &User, product_id: u64, new: &NewBottles) -> laravel::Res
             return Ok(None);
         }
         releases::check(product_id, new.release_id).await?;
+        stoppers::check(&product, new)?;
 
         let state_before = shelf::entry(user, product_id).await?.map(|entry| entry.state);
         let mut bottles = Vec::new();
@@ -72,6 +73,7 @@ pub async fn add(user: &User, product_id: u64, new: &NewBottles) -> laravel::Res
                 store: new.store.as_deref(),
                 purchase_date: new.purchase_date,
                 size_ml: new.size_ml,
+                stopper_letter: new.stopper_letter,
             })
             .await?;
             bottles.push(bottle);
@@ -107,6 +109,7 @@ pub async fn change(
         changed.store.clone_from(&details.store);
         changed.purchase_date = details.purchase_date;
         changed.size_ml = details.size_ml;
+        changed.stopper_letter = details.stopper_letter;
         changed.opened_on = changes.opened_on.filter(|_| bottle.status != BottleStatus::Sealed);
         changed.finished_on = changes.finished_on.filter(|_| bottle.status == BottleStatus::Finished);
         if shown != Some(bottle.updated_at) {
@@ -115,6 +118,7 @@ pub async fn change(
         }
 
         releases::check(bottle.product_id, changed.release_id).await?;
+        stoppers::check(&Product::find_or_fail(bottle.product_id).await?, details)?;
         check_dates(&changed)?;
 
         update!(bottle {
@@ -123,6 +127,7 @@ pub async fn change(
             store: changed.store,
             purchase_date: changed.purchase_date,
             size_ml: changed.size_ml,
+            stopper_letter: changed.stopper_letter,
             opened_on: changed.opened_on,
             finished_on: changed.finished_on,
         })
@@ -302,6 +307,7 @@ fn is_same(bottle: &Bottle, other: &Bottle) -> bool {
             bottle.price.clone(),
             bottle.store.clone(),
             bottle.size_ml,
+            bottle.stopper_letter,
             dates,
         )
     };

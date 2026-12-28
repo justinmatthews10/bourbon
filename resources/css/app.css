@@ -47,6 +47,7 @@
     --bottle-small-batch: oklch(0.45 0.09 240);
     --bottle-single-barrel: oklch(0.42 0.1 310);
     --bottle-cask-strength: oklch(0.62 0.02 250);
+    --stave: oklch(0.42 0.08 58);
 }
 
 .dark {

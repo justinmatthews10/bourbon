@@ -117,6 +117,8 @@ Inside the tooltip, rarity always uses the dark-mode values, because the tooltip
 bands show the style. With several styles, the first of these wins: bottled-in-bond, wheated, high-rye (and rye whiskey), cask strength, single
 barrel, small batch, straight, bourbon. The styles are always written out on the bourbon page, so the color is only decoration.
 
+**Blanton's stoppers** (story 2.9): in the details, eight riders stand on their letters. Found is solid gold on a solid base, missing is a dashed outline, so color is never the only sign. A full set stands on a drawn stave, `--stave`, the same in light and dark. The rider is "horse-human" from Material Design Icons (Apache License 2.0), never a copy of the real stoppers.
+
 **Rarity display rule:** always the word plus 1–5 gem pips (◆), with the color on top as flavor. Rarity colors are never used as chart series; charts use `--primary` plus gray.
 
 ---

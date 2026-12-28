@@ -13,7 +13,7 @@ use serde::Serialize;
 
 use crate::models::{
     Availability, Bottle, BottleStatus, FlavorTag, PriceRange, Product, Release, ReleaseKind, ShelfEntry, ShelfState,
-    Style, Tasting, User,
+    StopperLetter, Style, Tasting, User,
 };
 use crate::stash::lock;
 
@@ -68,6 +68,8 @@ pub struct ExportedBottle {
     pub size_ml: i16,
     pub opened_on: Option<Date>,
     pub finished_on: Option<Date>,
+    /// Only for Blanton's.
+    pub stopper_letter: Option<StopperLetter>,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -191,6 +193,7 @@ impl From<Bottle> for ExportedBottle {
             size_ml: bottle.size_ml,
             opened_on: bottle.opened_on,
             finished_on: bottle.finished_on,
+            stopper_letter: bottle.stopper_letter,
         }
     }
 }
@@ -281,6 +284,7 @@ mod tests {
                     size_ml: 750,
                     opened_on: Some(date(2026, 11, 20)),
                     finished_on: None,
+                    stopper_letter: None,
                 }],
                 ratings: vec![Rating {
                     tasted_on: date(2026, 11, 20),

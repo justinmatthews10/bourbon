@@ -83,7 +83,14 @@ Seven jobs users hire the app for (numbers 4 and 5 are reserved for the parked m
   - AC: I can take a bourbon off my wishlist or shelf; one with bottles or tastings says to remove those first, except that leaving the wishlist makes it Tasted.
   - AC (ownership): another user's bottle or entry gives 404.
 
-**Later**: barcode scan, CSV import.
+- **2.9 Blanton's letters**: the letter on each stopper, and the set of eight that spells the name (`decisions.md` N).
+  - AC: adding or changing a Blanton's bottle offers B, L, A, N, T, O, N: and S, or "Not sure yet". It's optional, says which I have, and whether a new one completes the set or is a spare. No other whiskey has it. Several bottles added at once get theirs one by one.
+  - AC: the details of every Blanton's show the same set, with missing letters outlined. Tapping one says which whiskey it came from. All eight stand on a barrel stave.
+  - AC: with a letter found, each Blanton's has a 5/8 tag in the grid, "Stoppers: 5 of 8" in the list, and "Stoppers: need A, second N and S" in search until the set is complete.
+  - AC: finishing a bottle keeps its letter, and removing the bottle takes it away. The export has it.
+  - AC: in a friend's stash, only the letters of sealed and open bottles count.
+
+**Later**: barcode scan, CSV import. A stopper without its bottle.
 
 ---
 
