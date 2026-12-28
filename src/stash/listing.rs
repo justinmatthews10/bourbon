@@ -1,12 +1,16 @@
 //! Which bourbons the stash page lists, and in what order: one of its tabs, or a search of the whole shelf.
 
+use std::collections::HashMap;
+
 use laravel::db::{self, Builder, Condition, Raw, col};
 use laravel::numeric::Decimal;
 use laravel::prelude::*;
 use serde::{Deserialize, Serialize};
 
 use crate::catalog::search_text;
-use crate::models::{Availability, BottleStatus, Product, ShelfSort, ShelfState, Style, User};
+use crate::friends::Friend;
+use crate::models::{Availability, BottleStatus, Product, ProductStatus, ShelfSort, ShelfState, Style, User};
+use crate::stash::lines::{ShelfLine, lines_of};
 use crate::stash::tastings;
 
 /// At least this many stars, going by the latest rating.
@@ -69,6 +73,11 @@ impl Asked {
         self
     }
 
+    /// The one that's listed. `None` for a search of all of them.
+    pub fn only_state(&self) -> Option<ShelfState> {
+        if self.q.is_empty() { Some(self.tab) } else { self.state }
+    }
+
     pub fn filters(&self) -> Filters {
         Filters {
             state: self.state,
@@ -94,6 +103,10 @@ pub struct Shelf {
     sort: ShelfSort,
     /// Every other one is as good as not on the shelf.
     states: Vec<ShelfState>,
+    /// Friends never see a finished bottle or a bourbon that isn't approved, nor anything that hints at one.
+    is_a_friends: bool,
+    /// Ratings and bottles are part of the stash. Without it there's nothing to see, filter or sort by.
+    shows_stash: bool,
 }
 
 impl Shelf {
@@ -103,7 +116,48 @@ impl Shelf {
             owner_id: user.id,
             sort: user.shelf_sort,
             states: vec![ShelfState::Owned, ShelfState::Tasted, ShelfState::Wishlist],
+            is_a_friends: false,
+            shows_stash: true,
         }
+    }
+
+    /// As far as they share it, in the order `viewer` chose. By name if that order would say something they don't share.
+    pub fn of_friend(friend: &Friend, viewer: &User) -> Self {
+        let shows_stash = friend.shares_stash();
+        let states = [
+            (ShelfState::Owned, shows_stash),
+            (ShelfState::Tasted, shows_stash),
+            (ShelfState::Wishlist, friend.shares_wishlist()),
+        ];
+        let sort = match viewer.shelf_sort {
+            ShelfSort::MyRating | ShelfSort::OpenFirst if !shows_stash => ShelfSort::Name,
+            sort => sort,
+        };
+        Self {
+            owner_id: friend.id(),
+            sort,
+            states: states
+                .into_iter()
+                .filter(|(_, on)| *on)
+                .map(|(state, _)| state)
+                .collect(),
+            is_a_friends: true,
+            shows_stash,
+        }
+    }
+
+    /// Leaves out what whoever looks may not ask, so an address typed by hand tells no more than the page. Tidies too.
+    pub fn allowed(&self, asked: Asked) -> Asked {
+        let mut asked = asked.tidied();
+        if !self.states.contains(&asked.tab) {
+            asked.tab = self.states.first().copied().unwrap_or(ShelfState::Owned);
+        }
+        asked.state = asked.state.filter(|state| self.states.contains(state));
+        asked.status = asked
+            .status
+            .filter(|status| self.shows_stash && !(self.is_a_friends && *status == BottleStatus::Finished));
+        asked.rating = asked.rating.filter(|_| self.shows_stash);
+        asked
     }
 
     pub fn sort(&self) -> ShelfSort {
@@ -121,7 +175,7 @@ impl Shelf {
                 .scope(|query| self.sorted(query));
         }
 
-        let found = if means_finished(q) {
+        let found = if !self.is_a_friends && means_finished(q) {
             Product::has_words(q) | self.has_bottle(BottleStatus::Finished)
         } else {
             Product::has_words(q)
@@ -146,7 +200,7 @@ impl Shelf {
 
     /// Equal ones go by name, and so do those the order says nothing about, at the end.
     fn sorted(&self, query: Builder<Product>) -> Builder<Product> {
-        let owner_id = self.owner_id;
+        let (owner_id, counts_finished) = (self.owner_id, !self.is_a_friends);
         let query = match self.sort {
             ShelfSort::Name => query,
             // A new bottle of a bourbon that was there already counts too. What the purchase date says doesn't.
@@ -154,7 +208,9 @@ impl Shelf {
                 db::raw!(
                     "greatest(
                         (select created_at from shelf_entries where user_id = {owner_id} and product_id = products.id),
-                        (select max(created_at) from bottles where user_id = {owner_id} and product_id = products.id))"
+                        (select max(created_at) from bottles 
+                            where user_id = {owner_id} and product_id = products.id
+                                and ({counts_finished}::bool or status <> 'finished')))"
                 )
                 .desc(),
             ),
@@ -181,17 +237,23 @@ impl Shelf {
     }
 
     /// Whether a bourbon is on the shelf in this state. `None` for any state.
-    fn holds(&self, state: Option<ShelfState>) -> Condition {
+    pub fn holds(&self, state: Option<ShelfState>) -> Condition {
         let owner_id = self.owner_id;
+        let may_be_shown = if self.is_a_friends {
+            Product::status.eq(ProductStatus::Approved)
+        } else {
+            db::all(Vec::<Condition>::new())
+        };
         let states = self
             .states
             .iter()
             .filter(|on_show| state.is_none_or(|state| state == **on_show));
-        db::any(states.map(|state| {
+        let in_state = states.map(|state| {
             Condition::from(db::raw!(
                 "products.id in (select product_id from shelf_entries where user_id = {owner_id} and state = {state})"
             ))
-        }))
+        });
+        may_be_shown & db::any(in_state)
     }
 
     fn is_unrated(&self) -> Raw {
@@ -216,10 +278,37 @@ impl Shelf {
         db::raw!("products.id in (select product_id from bottles where user_id = {owner_id} and status = {status})")
     }
 
+    /// Their latest rating of each of these bourbons they rated, by bourbon id.
+    pub async fn latest_ratings(&self, product_ids: &[u64]) -> laravel::Result<HashMap<u64, String>> {
+        if !self.shows_stash {
+            return Ok(HashMap::new());
+        }
+        let ratings: Vec<(u64, Option<Decimal>)> = db::table("products")
+            .filter(Product::id.is_in(product_ids))
+            .select((Product::id, tastings::latest_stars(self.owner_id).alias("stars")))
+            .get()
+            .await?;
+        Ok(ratings
+            .into_iter()
+            .filter_map(|(id, stars)| Some((id, stars?.normalized().to_string())))
+            .collect())
+    }
+
+    /// By bourbon id. Like the ratings, it takes bourbons that `bourbons` found.
+    pub async fn lines(&self, product_ids: &[u64]) -> laravel::Result<HashMap<u64, ShelfLine>> {
+        let mut lines = lines_of(self.owner_id, product_ids).await?;
+        if self.is_a_friends {
+            lines.values_mut().for_each(ShelfLine::keep_to_what_friends_see);
+        }
+        Ok(lines)
+    }
+
     /// How many are in each state. One without any is left out.
     pub async fn totals(&self) -> laravel::Result<Vec<(ShelfState, i64)>> {
+        let approved = db::raw!("product_id in (select id from products where status = 'approved')");
         db::table("shelf_entries")
             .filter(col("user_id").eq(self.owner_id) & col("state").is_in(&self.states))
+            .when(self.is_a_friends, |query| query.filter(approved))
             .select(("state", col("*").count()))
             .group_by(["state"])
             .get()
@@ -227,19 +316,28 @@ impl Shelf {
     }
 
     pub async fn choices(&self) -> laravel::Result<Choices> {
+        if self.states.is_empty() {
+            return Ok(Choices::default());
+        }
         let latest = db::table("products")
             .filter(self.holds(None))
             .select([tastings::latest_stars(self.owner_id).alias("stars")]);
         let best: Option<Decimal> = db::table(db::sub(latest, "latest")).max("stars").await?;
         let best = best.map(|stars| stars.normalized().to_string());
-        let (owner_id, states) = (self.owner_id, &self.states);
+        let (owner_id, states, shows_all) = (self.owner_id, &self.states, !self.is_a_friends);
         let choices = db::query!(
             "with listed as (
                 select id, distillery_name, styles from products
                 where id in (select product_id from shelf_entries where user_id = {owner_id} and state in ({...states}))
+                    and ({shows_all}::bool or status = 'approved')
             )
             select
-                to_json(array(select distinct status from bottles where user_id = {owner_id} order by 1)) as statuses,
+                to_json(array(
+                    select distinct status from bottles
+                    where user_id = {owner_id} and product_id in (select id from listed)
+                        and ({shows_all}::bool or status <> 'finished')
+                    order by 1
+                )) as statuses,
                 to_json(array(select distinct jsonb_array_elements_text(styles) from listed order by 1)) as styles,
                 to_json(array(
                     select distillery_name from listed group by distillery_name
@@ -252,7 +350,11 @@ impl Shelf {
         )
         .select_one_as::<Choices>()
         .await?;
-        Ok(choices.unwrap_or_default())
+        let mut choices = choices.unwrap_or_default();
+        if !self.shows_stash {
+            choices.hide_the_stash();
+        }
+        Ok(choices)
     }
 }
 
@@ -273,4 +375,12 @@ pub struct Choices {
     /// The highest of the latest ratings.
     best_rating: Option<String>,
     unrated: bool,
+}
+
+impl Choices {
+    fn hide_the_stash(&mut self) {
+        self.statuses.clear();
+        self.best_rating = None;
+        self.unrated = false;
+    }
 }

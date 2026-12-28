@@ -1,12 +1,19 @@
 import { Link } from '@inertiajs/react';
 
 import { ClearFilters } from '@/components/clear-filters';
+import { YourSide } from '@/components/stash-list';
 import { describeStars } from '@/components/stars';
 import { Button } from '@/components/ui/button';
 import { describeShelf } from '@/lib/shelf';
-import { countFilters, meansFinished, type Asked, type StashBourbon } from '@/lib/stash';
+import { countFilters, meansFinished, MINE, type Asked, type StashBourbon, type Whose } from '@/lib/stash';
 
-function Result({ bourbon, alwaysFinished }: { bourbon: StashBourbon; alwaysFinished: boolean }) {
+interface ResultProps {
+    bourbon: StashBourbon;
+    whose: Whose;
+    alwaysFinished: boolean;
+}
+
+function Result({ bourbon, whose, alwaysFinished }: ResultProps) {
     const { id, name, brand, state, my_rating: rating } = bourbon;
 
     return (
@@ -18,10 +25,15 @@ function Result({ bourbon, alwaysFinished }: { bourbon: StashBourbon; alwaysFini
             >
                 <span className="font-medium wrap-anywhere">{name}</span>
                 {brand !== name && <span className="text-sm wrap-anywhere text-muted-foreground">{brand}</span>}
-                <span data-testid="on-shelf">{describeShelf(state, bourbon, alwaysFinished)}</span>
-                <span data-testid="my-rating" className="text-sm">
-                    {rating ? `Your rating: ${describeStars(rating)}` : 'Not rated yet'}
-                </span>
+                <span data-testid="on-shelf">{describeShelf(state, bourbon, alwaysFinished, whose.theirs)}</span>
+                {whose.showsStash && (
+                    <span data-testid="my-rating" className="text-sm">
+                        {rating
+                            ? `${whose.theirs ? 'Their' : 'Your'} rating: ${describeStars(rating)}`
+                            : 'Not rated yet'}
+                    </span>
+                )}
+                <YourSide bourbon={bourbon} />
             </Link>
         </li>
     );
@@ -32,10 +44,11 @@ interface StashSearchResultsProps {
     /** With what's in the search box by now. */
     wanted: Asked;
     bourbons: StashBourbon[];
+    whose?: Whose;
 }
 
 /** The store lookup: every match on the whole shelf, in a plain list. */
-export function StashSearchResults({ asked, wanted, bourbons }: StashSearchResultsProps) {
+export function StashSearchResults({ asked, wanted, bourbons, whose = MINE }: StashSearchResultsProps) {
     const { q, filters } = asked;
     const filtered = countFilters(filters) > 0;
     if (bourbons.length === 0) {
@@ -62,6 +75,7 @@ export function StashSearchResults({ asked, wanted, bourbons }: StashSearchResul
                 <Result
                     key={bourbon.id}
                     bourbon={bourbon}
+                    whose={whose}
                     alwaysFinished={meansFinished(q) || filters.status === 'finished'}
                 />
             ))}

@@ -20,6 +20,15 @@ pub struct ShelfLine {
     pub next_to_finish: Option<u64>,
 }
 
+impl ShelfLine {
+    /// No finished bottles, and no bottle's id.
+    pub(super) fn keep_to_what_friends_see(&mut self) {
+        self.finished = 0;
+        self.next_to_open = None;
+        self.next_to_finish = None;
+    }
+}
+
 /// By product id, for those of `product_ids` that are on the person's shelf.
 pub async fn shelf_lines(user: &User, product_ids: &[u64]) -> laravel::Result<HashMap<u64, ShelfLine>> {
     lines_of(user.id, product_ids).await
