@@ -13,9 +13,10 @@ pub struct Asked {
 }
 
 pub async fn index(user: Authenticated<User>, Query(asked): Query<Asked>) -> laravel::Result<Page> {
+    // Before reading the news: anything that comes in between then still gets its dot.
+    feed::seen(&user).await?;
     let friends = friends(&user).await?;
     let feed = feed::page(&friends, asked.page).await?;
-    feed::seen(&user).await?;
 
     Ok(inertia::render(
         "Friends/Index",
