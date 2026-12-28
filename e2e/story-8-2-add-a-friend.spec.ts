@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-import { another, befriend, holdUp, newUsername, signUpWithUsername } from './friends-support';
+import { another, anotherPhone, befriend, holdUp, newUsername, signUpWithUsername } from './friends-support';
 import {
     collectConsoleErrors,
     expectAccessible,
@@ -167,7 +167,7 @@ test('story 8.2: a guest who logs in, or signs up, lands on the link', async ({ 
     await expect(page).toHaveURL(new RegExp(`/add/${other.username}$`));
     await expect(page.getByRole('heading', { level: 1, name: `Add ${other.username}` })).toBeVisible();
 
-    const guest = await (await browser.newContext()).newPage();
+    const guest = await anotherPhone(browser);
     await guest.goto(`/add/${other.username}`);
     await expect(guest).toHaveURL(/\/login$/);
     await fillSignUp(guest, newAccount());

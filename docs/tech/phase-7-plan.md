@@ -189,12 +189,14 @@ These touch more than one lane, or are easy to get wrong.
 **Requests (lane 2)**
 - One row per pair, whoever asks. Asking someone who is waiting for my answer accepts. Asking twice changes nothing.
 - Taking back a waiting request deletes the row. Taking back a declined one sets `taken_back`, so the person who asked sees Add again and, after asking
-  again, Requested, while the other person sees nothing. If the one who declined asks, the row becomes a fresh request from them.
+  again, Requested, while the other person sees nothing. If the one who declined asks, both asked, so they're friends at once. If it was taken back
+  by then, the row becomes a fresh request from them.
 - Only the person who was asked can accept or decline; only the one who asked can take it back. Anything else is a 404.
 - Removing a friend deletes the row. Blocking deletes it too, in the same transaction.
 - Every change locks both people's rows, the lower id first (`src/friends/lock.rs`, after the model of `src/stash/lock.rs`), and runs with
   `db::transaction_with_attempts(3, …)`: deleting an account locks people in another order (`src/actions/accounts.rs`).
-- Requests per day are counted with the framework's rate limiter, not from rows, because taking one back deletes it.
+- Requests per day are counted in the cache, not from rows, because taking one back deletes it. The framework's rate limiter hands one back every 72 minutes,
+  so almost 40 would fit in a day.
 
 **Search and links (lanes 1 and 2)**
 - Compare in lower case with the framework's `starts_with`. It escapes `_`, which is allowed in a username and means "any letter" in a plain `like`.

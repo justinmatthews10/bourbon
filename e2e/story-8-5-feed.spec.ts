@@ -1,6 +1,14 @@
 import { expect, test, type Page } from '@playwright/test';
 
-import { befriend, demoFriends, logInWithFriends, signUpWithUsername, sql, userId } from './friends-support';
+import {
+    anotherPhone,
+    befriend,
+    demoFriends,
+    logInWithFriends,
+    signUpWithUsername,
+    sql,
+    userId,
+} from './friends-support';
 import {
     addBottles,
     collectConsoleErrors,
@@ -22,7 +30,7 @@ async function expectNews(page: Page, news: boolean) {
 test('story 8.5: what a friend does shows in the feed, with a dot until it is opened', async ({ page, browser }) => {
     const errors = collectConsoleErrors(page);
     const me = await signUpWithUsername(page);
-    const other = await (await browser.newContext()).newPage();
+    const other = await anotherPhone(browser);
     const friend = await signUpWithUsername(other);
     befriend(friend.email, me.email);
     await page.goto('/friends');
@@ -66,7 +74,7 @@ test('story 8.5: what a friend does shows in the feed, with a dot until it is op
 
 test('story 8.5: older news is on the next page', async ({ page, browser }) => {
     const me = await signUpWithUsername(page);
-    const other = await (await browser.newContext()).newPage();
+    const other = await anotherPhone(browser);
     const friend = await signUpWithUsername(other);
     befriend(friend.email, me.email);
     await openBourbon(other, 'Paper Heron');

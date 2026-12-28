@@ -285,15 +285,12 @@ async fn story_8_2_declined_stays_quiet(app: Application) -> laravel::Result<()>
     assert_eq!(shown(&app, &robin, "/friends", "requests").await, json!([]));
     assert_eq!(shown(&app, &robin, "/friends", "friends_news").await, false);
 
-    // They can still ask, and that's a request like any other.
-    let before = row(&me, &robin).await?.map(|row| row.id);
-    ask(&app, &robin, "samr").await;
-    assert_eq!(stored(&me, &robin).await?, Some((robin.id, Waiting, false)));
-    assert_ne!(row(&me, &robin).await?.map(|row| row.id), before);
-    assert_eq!(
-        shown(&app, &me, "/friends", "requests").await[0]["username"],
-        json!("robin")
-    );
+    // They can still ask. Then both asked, so they're friends at once, as when nobody had said no.
+    let friends_now = format!("You and {} are friends now.", me.name);
+    ask(&app, &robin, "samr")
+        .await
+        .assert_session_has("status", friends_now);
+    assert_eq!(stored(&me, &robin).await?, Some((me.id, Accepted, false)));
     Ok(())
 }
 
@@ -318,7 +315,7 @@ async fn story_8_2_day_limit(app: Application) -> laravel::Result<()> {
     ask(&app, &me, "person_19").await;
     assert_eq!(standing(&app, &me, "person_19").await.0, "requested");
 
-    let too_many = "You asked 20 people today, the most there is. You can ask again in 72 minutes.";
+    let too_many = "You asked 20 people today, the most there is. You can ask again in 24 hours.";
     for name in ["person_20", "declined"] {
         ask(&app, &me, name).await.assert_session_has("status", too_many);
         assert_eq!(standing(&app, &me, name).await, (json!("none"), None), "{name}");
@@ -329,7 +326,11 @@ async fn story_8_2_day_limit(app: Application) -> laravel::Result<()> {
     ask(&app, &asked_me, "person_20").await;
     assert_eq!(standing(&app, &asked_me, "person_20").await.0, "requested");
 
-    app.travel(73.minutes());
+    // Not one by one during the day.
+    app.travel(23.hours());
+    let too_many = "You asked 20 people today, the most there is. You can ask again in 60 minutes.";
+    ask(&app, &me, "person_20").await.assert_session_has("status", too_many);
+    app.travel(61.minutes());
     ask(&app, &me, "person_20").await;
     assert_eq!(standing(&app, &me, "person_20").await.0, "requested");
     Ok(())
@@ -427,7 +428,8 @@ async fn sec_friends_only_the_asked_person_accepts(app: Application) -> laravel:
         ("ask", None, Ok(waiting), Ok(by_asked(Waiting))),
         ("ask", waiting, Ok(waiting), Ok(accepted)),
         ("ask", accepted, Ok(accepted), Ok(accepted)),
-        ("ask", declined, Ok(declined), Ok(by_asked(Waiting))),
+        // They both asked by then.
+        ("ask", declined, Ok(declined), Ok(accepted)),
         ("ask", taken_back, Ok(declined), Ok(by_asked(Waiting))),
         ("accept", None, Err(()), Err(())),
         ("accept", waiting, Err(()), Ok(accepted)),
@@ -595,5 +597,33 @@ async fn story_8_2_an_at_sign_before_a_username_is_ignored(app: Application) -> 
     let found = shown(&app, &me, "/friends/find?q=%20@sam", "found").await;
     assert_eq!(found[0]["username"], "Sam_Sips");
     assert_eq!(shown(&app, &me, "/friends/find?q=%20@sam", "q").await, "sam");
+    Ok(())
+}
+
+/// AC 8.2: "If we both asked, we're friends at once", and "declining isn't announced".
+#[laravel::test]
+async fn story_8_2_regression_asking_back_does_not_tell_about_a_no(app: Application) -> laravel::Result<()> {
+    let (me, robin) = (with_username("samr").await?, with_username("robin").await?);
+    let mut outcomes = Vec::new();
+    for declines in [false, true] {
+        Friendship::query().delete().await?;
+        ask(&app, &me, "robin").await;
+        if declines {
+            let id = Friendship::query().first_or_fail().await?.id;
+            let path = format!("/friends/requests/{id}");
+            send(&app, &robin, ("PUT", &path), "/friends", json!({ "answer": "decline" })).await;
+        }
+        // I still see Requested. Now they ask me too.
+        ask(&app, &robin, "samr").await;
+        app.get("/add/robin")
+            .acting_as(&me)
+            .await
+            .assert_inertia()
+            .satisfies("person", |person: Value| {
+                outcomes.push(person["standing"].clone());
+                true
+            });
+    }
+    assert_eq!(outcomes[1], outcomes[0], "after a no | never answered");
     Ok(())
 }

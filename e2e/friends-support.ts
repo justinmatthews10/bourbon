@@ -47,9 +47,19 @@ export const demoFriends = { robin: 'robin@example.test', kim: 'kim@example.test
 
 export const logInWithFriends = (page: Page) => logIn(page, 'demo@example.test');
 
+const someByte = () => crypto.getRandomValues(new Uint8Array(1))[0];
+
+/** Another browser, with an address of its own. Or else everyone in a test process shares one limit of sign-ups. */
+export async function anotherPhone(browser: Browser) {
+    const address = `172.${someByte()}.${someByte()}.${someByte()}`;
+    const context = await browser.newContext({ extraHTTPHeaders: { 'x-forwarded-for': address } });
+
+    return context.newPage();
+}
+
 /** Someone else, on their own phone. */
 export async function another(browser: Browser) {
-    const page = await (await browser.newContext()).newPage();
+    const page = await anotherPhone(browser);
 
     return { page, ...(await signUpWithUsername(page)) };
 }

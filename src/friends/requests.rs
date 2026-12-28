@@ -7,15 +7,16 @@ use std::time::Duration;
 
 use laravel::db::{self, Condition};
 use laravel::model::{create, update};
-use laravel::rate_limit::{self, Limit};
+use laravel::{cache, now};
 use serde::Serialize;
 
 use super::access::not_blocked;
 use super::lock;
 use crate::models::{Friendship, FriendshipState, User};
 
-/// New requests by one person.
+/// New requests by one person, in the 24 hours from the first one on.
 pub const MOST_A_DAY: u32 = 20;
+const DAY: Duration = Duration::from_secs(24 * 60 * 60);
 const SHORTEST_SEARCH: usize = 3;
 const MOST_FOUND: u64 = 10;
 
@@ -156,7 +157,8 @@ pub async fn ask(user: &User, username: &str) -> laravel::Result<Asked> {
         let row = between(me.id, person.id).await?;
         match (Standing::new(row.as_ref(), me.id), row) {
             (Standing::Friends, _) => Ok(Asked::Friends(person.name)),
-            (Standing::AskedMe, Some(mut row)) => {
+            // Both asked. Also after a no: anything else would tell the other one about it.
+            (_, Some(mut row)) if row.asked_by == person.id && !row.taken_back => {
                 update!(row {
                     state: FriendshipState::Accepted
                 })
@@ -165,8 +167,8 @@ pub async fn ask(user: &User, username: &str) -> laravel::Result<Asked> {
             }
             (Standing::Requested, _) => Ok(Asked::Requested(person.username.unwrap_or_default())),
             (_, before) => {
-                if let Err(blocked) = rate_limit::attempt(&day_key(&me), Limit::per_day(MOST_A_DAY)).await? {
-                    return Ok(Asked::TooMany(*blocked.retry_after()));
+                if let Some(wait) = count_new_request(&me).await? {
+                    return Ok(Asked::TooMany(wait));
                 }
                 request(&me, &person, before).await?;
                 Ok(Asked::Requested(person.username.unwrap_or_default()))
@@ -176,8 +178,25 @@ pub async fn ask(user: &User, username: &str) -> laravel::Result<Asked> {
     .await
 }
 
-fn day_key(user: &User) -> String {
-    format!("friend-requests-a-day:{}", user.id)
+/// How long to wait, if this one is too many. The person is locked by now, so no two requests count as one.
+///
+/// Not the framework's limiter: that hands one back every 72 minutes, so almost 40 would fit in a day.
+async fn count_new_request(user: &User) -> laravel::Result<Option<Duration>> {
+    let key = format!("friend-requests-a-day:{}", user.id);
+    let now = now().timestamp().as_millisecond();
+    let counted: Option<(i64, u32)> = cache::get(&key).await?;
+    let (began, count) = counted.unwrap_or((now, 0));
+    let passed = Duration::from_millis(now.saturating_sub(began).unsigned_abs());
+    let left = DAY.saturating_sub(passed);
+    if left.is_zero() {
+        cache::put(&key, (now, 1), DAY).await?;
+        return Ok(None);
+    }
+    if count >= MOST_A_DAY {
+        return Ok(Some(left));
+    }
+    cache::put(&key, (began, count + 1), left).await?;
+    Ok(None)
 }
 
 /// Always a new row, because its number is in the page: one that comes back would tell that the last one was declined.

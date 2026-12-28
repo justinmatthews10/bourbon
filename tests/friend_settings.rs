@@ -268,16 +268,18 @@ async fn story_8_1_each_switch_is_saved_on_its_own(app: Application) -> laravel:
     Ok(())
 }
 
-/// A form without a switch, as a browser sends an unticked box, never shares more.
+/// A form only sends the switches that were changed on it. So one that was left open somewhere never shares more again.
 #[laravel::test]
-async fn sec_8_1_a_missing_switch_is_off(app: Application) -> laravel::Result<()> {
+async fn sec_8_1_a_missing_switch_stays_as_it_is(app: Application) -> laravel::Result<()> {
     let mut person = with_username("samr").await?;
-    share(&mut person, (true, true, true)).await?;
-    let form = json!({ "username": "samr" });
-    send(&app, &person, ("PUT", "/friends/settings"), "/profile", form)
-        .await
-        .assert_valid(&[]);
-    assert_eq!(switches_of(&person).await?, (false, false, false));
+    for stored in [(false, false, false), (true, true, true), (false, true, false)] {
+        share(&mut person, stored).await?;
+        let form = json!({ "username": "samr" });
+        send(&app, &person, ("PUT", "/friends/settings"), "/profile", form)
+            .await
+            .assert_valid(&[]);
+        assert_eq!(switches_of(&person).await?, stored);
+    }
     Ok(())
 }
 

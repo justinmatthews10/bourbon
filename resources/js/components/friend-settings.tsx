@@ -26,6 +26,14 @@ function Switch({ name, on, label, children }: { name: string; on: boolean; labe
     );
 }
 
+const switches = ['shares_stash', 'shares_wishlist', 'shares_notes'] as const;
+
+/** A checkbox submits "on" or nothing; the server expects a boolean, and only for what they changed here. */
+const changedSwitches = (data: Record<string, unknown>, settings: FriendSettings) =>
+    Object.fromEntries(
+        switches.map((name) => [name, data[name] === 'on'] as const).filter(([name, on]) => on !== settings[name]),
+    );
+
 /** The username and the three switches (story 8.1). */
 export function FriendSettingsForm({ settings }: { settings: FriendSettings }) {
     const { user } = usePage().props.auth;
@@ -48,13 +56,7 @@ export function FriendSettingsForm({ settings }: { settings: FriendSettings }) {
                 method="put"
                 noValidate
                 options={{ preserveScroll: 'errors' }}
-                // A checkbox submits "on" or nothing; the server expects a boolean.
-                transform={(data) => ({
-                    username: data.username,
-                    shares_stash: data.shares_stash === 'on',
-                    shares_wishlist: data.shares_wishlist === 'on',
-                    shares_notes: data.shares_notes === 'on',
-                })}
+                transform={(data) => ({ username: data.username, ...changedSwitches(data, settings) })}
                 className="grid max-w-sm gap-4"
                 data-testid="friend-settings"
             >

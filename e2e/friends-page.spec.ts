@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-import { befriend, signUpWithUsername } from './friends-support';
+import { anotherPhone, befriend, signUpWithUsername } from './friends-support';
 import { collectConsoleErrors, expectAccessible, expectNoSidewaysScroll, logInAsDemo } from './support';
 
 test('friends: a place in the navigation, and empty at first', async ({ page }) => {
@@ -23,7 +23,7 @@ test('friends: a place in the navigation, and empty at first', async ({ page }) 
 
 test('friends: with a friend the page is no longer empty', async ({ page, browser }) => {
     const me = await signUpWithUsername(page);
-    const other = await (await browser.newContext()).newPage();
+    const other = await anotherPhone(browser);
     const friend = await signUpWithUsername(other);
     await page.goto('/friends');
     await expect(page.getByTestId('friends-empty')).toBeVisible();

@@ -31,13 +31,11 @@ pub struct Choices {
     /// Empty takes it away.
     #[validate(Username)]
     username: Option<String>,
-    // A switch that isn't sent is off, so a mistake never shares more.
-    #[serde(default)]
-    shares_stash: bool,
-    #[serde(default)]
-    shares_wishlist: bool,
-    #[serde(default)]
-    shares_notes: bool,
+    // Only the switches they changed. The others stay as they are, so a form that was left open somewhere can't turn
+    // sharing on again.
+    shares_stash: Option<bool>,
+    shares_wishlist: Option<bool>,
+    shares_notes: Option<bool>,
 }
 
 /// Goes back to the page it was saved on: Friends, the profile, or someone's share link.
@@ -48,11 +46,12 @@ pub async fn update(user: Authenticated<User>, Valid(choices): Valid<Choices>) -
     };
 
     let mut user = (*user).clone();
+    let (stash, wishlist, notes) = (user.shares_stash, user.shares_wishlist, user.shares_notes);
     let saved = update!(user {
         username: choices.username,
-        shares_stash: choices.shares_stash,
-        shares_wishlist: choices.shares_wishlist,
-        shares_notes: choices.shares_notes,
+        shares_stash: choices.shares_stash.unwrap_or(stash),
+        shares_wishlist: choices.shares_wishlist.unwrap_or(wishlist),
+        shares_notes: choices.shares_notes.unwrap_or(notes),
     })
     .await;
     match saved {
