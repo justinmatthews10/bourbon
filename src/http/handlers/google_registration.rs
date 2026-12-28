@@ -123,5 +123,5 @@ pub async fn store(
     auth.login(&user).await?;
     account_deletion::record_google_login(&session);
 
-    Ok(redirect!(shelf::index))
+    Ok(Redirect::intended(shelf::index, ()))
 }
