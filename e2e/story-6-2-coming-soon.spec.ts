@@ -32,7 +32,7 @@ test('story_6_2_placeholder_in_nav: it fits the narrowest phone', async ({ page 
     await expectNoSidewaysScroll(page);
 
     const items = page.getByTestId('tab-bar').getByRole('link');
-    await expect(items).toHaveText(['Stash', 'Catalog', 'Friends', 'For you']);
+    await expect(items).toHaveText(['Stash', 'Catalog', 'Friends', 'Stats', 'For you']);
     for (const item of await items.all()) {
         const { width, height } = (await item.boundingBox())!;
         expect(Math.min(width, height)).toBeGreaterThanOrEqual(44);

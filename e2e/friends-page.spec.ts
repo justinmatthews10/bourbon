@@ -7,7 +7,7 @@ test('friends: a place in the navigation, and empty at first', async ({ page }) 
     const errors = collectConsoleErrors(page);
     await logInAsDemo(page);
     const nav = page.getByRole('navigation', { name: 'Main' });
-    await expect(nav.getByRole('link')).toHaveText(['Stash', 'Catalog', 'Friends', 'For you']);
+    await expect(nav.getByRole('link')).toHaveText(['Stash', 'Catalog', 'Friends', 'Stats', 'For you']);
     await nav.getByRole('link', { name: 'Friends', exact: true }).click();
 
     await expect(page.getByRole('heading', { level: 1, name: 'Friends' })).toBeVisible();
