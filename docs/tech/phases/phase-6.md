@@ -1,6 +1,7 @@
 # Phase 6 report: analytics
 
-Built and reviewed on `phase/6` on 2026-12-28. Waiting for the user's yes to go into `develop`. Not on staging or the live site.
+Built and reviewed on `phase/6` on 2026-12-28. The user approved merging it and putting it on the live site
+the same day, together with the Blanton's letter tracker (story 2.9), knowing that nobody independent looked at the review fixes.
 
 ## What it adds
 "Stats" in the navigation opens a page with seven parts: what your shelf cost and the cost per pour (7.1), spending by month (7.2), rating against
@@ -20,7 +21,7 @@ page (pages/Analytics/Index.tsx) ◄─ handler (src/http/handlers/analytics.rs)
   shows in all of them.
 
 ## Checks
-CHECKS_HERE
+- The full check passes with story 2.9 included: 578 server tests and 906 browser tests, in Chromium (phone and desktop) and WebKit (iPhone).
 - The fixture shelf gives every number in `analytics-expected.md`, which was worked out by hand before the code and never changed.
 
 ## Review
