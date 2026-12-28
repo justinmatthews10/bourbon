@@ -54,6 +54,7 @@ if [[ -n "${GOOGLE_CLIENT_ID:-}" ]]; then
 fi
 if [[ -n "${MAIL_FROM_ADDRESS:-}" ]]; then
     [[ "$MAIL_FROM_ADDRESS" =~ ^[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+$ ]] || { echo "MAIL_FROM_ADDRESS isn't an email address" >&2; exit 1; }
+    (( ! own_secrets )) || { echo "email has no key yet in the secrets of this copy (before-production.md, step 7)" >&2; exit 1; }
     settings+=("MAIL_MAILER=resend" "MAIL_FROM_NAME=$app_name" "MAIL_FROM_ADDRESS=$MAIL_FROM_ADDRESS" "RESET_EMAIL_WAIT_MS=3000")
     secret_settings+=("RESEND_API_KEY=$resend:latest")
 fi

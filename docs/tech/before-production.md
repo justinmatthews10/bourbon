@@ -62,6 +62,9 @@ they are safe to run again. `bin/setup-secrets` asks before it starts, and only 
 
 13. **Delete the old secrets.** `bin/setup-production retire-secrets`, after steps 4 to 6. It refuses while anything that runs
    still needs them. **This can't be undone**, and rolling back to a version from before step 4 no longer works after it.
+   Deleting a stored key doesn't switch it off. So also revoke the old R2 key and the old Resend key (both called `bourbon-app`)
+   at Cloudflare and Resend. Then reset the password of `neondb_owner` on Neon's `staging` branch, run
+   `REPLACE=DATABASE_URL bin/setup-secrets staging`, and deploy staging.
 
 **The name** is Bourbon Rack for now (`decisions.md` L). `app_name` in `bin/project.sh` is the only place for the hosted app's name.
 Google's login screen still says "Bourbon": change it under Branding in the Google Auth Platform. The live site uses the free address that Google gives it. If
