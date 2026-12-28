@@ -109,7 +109,7 @@ export function DockedDetails({ details, withActions }: { details: StashDetails;
                     <p className="text-sm text-muted-foreground">
                         {withActions
                             ? 'Point at a bottle to see it here. Click it to keep it here, and again to let it go. With the keyboard, the arrow keys move between bottles, Enter keeps one, and Esc lets it go.'
-                            : 'Point at a bourbon to see it here.'}
+                            : 'Point at a whiskey to see it here.'}
                     </p>
                 )}
             </div>

@@ -20,7 +20,7 @@ test('story A.1 regression: the merge page shows the proof that goes with a drop
     await logIn(page, 'admin@example.test');
     await approve(page, kept);
     await openEntry(page, other);
-    await page.getByRole('link', { name: 'Merge it into another bourbon' }).click();
+    await page.getByRole('link', { name: 'Merge it into another whiskey' }).click();
     await page.getByRole('searchbox').fill(kept);
     await page.getByRole('button', { name: 'Search' }).click();
     await page.getByRole('link', { name: kept, exact: true }).click();
@@ -41,7 +41,7 @@ test('story A.1 regression: searching on the merge page with the keyboard keeps 
     importDrafts([{ name, brand: name }]);
     await logIn(page, 'admin@example.test');
     await openEntry(page, name);
-    await page.getByRole('link', { name: 'Merge it into another bourbon' }).click();
+    await page.getByRole('link', { name: 'Merge it into another whiskey' }).click();
     await page.getByRole('searchbox').fill('paper heron');
     await page.getByRole('searchbox').press('Enter');
     await expect(page.getByRole('link', { name: 'Paper Heron', exact: true })).toBeVisible();

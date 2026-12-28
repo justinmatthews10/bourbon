@@ -23,8 +23,8 @@ test('story 2.5: from no match to a page only the sender can open', async ({ pag
     await test.step('the search text carries over', async () => {
         await page.goto('/catalog');
         await page.getByRole('searchbox').fill(name);
-        await page.getByTestId('no-results').getByRole('link', { name: 'Add this bourbon' }).click();
-        await expect(page.getByRole('heading', { level: 1, name: 'Add a missing bourbon' })).toBeVisible();
+        await page.getByTestId('no-results').getByRole('link', { name: 'Add this whiskey' }).click();
+        await expect(page.getByRole('heading', { level: 1, name: 'Add a missing whiskey' })).toBeVisible();
         await expect(field(page, 'Name')).toHaveValue(name);
     });
 
@@ -61,7 +61,7 @@ test('story 2.5: from no match to a page only the sender can open', async ({ pag
 test('story 2.5: one that looks the same is shown first', async ({ page }) => {
     await signUpNew(page);
     await page.goto('/catalog');
-    await page.getByRole('link', { name: 'Add a missing bourbon' }).click();
+    await page.getByRole('link', { name: 'Add a missing whiskey' }).click();
     await fillIn(page, SAMPLE, 'Lantern Moth');
     await send(page).click();
 
@@ -118,7 +118,7 @@ test('story 2.5: the form is accessible in light and dark, and fits the narrowes
     await expect(page.getByTestId('no-results')).toBeVisible();
     await expectNoSidewaysScroll(page);
     await page.goto('/catalog');
-    const link = await page.getByRole('link', { name: 'Add a missing bourbon' }).boundingBox();
+    const link = await page.getByRole('link', { name: 'Add a missing whiskey' }).boundingBox();
     expect(link!.height).toBeGreaterThanOrEqual(44);
     await expectNoSidewaysScroll(page);
 

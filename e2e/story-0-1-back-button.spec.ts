@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 import { logInAsDemo } from './support';
 
-const appName = (page: Page) => page.getByRole('link', { name: 'Bourbon', exact: true });
+const appName = (page: Page) => page.getByRole('link', { name: 'Bourbon Rack', exact: true });
 
 /** Two private pages in the history, both opened by clicking. */
 async function openStashThenCatalog(page: Page) {

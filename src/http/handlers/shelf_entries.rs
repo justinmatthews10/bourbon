@@ -137,7 +137,7 @@ async fn was_merged(product: &Product) -> laravel::Result<bool> {
 /// For a merged bourbon: to the kept one's form. An error, not a status, so the page keeps what was typed.
 async fn bottle_not_saved(merged_id: i64) -> laravel::Result<Redirect> {
     let kept_id = kept_product::kept_id(merged_id).await?.or_abort(404)?;
-    let problem = "That bourbon was a duplicate, so your bottle wasn't saved. This is the one we kept. Save again to \
+    let problem = "That whiskey was a duplicate, so your bottle wasn't saved. This is the one we kept. Save again to \
                    add it here.";
     Ok(redirect!(create, kept_id).with_errors(InvalidInput::new().with("form", problem)))
 }
@@ -145,7 +145,7 @@ async fn bottle_not_saved(merged_id: i64) -> laravel::Result<Redirect> {
 /// For a merged bourbon: to the kept one's page.
 async fn nothing_changed(merged_id: i64) -> laravel::Result<Redirect> {
     let kept_id = kept_product::kept_id(merged_id).await?.or_abort(404)?;
-    let status = "That bourbon was a duplicate, so nothing was changed. This is the one we kept.";
+    let status = "That whiskey was a duplicate, so nothing was changed. This is the one we kept.";
     Ok(redirect!(catalog::show, kept_id).with("status", status))
 }
 

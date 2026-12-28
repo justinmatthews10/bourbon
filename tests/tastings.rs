@@ -26,7 +26,7 @@ async fn story_3_1_rating_adds_tasted(app: Application) -> laravel::Result<()> {
     rate(&app, &person, &product, json!({}))
         .await
         .assert_redirect_to(format!("/catalog/{}", product.id))
-        .assert_session_has("status", "Rating saved. This bourbon is on your shelf as Tasted now.");
+        .assert_session_has("status", "Rating saved. This whiskey is on your shelf as Tasted now.");
 
     assert_eq!(shelf_state(&person, &product).await?, Some(ShelfState::Tasted));
     let saved = person.tastings().first_or_fail().await?;

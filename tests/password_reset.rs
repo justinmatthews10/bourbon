@@ -210,7 +210,7 @@ async fn story_0_4_email_is_plain(app: Application) -> laravel::Result<()> {
     assert_eq!(email.subject(), "Reset your password");
     let text = email.text().unwrap();
     for words in [
-        "your Bourbon account",
+        "your Bourbon Rack account",
         "60 minutes",
         "Ignore this email if it wasn't you.",
         link.as_str(),
@@ -529,4 +529,46 @@ async fn sec_reset_ends_phone_logins(app: Application) -> laravel::Result<()> {
     phone_login(PASSWORD).await.assert_unprocessable();
     phone_login(NEW_PASSWORD).await.assert_ok();
     Ok(())
+}
+
+#[laravel::test]
+async fn sec_hosted_copies_make_everyone_wait_for_the_reset_email() {
+    let app = app::testing::configure()
+        .with_env("RESET_EMAIL_WAIT_MS", "400")
+        .create();
+
+    let started = std::time::Instant::now();
+    ask(&app, "nobody@example.test")
+        .await
+        .assert_redirect_to("/forgot-password");
+
+    assert!(started.elapsed().as_millis() >= 400);
+}
+
+#[laravel::test]
+async fn story_0_4_a_live_site_without_email_promises_none() {
+    for (mailer, can_email) in [("log", false), ("resend", true)] {
+        // Not `testing::configure()`: this is about how the live site behaves.
+        let app = app::configure()
+            .for_testing(env!("CARGO_MANIFEST_DIR"))
+            .with_envs([
+                ("APP_ENV", "production"),
+                ("CACHE_STORE", "memory"),
+                ("SESSION_DRIVER", "memory"),
+                ("MAIL_MAILER", mailer),
+                ("RESEND_API_KEY", "re_test"),
+            ])
+            .create();
+
+        app.get("/forgot-password")
+            .await
+            .assert_inertia()
+            .equals("can_email", can_email);
+        if !can_email {
+            ask(&app, "sam@example.test")
+                .await
+                .assert_redirect_to("/forgot-password")
+                .assert_session_missing("status");
+        }
+    }
 }

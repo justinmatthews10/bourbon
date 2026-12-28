@@ -154,9 +154,15 @@ export async function rate(page: Page, stars: number, day?: string) {
     await page.getByTestId('rate').click();
     await tapStars(page, stars);
     if (day) await page.getByLabel('Date tasted').fill(day);
+    const before = await storedPage(page);
     await page.getByTestId('tasting-submit').click();
     await expect(page.getByTestId('status')).toContainText('Rating saved.');
+    // The browser stores a page just after showing it. Back in those few milliseconds, faster than any person, is undone.
+    await expect.poll(() => storedPage(page)).not.toBe(before);
 }
+
+/** What the browser's history holds for this page. It's encrypted, so it only tells whether it changed. */
+const storedPage = (page: Page) => page.evaluate(() => new Uint8Array(history.state.page as ArrayBuffer).join());
 
 /** Suggests a bourbon with a name no other test uses. It ends on its page. */
 export async function suggest(page: Page, name: string) {

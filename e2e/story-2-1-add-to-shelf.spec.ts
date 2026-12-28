@@ -145,7 +145,7 @@ test('story 2.1: when the connection drops, the form says so and keeps what was 
     await field(page, 'Store').fill('Corner Shop');
     await context.setOffline(true);
     await save(page).click();
-    await expect(page.getByTestId('request-problem')).toContainText("Couldn't reach Bourbon.");
+    await expect(page.getByTestId('request-problem')).toContainText("Couldn't reach Bourbon Rack.");
     await context.setOffline(false);
     await expect(field(page, 'Store')).toHaveValue('Corner Shop');
     await save(page).click();

@@ -10,7 +10,7 @@ use serde_json::json;
 
 use common::{person_and_bourbon, send, shelf_state};
 
-const NOTHING_CHANGED: &str = "That bourbon was a duplicate, so nothing was changed. This is the one we kept.";
+const NOTHING_CHANGED: &str = "That whiskey was a duplicate, so nothing was changed. This is the one we kept.";
 
 /// Someone, the bourbon that was kept, and the one that's gone.
 async fn merged() -> laravel::Result<(User, Product, Product)> {
@@ -34,7 +34,7 @@ async fn story_a_1_adding_to_a_merged_bourbon_leads_to_the_kept_ones_form(app: A
         .assert_redirect_to(format!("/catalog/{}/shelf/create", kept.id))
         .assert_invalid_messages(&[(
             "form",
-            "That bourbon was a duplicate, so your bottle wasn't saved. This is the one we kept. Save again to add it \
+            "That whiskey was a duplicate, so your bottle wasn't saved. This is the one we kept. Save again to add it \
              here.",
         )]);
     assert_eq!(person.bottles().count().await?, 0);

@@ -10,8 +10,7 @@ A deploy to staging also loads the approved bourbons (`catalog:import`, then `ca
    **Web application** named `bourbon-staging`. Under **Authorized redirect URIs** add exactly:
    `https://bourbon-staging-216657127299.us-east5.run.app/auth/google/callback`
 2. Under **Audience**, while the app is in testing, add your own Google address as a test user.
-3. In your own terminal, run `bin/setup-secrets google` and paste the client secret when asked. It also asks for the production
-   one; press Ctrl-C there if you don't have it yet. The staging one is already stored by then.
+3. In your own terminal, run `bin/setup-secrets staging`. It copies the client secret stored on 2026-12-27, or asks for one.
 4. The client ID isn't secret. Store it as a GitHub variable: `gh variable set GOOGLE_CLIENT_ID_STAGING`, then paste it.
 
 Do step 3 before step 4: a deploy fails if the ID is set and the secret isn't there. Without both, the Google button is hidden.
@@ -20,10 +19,10 @@ A new GitHub variable counts from the next deploy. To start one: GitHub → **Ac
 **Re-run all jobs**.
 
 ## Reset emails (optional on staging)
-The key is stored already. Emails start with the first deploy after the sender address is set: `gh variable set MAIL_FROM_ADDRESS_STAGING`. The address
+Off for now. Emails start with the first deploy after the sender address is set: `gh variable set MAIL_FROM_ADDRESS_STAGING`. The address
 must be at a domain verified in Resend. Check in Resend what its own test address may send to if there is no domain yet.
 Until then, reset emails are only written to the log, so a forgotten password on staging can't be reset by its owner.
-Emails can be minutes late: `before-production.md`, step 6. Before turning them on, read step 7 there too, about reset links in logs.
+Read `before-production.md` before turning them on: step 3 (reset links in logs) and step 7 (no domain, so no Resend for other people).
 
 ## After the first deploy
 1. Open the site and log in **with Google**.

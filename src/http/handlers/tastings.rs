@@ -131,7 +131,7 @@ pub async fn store(
     let rated = tastings::rate(&user, product_id, &form, shown.shown_newest.unwrap_or(0)).await?;
 
     let status = match rated {
-        Rated::Saved { put_on_shelf: true } => "Rating saved. This bourbon is on your shelf as Tasted now.",
+        Rated::Saved { put_on_shelf: true } => "Rating saved. This whiskey is on your shelf as Tasted now.",
         Rated::Saved { put_on_shelf: false } => "Rating saved.",
         Rated::AlreadySaved => "You saved this rating already, so it wasn't added twice.",
         Rated::Merged => {
@@ -140,7 +140,7 @@ pub async fn store(
             // An error, not a status: the page then keeps what was typed.
             problems.add(
                 "form",
-                "That bourbon was a duplicate, so your rating wasn't saved. This is the one we kept. Save again to \
+                "That whiskey was a duplicate, so your rating wasn't saved. This is the one we kept. Save again to \
                  rate this one.",
             );
             return Ok(redirect!(catalog::show, kept_id.unwrap_or_default()).with_errors(problems));

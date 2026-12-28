@@ -19,10 +19,10 @@ test('story 1.2: filters combine, and Back takes the last one off again', async 
     await openFilters(page);
     await expect(rows(page)).toHaveCount(3);
     await choose(page, "Has a bottle that's", 'Open');
-    await expect(count(page)).toHaveText('2 bourbons match: Open bottles');
+    await expect(count(page)).toHaveText('2 whiskeys match: Open bottles');
     await page.getByLabel('My latest rating').focus();
     await choose(page, 'My latest rating', '4 stars and up');
-    await expect(count(page)).toHaveText('1 bourbon matches: Open bottles, 4 stars and up');
+    await expect(count(page)).toHaveText('1 whiskey matches: Open bottles, 4 stars and up');
     await expect(rows(page)).toContainText('Lantern Moth Barrel Proof');
     await expect(filtersButton(page)).toHaveText('Filters (2)');
     // Where they were, ready for the next one.
@@ -31,7 +31,7 @@ test('story 1.2: filters combine, and Back takes the last one off again', async 
     await page.reload();
     await expect(rows(page)).toHaveCount(1);
     await page.goBack();
-    await expect(count(page)).toHaveText('2 bourbons match: Open bottles');
+    await expect(count(page)).toHaveText('2 whiskeys match: Open bottles');
     await expect(rows(page)).toHaveCount(2);
 
     // They stay on in another tab.
@@ -59,13 +59,13 @@ test('story 1.2: filters narrow a search down, by state too', async ({ page }) =
     await openFilters(page);
     await expect(page.getByLabel('On my shelf as')).toHaveCount(0);
     await page.getByRole('searchbox').fill('distilling');
-    await expect(count(page)).toHaveText('6 bourbons match "distilling"');
+    await expect(count(page)).toHaveText('6 whiskeys match "distilling"');
     await choose(page, 'On my shelf as', 'Tasted');
-    await expect(count(page)).toHaveText('2 bourbons match "distilling": Tasted');
+    await expect(count(page)).toHaveText('2 whiskeys match "distilling": Tasted');
     await page.getByRole('searchbox').fill('owl');
-    await expect(count(page)).toHaveText('1 bourbon matches "owl": Tasted');
+    await expect(count(page)).toHaveText('1 whiskey matches "owl": Tasted');
     await page.getByRole('link', { name: 'Clear filters' }).click();
-    await expect(count(page)).toHaveText('1 bourbon matches "owl"');
+    await expect(count(page)).toHaveText('1 whiskey matches "owl"');
 });
 
 test('story 1.2: only what is on my shelf is offered', async ({ page }) => {

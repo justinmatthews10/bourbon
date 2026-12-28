@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # The nightly production backup, as a Cloud Run job (docker/backup). backup.yml runs `deploy` then `run`.
+# It has its own bucket, its own keys and a database role that can only read. The app can reach none of them.
 #   bin/backup-job deploy <image@sha256:digest>
 #   bin/backup-job run      back up production now
 #   bin/backup-job drill    restore the newest backup into an empty server, as a test
@@ -12,12 +13,12 @@ case "${1:-}" in
     deploy)
         [[ "${2:-}" == *@sha256:* ]] || { echo "usage: bin/backup-job deploy <image@digest>" >&2; exit 1; }
         gcloud run jobs deploy "$job" "${common[@]}" --image "$2" \
-            --service-account "bourbon-run@$project.iam.gserviceaccount.com" \
-            --set-env-vars "S3_BUCKET=bourbon-private,S3_ENDPOINT=$r2_endpoint" \
-            --set-secrets "DATABASE_URL=bourbon-prod-database-url:latest,S3_ACCESS_KEY_ID=bourbon-r2-access-key-id:latest,S3_SECRET_ACCESS_KEY=bourbon-r2-secret-access-key:latest" \
+            --service-account "backup-job@$project.iam.gserviceaccount.com" \
+            --set-env-vars "S3_BUCKET=db-backups,S3_ENDPOINT=$r2_endpoint" \
+            --set-secrets /secrets/env=env-backup:latest \
             --memory 1Gi --cpu 1 --max-retries 0 --task-timeout 15m
         ;;
     run) gcloud run jobs execute "$job" "${common[@]}" --wait ;;
     drill) gcloud run jobs execute "$job" "${common[@]}" --args=drill --wait ;;
-    *) sed -n '2,5p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+    *) sed -n '2,6p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac

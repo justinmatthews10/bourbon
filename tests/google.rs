@@ -69,7 +69,7 @@ async fn story_0_2_google_under_21_rejected(app: Application) -> laravel::Result
 
     give_date_of_birth(&app, &callback, born(20))
         .await
-        .assert_invalid_messages(&[("date_of_birth", "You must be 21 or older to use Bourbon.")])
+        .assert_invalid_messages(&[("date_of_birth", "You must be 21 or older to use Bourbon Rack.")])
         .assert_guest();
     assert_eq!(User::query().count().await?, 0);
     Ok(())

@@ -6,7 +6,7 @@ const FIRST = 'Second Demo User';
 const SECOND = 'Admin User';
 
 const catalogLink = (page: Page) => page.getByRole('link', { name: 'Catalog', exact: true });
-const appName = (page: Page) => page.getByRole('link', { name: 'Bourbon', exact: true });
+const appName = (page: Page) => page.getByRole('link', { name: 'Bourbon Rack', exact: true });
 
 const expectPerson = (page: Page, name: string) =>
     expect(page.getByTestId('user-name')).toHaveAccessibleName(`${name}, your profile`);
