@@ -1,6 +1,6 @@
 # Phase 5 report: your data, and coming soon
 
-Built and reviewed on 2026-12-27 on `phase/5`. Not merged into `develop` and not deployed: waiting for the user's approval.
+Built and reviewed on 2026-12-27 on `phase/5`, approved and merged into `develop` on 2026-12-28, with an update of staging.
 
 ## Stories
 | Story | What it adds | How it was built |
