@@ -33,8 +33,13 @@ function Downloads() {
                 Download your data
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
-                CSV files open in a spreadsheet. The JSON file is for other apps. Left out: your name, email, date of
-                birth and photos, and whiskeys you only suggested.
+                CSV files open in a spreadsheet. The JSON file is for other apps. Left out: your name, username, email,
+                date of birth and photos, your friends, requests and blocks, what you let friends see, and whiskeys you
+                only suggested. The{' '}
+                <Link href="/privacy" className="text-primary underline">
+                    privacy page
+                </Link>{' '}
+                says what friends can see and what we keep.
             </p>
             <ul className="mt-2">
                 {files.map(({ file, label, kind }) => (
