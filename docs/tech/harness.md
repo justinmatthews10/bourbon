@@ -145,6 +145,14 @@ Each phase ends with `bin/check` green on the Mac and a merge into `develop`. CI
 
 **Phase 7: Friends** (stories 8.1–8.6). **Runs before Phase 6** (the user, 2026-12-27), so the phase before it is 5. Groundwork first and alone, then four builders side by side, one shared review. The graph, who owns which file, and the rules settled up front are in `phase-7-plan.md`: P1 starts from that file. **Exit items:** `sec_friends_every_page_keeps_secrets` gets a 200 from every friend page, and the privacy page is changed.
 
+**Phase 8: Backups that run every night** (the user, 2026-12-28). **Runs after Phase 6**, so the order is 7, 6, 8. A checklist like Phase 1, with no stories. Why: GitHub's timer didn't start `backup.yml` on the first night it was due (2026-12-28), although `NIGHTLY_BACKUPS` is `on`, and nothing warns anyone about a missed night. The only backup with live data so far was started by hand on 2026-12-28 (17 tables, 2,119 rows; its own restore test passed), and the bucket deletes it after 31 days.
+1. Take a new backup of the live data with `bin/backup-job run`. It can be done earlier if the user asks, as on 2026-12-28.
+2. Practice restoring it with `bin/restore-drill`, which prints the rows per table, and compare those with the live site. Write down the steps for putting a backup back into the live site, which don't exist yet.
+3. Have Google Cloud Scheduler start the `bourbon-backup` job every night, from an account that can do nothing else. Check the price first. Then turn off GitHub's schedule, so there aren't two.
+4. Email the user when a night is missed, not only when a backup fails.
+
+**Exit items:** two nights in a row started by the timer, a restored backup with real rows in it, and a test alert that arrived for a missed night.
+
 (The map and visits, formerly Phase 5, are parked: `docs/product/optional-features.md` → Parked.)
 
 ## 6b. Story → tables → tests → phase
