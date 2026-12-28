@@ -46,6 +46,7 @@ src/
   api_tokens.rs          logins of a phone app
   stash/                 people's shelves: adding bottles, opening and finishing them, the state that follows, and what a merge does to them
   friends/               who may see what of whom (access.rs), requests and blocks, the feed
+  analytics/             the numbers on the stats page, one file per part, always about the logged-in person
   config/                database.rs, services.rs (Google OAuth), filesystems.rs (R2)
   console/               our commands: catalog:import
 database/migrations/     forward-only Rust migrations

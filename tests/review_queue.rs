@@ -353,7 +353,8 @@ async fn story_a_1_sample_entries_are_never_public(app: Application) -> laravel:
         .first_or_fail()
         .await?;
 
-    assert_eq!(names(&app, &admin, "/admin/catalog").await.len(), 3);
+    // Three from `review_queue`, one from `analytics_shelf`.
+    assert_eq!(names(&app, &admin, "/admin/catalog").await.len(), 4);
     assert_eq!(names(&app, &admin, "/admin/catalog?tab=rejected").await.len(), 1);
     let waiting = Product::status.is_in([ProductStatus::Draft, ProductStatus::Rejected]);
     assert_eq!(

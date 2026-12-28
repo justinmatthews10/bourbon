@@ -20,7 +20,7 @@ Product ──1 Image (stock)      Bottle ──< Photo (user's own)
 | Product | a bourbon in the shared catalog | see `catalog.md` |
 | Release | batch / year / barrel pick of a product | label, proof override |
 | ShelfEntry | user's relationship to a product | user, product, state: owned / tasted / wishlist |
-| Bottle | one physical bottle the user owns or owned | user, product, release?, price, store, purchase date, size (ml, default 750), **status** (sealed / open / finished), opened on, finished on, photo? |
+| Bottle | one physical bottle the user owns or owned | user, product, release?, price, store, purchase date, size (ml, default 750), **status** (sealed / open / finished), opened on, finished on, stopper letter? (only Blanton's), photo? |
 | Tasting | one rating/review event | user, product, release?, date, stars (0.5–5), nose, palate, finish, flavor tags |
 | FlavorTag | fixed list (~30) | name, family (sweet, fruit, spice, wood, grain, other) |
 | Friendship | two people, from the first request on (Phase 7) | the pair, who asked, state: waiting / accepted / declined, taken back? |

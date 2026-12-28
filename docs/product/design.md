@@ -101,6 +101,7 @@ Store and barrel picks inherit the product's rarity unless the admin sets the re
 | `--gold-text` | oklch(0.47 0.09 70) #7b5117 | oklch(0.8 0.11 82) #e1b767 |
 | `--primary` (one main button per screen) | oklch(0.43 0.11 45) #7f3812 | oklch(0.78 0.12 72) #e7aa5b |
 | `--on-primary` | oklch(0.985 0.012 85) #fefaf1 | oklch(0.17 0.012 60) #130e0a |
+| `--chart-context` (the gray of charts, beside `--primary`) | oklch(0.62 0.02 60) | oklch(0.55 0.02 70) |
 | `--destructive` (error text and borders) | oklch(0.5 0.19 27) | oklch(0.72 0.17 27) |
 | `--tip-bg` (tooltip is dark in both modes) | oklch(0.2 0.025 280) #141521 | oklch(0.13 0.02 280) #06060f |
 | `--tip-ink` | oklch(0.93 0.015 85) #ece7dd | same |
@@ -117,7 +118,9 @@ Inside the tooltip, rarity always uses the dark-mode values, because the tooltip
 bands show the style. With several styles, the first of these wins: bottled-in-bond, wheated, high-rye (and rye whiskey), cask strength, single
 barrel, small batch, straight, bourbon. The styles are always written out on the bourbon page, so the color is only decoration.
 
-**Rarity display rule:** always the word plus 1–5 gem pips (◆), with the color on top as flavor. Rarity colors are never used as chart series; charts use `--primary` plus gray.
+**Blanton's stoppers** (story 2.9): in the details, eight riders stand on their letters. Found is solid gold on a solid base, missing is a dashed outline, so color is never the only sign. A full set stands on a drawn stave, `--stave`, the same in light and dark. The rider is "horse-human" from Material Design Icons (Apache License 2.0), never a copy of the real stoppers.
+
+**Rarity display rule:** always the word plus 1–5 gem pips (◆), with the color on top as flavor. Rarity colors are never used as chart series; charts use `--primary` plus `--chart-context`.
 
 ---
 

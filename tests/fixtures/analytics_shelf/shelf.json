@@ -1,0 +1,99 @@
+{
+    "today": "2026-06-15",
+    "products": [
+        { "key": "A", "name": "Amber Finch", "proof": "90", "styles": ["bourbon", "small_batch"] },
+        { "key": "B", "name": "Brass Kettledrum", "proof": "100", "styles": ["bourbon", "bottled_in_bond", "wheated"] },
+        {
+            "key": "C",
+            "name": "Cedar Wren",
+            "proof": "107",
+            "styles": ["bourbon", "wheated"],
+            "releases": [{ "label": "Batch 2", "proof": "121.3" }]
+        },
+        { "key": "D", "name": "Dusty Compass", "proof": "115", "styles": ["bourbon", "single_barrel"] },
+        { "key": "E", "name": "Ember Teacup", "proof": "125.4", "styles": ["bourbon", "cask_strength", "high_rye"] },
+        { "key": "F", "name": "Fallow Kite", "proof": "86", "styles": ["straight_rye"] },
+        { "key": "G", "name": "Gravel Moon", "proof": "99.5", "styles": [] },
+        { "key": "H", "name": "Hollow Thimble", "proof": "80", "styles": ["irish"] },
+        { "key": "I", "name": "Iron Marigold", "proof": "130", "styles": ["bourbon", "cask_strength"] }
+    ],
+    "bottles": [
+        { "n": 1, "product": "A", "status": "sealed", "price": "40", "bought": "2025-11-08" },
+        { "n": 2, "product": "A", "status": "open", "price": "30", "bought": "2026-03-05", "opened": "2026-03-20" },
+        { "n": 3, "product": "B", "status": "sealed", "price": "60", "bought": "2025-11-20" },
+        { "n": 4, "product": "B", "status": "open", "price": "50", "bought": "2026-01-10", "opened": "2026-02-01" },
+        { "n": 5, "product": "C", "release": "Batch 2", "status": "sealed", "price": "90", "bought": "2026-03-12" },
+        { "n": 6, "product": "C", "status": "open", "price": "70", "size_ml": 1000, "opened": "2025-12-24" },
+        { "n": 7, "product": "D", "status": "sealed", "bought": "2026-02-14" },
+        { "n": 8, "product": "E", "status": "open", "opened": "2026-04-10" },
+        { "n": 9, "product": "E", "status": "sealed", "price": "0", "bought": "2025-12-24" },
+        {
+            "n": 10,
+            "product": "F",
+            "status": "finished",
+            "price": "25",
+            "bought": "2025-08-02",
+            "opened": "2025-08-10",
+            "finished": "2025-08-30"
+        },
+        {
+            "n": 11,
+            "product": "F",
+            "status": "finished",
+            "price": "25",
+            "bought": "2025-08-02",
+            "opened": "2025-09-01",
+            "finished": "2025-10-16"
+        },
+        {
+            "n": 12,
+            "product": "D",
+            "status": "finished",
+            "price": "55",
+            "bought": "2025-06-20",
+            "opened": "2025-07-01",
+            "finished": "2026-01-17"
+        },
+        {
+            "n": 13,
+            "product": "I",
+            "status": "finished",
+            "price": "110",
+            "bought": "2025-09-15",
+            "opened": "2025-09-20",
+            "finished": "2025-12-19"
+        },
+        {
+            "n": 14,
+            "product": "G",
+            "status": "finished",
+            "price": "35",
+            "bought": "2025-12-01",
+            "finished": "2025-12-20"
+        },
+        {
+            "n": 15,
+            "product": "G",
+            "status": "open",
+            "price": "20",
+            "size_ml": 375,
+            "bought": "2026-05-10",
+            "opened": "2026-05-16"
+        },
+        { "n": 16, "product": "I", "status": "finished", "opened": "2024-05-01", "finished": "2025-05-01" },
+        { "n": 17, "product": "B", "status": "finished", "opened": "2025-10-01", "finished": "2025-10-31" }
+    ],
+    "tastings": [
+        { "n": 1, "product": "A", "on": "2026-03-20", "stars": "4", "tags": ["Caramel", "Vanilla"] },
+        { "n": 2, "product": "A", "on": "2026-04-02", "stars": "3", "tags": [] },
+        { "n": 3, "product": "B", "on": "2026-02-01", "stars": "4.5", "tags": ["Caramel", "Honey"] },
+        { "n": 4, "product": "B", "on": "2026-03-01", "stars": "4.5", "tags": ["Caramel", "Oak"] },
+        { "n": 5, "product": "C", "on": "2025-12-24", "stars": "4", "tags": ["Caramel", "Cherry"] },
+        { "n": 6, "product": "C", "release": "Batch 2", "on": "2026-04-01", "stars": "5", "tags": [] },
+        { "n": 7, "product": "D", "on": "2025-07-01", "stars": "4.5", "tags": ["Oak", "Leather", "Tobacco", "Nuts"] },
+        { "n": 8, "product": "E", "on": "2026-04-10", "stars": "2.5", "tags": ["Rye spice", "Mint"] },
+        { "n": 9, "product": "F", "on": "2025-08-10", "stars": "3.5", "tags": ["Rye spice"] },
+        { "n": 10, "product": "G", "on": "2026-05-16", "stars": "3", "tags": ["Bread"] },
+        { "n": 11, "product": "H", "on": "2026-05-01", "stars": "4", "tags": ["Vanilla", "Apple", "Honey"] }
+    ]
+}

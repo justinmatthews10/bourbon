@@ -54,6 +54,7 @@ Rule: **every MVP story gets at least one HTTP test named after it** (e.g. `stor
 - flavor tags
 - ~20 sample bourbons
 - a demo shelf with bottles in every status (sealed, open, finished, and one bourbon whose last bottle is finished), with prices, purchase dates over 12 months and tagged tastings, enough to draw every analytics chart, plus one bottle with no price
+- `stats@example.test`, whose shelf fills every analytics chart (`tests/fixtures/analytics_shelf`, with its dates moved to the present)
 - a demo user, a second demo user (for ownership checks) and an admin user (test-only credentials, stored in `.env.example`)
 - a big-shelf seed (200 bottles across every state and status) for volume testing, run on request
 
@@ -177,6 +178,7 @@ Every MVP story, the tables it touches, its planned test names (HTTP unless mark
 | 2.6 Personal photo | photos, bottles | `story_2_6_only_owner_sees`, `sec_upload_rejects_non_image_signature`, `story_2_6_exif_stripped` | 4 |
 | 2.7 Bottle status | bottles, shelf_entries | unit: every move in `decisions.md` I; `story_2_7_open_a_sealed_bottle`, `story_2_7_finish_rejects_date_before_open`, `story_2_7_last_finished_moves_to_tasted`, `story_2_7_undo`, `story_2_7_other_user_404`; e2e open → finish → Undo | 4 |
 | 2.8 Fix a mistake | bottles, shelf_entries | `story_2_8_edit_keeps_date_rules`, `story_2_8_removing_the_last_bottle_restores_the_state`, `story_2_8_other_user_404` | 4 |
+| 2.9 Blanton's letters | bottles | `tests/stoppers.rs`: one set for every Blanton's, the forms, refusals, merges, the export, `sec_2_9_friends_see_only_letters_of_bottles_they_see`; e2e `story-2-9-stoppers.spec.ts` | after 7 |
 | 3.1 Rate | tastings, shelf_entries | `story_3_1_rating_adds_tasted` | 4 |
 | 3.2 Review | tastings, tasting_flavor_tags, flavor_tags | `story_3_2_stars_only_ok` | 4 |
 | 3.3 Multiple tastings | tastings | `story_3_3_latest_on_shelf_average_on_page` | 4 |

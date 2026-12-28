@@ -4,10 +4,11 @@ use laravel::prelude::*;
 use laravel::rate_limit::Limit;
 
 use crate::http::handlers::{
-    account_deletion, admin, bottle_photos, bottle_status, bottles, catalog, exports, friend_blocks, friend_removal,
-    friend_requests, friend_search, friend_settings, friend_stash, friends, google_login, google_registration,
-    google_relogin, password_reset, phone_logins, photo_uploads, profile, public_pages, recommendations, registration,
-    reset_link, session, shelf, shelf_entries, shelf_sort, suggestions, tastings, welcome,
+    account_deletion, admin, analytics, bottle_photos, bottle_status, bottles, catalog, exports, friend_blocks,
+    friend_removal, friend_requests, friend_search, friend_settings, friend_stash, friends, google_login,
+    google_registration, google_relogin, password_reset, phone_logins, photo_uploads, profile, public_pages,
+    recommendations, registration, reset_link, session, shelf, shelf_entries, shelf_sort, suggestions, tastings,
+    welcome,
 };
 use crate::http::middleware::{
     never_cached, no_referrer, no_reset_while_logged_in, only_the_person_shown, require_admin,
@@ -76,6 +77,7 @@ pub fn routes(route: &mut Router) {
         route.get("/bottles/{bottle}/edit", bottles::edit);
         route.get("/tastings/{tasting}/edit", tastings::edit);
         route.get("/suggestions/create", suggestions::create);
+        route.get("/analytics", analytics::index);
         route.get("/recommendations", recommendations::index);
         route.get("/friends", friends::index);
         // Per person, so nobody can go through all usernames.

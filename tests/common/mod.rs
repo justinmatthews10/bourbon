@@ -1,6 +1,7 @@
 // Each test file compiles its own copy of this and uses only part of it.
 #![allow(dead_code)]
 
+pub mod analytics;
 pub mod friends;
 pub mod photos;
 

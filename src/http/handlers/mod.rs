@@ -1,5 +1,6 @@
 pub mod account_deletion;
 pub mod admin;
+pub mod analytics;
 pub mod api;
 pub mod bottle_photos;
 pub mod bottle_status;

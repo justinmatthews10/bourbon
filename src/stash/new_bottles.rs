@@ -2,6 +2,7 @@ use laravel::numeric::Decimal;
 use laravel::time::civil::Date;
 use serde_json::{Map, Value};
 
+use crate::models::StopperLetter;
 use crate::rules::SingleLine;
 
 /// The "Add bottle" form. One to 24 bottles of the same bourbon that share everything here.
@@ -24,6 +25,9 @@ pub struct NewBottles {
     #[serde(default = "usual_size")]
     #[validate(one_of(["375", "700", "750", "1000", "1750"]).message("Choose a size from the list."), invalid = "Choose a size from the list.")]
     pub size_ml: i16,
+    /// Only for one Blanton's at a time.
+    #[validate(invalid = "Choose a letter, or \"Not sure yet\".")]
+    pub stopper_letter: Option<StopperLetter>,
     /// The newest bottle of this bourbon that the page showed, 0 for none. If there's a newer one by now, nothing is
     /// added, so sending the same form twice adds its bottles once. `None` skips that check.
     pub shown_newest: Option<u64>,
@@ -39,6 +43,7 @@ impl Default for NewBottles {
             store: None,
             purchase_date: None,
             size_ml: usual_size(),
+            stopper_letter: None,
             shown_newest: None,
         }
     }

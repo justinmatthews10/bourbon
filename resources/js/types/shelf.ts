@@ -1,3 +1,5 @@
+import type { StopperLetter } from '@/lib/stoppers';
+
 export type ShelfState = 'owned' | 'tasted' | 'wishlist';
 
 export type BottleStatus = 'sealed' | 'open' | 'finished';
@@ -30,6 +32,8 @@ export interface BottleDetails {
     size_ml: number;
     opened_on: string | null;
     finished_on: string | null;
+    /** Only for Blanton's. */
+    stopper_letter: StopperLetter | null;
     photo: Photo | null;
 }
 
