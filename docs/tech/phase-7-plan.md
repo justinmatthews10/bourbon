@@ -149,6 +149,7 @@ from then on it belongs to its lane.
 - `src/http/handlers/friend_stash.rs` +
 - `src/stash/listing.rs`
 - `src/stash/lines.rs`
+- `src/stash/tastings.rs` (only `latest_stars`, which takes an id instead of a `User`)
 - `src/stash/mod.rs`
 - `src/http/handlers/shelf.rs`
 - `src/http/handlers/shelf_sort.rs`
@@ -237,6 +238,12 @@ Found against the real code. The types file and the empty server files already h
 - A page number of its own, `?page=`, 30 lines a page.
 - Finished bottles don't count, as everywhere else: neither in "added 24 bottles" nor for "found". A line without anything left is gone.
 - Lines carry the day, not the time.
+
+**A friend's stash (lane 3)**
+- "In common" is a filter like the others: it narrows the Owned or Tasted tab, or a search. Not on the wishlist, and not with the stash off. The numbers on the tabs stay the full ones.
+- On their side it goes by the state friends see. On my side a rating of mine counts too, even if I moved the whiskey to my wishlist since.
+- With only the wishlist shared, nothing hints at ratings or bottles: no such filters, and a sort by rating or open bottles goes by name.
+- "Recently added" doesn't look at a friend's finished bottles.
 
 **On a whiskey's page (lane 1)**
 - The note is the one written with their latest rating, next to its stars.
