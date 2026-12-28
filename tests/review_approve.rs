@@ -130,7 +130,7 @@ async fn story_a_1_same_brand_and_name_is_explained(app: Application) -> laravel
     let same = json!({ "brand": "WL TIN", "name": "six-year" });
     approve(&app, &second, same.clone()).await?.assert_invalid_messages(&[(
         "name",
-        "The catalog already has an approved bourbon with this brand and name. Merge the two, or change the name.",
+        "The catalog already has an approved whiskey with this brand and name. Merge the two, or change the name.",
     )]);
     assert_eq!(stored(&second).await?.status, ProductStatus::Draft);
 

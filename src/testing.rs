@@ -15,7 +15,7 @@ pub fn configure() -> ApplicationBuilder {
     crate::configure()
         .for_testing(env!("CARGO_MANIFEST_DIR"))
         .with_envs([
-            ("APP_NAME", "Bourbon"),
+            ("APP_NAME", "Bourbon Rack"),
             ("APP_ENV", "testing"),
             ("APP_DEBUG", "true"),
             // The storage stand-in from compose.yaml, whatever `.env` says, so no test can reach real storage.

@@ -79,7 +79,7 @@ test('story 1.3: when the connection drops, the page says so and shows the order
     await fillShelf(page, newAccount());
     await context.setOffline(true);
     await sort(page).selectOption({ label: 'Proof' });
-    await expect(page.getByTestId('request-problem')).toContainText("Couldn't reach Bourbon.");
+    await expect(page.getByTestId('request-problem')).toContainText("Couldn't reach Bourbon Rack.");
     await expect(sort(page)).toHaveValue('recently_added');
     await context.setOffline(false);
 });

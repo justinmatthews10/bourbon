@@ -99,5 +99,12 @@ Each record: the decision, why, and what it rules out. Date: 2026-12-12.
 
 **Rules out:** market or auction prices, "your collection is worth $X", price-trend lines per bourbon.
 
+## L. The name is Bourbon Rack, for now (2026-12-27)
+**Decision:** People see "Bourbon Rack" everywhere: page titles, header, login and sign-up, emails and the home screen. "Bourbon" alone means the drink.
+**Changing it again:** `app_name` in `bin/project.sh` for the hosted copies, `APP_NAME` for a local one, and the names in the tests. Nobody gets logged out, because the login cookie has a fixed name.
+**"Whiskey" for anything in the catalog** (2026-12-27), because it will also hold rye, Scotch and Irish: "Add a missing whiskey", "12 whiskeys match". "Bourbon" stays for styles, label rules and the name.
+**Not renamed:** the repository, everything at Google, Neon and Cloudflare, the secrets, and `bourbon-export` in the export file, which other programs may read.
+**Nothing gets bought** (2026-12-27): no domain, and $0 a month is the aim. The live site uses the free address from Google, and reset emails start switched off (`docs/tech/before-production.md`).
+
 ## G. Social is a later phase
 **Decision:** Private at launch. Friends and sharing are in `optional-features.md`.

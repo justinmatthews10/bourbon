@@ -1,0 +1,313 @@
+#!/usr/bin/env bash
+# Sets up what production needs in Google Cloud, Cloudflare and GitHub (docs/tech/before-production.md).
+#
+#   bin/setup-production <step>            shows what would change, and changes nothing
+#   bin/setup-production <step> --apply    changes it
+#
+#   accounts   a sign-in of its own for each kind of deploy, the backups and the database changes
+#   storage    buckets for backups and photos
+#   logs       keeps password reset links out of Google's request log
+#   retire-deployer   takes the rights of the old deployer, which any branch can sign in as
+#   retire-secrets    deletes the old secrets, which nothing reads any more. Run it last: this can't be undone.
+#
+# What is there already is skipped, so every step is safe to run again. It never reads or shows a secret.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+source bin/project.sh
+
+export WRANGLER_HIDE_BANNER=true
+step=${1:-} apply=0
+case "${2:-}" in
+    '') ;;
+    --apply) apply=1 ;;
+    *) step='' ;;
+esac
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+pool=projects/$project_number/locations/global/workloadIdentityPools/github
+images=(bourbon --location "$region" --project "$project")
+sa() { printf '%s@%s.iam.gserviceaccount.com' "$1" "$project"; }
+die() { printf '✘ %s\n' "$*" >&2; exit 1; }
+skip() { printf '• already there: %s\n' "$1"; }
+
+change() { # what it does, command...
+    local what=$1
+    shift
+    if (( ! apply )); then
+        printf '▶ would: %s\n' "$what"
+        printf '    '; printf '%q ' "$@"; printf '\n'
+        return
+    fi
+    "$@" >"$tmp/out" 2>&1 || { cat "$tmp/out" >&2; die "$what"; }
+    printf '✔ %s\n' "$what"
+}
+
+# Asks for a policy once. A thing that doesn't exist yet has an empty one, but only when this run would create it.
+policy() { # file name, command...
+    local file="$tmp/$1.json"
+    shift
+    [[ -e "$file" ]] || "$@" --format=json >"$file" 2>"$tmp/err" || {
+        grep -qiE 'NOT_FOUND|does not exist|unknown service account|cannot be found' "$tmp/err" || { cat "$tmp/err" >&2; die "couldn't read the current rights"; }
+        echo '{}' >"$file"
+    }
+    printf '%s' "$file"
+}
+
+has_role() { # policy file, role, member
+    jq -e --arg role "$2" --arg member "$3" \
+        'any(.bindings[]?; .role == $role and (.members | index($member)) and (.condition | not))' "$1" >/dev/null
+}
+
+account() { # name, description
+    local file
+    file=$(policy "accounts" gcloud iam service-accounts list --project "$project")
+    if jq -e --arg email "$(sa "$1")" 'any(.[]?; .email == $email)' "$file" >/dev/null; then
+        skip "account $1"
+    else
+        change "create the account $1 ($2)" \
+            gcloud iam service-accounts create "$1" --project "$project" --display-name "$2" --quiet
+        # A new account takes a moment before it can be given rights.
+        (( ! apply )) || sleep "${IAM_WAIT:-10}"
+    fi
+}
+
+project_role() { # account, role, why
+    local file
+    file=$(policy project gcloud projects get-iam-policy "$project")
+    if has_role "$file" "$2" "serviceAccount:$(sa "$1")"; then skip "$3"; else
+        change "$3" gcloud projects add-iam-policy-binding "$project" \
+            --member "serviceAccount:$(sa "$1")" --role "$2" --condition=None --format=none --quiet
+    fi
+}
+
+image_role() { # account
+    local file
+    file=$(policy images gcloud artifacts repositories get-iam-policy "${images[@]}")
+    if has_role "$file" roles/artifactregistry.writer "serviceAccount:$(sa "$1")"; then skip "$1 may store images"; else
+        change "let $1 store images" gcloud artifacts repositories add-iam-policy-binding "${images[@]}" \
+            --member "serviceAccount:$(sa "$1")" --role roles/artifactregistry.writer --format=none --quiet
+    fi
+}
+
+act_as() { # deployer, account it may run things as
+    local file
+    file=$(policy "as-$2" gcloud iam service-accounts get-iam-policy "$(sa "$2")" --project "$project")
+    if has_role "$file" roles/iam.serviceAccountUser "serviceAccount:$(sa "$1")"; then skip "$1 may start things as $2"; else
+        change "let $1 start things as $2" gcloud iam service-accounts add-iam-policy-binding "$(sa "$2")" --project "$project" \
+            --member "serviceAccount:$(sa "$1")" --role roles/iam.serviceAccountUser --format=none --quiet
+    fi
+}
+
+sign_in() { # deployer, kind of git reference
+    local file member="principalSet://iam.googleapis.com/$pool/attribute.lane/$2"
+    file=$(policy "as-$1" gcloud iam service-accounts get-iam-policy "$(sa "$1")" --project "$project")
+    if has_role "$file" roles/iam.workloadIdentityUser "$member"; then skip "GitHub ($2) may sign in as $1"; else
+        change "let GitHub sign in as $1 from: $2" gcloud iam service-accounts add-iam-policy-binding "$(sa "$1")" --project "$project" \
+            --member "$member" --role roles/iam.workloadIdentityUser --format=none --quiet
+    fi
+}
+
+run_admin() { # deployer, services|jobs, name
+    local file
+    file=$(policy "$2-$3" gcloud run "$2" get-iam-policy "$3" --project "$project" --region "$region")
+    if has_role "$file" roles/run.admin "serviceAccount:$(sa "$1")"; then skip "$1 manages $3"; else
+        change "let $1 manage only $3" gcloud run "$2" add-iam-policy-binding "$3" --project "$project" --region "$region" \
+            --member "serviceAccount:$(sa "$1")" --role roles/run.admin --format=none --quiet
+    fi
+}
+
+github_variable() { # name, value
+    [[ -e "$tmp/variables" ]] || gh variable list --json name,value >"$tmp/variables" || die "couldn't list GitHub's variables"
+    if jq -e --arg n "$1" --arg v "$2" 'any(.[]; .name == $n and .value == $v)' "$tmp/variables" >/dev/null; then
+        skip "GitHub variable $1"
+    else
+        change "set the GitHub variable $1" gh variable set "$1" --body "$2"
+    fi
+}
+
+accounts() {
+    local name provider mapping lane
+    account deploy-staging "GitHub: deploys staging"
+    account deploy-production "GitHub: releases to production"
+    account deploy-backup "GitHub: starts the nightly backup"
+    account migrate-staging "Changes staging's tables"
+    account migrate-production "Changes production's tables"
+    account backup-job "Runs the nightly backup"
+
+    # Which git reference a workflow runs on. Every other branch gets `none`, which can sign in as nobody.
+    lane="assertion.ref == 'refs/heads/main' ? 'main' : assertion.ref.startsWith('refs/tags/v') ? 'release' : assertion.ref.startsWith('refs/heads/staging/') ? 'staging' : 'none'"
+    provider=(bourbon-repo --workload-identity-pool github --location global --project "$project")
+    gcloud iam workload-identity-pools providers describe "${provider[@]}" --format=json >"$tmp/provider.json" || die "couldn't read GitHub's sign-in"
+    if [[ "$(jq -r '.attributeMapping["attribute.lane"] // empty' "$tmp/provider.json")" == "$lane" ]]; then
+        skip "GitHub's sign-in tells main, releases and staging branches apart"
+    else
+        # The whole list is replaced, so the current ones go along.
+        mapping=$(jq -r --arg lane "$lane" '.attributeMapping + {"attribute.lane": $lane} | to_entries | map("\(.key)=\(.value)") | join(",")' "$tmp/provider.json")
+        change "let GitHub's sign-in tell main, releases and staging branches apart" \
+            gcloud iam workload-identity-pools providers update-oidc "${provider[@]}" --attribute-mapping "$mapping" --quiet
+    fi
+    sign_in deploy-staging main
+    sign_in deploy-staging staging
+    sign_in deploy-production release
+    sign_in deploy-backup main
+
+    for name in deploy-staging deploy-production deploy-backup; do image_role "$name"; done
+    act_as deploy-staging bourbon-run-staging
+    act_as deploy-staging migrate-staging
+    act_as deploy-production bourbon-run
+    act_as deploy-production migrate-production
+    act_as deploy-backup backup-job
+
+    # Production's service doesn't exist yet, and only a right on the whole project can create one.
+    project_role deploy-production roles/run.admin "deploy-production manages Cloud Run"
+    project_role deploy-staging roles/run.viewer "deploy-staging may look at Cloud Run"
+    project_role deploy-backup roles/run.viewer "deploy-backup may look at Cloud Run"
+    run_admin deploy-staging services bourbon-staging
+    run_admin deploy-staging jobs bourbon-staging-migrate
+    run_admin deploy-backup jobs bourbon-backup
+
+    github_variable GCP_STAGING_DEPLOY_SA "$(sa deploy-staging)"
+    github_variable GCP_PRODUCTION_DEPLOY_SA "$(sa deploy-production)"
+    github_variable GCP_BACKUP_DEPLOY_SA "$(sa deploy-backup)"
+}
+
+has_rule() { # bucket, lock|lifecycle, rule name
+    [[ -e "$tmp/new-$1" ]] && return 1
+    wrangler r2 bucket "$2" list "$1" >"$tmp/rules" 2>&1 || { cat "$tmp/rules" >&2; die "couldn't read the rules of $1"; }
+    grep -qw -- "$3" "$tmp/rules"
+}
+
+bucket() {
+    [[ -e "$tmp/buckets" ]] || wrangler r2 bucket list >"$tmp/buckets" || die "couldn't list the buckets (wrangler login?)"
+    if grep -qw -- "$1" "$tmp/buckets"; then skip "bucket $1"; else
+        touch "$tmp/new-$1"
+        change "create the private bucket $1" wrangler r2 bucket create "$1" --location enam
+        (( ! apply )) || rm "$tmp/new-$1"
+    fi
+}
+
+photo_bucket() { # name, the only site that may send files there
+    bucket "$1"
+    if has_rule "$1" lifecycle unfinished-uploads; then skip "$1 deletes unfinished uploads"; else
+        change "$1: delete unfinished uploads after a day (never the photos people keep)" \
+            wrangler r2 bucket lifecycle add "$1" unfinished-uploads photo-uploads/ --expire-days 1 --force
+    fi
+    jq -n --arg site "https://$2" '{rules: [{allowed: {origins: [$site], methods: ["PUT"], headers: ["content-type"]}, maxAgeSeconds: 3600}]}' >"$tmp/cors-$1.json"
+    # Always set anew, because the address changes once there is a domain.
+    change "$1: only https://$2 may send files to it" wrangler r2 bucket cors set "$1" --file "$tmp/cors-$1.json" --force
+}
+
+storage() {
+    local site
+    bucket db-backups
+    if has_rule db-backups lock keep-30-days; then skip "db-backups can't be deleted early"; else
+        change "db-backups: no key can delete or replace a backup for 30 days (only you, by first removing this rule in Cloudflare)" \
+            wrangler r2 bucket lock add db-backups keep-30-days "" --retention-days 30 --force
+    fi
+    if has_rule db-backups lifecycle delete-after-31-days; then skip "db-backups cleans itself up"; else
+        change "db-backups: delete each backup after 31 days" \
+            wrangler r2 bucket lifecycle add db-backups delete-after-31-days "" --expire-days 31 --force
+    fi
+
+    site=$(gh variable list --json name,value --jq '.[] | select(.name == "SITE_HOST_PRODUCTION") | .value') || die "couldn't list GitHub's variables"
+    photo_bucket photos-staging "bourbon-staging-$project_number.$region.run.app"
+    photo_bucket photos-production "${site:-bourbon-$project_number.$region.run.app}"
+}
+
+logs() {
+    gcloud logging sinks describe _Default --project "$project" --format=json >"$tmp/sink.json" || die "couldn't read the log settings"
+    if jq -e 'any(.exclusions[]?; .name == "reset-links" and (.disabled | not))' "$tmp/sink.json" >/dev/null; then
+        skip "reset links stay out of the log"
+    else
+        change "leave requests for /reset-password/ out of Google's log (both copies of the app)" \
+            gcloud logging sinks update _Default --project "$project" --quiet \
+            --add-exclusion='name=reset-links,filter=httpRequest.requestUrl:"/reset-password/"'
+    fi
+}
+
+take_away() { # what, policy file, role, member, command...
+    local what=$1 file=$2 role=$3 member=$4
+    shift 4
+    jq -e 'type == "object"' "$file" >/dev/null 2>&1 || die "couldn't read the current rights, so this isn't done: $what"
+    if has_role "$file" "$role" "$member"; then change "$what" "$@" --member "$member" --role "$role" --format=none --quiet; else
+        printf '• nothing to take away: %s\n' "$what"
+    fi
+}
+
+not_yet() { # why. Shows the plan all the same, but never applies it.
+    printf '✘ Too early: %s\n' "$1" >&2
+    (( ! apply )) || exit 1
+}
+
+retire-deployer() {
+    local name file old last compute="$project_number-compute@developer.gserviceaccount.com"
+    old="serviceAccount:$(sa github-deployer)"
+    last=$(gcloud run services describe bourbon-staging --project "$project" --region "$region" --format=json |
+        jq -r '.metadata.annotations["serving.knative.dev/lastModifier"] // "nobody"') || die "couldn't look at staging"
+    [[ "$last" == "$(sa deploy-staging)" ]] || not_yet "the last deploy of staging wasn't by deploy-staging. Run accounts, then deploy staging."
+
+    # The way in goes first.
+    file=$(policy as-github-deployer gcloud iam service-accounts get-iam-policy "$(sa github-deployer)" --project "$project")
+    take_away "any branch can no longer sign in as the old deployer" "$file" \
+        roles/iam.workloadIdentityUser "principalSet://iam.googleapis.com/$pool/attribute.repository_id/1507943071" \
+        gcloud iam service-accounts remove-iam-policy-binding "$(sa github-deployer)" --project "$project"
+    for name in bourbon-run bourbon-run-staging; do
+        file=$(policy "as-$name" gcloud iam service-accounts get-iam-policy "$(sa "$name")" --project "$project")
+        take_away "the old deployer can no longer start things as $name" "$file" roles/iam.serviceAccountUser "$old" \
+            gcloud iam service-accounts remove-iam-policy-binding "$(sa "$name")" --project "$project"
+    done
+    file=$(policy images gcloud artifacts repositories get-iam-policy "${images[@]}")
+    take_away "the old deployer can no longer store images" "$file" roles/artifactregistry.writer "$old" \
+        gcloud artifacts repositories remove-iam-policy-binding "${images[@]}"
+    file=$(policy project gcloud projects get-iam-policy "$project")
+    take_away "the old deployer no longer manages Cloud Run" "$file" roles/run.admin "$old" \
+        gcloud projects remove-iam-policy-binding "$project" --condition=None
+    # Google makes this account with nearly every right in the project, and nothing here uses it.
+    take_away "Google's unused default account can no longer change everything" "$file" roles/editor "serviceAccount:$compute" \
+        gcloud projects remove-iam-policy-binding "$project" --condition=None
+}
+
+# Every version that gets visitors must have its new secret: one that loses the old ones stops at its next start.
+uses_own_secrets() { # service, secret
+    local service revisions revision
+    service=$(gcloud run services describe "$1" --project "$project" --region "$region" --format=json) || die "couldn't look at $1"
+    revisions=$(jq -r '.status.traffic[]? | select((.percent // 0) > 0) | .revisionName' <<<"$service") || die "couldn't look at $1"
+    [[ -n "$revisions" ]] || return 1
+    for revision in $revisions; do
+        gcloud run revisions describe "$revision" --project "$project" --region "$region" --format=json >"$tmp/revision.json" ||
+            die "couldn't look at $revision"
+        jq -e --arg secret "$2" 'any(.spec.volumes[]?; .secret.secretName == $secret) and
+            all(.spec.containers[0].env[]?; .valueFrom.secretKeyRef == null)' "$tmp/revision.json" >/dev/null || return 1
+    done
+}
+
+retire-secrets() {
+    local services secrets name job runs_as
+    services=$(gcloud run services list --project "$project" --region "$region" --format='value(metadata.name)') || die "couldn't list the services"
+    uses_own_secrets bourbon-staging env-web-staging || not_yet "staging still uses the old secrets. Set OWN_SECRETS_STAGING and deploy."
+    if grep -qx bourbon <<<"$services"; then
+        uses_own_secrets bourbon env-web-production || not_yet "production still uses the old secrets."
+    fi
+    for job in bourbon-backup:backup-job bourbon-staging-migrate:migrate-staging; do
+        runs_as=$(gcloud run jobs describe "${job%:*}" --project "$project" --region "$region" --format=json |
+            jq -r '.spec.template.spec.template.spec.serviceAccountName // "nobody"') || die "couldn't look at ${job%:*}"
+        [[ "$runs_as" == "$(sa "${job#*:}")" ]] || not_yet "${job%:*} still runs as an old account. Start its workflow once."
+    done
+
+    secrets=$(gcloud secrets list --project "$project" --format='value(name)') || die "couldn't list the secrets"
+    for name in bourbon-staging-app-key bourbon-staging-database-url bourbon-staging-google-client-secret bourbon-prod-app-key \
+        bourbon-prod-database-url bourbon-r2-access-key-id bourbon-r2-secret-access-key bourbon-resend-api-key; do
+        if grep -qxE "(.*/)?$name" <<<"$secrets"; then
+            change "delete the old secret $name, for good" gcloud secrets delete "$name" --project "$project" --quiet
+        else
+            printf '• already gone: %s\n' "$name"
+        fi
+    done
+}
+
+case "$step" in
+    accounts | storage | logs | retire-deployer | retire-secrets) "$step" ;;
+    *) sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+esac
+(( apply )) || printf '\nNothing was changed. To do it: bin/setup-production %s --apply\n' "$step"

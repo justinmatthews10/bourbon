@@ -87,7 +87,7 @@ test('story 0.4: a link that does not work says so and leads to a new one', asyn
 
 test('story 0.4: leaving a dead link through the app name forgets it', async ({ page }) => {
     await page.goto('/reset-password/made-up?email=nobody%40example.com');
-    await page.getByRole('link', { name: 'Bourbon', exact: true }).click();
+    await page.getByRole('link', { name: 'Bourbon Rack', exact: true }).click();
     await page.getByRole('link', { name: 'Log in' }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Log in');
     await page.getByLabel('Email', { exact: true }).fill(newAccount().email);

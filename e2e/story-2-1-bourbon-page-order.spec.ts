@@ -121,7 +121,7 @@ test('story 3.1: from an empty Tasted tab to a rating', async ({ page }) => {
     await signUpNew(page);
     await page.goto('/shelf?tab=tasted');
     await page.getByRole('link', { name: 'Rate a pour' }).click();
-    await expect(page.getByText('Find the bourbon you tasted, then rate it.')).toBeVisible();
+    await expect(page.getByText('Find the whiskey you tasted, then rate it.')).toBeVisible();
     await page.getByRole('searchbox').fill(NAME);
     await expect(page.getByTestId('result')).toHaveCount(1);
     await page.getByRole('link', { name: `Rate ${NAME}` }).click();

@@ -5,6 +5,8 @@
 # Needs DATABASE_URL, S3_BUCKET, S3_ENDPOINT, S3_ACCESS_KEY_ID and S3_SECRET_ACCESS_KEY.
 # Old backups are removed by the bucket's own rule, so this job never deletes anything.
 set -euo pipefail
+# Cloud Run puts the keys of the backup account here (bin/setup-secrets).
+if [[ -f /secrets/env ]]; then set -a; source /secrets/env; set +a; fi
 
 folder="r2:$S3_BUCKET/backups"
 export RCLONE_CONFIG=/dev/null RCLONE_CONFIG_R2_TYPE=s3 RCLONE_CONFIG_R2_PROVIDER="${S3_PROVIDER:-Cloudflare}"

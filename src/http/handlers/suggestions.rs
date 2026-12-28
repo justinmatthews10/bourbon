@@ -49,7 +49,7 @@ pub async fn store(user: Authenticated<User>, request: Request) -> laravel::Resu
         Outcome::TooManyWaiting => Redirect::back().with(
             "status",
             format!(
-                "You have {MOST_WAITING} bourbons waiting for review, the most at one time. This one wasn't sent. \
+                "You have {MOST_WAITING} whiskeys waiting for review, the most at one time. This one wasn't sent. \
                  Try again when one has been checked."
             ),
         ),

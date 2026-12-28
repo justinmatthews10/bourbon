@@ -1,8 +1,9 @@
 name: backup
 
 # Backs up production to R2, then restores that copy to prove it works. GitHub emails you if it fails.
-# By hand until the first production release (docs/tech/before-production.md adds the nightly schedule).
+# The nightly run does nothing until the GitHub variable NIGHTLY_BACKUPS is `on` (docs/tech/before-production.md).
 on:
+    schedule: [{ cron: '17 8 * * *' }] # 3:17 am Eastern, 4:17 in summer
     workflow_dispatch:
 
 permissions:
@@ -15,7 +16,8 @@ concurrency:
 
 jobs:
     backup:
-        if: github.ref == 'refs/heads/main' # only merged code may touch production's data
+        # Only merged code may touch production's data.
+        if: github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || vars.NIGHTLY_BACKUPS == 'on')
         runs-on: ubuntu-latest
         timeout-minutes: 30
         steps:
@@ -25,7 +27,7 @@ jobs:
               id: auth
               with:
                   workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
-                  service_account: ${{ vars.GCP_DEPLOY_SA }}
+                  service_account: ${{ vars.GCP_BACKUP_DEPLOY_SA }}
                   token_format: access_token
 
             - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1

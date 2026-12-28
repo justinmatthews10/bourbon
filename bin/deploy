@@ -12,27 +12,41 @@ image=${2:-}
 source bin/project.sh
 
 case "$env" in
-    staging) service=bourbon-staging secrets=bourbon-staging account=bourbon-run-staging ;;
-    production) service=bourbon secrets=bourbon-prod account=bourbon-run ;;
+    staging) service=bourbon-staging secrets=bourbon-staging account=bourbon-run-staging resend=bourbon-resend-api-key ;;
+    production) service=bourbon secrets=bourbon-prod account=bourbon-run resend=bourbon-prod-resend-api-key ;;
     *) echo "usage: bin/deploy <staging|production> <image@digest>" >&2; exit 1 ;;
 esac
 [[ "$image" == *@sha256:* ]] || { echo "deploy by digest, so what was tested is what ships" >&2; exit 1; }
 
-url="https://$service-$project_number.$region.run.app"
+hosted=$service-$project_number.$region.run.app
+# Its own domain, once there is one.
+site=${SITE_HOST:-$hosted}
+[[ "$site" =~ ^[a-z0-9.-]+$ ]] || { echo "SITE_HOST must be a bare host name, like www.example.com" >&2; exit 1; }
+url="https://$site"
+[[ "$app_name" != *,* ]] || { echo "app_name can't have a comma" >&2; exit 1; }
 common=(--project "$project" --region "$region" --quiet)
 
-# Photo storage settings join this list later (docs/tech/before-production.md, step 12).
 settings=(
-    "APP_NAME=Bourbon" "APP_URL=$url"
+    "APP_NAME=$app_name" "APP_URL=$url"
     "DB_CONNECTION=postgres" "DB_MAX_CONNECTIONS=5"
-    "TRUST_HOSTING_PROXY=true"
+    "TRUST_HOSTING_PROXY=true" "HOSTING_HOST=$hosted"
     "SESSION_DRIVER=database" "CACHE_STORE=database" "QUEUE_CONNECTION=sync"
 )
-secret_settings=("APP_KEY=$secrets-app-key:latest" "DATABASE_URL=$secrets-database-url:latest")
+secret_settings=("APP_KEY=$secrets-app-key:latest" "DATABASE_URL=$secrets-database-url:latest") # the older way
+# The job below changes tables, loads the catalog and makes admins. It needs no login, email or photo keys.
+job_env_vars=$(IFS=,; echo "${settings[*]}")
 
-# Google login and email are off until their GitHub variable is set, because a deploy fails when a secret it names is missing.
-# So first bin/setup-secrets, then the variable.
-# A comma in one would add settings of its own, so both are checked.
+# Each account has one secret, a file with everything it needs (bin/setup-secrets), because Google's free amount is 6. The
+# web app's holds a database login that can only read and write rows. Changing tables needs the database owner, whose
+# login only the job's account can read, so a break-in on the site can't drop a table.
+case "$env:${OWN_SECRETS:-}" in
+    production:* | staging:on) own_secrets=1 ;;
+    staging:) own_secrets=0 ;; # the older way, until the new secrets are there
+    *) echo "OWN_SECRETS must be on, or not set" >&2; exit 1 ;;
+esac
+
+# The parts below are off until their GitHub variable is set, and the app doesn't start without the secret it then needs.
+# So first bin/setup-secrets, then the variable. A comma in one would add settings of its own, so all are checked.
 if [[ -n "${GOOGLE_CLIENT_ID:-}" ]]; then
     [[ "$GOOGLE_CLIENT_ID" =~ ^[A-Za-z0-9.-]+$ ]] || { echo "GOOGLE_CLIENT_ID doesn't look like a client ID" >&2; exit 1; }
     settings+=("GOOGLE_CLIENT_ID=$GOOGLE_CLIENT_ID")
@@ -40,22 +54,42 @@ if [[ -n "${GOOGLE_CLIENT_ID:-}" ]]; then
 fi
 if [[ -n "${MAIL_FROM_ADDRESS:-}" ]]; then
     [[ "$MAIL_FROM_ADDRESS" =~ ^[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+$ ]] || { echo "MAIL_FROM_ADDRESS isn't an email address" >&2; exit 1; }
-    settings+=("MAIL_MAILER=resend" "MAIL_FROM_NAME=Bourbon" "MAIL_FROM_ADDRESS=$MAIL_FROM_ADDRESS")
-    secret_settings+=("RESEND_API_KEY=bourbon-resend-api-key:latest")
+    (( ! own_secrets )) || { echo "email has no key yet in the secrets of this copy (before-production.md, step 7)" >&2; exit 1; }
+    settings+=("MAIL_MAILER=resend" "MAIL_FROM_NAME=$app_name" "MAIL_FROM_ADDRESS=$MAIL_FROM_ADDRESS" "RESET_EMAIL_WAIT_MS=3000")
+    secret_settings+=("RESEND_API_KEY=$resend:latest")
+fi
+if [[ -n "${PHOTO_BUCKET:-}" ]]; then
+    # Never the bucket of the other copy of the app, whose photos this one would clean up.
+    [[ "$PHOTO_BUCKET" == "photos-$env" ]] || { echo "PHOTO_BUCKET must be photos-$env" >&2; exit 1; }
+    settings+=(
+        "FILESYSTEM_DISK=s3" "AWS_BUCKET=$PHOTO_BUCKET" "AWS_ENDPOINT=$r2_endpoint"
+        "AWS_DEFAULT_REGION=auto" "AWS_USE_PATH_STYLE_ENDPOINT=true"
+    )
+    (( own_secrets )) || { echo "PHOTO_BUCKET needs OWN_SECRETS" >&2; exit 1; }
 fi
 
 env_vars=$(IFS=,; echo "${settings[*]}")
-secret_vars=$(IFS=,; echo "${secret_settings[*]}")
+if (( own_secrets )); then
+    migrator=migrate-$env
+    web_secrets=/secrets/env=env-web-$env:latest
+    job_secrets=/secrets/env=env-migrate-$env:latest
+else
+    migrator=$account
+    web_secrets=$(IFS=,; echo "${secret_settings[*]}")
+    job_secrets=$(IFS=,; echo "${secret_settings[*]:0:2}")
+fi
+machine=(--image "$image" --memory 512Mi --cpu 1)
 runtime=(
-    --image "$image"
-    --service-account "$account@$project.iam.gserviceaccount.com"
-    --set-env-vars "$env_vars"
-    --set-secrets "$secret_vars"
-    --memory 512Mi --cpu 1
+    "${machine[@]}" --service-account "$account@$project.iam.gserviceaccount.com"
+    --set-env-vars "$env_vars" --set-secrets "$web_secrets"
+)
+job=(
+    "${machine[@]}" --service-account "$migrator@$project.iam.gserviceaccount.com"
+    --set-env-vars "$job_env_vars" --set-secrets "$job_secrets"
 )
 
 echo "▶ migrate ($env)"
-gcloud run jobs deploy "$service-migrate" "${common[@]}" "${runtime[@]}" \
+gcloud run jobs deploy "$service-migrate" "${common[@]}" "${job[@]}" \
     --args=migrate,--force --max-retries 0 --task-timeout 5m --execute-now --wait
 
 if [[ "$env" == staging ]]; then
@@ -82,7 +116,7 @@ if [[ -z "$exists" ]]; then
 else
     gcloud run deploy "$service" "${common[@]}" "${runtime[@]}" "${serve[@]}" --no-traffic --tag candidate
     echo "▶ smoke-test before sending traffic"
-    bin/smoke "https://candidate---$service-$project_number.$region.run.app"
+    bin/smoke "https://candidate---$hosted"
     gcloud run services update-traffic "$service" "${common[@]}" --to-revisions "$revision=100"
 fi
 

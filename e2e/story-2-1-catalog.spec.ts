@@ -43,7 +43,7 @@ test('story 2.1: search as you type, open a bourbon, and come back to the same s
 
     await search(page).pressSequentially('proof MOTH');
     await expect(results(page)).toHaveCount(1);
-    await expect(page.getByTestId('result-count')).toHaveText('1 bourbon matches "proof MOTH"');
+    await expect(page.getByTestId('result-count')).toHaveText('1 whiskey matches "proof MOTH"');
     await expect(search(page)).toBeFocused();
     const result = results(page).first();
     await expect(result).toContainText(COMPLETE);
@@ -112,7 +112,7 @@ test('story 2.1: more pages, no match, and a missing bourbon', async ({ page }) 
 
     await search(page).fill('zzz');
     await expect(page.getByTestId('result-count')).toHaveText('Nothing in the catalog matches "zzz".');
-    await page.getByRole('link', { name: 'Show all bourbons' }).click();
+    await page.getByRole('link', { name: 'Show all whiskeys' }).click();
     await expect(search(page)).toHaveValue('');
     await expect(results(page)).toHaveCount(20);
 

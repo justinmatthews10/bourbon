@@ -26,7 +26,7 @@ export default function CatalogMerge({ entry, q, found, most_results: mostResult
                 </Link>
                 <h1 className="text-2xl font-medium wrap-anywhere">Merge {entry.name}</h1>
                 <p className="mt-2 mb-6">
-                    Choose the approved bourbon to keep. You'll see both before anything happens.
+                    Choose the approved whiskey to keep. You'll see both before anything happens.
                 </p>
                 <Form
                     // Keeps the search box, and the keyboard focus in it.
@@ -36,7 +36,7 @@ export default function CatalogMerge({ entry, q, found, most_results: mostResult
                     className="flex flex-wrap items-end gap-3"
                 >
                     <div className="min-w-0 flex-1">
-                        <Field name="q" label="Search approved bourbons">
+                        <Field name="q" label="Search approved whiskeys">
                             {(control) => <Input {...control} type="search" maxLength={100} defaultValue={q} />}
                         </Field>
                     </div>
@@ -47,7 +47,7 @@ export default function CatalogMerge({ entry, q, found, most_results: mostResult
                 <h2 className="mt-6 text-lg font-medium">{q ? 'Found' : 'Likely the same'}</h2>
                 {found.length === 0 && (
                     <p data-testid="merge-empty" className="mt-2 wrap-anywhere">
-                        {q ? `No approved bourbon matches “${q}”.` : 'None. Search for the one to keep.'}
+                        {q ? `No approved whiskey matches “${q}”.` : 'None. Search for the one to keep.'}
                     </p>
                 )}
                 <ul className="mt-2 grid gap-3">

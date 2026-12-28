@@ -82,7 +82,7 @@ export function MoveButton({
             </Button>
             {error && (
                 <p role="alert" className="basis-full text-sm text-destructive">
-                    {error} You can pick another day on the bourbon's page.
+                    {error} You can pick another day on the whiskey's page.
                 </p>
             )}
         </>

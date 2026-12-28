@@ -118,7 +118,7 @@ test('stash grid: without a connection, the sheet says so', async ({ page, conte
     await slot(page, 'Ninth Fence').click();
     await context.setOffline(true);
     await sheet(page).getByRole('button', { name: 'Open: Ninth Fence' }).click();
-    await expect(sheet(page).getByTestId('request-problem')).toContainText("Couldn't reach Bourbon.");
+    await expect(sheet(page).getByTestId('request-problem')).toContainText("Couldn't reach Bourbon Rack.");
     await context.setOffline(false);
 });
 

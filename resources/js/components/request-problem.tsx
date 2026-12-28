@@ -1,6 +1,7 @@
 import { router } from '@inertiajs/react';
 import { useEffect, useRef, useState } from 'react';
 
+import { useAppName } from '@/lib/app-name';
 import { useRoomForBar } from '@/lib/room-for-bar';
 
 function describe(status: number) {
@@ -15,6 +16,7 @@ function describe(status: number) {
  * It sticks to the top of the screen, because the button can be far down a long form.
  */
 export function RequestProblem() {
+    const name = useAppName();
     const [problem, setProblem] = useState('');
     const bar = useRef<HTMLParagraphElement>(null);
     useRoomForBar(bar, problem !== '');
@@ -24,7 +26,7 @@ export function RequestProblem() {
             router.on('start', () => setProblem('')),
             router.on('networkError', (event) => {
                 event.preventDefault();
-                setProblem("Couldn't reach Bourbon. Check your connection and try again.");
+                setProblem(`Couldn't reach ${name}. Check your connection and try again.`);
             }),
             router.on('httpException', (event) => {
                 // Someone else has an answer to it already.
@@ -35,7 +37,7 @@ export function RequestProblem() {
         ];
 
         return () => stopListening.forEach((stop) => stop());
-    }, []);
+    }, [name]);
 
     return (
         <p

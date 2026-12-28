@@ -3,7 +3,7 @@ import { countFilters, describeFilters, meansFinished, type Asked } from '@/lib/
 import { cn } from '@/lib/utils';
 
 function describe({ q, filters }: Asked, total: number) {
-    const matches = total === 0 ? 'Nothing' : total === 1 ? '1 bourbon' : `${total} bourbons`;
+    const matches = total === 0 ? 'Nothing' : total === 1 ? '1 whiskey' : `${total} whiskeys`;
     const where = total === 0 ? (q ? ' on your shelf' : ' here') : '';
     const what = [
         q && ` "${q}"${meansFinished(q) && total > 0 ? ', finished bottles included' : ''}`,

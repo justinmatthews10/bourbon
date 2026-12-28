@@ -48,12 +48,13 @@ async fn sec_forged_hosts_refused_in_production() {
             ("APP_ENV", "production"),
             ("APP_URL", "https://bourbon.example"),
             ("TRUST_HOSTING_PROXY", "true"),
+            ("HOSTING_HOST", "hosted.example"),
             ("CACHE_STORE", "memory"),
             ("SESSION_DRIVER", "memory"),
         ])
         .create();
 
-    for host in ["bourbon.example", "candidate---bourbon.example"] {
+    for host in ["bourbon.example", "hosted.example", "candidate---hosted.example"] {
         app.get("/forgot-password").header("host", host).await.assert_ok();
     }
     app.get("/forgot-password")

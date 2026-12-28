@@ -16,7 +16,7 @@ Stack: Laravel Rust (0.x beta) + Inertia + React + TypeScript + Tailwind + shadc
              ▼                               ▼
       Neon Postgres (free)          Cloudflare R2 (free)
       all app data                  bourbon-public: stock images
-                                    bourbon-private: user bottle photos, backups
+                                    photos-staging, photos-production: bottle photos; db-backups
 
  Cloud Run Job (same image): `bourbon migrate --force`, run on each deploy before traffic switches
 ```
@@ -89,7 +89,7 @@ A product's `updated_at` is its version in the review queue: anything that chang
   the picture, and decodes it. It then saves a copy of exactly what it checked. The upload address can't touch that copy.
 - **Showing:** links work for 15 minutes and are made for each page view, on the owner's pages only.
 - **Deleting:** a `photos` row outlives its bottle and its person, and goes only after its files are gone. `photos::clean_up` runs
-  after every change, when the server starts and every 5 minutes, so it catches up after storage was down.
+  after every change, when the server starts and every hour, so it catches up after storage was down.
 - **Without storage settings** (`AWS_BUCKET` and both keys) there are no photo controls and everything else works.
 - Stock images come from the public bucket with credits on the page.
 
@@ -112,7 +112,7 @@ Secrets live in Google Secret Manager and are mounted into Cloud Run as env vars
 
 ## Backups
 - Neon Free keeps only 6 hours of history and 1 manual snapshot, so we keep our own backups.
-- `backup.yml` (by hand until the first production release, then nightly) starts a Cloud Run job (`docker/backup`): `pg_dump` → `bourbon-private/backups/` in R2 → restore that copy into an empty Postgres and compare row counts. Sessions and cache are left out. The bucket locks backups for 30 days and deletes them after 31.
+- `backup.yml` (nightly once the GitHub variable `NIGHTLY_BACKUPS` is `on`) starts a Cloud Run job (`docker/backup`): `pg_dump` → `db-backups/backups/` in R2 → restore that copy into an empty Postgres and compare row counts. Sessions and cache are left out. The bucket locks backups for 30 days and deletes them after 31.
 - `bin/restore-drill` restores the newest backup into a throwaway Postgres inside the job. Run it in Phase 1, then monthly.
 - `bin/setup-monitoring` creates the email alerts (server errors, failed jobs) and, once production is live, its uptime check. Run it again after the first release.
 

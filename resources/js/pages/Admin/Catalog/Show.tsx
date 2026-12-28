@@ -109,7 +109,7 @@ export default function CatalogShow({
                         <Sources sources={sources} />
                     </section>
                 )}
-                <h2 className="mb-4 text-lg font-medium">The bourbon</h2>
+                <h2 className="mb-4 text-lg font-medium">The whiskey</h2>
                 <ReviewForm entry={entry} />
                 <section className="mt-10 border-t pt-6">
                     <h2 className="text-lg font-medium">Something else</h2>
@@ -117,7 +117,7 @@ export default function CatalogShow({
                         Changed anything above? Save it first, or it's lost.
                     </p>
                     <Link href={`/admin/catalog/${entry.id}/merge`} data-testid="merge-link" className={linkStyle}>
-                        Merge it into another bourbon
+                        Merge it into another whiskey
                     </Link>
                     {entry.status !== 'approved' && (
                         <div className="mt-4">
