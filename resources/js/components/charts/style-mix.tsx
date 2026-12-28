@@ -1,10 +1,8 @@
-import { usePage } from '@inertiajs/react';
-
 import { ChartCard, EmptyChart } from '@/components/charts/chart-card';
 import { RankedBars } from '@/components/charts/ranked-bars';
 import { styleNames } from '@/lib/bourbon';
 import { count } from '@/lib/count';
-import type { AnalyticsProps, Styles } from '@/types/analytics';
+import type { Styles } from '@/types/analytics';
 
 const card = { id: 'style-mix', title: 'Style mix' };
 const inWords = new Intl.ListFormat('en-US');
@@ -14,15 +12,13 @@ interface Bar {
     bottles: number;
 }
 
-export function StyleMixChart({ styles: { chart, not_counted: notCounted } }: { styles: Styles }) {
-    const { summary } = usePage<Pick<AnalyticsProps, 'summary'>>().props;
+export function StyleMixChart({ styles: { chart, counted, not_counted: notCounted } }: { styles: Styles }) {
     const missing = notCounted > 0 && `Not counted: ${count(notCounted, 'bottle')} of a whiskey without a style.`;
     if (!chart) return <EmptyChart {...card} line="Add 3 bottles to see your style mix." note={missing} />;
 
     const bars = chart
         .map(({ style, bottles }) => ({ name: styleNames[style], bottles }))
         .sort((one, other) => other.bottles - one.bottles || one.name.localeCompare(other.name, 'en-US'));
-    const counted = summary ? summary.sealed + summary.open - notCounted : 0;
     const total = bars.reduce((sum, { bottles }) => sum + bottles, 0);
     const overlap =
         total > counted &&

@@ -25,7 +25,7 @@ test('story 7.6: bottles by proof, with the best-rated range standing out', asyn
     const errors = collectConsoleErrors(page);
     await openDemoStats(page);
     const card = part(page, 'proof');
-    const summary = card.getByTestId('summary');
+    const summary = card.getByTestId('summary-line');
     await expect(summary).toHaveText('Your best-rated range: 100–109 proof (4.3★ stars).');
     // One of the two is for the eyes, the other for a screen reader.
     await expect(summary.locator('[aria-hidden=true]')).toHaveText('★');
@@ -70,7 +70,7 @@ test('story 7.6: without a best-rated range, or with one that is not on the shel
     await addBottles(page, 4);
     await page.goto('/analytics');
     const card = part(page, 'proof');
-    const summary = card.getByTestId('summary');
+    const summary = card.getByTestId('summary-line');
     await expect(card.getByTestId('empty')).toHaveText('Add 5 bottles to see your proof spread.');
 
     await openBourbon(page, 'Velvet Plough Bonded');

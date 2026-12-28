@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-import { openDemoStats } from './analytics-support';
+import { openDemoStats, part } from './analytics-support';
 import {
     addBottles,
     collectConsoleErrors,
@@ -10,8 +10,7 @@ import {
     signUpNew,
 } from './support';
 
-// Not `part`: the line above each chart is called "summary" too.
-const tiles = (page: Page) => page.getByRole('region', { name: 'Your collection' });
+const tiles = (page: Page) => part(page, 'summary');
 
 test('story_7_1: what is on the shelf and what it cost', async ({ page }) => {
     const errors = collectConsoleErrors(page);

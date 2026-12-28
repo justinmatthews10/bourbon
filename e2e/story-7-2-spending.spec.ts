@@ -50,7 +50,7 @@ test('story_7_2: what was spent in each of the last 12 months', async ({ page, h
     const months = spent.map((_, place) => monthsAgo(11 - place));
     const names = months.map((month) => write(month, { month: 'long', year: 'numeric' }));
 
-    await expect(card.getByTestId('summary')).toHaveText(
+    await expect(card.getByTestId('summary-line')).toHaveText(
         `You spent the most in ${write(months[8], { month: 'long' })} ($120).`,
     );
     await expect(card.getByTestId('note')).toHaveText('Not counted: 5 bottles without a price or a purchase date.');
@@ -111,7 +111,7 @@ test('story_7_2: two months of gifts are months of spending nothing', async ({ p
     await page.goto('/analytics');
 
     const card = part(page, 'spending');
-    await expect(card.getByTestId('summary')).toHaveText('You spent nothing in the last 12 months.');
+    await expect(card.getByTestId('summary-line')).toHaveText('You spent nothing in the last 12 months.');
     await expect(card.getByRole('option')).toHaveCount(12);
     await expect(card.getByRole('option').getByText('$')).toHaveCount(0);
     await expect(card.getByTestId('bar')).toHaveCount(0);

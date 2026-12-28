@@ -9,6 +9,8 @@ use crate::models::{Style, User};
 pub struct Styles {
     /// The most bottles first. The page puts equal ones in order, because it knows the names people see.
     pub chart: Option<Vec<StyleCount>>,
+    /// Sealed or open bottles of a whiskey with a style.
+    pub counted: i64,
     /// Sealed or open bottles of a whiskey without a style.
     pub not_counted: i64,
 }
@@ -54,6 +56,7 @@ pub async fn of(user: &User) -> laravel::Result<Styles> {
     let is_enough = on_shelf >= 3 && !bars.is_empty();
     Ok(Styles {
         chart: is_enough.then_some(bars),
+        counted: on_shelf - not_counted,
         not_counted,
     })
 }

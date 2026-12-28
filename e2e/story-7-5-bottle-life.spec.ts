@@ -23,7 +23,7 @@ test('story 7.5: the median, the ranges and the bottle open the longest', async 
     const errors = collectConsoleErrors(page);
     await openDemoStats(page);
     const card = part(page, 'bottle-life');
-    await expect(card.getByTestId('summary')).toHaveText(
+    await expect(card.getByTestId('summary-line')).toHaveText(
         '68 days from opening to finishing, for a typical bottle of yours',
     );
     await expect(card.getByTestId('note')).toHaveText('Not counted: 1 finished bottle without an opened date.');

@@ -94,6 +94,8 @@ export interface Proof {
 export interface Styles {
     /** The most bottles first. The page puts equal ones in order by the name people see. */
     chart: { style: Style; bottles: number }[] | null;
+    /** Sealed or open bottles of a whiskey with a style. */
+    counted: number;
     /** Sealed or open bottles of a whiskey without a style. */
     not_counted: number;
 }

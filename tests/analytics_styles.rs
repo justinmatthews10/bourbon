@@ -46,7 +46,7 @@ async fn story_7_7_matches_fixture(app: Application) -> laravel::Result<()> {
         ("single_barrel", 1),
     ];
     assert_eq!(counts(&styles), expected);
-    assert_eq!(styles["not_counted"], 1);
+    assert_eq!((&styles["counted"], &styles["not_counted"]), (&json!(9), &json!(1)));
     Ok(())
 }
 
@@ -63,7 +63,7 @@ async fn story_7_7_multi_style_counts_once_each(app: Application) -> laravel::Re
         counts(&styles),
         [("wheated", 2), ("bottled_in_bond", 1), ("high_rye", 1)]
     );
-    assert_eq!(styles["not_counted"], 0);
+    assert_eq!((&styles["counted"], &styles["not_counted"]), (&json!(3), &json!(0)));
     Ok(())
 }
 
@@ -82,7 +82,7 @@ async fn story_7_7_starts_with_3_bottles_on_the_shelf(app: Application) -> larav
         .await?;
     }
     add(&person, &[&irish, &unknown]).await?;
-    let nothing = json!({ "chart": null, "not_counted": 1 });
+    let nothing = json!({ "chart": null, "counted": 1, "not_counted": 1 });
     assert_eq!(shown(&app, &person, "styles").await, nothing);
 
     // Two bottles of the same whiskey are two, and an open one is on the shelf too.
@@ -95,7 +95,7 @@ async fn story_7_7_starts_with_3_bottles_on_the_shelf(app: Application) -> larav
     .await?;
     let styles = shown(&app, &person, "styles").await;
     assert_eq!(counts(&styles), [("irish", 2)]);
-    assert_eq!(styles["not_counted"], 1);
+    assert_eq!((&styles["counted"], &styles["not_counted"]), (&json!(2), &json!(1)));
     Ok(())
 }
 
@@ -104,7 +104,7 @@ async fn story_7_7_nothing_to_draw_without_any_style(app: Application) -> larave
     let person = User::factory().create().await?;
     let unknown = whiskey(&[]).await?;
     add(&person, &[&unknown, &unknown, &unknown]).await?;
-    let nothing = json!({ "chart": null, "not_counted": 3 });
+    let nothing = json!({ "chart": null, "counted": 0, "not_counted": 3 });
     assert_eq!(shown(&app, &person, "styles").await, nothing);
     Ok(())
 }
@@ -117,12 +117,12 @@ async fn story_7_7_only_my_bottles(app: Application) -> laravel::Result<()> {
     let unknown = whiskey(&[]).await?;
     add(&other, &[&wheated, &wheated, &wheated, &unknown]).await?;
     add(&person, &[&wheated, &wheated]).await?;
-    let nothing = json!({ "chart": null, "not_counted": 0 });
+    let nothing = json!({ "chart": null, "counted": 2, "not_counted": 0 });
     assert_eq!(shown(&app, &person, "styles").await, nothing);
 
     add(&person, &[&wheated]).await?;
     let styles = shown(&app, &person, "styles").await;
     assert_eq!(counts(&styles), [("wheated", 3)]);
-    assert_eq!(styles["not_counted"], 0);
+    assert_eq!((&styles["counted"], &styles["not_counted"]), (&json!(3), &json!(0)));
     Ok(())
 }

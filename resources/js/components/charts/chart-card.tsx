@@ -83,7 +83,7 @@ interface ChartCardProps extends CardProps {
 export function ChartCard({ id, title, summary, note, table, children }: ChartCardProps) {
     return (
         <Card id={id} title={title}>
-            <p data-testid="summary">{summary}</p>
+            <p data-testid="summary-line">{summary}</p>
             {children}
             {note && <Note>{note}</Note>}
             <Table title={title} table={table} />

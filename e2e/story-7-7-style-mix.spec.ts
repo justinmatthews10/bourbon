@@ -34,7 +34,7 @@ test('story_7_7: the bottles on the shelf by style', async ({ page, hasTouch }) 
     await openDemoStats(page);
     const card = part(page, 'style-mix');
 
-    await expect(card.getByTestId('summary')).toHaveText('Your most common style is Bourbon, with 9 bottles.');
+    await expect(card.getByTestId('summary-line')).toHaveText('Your most common style is Bourbon, with 9 bottles.');
     await expect(card.getByTestId('note')).toHaveText(
         'These add up to more than the 9 bottles counted, because a bottle with several styles counts once in each.' +
             'Not counted: 1 bottle of a whiskey without a style.',
@@ -67,7 +67,7 @@ test('story_7_7: two bottles are too few, and three of one style need no note', 
     await openBourbon(page, 'Hollow Drum');
     await addBottles(page);
     await page.goto('/analytics');
-    await expect(card.getByTestId('summary')).toHaveText('Your most common style is Bourbon, with 3 bottles.');
+    await expect(card.getByTestId('summary-line')).toHaveText('Your most common style is Bourbon, with 3 bottles.');
     await expect(card.getByTestId('note')).toHaveCount(0);
 });
 
@@ -77,7 +77,7 @@ test('story_7_7: styles with the same number are named together', async ({ page 
     await openBourbon(page, 'Velvet Plough Bonded');
     await addBottles(page, 3);
     await page.goto('/analytics');
-    await expect(card.getByTestId('summary')).toHaveText(
+    await expect(card.getByTestId('summary-line')).toHaveText(
         'Your most common styles are Bottled-in-bond and Wheated, with 3 bottles each.',
     );
     await expect(card.getByTestId('note')).toHaveText(
@@ -87,7 +87,7 @@ test('story_7_7: styles with the same number are named together', async ({ page 
     await openBourbon(page, 'Crooked Ladder Top Rung');
     await addBottles(page, 3);
     await page.goto('/analytics');
-    await expect(card.getByTestId('summary')).toHaveText('5 styles are tied for the most, with 3 bottles each.');
+    await expect(card.getByTestId('summary-line')).toHaveText('5 styles are tied for the most, with 3 bottles each.');
 });
 
 test('story_7_7: bottles of a whiskey without a style are in the note', async ({ page }) => {

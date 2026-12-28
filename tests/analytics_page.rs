@@ -58,7 +58,7 @@ async fn story_7_a_new_person_sees_that_nothing_is_there_yet(app: Application) -
             json!({ "chart": null, "not_counted": 0, "longest_open": null }),
         )
         .equals("proof", json!({ "chart": null }))
-        .equals("styles", json!({ "chart": null, "not_counted": 0 }));
+        .equals("styles", json!({ "chart": null, "counted": 0, "not_counted": 0 }));
     Ok(())
 }
 
