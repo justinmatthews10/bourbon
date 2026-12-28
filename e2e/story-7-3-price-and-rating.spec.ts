@@ -68,7 +68,7 @@ test('story_7_3: a dot for each whiskey, the best buy in words, and the same as 
     await openDemoStats(page);
     const chart = card(page);
 
-    await expect(chart.getByTestId('summary')).toHaveText(
+    await expect(chart.getByTestId('summary-line')).toHaveText(
         "Your best buy is Fallow Kite: $25, 3.5 stars. That's the most stars in the cheaper half.",
     );
     await expect(chart.getByTestId('best-buy')).toContainText('Fallow Kite');

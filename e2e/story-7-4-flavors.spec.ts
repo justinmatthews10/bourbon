@@ -35,7 +35,7 @@ test('story_7_4: the flavors of my favorites, as bars, in words and as a table',
     const card = part(page, 'flavors');
 
     await expect(card.getByRole('heading')).toHaveText('What you love tastes like');
-    await expect(card.getByTestId('summary')).toHaveText(
+    await expect(card.getByTestId('summary-line')).toHaveText(
         'Caramel is in 57% of the tastings you rated 4 stars or more.',
     );
     await expect(card.getByTestId('note')).toHaveText('6 of 7 top-rated tastings have tags.');

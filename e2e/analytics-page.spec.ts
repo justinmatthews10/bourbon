@@ -1,7 +1,15 @@
 import { expect, test } from '@playwright/test';
 
 import { openDemoStats, part, parts } from './analytics-support';
-import { collectConsoleErrors, expectAccessible, expectNoSidewaysScroll, logInAsDemo, signUpNew } from './support';
+import {
+    addBottles,
+    collectConsoleErrors,
+    expectAccessible,
+    expectNoSidewaysScroll,
+    logInAsDemo,
+    openBourbon,
+    signUpNew,
+} from './support';
 
 test('stats: a place in the navigation, and what to add while there is nothing', async ({ page }) => {
     const errors = collectConsoleErrors(page);
@@ -68,4 +76,18 @@ test('story_7_page_words: nothing on the page is about what a bottle would sell 
     await page.goto('/analytics');
     await expect(page.getByTestId('empty').first()).toBeVisible();
     expect(await words()).not.toMatch(forbidden);
+});
+
+test('stats: a bottle counts from the moment it is added', async ({ page }) => {
+    await signUpNew(page);
+    await openBourbon(page, 'Ninth Fence');
+    await addBottles(page, 3);
+    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Stats', exact: true }).click();
+
+    await expect(part(page, 'summary').getByTestId('bottles').getByTestId('figure')).toHaveText(
+        '3 Sealed0 Open0 Finished',
+    );
+    await expect(part(page, 'summary').getByTestId('paid')).toContainText('No prices yet');
+    await expect(part(page, 'style-mix').getByRole('option')).toHaveCount(1);
+    await expect(part(page, 'proof').getByTestId('empty')).toBeVisible();
 });
