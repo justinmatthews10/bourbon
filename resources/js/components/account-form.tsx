@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 
 interface AccountFormProps {
     action: string;
-    method: 'post' | 'put';
+    method: 'post' | 'put' | 'delete';
     submitLabel: string;
     busyLabel: string;
     destructive?: boolean;

@@ -1,5 +1,6 @@
 import { Form, Link } from '@inertiajs/react';
 
+import { AskBeforeLeaving } from '@/components/ask-before-leaving';
 import { BottleFields } from '@/components/bottle-fields';
 import { BottlePhotoControl } from '@/components/bottle-photo-control';
 import { ClearOnSubmit } from '@/components/clear-on-submit';
@@ -48,6 +49,7 @@ export default function BottlesEdit({ product, releases, bottle }: EditProps) {
                 >
                     {({ errors, processing, clearErrors }) => (
                         <>
+                            <AskBeforeLeaving />
                             <ClearOnSubmit processing={processing} clearErrors={clearErrors} />
                             <FocusFirstError errors={errors} />
                             <WholeFormError errors={errors} />

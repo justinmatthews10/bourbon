@@ -22,7 +22,7 @@ pub fn configure() -> ApplicationBuilder {
             auth.session::<model::Users<User>>().remember_for(30.days());
         })
         .with_routing(|routing, _| {
-            routing.web(routes::web::routes).health("/up");
+            routing.web(routes::web::routes).api(routes::api::routes).health("/up");
         })
         .with_ticks(|ticks, _| {
             ticks

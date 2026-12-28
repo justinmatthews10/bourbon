@@ -9,6 +9,8 @@ use super::{google_login, shelf};
 use crate::http::wait;
 use crate::models::User;
 
+pub const NO_MATCH: &str = "That email and password don't match an account.";
+
 #[laravel::input]
 #[validate(anyone)]
 pub struct Login {
@@ -32,13 +34,21 @@ pub async fn create() -> Page {
     inertia::render("auth/Login", props! { google_login => google_login::is_configured() }).clear_history()
 }
 
-/// Every refusal reads the same whether or not the email has an account.
 pub async fn store(auth: Auth<User>, form: ValidRequest<Login>) -> laravel::Result<Redirect> {
+    let network = form.request().ip_network();
+    let user = prove(&auth, &form.email, &form.password, &network).await?;
+    auth.login(&user).remember(form.remember).await?;
+
+    Ok(Redirect::intended(shelf::index, ()))
+}
+
+/// Whose email and password these are. Every refusal reads the same whether or not the email has an account.
+/// Every way to log in with a password goes through here, so they share the limits.
+pub async fn prove(auth: &Auth<User>, email: &str, password: &Password, network: &str) -> laravel::Result<User> {
     // The first limit slows one visitor. The second caps guesses at one account from many addresses.
     // In this order, a visitor who is already blocked can't use up the account's tries.
-    let network = form.request().ip_network();
-    let visitor = visitor_key(&form.email, &network);
-    let account = account_key(&form.email);
+    let visitor = visitor_key(email, network);
+    let account = account_key(email);
     for (key, limit) in [(&visitor, Limit::per_minute(5)), (&account, Limit::per_hour(100))] {
         if let Err(blocked) = rate_limit::attempt(key, limit).await? {
             let wait = wait::in_words(*blocked.retry_after());
@@ -46,14 +56,12 @@ pub async fn store(auth: Auth<User>, form: ValidRequest<Login>) -> laravel::Resu
         }
     }
 
-    let Some(user) = auth.validate(&form.email, &form.password).await? else {
-        invalid!(email => "That email and password don't match an account.");
+    let Some(user) = auth.validate(email, password).await? else {
+        invalid!(email => NO_MATCH);
     };
 
-    clear_login_limits(&form.email, &network).await?;
-    auth.login(&user).remember(form.remember).await?;
-
-    Ok(Redirect::intended(shelf::index, ()))
+    clear_login_limits(email, network).await?;
+    Ok(user)
 }
 
 /// Guests may call this too: a session that ended in another tab still needs its history cleared.

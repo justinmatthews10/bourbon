@@ -2,11 +2,13 @@ import '../css/app.css';
 import { createInertiaApp, router } from '@inertiajs/react';
 
 import { leaveWhatIsGone } from '@/lib/already-gone';
+import { askBeforeLeaving } from '@/lib/ask-before-leaving';
 import { forgetOtherPersonsHistory } from '@/lib/other-persons-history';
 import { refreshOnBack } from '@/lib/refresh-on-back';
 import { sendShownPerson } from '@/lib/shown-person';
 
 if (typeof document !== 'undefined') {
+    askBeforeLeaving();
     forgetOtherPersonsHistory();
     sendShownPerson();
     leaveWhatIsGone();

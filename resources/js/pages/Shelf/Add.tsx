@@ -1,6 +1,7 @@
 import { Form, Link } from '@inertiajs/react';
 import { useEffect, useRef, useState } from 'react';
 
+import { AskBeforeLeaving } from '@/components/ask-before-leaving';
 import { BottleFields } from '@/components/bottle-fields';
 import { ClearOnSubmit } from '@/components/clear-on-submit';
 import { Field } from '@/components/field';
@@ -131,6 +132,7 @@ export default function ShelfAdd({ product, releases, shown, shown_newest: newes
                 >
                     {({ errors, processing, clearErrors }) => (
                         <>
+                            <AskBeforeLeaving />
                             <ClearOnSubmit processing={processing} clearErrors={clearErrors} />
                             <FocusFirstError errors={errors} />
                             <WholeFormError errors={errors} />

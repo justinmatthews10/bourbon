@@ -1,5 +1,7 @@
 import { router } from '@inertiajs/react';
 
+import { giveUpForm } from '@/lib/ask-before-leaving';
+
 /** A change to one bottle or tasting. */
 const ONE_OF_MINE = /^\/(bottles|tastings)\/\d+/;
 
@@ -23,6 +25,7 @@ export function leaveWhatIsGone() {
         event.preventDefault();
         const here = window.location.pathname + window.location.search;
         const staying = !bourbon || window.location.pathname === bourbon;
+        giveUpForm();
         router.get(
             staying ? here : bourbon!,
             {},

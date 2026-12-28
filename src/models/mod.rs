@@ -1,3 +1,4 @@
+mod api_token;
 mod bottle;
 mod flavor_tag;
 mod image;
@@ -10,6 +11,7 @@ mod submission;
 mod tasting;
 mod user;
 
+pub use api_token::ApiToken;
 pub use bottle::{Bottle, BottleFactory, BottleStatus};
 pub use flavor_tag::{FlavorFamily, FlavorTag};
 pub use image::{Image, ImageFactory, ImageKind};

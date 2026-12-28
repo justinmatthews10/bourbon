@@ -110,6 +110,8 @@ test('story_2_6_shows_on_the_bottle_and_the_stash_only', async ({ page }) => {
     // What was typed in the form is still there.
     await expect(page.getByLabel('Store')).toHaveValue('Corner shop');
 
+    // The store isn't saved, only the photo, so leaving asks.
+    page.once('dialog', (dialog) => void dialog.accept());
     await page.getByRole('link', { name: /^Back to/ }).click();
     await expect(page.getByTestId('bottle').getByRole('img', { name: 'Your photo of this bottle' })).toBeVisible();
     await expect(page.getByRole('link', { name: /^Add a photo/ })).toHaveCount(0);

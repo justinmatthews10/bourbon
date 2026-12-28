@@ -60,7 +60,8 @@ app (SEC-2): one always stayed, and both went once the lock was taken out.
 
 - [ ] On a small phone, the tab bar partly covers a button at some scroll positions. A short scroll shows it, and what has keyboard focus is never covered. (UX-9)
 - [ ] A few functions are over the size guide of about 60 lines: `Actions` in `bottle-row.tsx`, `ConfirmRemove`, `usePhotoUpload`, `StashFilters`, `ShelfIndex` and `BottlesEdit`. (STD-9)
-- [ ] Text typed in a bottle form or a new rating is gone after leaving the page and coming back, with no warning. Waiting for the user's decision.
+- [ ] Leaving a half-filled bottle or rating form asks first (`resources/js/lib/ask-before-leaving.ts`): by a link, Back, reloading or closing the tab. Three ways out still don't ask:
+  "Log out", Cancel on a new rating, and Back inside the app in a browser that can't tell where Back came from (mostly ones from before 2026). Try Back and the swipe on a real iPhone.
 - [ ] Each of the 44 files in `tests/` builds its own copy of the app (about 150 MB each), which filled GitHub's disk on 2026-12-27. `check.yml` now
   makes room first. Building them as one test program would save the space and time, here and on GitHub.
 - [ ] **Turn the browser tests back on in GitHub** (`gh variable set BROWSER_TESTS -b on`). Paused by the user on 2026-12-27 because they took over 20
@@ -72,3 +73,5 @@ app (SEC-2): one always stayed, and both went once the lock was taken out.
 Deleting an account happens in one place: `src/actions/accounts.rs`. Anything new that belongs to a person is deleted there.
 - [ ] **Not urgent: let an admin take an approved bourbon out of the catalog.** Asked for by the user on 2026-12-26. Decide first what people who have it on their shelf see (Phase 4 adds shelves). Hiding it, so it can come back, is safer than deleting. Rule 4 in `../product/catalog.md` changes with it.
 - [ ] **When photos arrive: merging leaves the merged entry's image behind.** Decide whether the kept one takes it when it has none.
+- [ ] An admin merging two bourbons at the very moment someone downloads their data can split one bourbon over two lines of the file. Nothing is lost, and downloading again fixes it. (Phase 5, BUG-5)
+- [ ] Someone who presses Back in the split second after choosing a photo, and then stays, may have to press Back twice later. The server's answer arrives while Back is being undone, so Inertia adds a step. Nothing is lost. (Phase 5, QA-1)

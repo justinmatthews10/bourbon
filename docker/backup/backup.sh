@@ -16,12 +16,13 @@ stop() { pg_ctl -D "$work/pg" -m immediate stop >/dev/null 2>&1 || true; rm -rf 
 trap stop EXIT
 fail() { echo "✘ $*" >&2; exit 1; }
 
-# One line per table: "schema.table rows". Sessions and cache are left out of backups on purpose.
+# One line per table: "schema.table rows". Logins and cache are left out of backups on purpose:
+# restoring one must not bring back a login that was ended since.
 count_rows="select table_schema || '.' || table_name || ' ' ||
     (xpath('/row/c/text()', query_to_xml(format('select count(*) as c from %I.%I', table_schema, table_name), false, true, '')))[1]::text
   from information_schema.tables
   where table_type = 'BASE TABLE' and table_schema not in ('pg_catalog', 'information_schema')
-    and table_name not in ('sessions', 'cache', 'cache_locks')
+    and table_name not in ('sessions', 'api_tokens', 'cache', 'cache_locks')
   order by 1;"
 
 restore() { # file → prints the row counts found after restoring it into an empty server
@@ -51,7 +52,7 @@ coproc DB { psql "$url" -qAtX -v ON_ERROR_STOP=1; }
 echo "begin isolation level repeatable read read only; select pg_export_snapshot();" >&"${DB[1]}"
 IFS= read -r -t 60 snapshot <&"${DB[0]}" || fail "can't reach the database"
 pg_dump "$url" --format=custom --no-owner --no-acl --snapshot="$snapshot" \
-    --exclude-table-data='*.sessions' --exclude-table-data='*.cache' --exclude-table-data='*.cache_locks' \
+    --exclude-table-data='*.sessions' --exclude-table-data='*.api_tokens' --exclude-table-data='*.cache' --exclude-table-data='*.cache_locks' \
     --file="$work/new.dump"
 printf '%s\n' "$count_rows" "commit; select '--end--';" >&"${DB[1]}"
 expected=""
