@@ -17,8 +17,11 @@ export function describeBottles({ sealed, open, finished }: BottleCounts, always
 }
 
 /** "Owned · 2 sealed · 1 open". */
-export const describeShelf = (state: ShelfState, counts: BottleCounts, alwaysFinished = false) =>
-    [state === 'wishlist' ? 'On your wishlist' : stateNames[state], describeBottles(counts, alwaysFinished)]
+export const describeShelf = (state: ShelfState, counts: BottleCounts, alwaysFinished = false, theirs = false) =>
+    [
+        state === 'wishlist' ? `On ${theirs ? 'their' : 'your'} wishlist` : stateNames[state],
+        describeBottles(counts, alwaysFinished),
+    ]
         .filter(Boolean)
         .join(' · ');
 

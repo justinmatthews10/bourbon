@@ -3,11 +3,6 @@ import { useEffect, useEffectEvent, useState } from 'react';
 
 import { askedIn, stashAddress, type Asked, type Sort } from '@/lib/stash';
 
-const PAGE = '/shelf';
-const SORT = '/shelf/sort';
-
-const isChoice = ({ pathname }: URL) => pathname === PAGE || pathname === SORT;
-
 interface Loading {
     asked: Asked;
     sort?: Sort;
@@ -21,13 +16,14 @@ interface Loading {
  */
 export function useWanted(shown: Asked, typed: string) {
     const { props, flash } = usePage();
+    const { path } = shown;
     const [loading, setLoading] = useState<Loading>();
     /** The box is ahead of any request. */
     const wanted = { ...(loading?.asked ?? shown), q: typed.trim() };
     /** Whether Back should get a step for a choice that hasn't been answered yet. */
     const addsStep = !!loading && !loading.replace;
 
-    const keepSort = useEffectEvent((url: URL) => loading?.sort && url.pathname === PAGE && loading.sort);
+    const keepSort = useEffectEvent((url: URL) => loading?.sort && url.pathname === path && loading.sort);
     const askAgain = useEffectEvent(() => {
         const address = stashAddress(wanted);
         if (!loading?.sort && address === stashAddress(shown)) return setLoading(undefined);
@@ -47,13 +43,15 @@ export function useWanted(shown: Asked, typed: string) {
         );
     });
     useEffect(() => {
+        const sortPath = `${path}/sort`;
+        const isChoice = ({ pathname }: URL) => pathname === path || pathname === sortPath;
         let answered = false;
         const stopListening = [
             router.on('before', ({ detail: { visit } }) => {
                 const sort = !visit.async && visit.method === 'get' && keepSort(visit.url);
                 if (!sort) return;
                 // The order isn't in the address, so it's sent again along with the new choice.
-                router.visit(SORT + visit.url.search, { ...visit, method: 'put', data: { sort } });
+                router.visit(sortPath + visit.url.search, { ...visit, method: 'put', data: { sort } });
 
                 return false;
             }),
@@ -77,7 +75,7 @@ export function useWanted(shown: Asked, typed: string) {
         ];
 
         return () => stopListening.forEach((stop) => stop());
-    }, []);
+    }, [path]);
 
     return { wanted, sort: loading?.sort, addsStep };
 }
