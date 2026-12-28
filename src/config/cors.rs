@@ -7,7 +7,8 @@ fn cors() -> Cors {
     Cors {
         paths: vec!["api/*".to_owned()],
         methods: Allowed::Any,
-        origins: Allowed::Any,
+        // No other website may use it. A phone app isn't a website.
+        origins: Allowed::Only(Vec::new()),
         origin_patterns: Vec::new(),
         headers: Allowed::Any,
         exposed_headers: Vec::new(),

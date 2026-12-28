@@ -2,12 +2,20 @@ import { router } from '@inertiajs/react';
 
 /** Not in TypeScript's own list yet. Browsers from before 2026 may not have it. */
 interface HistoryPlaces extends EventTarget {
+    currentEntry: { key: string } | null;
     traverseTo(key: string): unknown;
 }
 type MovedEvent = Event & { from: { key: string } };
 
+/** A photo on its way to being saved. It asks about links itself. */
+interface MovingPhoto {
+    isMoving(): boolean;
+    mayLeave(): boolean;
+}
+
 let form: HTMLFormElement | null = null;
-/** What they already said may go. Leaving can take a second step, such as a full page load, which then doesn't ask again. */
+let photo: MovingPhoto | null = null;
+/** What they said may go, until that one attempt to leave ends. It can take a second step, such as a full page load. */
 let givenUp: string | undefined;
 
 const contents = (from: HTMLFormElement) => JSON.stringify([...new FormData(from)]);
@@ -19,11 +27,12 @@ function isChanged(field: Element) {
         return field.value !== (options.find((option) => option.defaultSelected) ?? options[0])?.value;
     }
     // A text field turns every line ending into the same one.
-    if (field instanceof HTMLTextAreaElement) return field.value !== field.defaultValue.replace(/\r\n?/g, '\n');
+    if (field instanceof HTMLTextAreaElement)
+        return field.value.trim() !== field.defaultValue.replace(/\r\n?/g, '\n').trim();
     if (!(field instanceof HTMLInputElement) || field.type === 'hidden') return false;
     if (field.type === 'checkbox' || field.type === 'radio') return field.checked !== field.defaultChecked;
 
-    return field.value !== (field.dataset.start ?? field.defaultValue);
+    return field.value.trim() !== (field.dataset.start ?? field.defaultValue).trim();
 }
 
 const isUnsaved = () => !!form && [...form.elements].some(isChanged) && contents(form) !== givenUp;
@@ -41,6 +50,8 @@ function mayLeave() {
     return true;
 }
 
+const stillHere = () => (givenUp = undefined);
+
 /** Asks about this form from now on. What comes back stops that. */
 export function watchForm(watched: HTMLFormElement) {
     form = watched;
@@ -51,6 +62,23 @@ export function watchForm(watched: HTMLFormElement) {
     };
 }
 
+/** The same for a photo. */
+export function watchPhoto(watched: MovingPhoto) {
+    photo = watched;
+
+    return () => {
+        if (photo === watched) photo = null;
+    };
+}
+
+function mayGoBack() {
+    if (!mayLeave()) return false;
+    if (!photo || photo.mayLeave()) return true;
+    stillHere();
+
+    return false;
+}
+
 /**
  * Back has already happened when the page hears of it, so staying means going forward again. Inertia must not notice
  * either move. A browser that can't say where it came from doesn't ask.
@@ -58,16 +86,18 @@ export function watchForm(watched: HTMLFormElement) {
 function askOnBack() {
     const { navigation: places } = window as { navigation?: HistoryPlaces };
     let cameFrom: string | undefined;
-    let returning = false;
+    /** Where staying brings them. By name: a reload can stop the way there, and then the next Back is a new one. */
+    let returningTo: string | undefined;
 
     places?.addEventListener('currententrychange', (event) => (cameFrom = (event as MovedEvent).from.key));
     window.addEventListener('popstate', (event) => {
-        if (returning) {
-            returning = false;
+        const arrived = !!returningTo && places?.currentEntry?.key === returningTo;
+        returningTo = undefined;
+        if (arrived) {
             event.stopImmediatePropagation();
-        } else if (places && cameFrom && !mayLeave()) {
+        } else if (places && cameFrom && !mayGoBack()) {
             event.stopImmediatePropagation();
-            returning = true;
+            returningTo = cameFrom;
             places.traverseTo(cameFrom);
         }
     });
@@ -77,8 +107,20 @@ function askOnBack() {
 export function askBeforeLeaving() {
     askOnBack();
     // Saving is never a `get`. An `async` one only refreshes the page they're on.
-    router.on('before', ({ detail: { visit } }) => visit.method !== 'get' || visit.async || mayLeave());
+    router.on('before', (event) => {
+        const { visit } = event.detail;
+        if (visit.method !== 'get' || visit.async) return;
+        if (!mayLeave()) return false;
+        // Another question, such as the one about a photo, can still keep them here.
+        window.setTimeout(() => event.defaultPrevented && stillHere());
+    });
+    let loadingFully = false;
+    router.on('location', () => void (loadingFully = true));
+    // The next page is there by now, or it couldn't be loaded.
+    router.on('finish', ({ detail: { visit } }) => {
+        if (visit.method === 'get' && !visit.async && !visit.interrupted && !loadingFully) stillHere();
+    });
     window.addEventListener('beforeunload', (event) => {
-        if (isUnsaved()) event.preventDefault();
+        if (isUnsaved() || photo?.isMoving()) event.preventDefault();
     });
 }

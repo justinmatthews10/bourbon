@@ -3,12 +3,14 @@
 
 use laravel::auth::RequestGuard;
 use laravel::container::singleton;
+use laravel::db;
 use laravel::model::create;
 use laravel::prelude::*;
 use laravel::time::{Timestamp, ToSpan};
 use sha2::{Digest, Sha256};
 
 use crate::models::{ApiToken, User};
+use crate::stash::lock;
 
 const DAYS: i32 = 90;
 /// Someone who logs in again and again keeps only their newest logins.
@@ -27,26 +29,33 @@ pub async fn issue(user: &User) -> laravel::Result<Option<NewToken>> {
     };
     let token = laravel::str::random(48);
     let expires_at: Timestamp = (laravel::now() + DAYS.days()).into();
-    create!(ApiToken {
-        user_id: user.id,
-        token_hash: sha256(&token),
-        password_mark: password_mark,
-        expires_at: expires_at,
+    let (user, token_hash) = (user.clone(), sha256(&token));
+    db::transaction(async move |_| {
+        // One login at a time for each person. Two at once would each delete the other as "not one of the newest".
+        lock::person(&user).await?;
+        create!(ApiToken {
+            user_id: user.id,
+            token_hash: token_hash,
+            password_mark: password_mark,
+            expires_at: expires_at,
+        })
+        .await?;
+
+        let newest = ApiToken::query()
+            .filter(ApiToken::user_id.eq(user.id))
+            .filter(ApiToken::is_current())
+            .order_by(ApiToken::id.desc())
+            .limit(MOST_PER_PERSON)
+            .pluck(ApiToken::id)
+            .await?;
+        ApiToken::query()
+            .filter(ApiToken::user_id.eq(user.id))
+            .filter(ApiToken::id.is_not_in(newest))
+            .delete()
+            .await?;
+        Ok(())
     })
     .await?;
-
-    let newest = ApiToken::query()
-        .filter(ApiToken::user_id.eq(user.id))
-        .filter(ApiToken::is_current())
-        .order_by(ApiToken::id.desc())
-        .limit(MOST_PER_PERSON)
-        .pluck(ApiToken::id)
-        .await?;
-    ApiToken::query()
-        .filter(ApiToken::user_id.eq(user.id))
-        .filter(ApiToken::id.is_not_in(newest))
-        .delete()
-        .await?;
 
     Ok(Some(NewToken { token, expires_at }))
 }

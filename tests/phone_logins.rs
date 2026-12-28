@@ -232,3 +232,26 @@ async fn story_6_1_profile_logs_out_all_phones(app: Application) -> laravel::Res
     export(&app, &others).await.assert_ok();
     Ok(())
 }
+
+#[laravel::test]
+async fn sec_no_website_can_use_the_phone_login(app: Application) -> laravel::Result<()> {
+    user_with_password(EMAIL).await?;
+    let from_a_website = async |password: &str| {
+        app.post("/api/login")
+            .header("origin", "https://elsewhere.example")
+            .form([("email", EMAIL), ("password", password)])
+            .await
+    };
+
+    let refused = from_a_website(PASSWORD).await;
+    refused.assert_forbidden();
+    assert_eq!(refused.header("access-control-allow-origin"), None);
+    assert_eq!(ApiToken::query().count().await?, 0);
+
+    // Far more than anyone's limit, and their own login still works.
+    for _ in 0..40 {
+        from_a_website("a wrong guess").await.assert_forbidden();
+    }
+    phone_login(&app, EMAIL, PASSWORD).await.assert_ok();
+    Ok(())
+}

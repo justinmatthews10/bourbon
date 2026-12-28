@@ -54,6 +54,13 @@ pub fn routes(route: &mut Router) {
             });
     });
 
+    route.get("/profile/export/{file}", exports::show).middleware((
+        exports::guests_start_at_the_profile,
+        Authenticate,
+        never_cached,
+        Throttle::per_minute(30).bucket("export"),
+    ));
+
     route.middleware((Authenticate, never_cached)).group(|route| {
         route.get("/shelf", shelf::index);
         route.get("/catalog", catalog::index);
@@ -66,9 +73,6 @@ pub fn routes(route: &mut Router) {
         route.get("/profile", profile::show);
         route.put("/profile", profile::update);
         route.delete("/profile/phone-logins", phone_logins::destroy);
-        route
-            .get("/profile/export/{file}", exports::show)
-            .middleware(Throttle::per_minute(30).bucket("export"));
         route.get("/profile/delete", account_deletion::create);
         route.post("/profile/delete", account_deletion::store);
         route.post("/profile/delete/google-login", google_relogin::store);

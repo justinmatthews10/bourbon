@@ -77,7 +77,7 @@ A product's `updated_at` is its version in the review queue: anything that chang
 ## Auth
 - **Web:** built-in session auth. Google login through the built-in OAuth support. Registration requires a date of birth showing age 21+.
 - **Admin:** `role = admin` checked by a `#[policy]` and an admin middleware.
-- **Phone app / API:** `src/api_tokens.rs`, routes in `routes/api.rs`. `POST /api/login` takes the same email and password as the login page, through the same check and the same limits (`session::prove`), and gives a random token. `api_tokens` keeps its SHA-256 and a mark of the password it was made with, so a changed or removed password ends every token without anyone having to remember to. They also end after 90 days, on `DELETE /api/login`, with `Log out all phones` on the profile, and with the account. `/api` ignores cookies.
+- **Phone app / API:** `src/api_tokens.rs`, routes in `routes/api.rs`. `POST /api/login` takes the same email and password as the login page, through the same check and the same limits (`session::prove`), and gives a random token. `api_tokens` keeps its SHA-256 and a mark of the password it was made with, so a changed or removed password ends every token without anyone having to remember to. They also end after 90 days, on `DELETE /api/login`, with `Log out all phones` on the profile, and with the account. `/api` ignores cookies. No website may use it (`no_websites`, CORS), and backups leave the tokens out.
 - **Export:** `src/export/` gathers one person's data. The files on the profile page and `GET /api/me/export` use the same function. Shape: `docs/product/export-format.md`.
 
 ## Photos
