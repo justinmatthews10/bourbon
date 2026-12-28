@@ -9,7 +9,7 @@ export default function Privacy({ contact }: { contact: string | null }) {
     const { photos } = usePage().props;
 
     return (
-        <TextLayout title="Privacy" updated="December 27, 2026">
+        <TextLayout title="Privacy" updated="December 28, 2026">
             <p className="mt-4">
                 {name} is a personal project run by one person, not a company. “We” on this page means that person. This
                 page says what we keep about you, why, and how to get rid of it.
@@ -18,8 +18,8 @@ export default function Privacy({ contact }: { contact: string | null }) {
             <Section title="What we keep">
                 <ul>
                     <li>
-                        <strong className="font-medium">Your account:</strong> your name, email and date of birth. We
-                        ask for your date of birth to check that you're 21 or older.
+                        <strong className="font-medium">Your account:</strong> your name, email and date of birth, and a
+                        username if you pick one. We ask for your date of birth to check that you're 21 or older.
                     </li>
                     <li>
                         <strong className="font-medium">Your password,</strong> if you have one, in a scrambled form
@@ -28,6 +28,10 @@ export default function Privacy({ contact }: { contact: string | null }) {
                     <li>
                         <strong className="font-medium">Your stash:</strong> your wishlist, your bottles with what you
                         paid, where and when, and your ratings, flavors and notes.
+                    </li>
+                    <li>
+                        <strong className="font-medium">Your friends:</strong> who they are, requests you sent or got,
+                        also declined ones, who you blocked, what you chose to share, and when you last opened Friends.
                     </li>
                     {photos && (
                         <li>
@@ -70,7 +74,8 @@ export default function Privacy({ contact }: { contact: string | null }) {
             <Section title="Who can see it">
                 <ul>
                     <li>
-                        Other people who use {name} can't see your stash{photos && ', photos'} or notes.
+                        Friends see what's listed below. You're friends once one of you asked and the other accepted.
+                        Nobody else who uses {name} can see your stash, wishlist or notes.
                     </li>
                     <li>
                         If you suggest a whiskey, admins see your name next to it. Once it's approved, everyone sees the
@@ -81,6 +86,45 @@ export default function Privacy({ contact }: { contact: string | null }) {
                     </li>
                     <li>We don't sell your data or give it to advertisers.</li>
                 </ul>
+            </Section>
+
+            <Section title="What friends can see">
+                <ul>
+                    <li>
+                        <strong className="font-medium">Always:</strong> your name and username.
+                    </li>
+                    <li>
+                        <strong className="font-medium">Your stash,</strong> unless you turn it off: the whiskeys you
+                        own or tasted, how many, your stars, and your flavors.
+                    </li>
+                    <li>
+                        <strong className="font-medium">Your wishlist,</strong> unless you turn it off.
+                    </li>
+                    <li>
+                        <strong className="font-medium">Your written notes,</strong> only if you turn them on. That
+                        includes notes you wrote earlier. Friends see them only while they can see your stash.
+                    </li>
+                    <li>
+                        <strong className="font-medium">Your news</strong> from the last 90 days, from what you share:
+                        what you rated, how many bottles you added and what went on your wishlist, with the day you
+                        entered it. A rating also shows the day you tasted it, if that was another day.
+                    </li>
+                    <li>
+                        <strong className="font-medium">Never:</strong> prices, stores, when you bought, opened or
+                        finished a bottle, your finished bottles{photos && ', your photos'}, your email, your date of
+                        birth, or whiskeys that aren't approved for the catalog. A whiskey with only finished bottles
+                        shows as Tasted.
+                    </li>
+                </ul>
+                <p>
+                    Without a username, nobody can find you or ask you. With one, anyone with an account can find the
+                    username, but not your name or email. Whoever you ask to be friends sees your name and username.
+                </p>
+                <p>
+                    You choose what friends see on your profile page. Turning something off, removing a friend or
+                    blocking someone counts from the next page they open. We don't tell people that you declined,
+                    removed or blocked them.
+                </p>
             </Section>
 
             <Section title="Companies that help run it">
@@ -108,6 +152,11 @@ export default function Privacy({ contact }: { contact: string | null }) {
                 <ul>
                     <li>Your account and stash: until you delete them.</li>
                     <li>
+                        Your friends: until one of you removes or blocks the other, or deletes their account. A block:
+                        until you undo it. We keep a request you declined, so the same person's next one isn't shown to
+                        you.
+                    </li>
+                    <li>
                         Your visits: a visit ends after 2 hours without activity, and we delete its record some time
                         after that. Google's log keeps its lines for 30 days.
                     </li>
@@ -123,16 +172,18 @@ export default function Privacy({ contact }: { contact: string | null }) {
                 <ul>
                     <li>
                         <strong className="font-medium">Download:</strong> your profile page has files with your stash,
-                        bottles, ratings and notes.
+                        bottles, ratings and notes. Your username and friends aren't in them.
                     </li>
                     <li>
-                        <strong className="font-medium">Change:</strong> you can change your name on your profile page.
-                        To change your email or date of birth, write to us.
+                        <strong className="font-medium">Change:</strong> you can change your name, your username and
+                        what friends see on your profile page. To change your email or date of birth, write to us.
                     </li>
                     <li>
                         <strong className="font-medium">Delete:</strong> your profile page has “Delete account”. It
-                        deletes your account and stash{photos && ', with your photos,'} right away. Backups keep a copy
-                        for about a month. Whiskeys you suggested stay, without your name.
+                        deletes your account and stash{photos && ', with your photos,'} right away, and your username,
+                        friends, requests and blocks with them. Friends can't see anything of yours after that, and
+                        someone else can take the username. Backups keep a copy for about a month. Whiskeys you
+                        suggested stay, without your name.
                     </li>
                 </ul>
             </Section>
