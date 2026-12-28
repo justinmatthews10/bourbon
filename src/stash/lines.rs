@@ -20,13 +20,16 @@ pub struct ShelfLine {
     pub next_to_finish: Option<u64>,
 }
 
-/// By product id, for those of `product_ids` that are on the person's shelf. The database counts, so it doesn't matter
-/// how many bottles there are.
+/// By product id, for those of `product_ids` that are on the person's shelf.
 pub async fn shelf_lines(user: &User, product_ids: &[u64]) -> laravel::Result<HashMap<u64, ShelfLine>> {
+    lines_of(user.id, product_ids).await
+}
+
+/// The database counts, so it doesn't matter how many bottles there are.
+pub(super) async fn lines_of(user_id: u64, product_ids: &[u64]) -> laravel::Result<HashMap<u64, ShelfLine>> {
     if product_ids.is_empty() {
         return Ok(HashMap::new());
     }
-    let user_id = user.id;
     let lines = db::query!(
         "select entries.product_id, entries.state,
             count(*) filter (where bottles.status = 'sealed') as sealed,

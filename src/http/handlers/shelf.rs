@@ -1,5 +1,6 @@
-use laravel::db::{self, col};
+use laravel::db::Builder;
 use laravel::inertia::{self, Page, props};
+use laravel::pagination::Paginator;
 use laravel::prelude::*;
 use serde::Serialize;
 
@@ -7,7 +8,7 @@ use super::catalog::{self, Mashbill, ProductSummary};
 use super::tastings;
 use crate::models::{Product, ShelfState, User};
 use crate::photos;
-use crate::stash::listing::{self, Asked};
+use crate::stash::listing::{Asked, Shelf};
 use crate::stash::{ShelfLine, shelf_lines};
 
 /// The same in the list and the grid, so changing the view keeps the place. It fills rows of 5 and of 8.
@@ -43,12 +44,8 @@ struct Totals {
 #[laravel::auth::page(home)]
 pub async fn index(user: Authenticated<User>, Query(asked): Query<Asked>) -> laravel::Result<Page> {
     let asked = asked.tidied();
-    let bourbons = || listing::bourbons(&user, &asked).with(Product::image).paginate(PER_PAGE);
-    let mut page = bourbons().await?;
-    // The last one on the last page can move to another tab. Not a redirect, which would lose the message about it.
-    if page.current_page() > page.last_page() {
-        page = bourbons().page(page.last_page()).await?;
-    }
+    let shelf = Shelf::own(&user);
+    let page = one_page(&shelf.bourbons(&asked)).await?;
 
     let ids: Vec<_> = page.items().iter().map(|product| product.id).collect();
     let mut lines = shelf_lines(&user, &ids).await?;
@@ -69,23 +66,28 @@ pub async fn index(user: Authenticated<User>, Query(asked): Query<Asked>) -> lar
             tab => asked.tab,
             q => &asked.q,
             filters => asked.filters(),
-            sort => user.shelf_sort,
-            choices => listing::choices(&user).await?,
-            totals => totals(&user).await?,
+            sort => shelf.sort(),
+            choices => shelf.choices().await?,
+            totals => totals(&shelf).await?,
             bourbons,
         },
     ))
 }
 
-async fn totals(user: &User) -> laravel::Result<Totals> {
-    let counts: Vec<(ShelfState, i64)> = db::table("shelf_entries")
-        .filter(col("user_id").eq(user.id))
-        .select(("state", col("*").count()))
-        .group_by(["state"])
-        .get()
-        .await?;
+/// With their pictures, the page that the address asks for.
+pub(super) async fn one_page(bourbons: &Builder<Product>) -> laravel::Result<Paginator<Product>> {
+    let bourbons = || bourbons.clone().with(Product::image).paginate(PER_PAGE);
+    let page = bourbons().await?;
+    // The last one on the last page can move to another tab. Not a redirect, which would lose the message about it.
+    if page.current_page() > page.last_page() {
+        return bourbons().page(page.last_page()).await;
+    }
+    Ok(page)
+}
+
+async fn totals(shelf: &Shelf) -> laravel::Result<Totals> {
     let mut totals = Totals::default();
-    for (state, count) in counts {
+    for (state, count) in shelf.totals().await? {
         match state {
             ShelfState::Owned => totals.owned = count,
             ShelfState::Tasted => totals.tasted = count,
