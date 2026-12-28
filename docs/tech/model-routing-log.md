@@ -26,3 +26,9 @@ Each time a reviewer ran on a different model than its default (`.claude/model-r
 | 2026-12-27 | Phase 4 round 1 fixes, 2.6 and 1.1 to 1.3 together | 2 | ux | opus | first grid and desktop layout |
 | 2026-12-27 | Phase 4 round 1 fixes, 2.6 and 1.1 to 1.3 together | 2 | standards | sonnet | diff over 400 lines |
 | 2026-12-27 | Phase 4 round 2 fixes only | 3 | bug, qa | opus | extra round approved by the user; saving and Back changed |
+| 2026-12-28 | Phase 7 (8.1 to 8.6) together | 1 | bug, qa | opus | blocking and removing, and two people at once |
+| 2026-12-28 | Phase 7 (8.1 to 8.6) together | 1 | ux | opus | first friends pages |
+| 2026-12-28 | Phase 7 (8.1 to 8.6) together | 1 | standards | sonnet | diff over 400 lines |
+| 2026-12-28 | Phase 7 round 1 fixes only | 2 | bug, qa | opus | same as round 1, and Back changed |
+| 2026-12-28 | Phase 7 round 1 fixes only | 2 | ux | opus | same as round 1 |
+| 2026-12-28 | Phase 7 round 1 fixes only | 2 | standards | sonnet | diff over 400 lines |

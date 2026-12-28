@@ -5,7 +5,7 @@ export default function Terms({ contact }: { contact: string | null }) {
     const name = useAppName();
 
     return (
-        <TextLayout title="Terms" updated="December 27, 2026">
+        <TextLayout title="Terms" updated="December 28, 2026">
             <p className="mt-4">
                 {name} is a personal project run by one person, not a company. “We” on this page means that person. By
                 making an account, you agree to what's below.
@@ -24,7 +24,10 @@ export default function Terms({ contact }: { contact: string | null }) {
 
             <Section title="What you add">
                 <ul>
-                    <li>Your stash, ratings and notes stay yours. We use them only to run {name} for you.</li>
+                    <li>
+                        Your stash, ratings and notes stay yours. We use them only to run {name} for you, and to show
+                        your friends what you share with them.
+                    </li>
                     <li>
                         When you suggest a whiskey, we may edit it, turn it down, or add it to the catalog for everyone.
                         It stays there if you leave.
@@ -33,9 +36,21 @@ export default function Terms({ contact }: { contact: string | null }) {
                 </ul>
             </Section>
 
+            <Section title="Friends">
+                <ul>
+                    <li>
+                        You choose who your friends are and what they see. The privacy page lists it. They can remember
+                        or copy what they saw, also after you stop sharing.
+                    </li>
+                    <li>What friends share with you is meant for you. Ask them before you pass it on.</li>
+                    <li>Your username is seen by others, so don't pretend to be someone else with it.</li>
+                </ul>
+            </Section>
+
             <Section title="Please don't">
                 <ul>
                     <li>try to get into someone else's account or data</li>
+                    <li>bother people with requests they don't want</li>
                     <li>try to break {name}, overload it or get around its limits</li>
                 </ul>
                 <p>We may close an account that does.</p>
@@ -56,7 +71,7 @@ export default function Terms({ contact }: { contact: string | null }) {
             <Section title="Changes and leaving">
                 <p>
                     We may change these terms, and then we change the date at the top. You can stop at any time and
-                    delete your account on your profile page.
+                    delete your account on your profile page. Your username and friends go with it.
                 </p>
             </Section>
 

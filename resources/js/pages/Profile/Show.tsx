@@ -2,9 +2,11 @@ import { Link, usePage } from '@inertiajs/react';
 
 import { AccountForm } from '@/components/account-form';
 import { Field } from '@/components/field';
+import { FriendSettingsForm } from '@/components/friend-settings';
 import { LegalLinks } from '@/components/legal-links';
 import { Input } from '@/components/ui/input';
 import { AppLayout } from '@/layouts/app-layout';
+import type { FriendSettings } from '@/types/friends';
 
 interface LoginMethods {
     password: boolean;
@@ -31,8 +33,13 @@ function Downloads() {
                 Download your data
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
-                CSV files open in a spreadsheet. The JSON file is for other apps. Left out: your name, email, date of
-                birth and photos, and whiskeys you only suggested.
+                CSV files open in a spreadsheet. The JSON file is for other apps. Left out: your name, username, email,
+                date of birth and photos, your friends, requests and blocks, what you let friends see, and whiskeys you
+                only suggested. The{' '}
+                <Link href="/privacy" className="text-primary underline">
+                    privacy page
+                </Link>{' '}
+                says what friends can see and what we keep.
             </p>
             <ul className="mt-2">
                 {files.map(({ file, label, kind }) => (
@@ -73,9 +80,14 @@ function PhoneLogins({ count }: { count: number }) {
 interface ProfileShowProps {
     logs_in_with: LoginMethods;
     phone_logins: number;
+    settings: FriendSettings;
 }
 
-export default function ProfileShow({ logs_in_with: loginMethods, phone_logins: phoneLogins }: ProfileShowProps) {
+export default function ProfileShow({
+    logs_in_with: loginMethods,
+    phone_logins: phoneLogins,
+    settings,
+}: ProfileShowProps) {
     const { user } = usePage().props.auth;
 
     return (
@@ -109,6 +121,9 @@ export default function ProfileShow({ logs_in_with: loginMethods, phone_logins: 
                         </dd>
                     </div>
                 </dl>
+                <div className="mt-10">
+                    <FriendSettingsForm settings={settings} />
+                </div>
                 <Downloads />
                 {phoneLogins > 0 && <PhoneLogins count={phoneLogins} />}
                 <Link

@@ -2,14 +2,19 @@ import { router } from '@inertiajs/react';
 
 import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select';
-import { sortNames, stashAddress, type Asked, type Sort } from '@/lib/stash';
+import { MINE, sortNames, stashAddress, type Asked, type Sort, type Whose } from '@/lib/stash';
+
+/** Which go by ratings or bottles. */
+const byStash: Sort[] = ['my_rating', 'open_first'];
 
 /** The server keeps the choice in the profile, so it's the same next time and on every device. */
-export function StashSort({ asked, sort }: { asked: Asked; sort: Sort }) {
+export function StashSort({ asked, sort, whose = MINE }: { asked: Asked; sort: Sort; whose?: Whose }) {
+    const offered = (Object.keys(sortNames) as Sort[]).filter((sort) => whose.showsStash || !byStash.includes(sort));
+
     function choose(sort: Sort) {
         // With the rest of the address, so the page comes back with the same tab and filters.
         router.put(
-            stashAddress(asked).replace('/shelf', '/shelf/sort'),
+            stashAddress({ ...asked, path: `${asked.path}/sort` }),
             { sort },
             { preserveState: true, preserveScroll: true },
         );
@@ -24,9 +29,9 @@ export function StashSort({ asked, sort }: { asked: Asked; sort: Sort }) {
                 onChange={(event) => choose(event.target.value as Sort)}
                 className="min-w-36 grow sm:w-auto"
             >
-                {Object.entries(sortNames).map(([value, name]) => (
+                {offered.map((value) => (
                     <option key={value} value={value}>
-                        {name}
+                        {whose.theirs && value === 'my_rating' ? 'Their rating' : sortNames[value]}
                     </option>
                 ))}
             </Select>

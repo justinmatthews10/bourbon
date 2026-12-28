@@ -1,14 +1,61 @@
-import { router } from '@inertiajs/react';
+import { Link, router } from '@inertiajs/react';
 import * as React from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select';
 import { styleNames } from '@/lib/bourbon';
-import { stateNames, statusNames } from '@/lib/shelf';
-import { countFilters, describeRatingChoice, stashAddress, type Asked, type Choices, type Filters } from '@/lib/stash';
+import { shelfStates, stateNames, statusNames } from '@/lib/shelf';
+import {
+    countFilters,
+    describeRatingChoice,
+    MINE,
+    stashAddress,
+    type Asked,
+    type Choices,
+    type Filters,
+    type Whose,
+} from '@/lib/stash';
+import type { ShelfState } from '@/types/shelf';
 
 export const FILTERS_BUTTON_ID = 'filters-button';
+
+interface StashTabsProps {
+    label: string;
+    shown: ShelfState;
+    /** With what's in the search box by now. */
+    wanted: Asked;
+    /** How many are under each. One that a friend keeps private is `null`, and has no tab. */
+    totals: Record<ShelfState, number | null>;
+}
+
+export function StashTabs({ label, shown, wanted, totals }: StashTabsProps) {
+    return (
+        <nav aria-label={label} className="mt-4 flex border-b">
+            {shelfStates.map(
+                (state) =>
+                    totals[state] !== null && (
+                        <Link
+                            key={state}
+                            href={stashAddress({ ...wanted, tab: state })}
+                            aria-current={state === shown ? 'page' : undefined}
+                            className="flex min-h-11 flex-1 items-center justify-center gap-1 border-b-4 border-transparent px-1 text-sm focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring aria-[current]:border-trim aria-[current]:font-medium sm:flex-none sm:px-4 sm:text-base"
+                        >
+                            {stateNames[state]} <span className="text-muted-foreground">({totals[state]})</span>
+                        </Link>
+                    ),
+            )}
+        </nav>
+    );
+}
+
+export function NoneLeft() {
+    return (
+        <p data-testid="none-left" className="mt-4 rounded-lg border-2 bg-panel p-6">
+            Try fewer filters, or look under another tab.
+        </p>
+    );
+}
 
 const ratingChoices = ({ best_rating: best, unrated }: Choices) => [
     ...['5', '4', '3', '2', '1'].filter((stars) => Number(best) >= Number(stars)),
@@ -55,6 +102,9 @@ function Filter({ name, label, chosen, choices, describe, onChoose }: FilterProp
 interface StashFiltersProps {
     asked: Asked;
     choices: Choices;
+    whose?: Whose;
+    /** The tabs there are. */
+    states?: ShelfState[];
     /** What goes beside the Filters button. */
     children?: React.ReactNode;
     /** What the filters leave. Above what they open, so a choice there shows it on a small screen too. */
@@ -62,7 +112,14 @@ interface StashFiltersProps {
 }
 
 /** The Filters button, and what it opens. A choice counts at once. */
-export function StashFilters({ asked, choices, children, count }: StashFiltersProps) {
+export function StashFilters({
+    asked,
+    choices,
+    whose = MINE,
+    states = shelfStates,
+    children,
+    count,
+}: StashFiltersProps) {
     const [open, setOpen] = React.useState(false);
     const { filters, q } = asked;
     const active = countFilters(filters);
@@ -98,12 +155,12 @@ export function StashFilters({ asked, choices, children, count }: StashFiltersPr
                 hidden={!open}
                 className="mt-3 grid gap-3 rounded-lg border bg-panel p-4 sm:grid-cols-2 [&[hidden]]:hidden"
             >
-                {q && (
+                {q && states.length > 1 && (
                     <Filter
                         name="state"
-                        label="On my shelf as"
+                        label={`On ${whose.theirs ? 'their' : 'my'} shelf as`}
                         chosen={filters.state}
-                        choices={Object.keys(stateNames)}
+                        choices={states}
                         describe={(state) => stateNames[state as keyof typeof stateNames]}
                         onChoose={choose}
                     />
@@ -134,7 +191,7 @@ export function StashFilters({ asked, choices, children, count }: StashFiltersPr
                 />
                 <Filter
                     name="rating"
-                    label="My latest rating"
+                    label={`${whose.theirs ? 'Their' : 'My'} latest rating`}
                     chosen={filters.rating}
                     choices={ratingChoices(choices)}
                     describe={describeRatingChoice}

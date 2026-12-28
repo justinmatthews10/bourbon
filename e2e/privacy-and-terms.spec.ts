@@ -82,3 +82,52 @@ for (const { address } of pages)
         );
         await expect(page.getByTestId('no-contact')).toHaveCount(0);
     });
+
+test('story_8_1_privacy_page_says_what_friends_see', async ({ page }) => {
+    await page.goto('/privacy');
+    const part = (title: string) =>
+        page.locator('section').filter({ has: page.getByRole('heading', { level: 2, name: title, exact: true }) });
+
+    await expect(page.getByRole('article')).toContainText('Last updated December 28, 2026');
+    for (const text of [
+        'a username if you pick one',
+        'requests you sent or got, also declined ones',
+        'who you blocked',
+    ])
+        await expect(part('What we keep')).toContainText(text);
+
+    const friends = part('What friends can see');
+    for (const text of [
+        'Always: your name and username',
+        'Your stash, unless you turn it off',
+        'only if you turn them on',
+    ])
+        await expect(friends).toContainText(text);
+    const never = friends.getByRole('listitem').filter({ hasText: 'Never:' });
+    for (const text of [
+        'prices',
+        'stores',
+        'bought, opened or finished',
+        'finished bottles',
+        'photos',
+        'email',
+        'birth',
+    ])
+        await expect(never).toContainText(text);
+    await expect(friends).toContainText("We don't tell people that you declined, removed or blocked them.");
+    await expect(part('Who can see it')).toContainText('Nobody else who uses Bourbon Rack can see your stash');
+    await expect(part('How long we keep it')).toContainText('We keep a request you declined');
+    await expect(part('Download, change or delete it')).toContainText('your username, friends, requests and blocks');
+
+    await page.goto('/terms');
+    await expect(page.getByRole('article')).toContainText('Last updated December 28, 2026');
+    await expect(part('Friends')).toContainText('You choose who your friends are and what they see.');
+
+    await logInAsDemo(page);
+    await page.goto('/profile');
+    await expect(part('Download your data')).toContainText(
+        'your friends, requests and blocks, what you let friends see',
+    );
+    await part('Download your data').getByRole('link', { name: 'privacy page' }).click();
+    await expect(page).toHaveURL('/privacy');
+});

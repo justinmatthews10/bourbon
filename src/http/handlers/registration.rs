@@ -60,5 +60,5 @@ pub async fn store(auth: Auth<User>, Valid(form): Valid<Register>) -> laravel::R
 
     auth.login(&user).remember(form.remember).await?;
 
-    Ok(redirect!(shelf::index))
+    Ok(Redirect::intended(shelf::index, ()))
 }

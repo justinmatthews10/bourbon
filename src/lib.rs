@@ -5,6 +5,7 @@ pub mod catalog;
 pub mod config;
 mod console;
 pub mod export;
+pub mod friends;
 pub mod http;
 pub mod models;
 pub mod photos;

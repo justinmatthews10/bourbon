@@ -50,6 +50,17 @@ pub struct User {
     pub remember_token: Option<RememberToken>,
     #[default]
     pub shelf_sort: ShelfSort,
+    /// How others find this person. `None` means nobody can. Compared in lower case.
+    pub username: Option<String>,
+    /// Whether friends see what they own and tasted, with stars and flavors.
+    #[default]
+    pub shares_stash: bool,
+    #[default]
+    pub shares_wishlist: bool,
+    #[default]
+    pub shares_notes: bool,
+    /// When they last opened Friends.
+    pub friends_seen_at: Option<Timestamp>,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
 

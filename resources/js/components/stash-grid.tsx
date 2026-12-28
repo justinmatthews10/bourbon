@@ -4,7 +4,7 @@ import { Pips, rarityColor, rarityWord } from '@/components/rarity';
 import { DOCKED_ID } from '@/components/stash-details';
 import { StashPicture } from '@/components/stash-picture';
 import { describeShelf } from '@/lib/shelf';
-import type { StashBourbon } from '@/lib/stash';
+import { MINE, type StashBourbon, type Whose } from '@/lib/stash';
 import { slotId, type StashDetails } from '@/lib/stash-details';
 import { cn } from '@/lib/utils';
 import { useWide } from '@/lib/wide';
@@ -28,7 +28,13 @@ function moveFocus(event: KeyboardEvent<HTMLUListElement>) {
     slots[next]?.focus();
 }
 
-function Slot({ bourbon, details }: { bourbon: StashBourbon; details: StashDetails }) {
+interface SlotProps {
+    bourbon: StashBourbon;
+    details: StashDetails;
+    whose: Whose;
+}
+
+function Slot({ bourbon, details, whose }: SlotProps) {
     const wide = useWide();
     const { id, name, availability, state } = bourbon;
     const kept = details.kept?.id === id;
@@ -45,7 +51,11 @@ function Slot({ bourbon, details }: { bourbon: StashBourbon; details: StashDetai
             id={slotId(id)}
             type="button"
             data-testid="slot"
-            aria-label={[name, availability && rarityWord(availability), describeShelf(state, bourbon)]
+            aria-label={[
+                name,
+                availability && rarityWord(availability),
+                describeShelf(state, bourbon, false, whose.theirs),
+            ]
                 .filter(Boolean)
                 .join(', ')}
             {...(wide ? { 'aria-pressed': kept } : { 'aria-haspopup': 'dialog' })}
@@ -67,8 +77,14 @@ function Slot({ bourbon, details }: { bourbon: StashBourbon; details: StashDetai
     );
 }
 
+interface StashGridProps {
+    bourbons: StashBourbon[];
+    details: StashDetails;
+    whose?: Whose;
+}
+
 /** One tab as slots. The border and gems show the rarity, the details say it in words. */
-export function StashGrid({ bourbons, details }: { bourbons: StashBourbon[]; details: StashDetails }) {
+export function StashGrid({ bourbons, details, whose = MINE }: StashGridProps) {
     return (
         <div className="mt-4 rounded-lg border-2 bg-panel p-2.5 min-[360px]:p-3">
             <ul
@@ -78,7 +94,7 @@ export function StashGrid({ bourbons, details }: { bourbons: StashBourbon[]; det
             >
                 {bourbons.map((bourbon) => (
                     <li key={bourbon.id}>
-                        <Slot bourbon={bourbon} details={details} />
+                        <Slot bourbon={bourbon} details={details} whose={whose} />
                     </li>
                 ))}
                 {Array.from({ length: Math.max(0, FEWEST_SLOTS - bourbons.length) }, (_, index) => (
