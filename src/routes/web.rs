@@ -5,8 +5,9 @@ use laravel::rate_limit::Limit;
 
 use crate::http::handlers::{
     account_deletion, admin, bottle_photos, bottle_status, bottles, catalog, exports, google_login,
-    google_registration, google_relogin, password_reset, phone_logins, photo_uploads, profile, recommendations,
-    registration, reset_link, session, shelf, shelf_entries, shelf_sort, suggestions, tastings, welcome,
+    google_registration, google_relogin, password_reset, phone_logins, photo_uploads, profile, public_pages,
+    recommendations, registration, reset_link, session, shelf, shelf_entries, shelf_sort, suggestions, tastings,
+    welcome,
 };
 use crate::http::middleware::{
     never_cached, no_referrer, no_reset_while_logged_in, only_the_person_shown, require_admin,
@@ -52,6 +53,12 @@ pub fn routes(route: &mut Router) {
                 route.get("/reset-password/{token}", password_reset::create);
                 route.post("/reset-password/{token}", password_reset::store);
             });
+    });
+
+    // For everyone. Not cached, because every page holds the name of whoever is logged in.
+    route.middleware(never_cached).group(|route| {
+        route.get("/privacy", public_pages::privacy);
+        route.get("/terms", public_pages::terms);
     });
 
     route.get("/profile/export/{file}", exports::show).middleware((

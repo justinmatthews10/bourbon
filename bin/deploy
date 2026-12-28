@@ -45,6 +45,14 @@ case "$env:${OWN_SECRETS:-}" in
     *) echo "OWN_SECRETS must be on, or not set" >&2; exit 1 ;;
 esac
 
+# On the privacy and terms pages, for everyone to read. People on the live site must be able to reach someone.
+if [[ -n "${CONTACT_EMAIL:-}" ]]; then
+    [[ "$CONTACT_EMAIL" =~ ^[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+$ ]] || { echo "CONTACT_EMAIL isn't an email address" >&2; exit 1; }
+    settings+=("CONTACT_EMAIL=$CONTACT_EMAIL")
+elif [[ "$env" == production ]]; then
+    echo "Set the GitHub variable CONTACT_EMAIL first (docs/tech/before-production.md)" >&2; exit 1
+fi
+
 # The parts below are off until their GitHub variable is set, and the app doesn't start without the secret it then needs.
 # So first bin/setup-secrets, then the variable. A comma in one would add settings of its own, so all are checked.
 if [[ -n "${GOOGLE_CLIENT_ID:-}" ]]; then

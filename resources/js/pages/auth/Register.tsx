@@ -6,6 +6,7 @@ import { Field } from '@/components/field';
 import { GoogleLogin } from '@/components/google-login';
 import { NewPasswordField } from '@/components/new-password-field';
 import { Input } from '@/components/ui/input';
+import { AgreeToTerms } from '@/components/legal-links';
 import { AuthLayout } from '@/layouts/auth-layout';
 
 export default function Register() {
@@ -26,6 +27,7 @@ export default function Register() {
                     </>
                 )}
             </AuthForm>
+            <AgreeToTerms />
             <p className="mt-4 flex flex-wrap items-center justify-center gap-x-2 text-sm">
                 Already have an account?
                 <Link href="/login" className="inline-flex min-h-11 items-center text-primary underline">

@@ -39,6 +39,16 @@ for (const path of ['/login', '/register']) {
     });
 }
 
+test('privacy and terms: linked from the last step of a Google sign-up', async ({ page }) => {
+    await openDateOfBirthStep(page);
+
+    for (const name of ['Privacy', 'Terms']) {
+        const link = page.getByRole('link', { name, exact: true });
+        await expect(link).toHaveAttribute('href', `/${name.toLowerCase()}`);
+        await expect(link).toHaveAttribute('target', '_blank');
+    }
+});
+
 test('story 0.2: an old Google link goes back to the login page and says why', async ({ page }) => {
     await page.goto('/auth/google/callback?code=old&state=old');
 

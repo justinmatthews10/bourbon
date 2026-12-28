@@ -2,6 +2,7 @@ import { Link, usePage } from '@inertiajs/react';
 
 import { AccountForm } from '@/components/account-form';
 import { Field } from '@/components/field';
+import { LegalLinks } from '@/components/legal-links';
 import { Input } from '@/components/ui/input';
 import { AppLayout } from '@/layouts/app-layout';
 
@@ -117,6 +118,7 @@ export default function ProfileShow({ logs_in_with: loginMethods, phone_logins: 
                 >
                     Delete account
                 </Link>
+                <LegalLinks className="mt-6 justify-start border-t pt-2" />
             </div>
         </AppLayout>
     );
