@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Puts a label on an image in Artifact Registry. A label that exists is never moved. The release and staging workflows run this.
+#   bin/mark-image <image@sha256:digest> <label> [--keep-first]
+#
+# gcloud moves a label by deleting it first, even onto the same image, and the deploy accounts may not delete labels.
+# If the label is on another image, that is an error, or with --keep-first only a warning: re-running a staging deploy
+# can build a new image for the same commit, and the first one passed too.
+set -euo pipefail
+image=${1:-} label=${2:-} on_other=${3:-}
+[[ "$image" == *@sha256:* && -n "$label" && ( -z "$on_other" || "$on_other" == --keep-first ) ]] ||
+    { echo "usage: bin/mark-image <image@digest> <label> [--keep-first]" >&2; exit 1; }
+name=${image%@*} digest=${image#*@}
+
+labels=$(gcloud artifacts docker tags list "$name" --format='value(tag,version)')
+current=$(awk -v label="$label" '$1 == label { print $2 }' <<<"$labels")
+
+if [[ -z "$current" ]]; then
+    gcloud artifacts docker tags add "$image" "$name:$label"
+    echo "✔ $label added to $digest"
+elif [[ "$current" == "$digest" ]]; then
+    echo "✔ $label is already on this image"
+elif [[ -n "$on_other" ]]; then
+    echo "::warning::$label stays on the first image that passed, $current. This run's image is $digest."
+else
+    echo "::error::$label is already on another image, $current, not on $digest. Nothing was moved."
+    exit 1
+fi

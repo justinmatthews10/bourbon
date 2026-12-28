@@ -97,7 +97,6 @@ jobs:
 
             - name: Mark the image as good on staging
               if: github.ref == 'refs/heads/main'
-              run: gcloud artifacts docker tags add "$REPO/app@$DIGEST" "$REPO/app:staging-ok-$GITHUB_SHA"
+              run: bin/mark-image "$IMAGE" "staging-ok-$GITHUB_SHA" --keep-first
               env:
-                  REPO: ${{ vars.GCP_IMAGE_REPO }}
-                  DIGEST: ${{ steps.build.outputs.digest }}
+                  IMAGE: ${{ vars.GCP_IMAGE_REPO }}/app@${{ steps.build.outputs.digest }}

@@ -109,7 +109,7 @@ Secrets live in Google Secret Manager and are mounted into Cloud Run as env vars
 ## Staging, releases and rollback
 - Two Cloud Run services from the same image: `bourbon-staging` (Neon `staging` branch, its own R2 prefix) and `bourbon` (production). Both free tier.
 - Merge to `main` → deploy to staging. Push a git tag `v*` → promote **the same image** to production.
-- **Rollback:** shift traffic to the previous Cloud Run revision (`gcloud run services update-traffic`), well under 5 minutes.
+- **Rollback:** shift traffic to the previous Cloud Run revision (`gcloud run services update-traffic`), well under 5 minutes. Every release's image is kept (label `production-<sha>`), so older ones can also be deployed again.
 - **Expand/contract migrations** (migrations are forward-only): every migration must keep working with the previous app version. Add new columns or tables first, switch code over, and remove old columns only in a later release.
 
 ## Backups
