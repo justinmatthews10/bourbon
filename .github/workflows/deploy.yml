@@ -61,7 +61,7 @@ jobs:
               id: auth
               with:
                   workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
-                  service_account: ${{ vars.GCP_DEPLOY_SA }}
+                  service_account: ${{ vars.GCP_STAGING_DEPLOY_SA || vars.GCP_DEPLOY_SA }}
                   token_format: access_token
 
             - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
@@ -88,9 +88,11 @@ jobs:
               run: bin/deploy staging "$IMAGE"
               env:
                   IMAGE: ${{ vars.GCP_IMAGE_REPO }}/app@${{ steps.build.outputs.digest }}
-                  # Empty until set up: the login button stays hidden and emails go to the log.
+                  # Empty until set up: no Google button, emails go to the log, no photos (bin/deploy).
                   GOOGLE_CLIENT_ID: ${{ vars.GOOGLE_CLIENT_ID_STAGING }}
                   MAIL_FROM_ADDRESS: ${{ vars.MAIL_FROM_ADDRESS_STAGING }}
+                  DATABASE_ROLES: ${{ vars.DATABASE_ROLES_STAGING }}
+                  PHOTO_BUCKET: ${{ vars.PHOTO_BUCKET_STAGING }}
 
             - name: Mark the image as good on staging
               if: github.ref == 'refs/heads/main'

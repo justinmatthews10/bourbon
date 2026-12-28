@@ -18,7 +18,7 @@ pub fn clean_up_soon() {
 }
 
 /// Deletes the files that no bottle uses: replaced, removed, refused, never finished, or left by a deleted bottle or
-/// account. Safe to run at any time, also twice at once. The server runs it when it starts and every few minutes.
+/// account. Safe to run at any time, also twice at once. The server runs it when it starts and every hour.
 pub async fn clean_up() -> laravel::Result<()> {
     if !files::enabled() {
         return Ok(());

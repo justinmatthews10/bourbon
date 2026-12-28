@@ -26,17 +26,20 @@ pub fn configure() -> ApplicationBuilder {
         })
         .with_ticks(|ticks, _| {
             ticks
-                .every(5.minutes(), photos::clean_up)
+                // Not more often: each run wakes the hosted database, which has a monthly limit of hours awake.
+                .every(1.hours(), photos::clean_up)
                 .name("clean-up-photos")
                 .when(|host| host.is_server())
                 .immediately();
         })
         .with_middleware(|middleware, config| {
-            if config.section::<Proxy>().trust_hosting_proxy.unwrap_or(false) {
+            let proxy = config.section::<Proxy>();
+            if proxy.trust_hosting_proxy.unwrap_or(false) {
                 middleware.trust_proxies(["*"]);
+                let site = config.app.url.trim_start_matches("https://").to_owned();
+                let hosted = proxy.hosting_host.clone().unwrap_or_else(|| site.clone());
                 // bin/deploy smoke-tests a new version at `candidate---<host>` before it gets traffic.
-                let host = config.app.url.trim_start_matches("https://");
-                middleware.trust_hosts([host.to_owned(), format!("candidate---{host}")]);
+                middleware.trust_hosts([format!("candidate---{hosted}"), hosted, site]);
             }
             middleware.append(security_headers);
             middleware.web(|web| {

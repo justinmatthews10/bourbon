@@ -3,5 +3,7 @@
 project=bourbon-app-517519
 project_number=216657127299
 region=us-east5
+# The app's name as people see it: pages, emails. The only place to change it for the hosted copies.
+app_name=Bourbon
 neon_project=falling-lab-10490886
 r2_endpoint=https://d9e5d044e13f3cdccb3e07015e587356.r2.cloudflarestorage.com

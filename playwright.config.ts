@@ -51,6 +51,7 @@ export default defineConfig({
             DATABASE_URL: databaseUrl,
             SERVER_PORT: String(port),
             APP_ENV: 'testing',
+            APP_NAME: 'Bourbon',
             // The storage stand-in from compose.yaml, whatever `.env` says, so no test can reach real storage.
             AWS_ACCESS_KEY_ID: 'local-test-key',
             AWS_SECRET_ACCESS_KEY: 'local-test-secret',

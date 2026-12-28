@@ -530,3 +530,17 @@ async fn sec_reset_ends_phone_logins(app: Application) -> laravel::Result<()> {
     phone_login(NEW_PASSWORD).await.assert_ok();
     Ok(())
 }
+
+#[laravel::test]
+async fn sec_hosted_copies_make_everyone_wait_for_the_reset_email() {
+    let app = app::testing::configure()
+        .with_env("RESET_EMAIL_WAIT_MS", "400")
+        .create();
+
+    let started = std::time::Instant::now();
+    ask(&app, "nobody@example.test")
+        .await
+        .assert_redirect_to("/forgot-password");
+
+    assert!(started.elapsed().as_millis() >= 400);
+}

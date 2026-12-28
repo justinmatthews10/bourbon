@@ -56,6 +56,8 @@ export interface Product {
 declare module '@inertiajs/core' {
     export interface InertiaConfig {
         sharedPageProps: {
+            /** The app's name. */
+            name: string;
             auth: { user: User | null; admin: boolean };
             /** When the server made this page, in milliseconds. */
             made_at: number;

@@ -6,4 +6,7 @@ pub struct Proxy {
     /// Anywhere else, visitors could forge their address and dodge login throttling.
     #[env("TRUST_HOSTING_PROXY")]
     pub trust_hosting_proxy: Option<bool>,
+    /// The host name the hosting gave the app. It keeps working beside a domain of our own, and the deploy checks use it.
+    #[env("HOSTING_HOST")]
+    pub hosting_host: Option<String>,
 }
