@@ -63,7 +63,7 @@ test('story_7_2: what was spent in each of the last 12 months', async ({ page, h
     // Only the highest month stands out: it has the one label, and the one bar in another color.
     const marks = card.getByRole('option');
     await expect(card.getByRole('listbox').getByText('$')).toHaveText(['$120']);
-    await expect(marks.nth(8)).toHaveText(`$120${write(months[8], { month: 'short' })}`);
+    await expect(marks.nth(8).locator('..')).toHaveText(`$120${write(months[8], { month: 'short' })}`);
     const colors = await card
         .getByTestId('bar')
         .evaluateAll((bars) => bars.map((bar) => getComputedStyle(bar).backgroundColor));
