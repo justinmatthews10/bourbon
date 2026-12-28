@@ -87,7 +87,7 @@ test('story_7_2: what was spent in each of the last 12 months', async ({ page, h
 
 test('story_7_2: too little to draw says what to add, and which bottle does not count', async ({ page }) => {
     await signUpNew(page);
-    await openBourbon(page, 'Hollow Drum');
+    await openBourbon(page, 'Tin Rooster');
     await addBottles(page);
     await page.goto('/analytics');
 
@@ -100,7 +100,7 @@ test('story_7_2: too little to draw says what to add, and which bottle does not 
 test('story_7_2: two months of gifts are months of spending nothing', async ({ page }) => {
     await signUpNew(page);
     for (const months of [1, 3]) {
-        await openBourbon(page, 'Hollow Drum');
+        await openBourbon(page, 'Tin Rooster');
         await page.getByRole('link', { name: /^(Add bottle|Found it)$/ }).click();
         await page.getByRole('button', { name: /^Add (release|price)/ }).click();
         await page.getByLabel('Price you paid, in dollars').fill('0');

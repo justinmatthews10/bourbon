@@ -38,7 +38,7 @@ test('story_7_1: what is on the shelf and what it cost', async ({ page }) => {
 
 test('story_7_1: without a price it says so in words, never $0', async ({ page }) => {
     await signUpNew(page);
-    await openBourbon(page, 'Hollow Drum');
+    await openBourbon(page, 'Tin Rooster');
     await addBottles(page);
     await page.goto('/analytics');
 

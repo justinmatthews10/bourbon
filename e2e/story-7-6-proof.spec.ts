@@ -78,7 +78,7 @@ test('story 7.6: without a best-rated range, or with one that is not on the shel
     await page.goto('/analytics');
     await expect(summary).toHaveText('The 5 bottles on your shelf are all 100–109 proof.');
 
-    await openBourbon(page, 'Hollow Drum');
+    await openBourbon(page, 'Tin Rooster');
     await addBottles(page);
     await page.goto('/analytics');
     await expect(summary).toHaveText('The 6 bottles on your shelf go from under 90 to 100–109 proof.');

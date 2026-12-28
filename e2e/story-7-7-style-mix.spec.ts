@@ -57,14 +57,14 @@ test('story_7_7: the bottles on the shelf by style', async ({ page, hasTouch }) 
 
 test('story_7_7: two bottles are too few, and three of one style need no note', async ({ page }) => {
     await signUpNew(page);
-    await openBourbon(page, 'Hollow Drum');
+    await openBourbon(page, 'Tin Rooster');
     await addBottles(page, 2);
     await page.goto('/analytics');
     const card = part(page, 'style-mix');
     await expect(card.getByTestId('empty')).toHaveText('Add 3 bottles to see your style mix.');
     await expect(card.getByTestId('note')).toHaveCount(0);
 
-    await openBourbon(page, 'Hollow Drum');
+    await openBourbon(page, 'Tin Rooster');
     await addBottles(page);
     await page.goto('/analytics');
     await expect(card.getByTestId('summary-line')).toHaveText('Your most common style is Bourbon, with 3 bottles.');
