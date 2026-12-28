@@ -60,6 +60,13 @@ export function PlaceIcon({ icon, className }: { icon: string; className?: strin
     );
 }
 
+/** The dot in words. */
+const useSpoken = () => {
+    const { friends_news: news } = usePage().props;
+
+    return (href: string, label: string) => (news && href === '/friends' ? `${label}, something new` : undefined);
+};
+
 /** A place's icon. Friends has a dot while there's something new. */
 function Icon({ href, icon }: { href: string; icon: string }) {
     const news = usePage().props.friends_news && href === '/friends';
@@ -78,13 +85,6 @@ function Icon({ href, icon }: { href: string; icon: string }) {
     );
 }
 
-/** The dot in words, after the name. */
-function News({ href }: { href: string }) {
-    return usePage().props.friends_news && href === '/friends' ? (
-        <span className="sr-only">, something new</span>
-    ) : null;
-}
-
 /** One line in the sidebar of a wide screen, with a bar beside the current one. */
 export const sidebarLink =
     'lg:min-h-12 lg:justify-start lg:gap-3 lg:border-b-0 lg:border-l-4 lg:border-transparent lg:px-4 lg:hover:bg-slot lg:focus-visible:outline-2 lg:focus-visible:-outline-offset-2 lg:focus-visible:outline-ring lg:aria-[current]:border-trim lg:aria-[current]:text-gold';
@@ -92,6 +92,7 @@ export const sidebarLink =
 /** In the sidebar of a wide screen. */
 export function SidebarNav() {
     const current = useCurrent();
+    const spoken = useSpoken();
 
     return (
         <nav aria-label="Main" className="hidden lg:grid">
@@ -100,11 +101,11 @@ export function SidebarNav() {
                     key={href}
                     href={href}
                     aria-current={current(href)}
+                    aria-label={spoken(href, label)}
                     className={cn('flex items-center aria-[current]:font-medium', sidebarLink)}
                 >
                     <Icon href={href} icon={icon} />
                     {label}
-                    <News href={href} />
                 </Link>
             ))}
         </nav>
@@ -114,6 +115,7 @@ export function SidebarNav() {
 /** For phones and tablets. It comes after the page's content, so it never hides the end of a page. */
 export function TabBar({ floating }: { floating: boolean }) {
     const current = useCurrent();
+    const spoken = useSpoken();
 
     return (
         <nav
@@ -129,6 +131,7 @@ export function TabBar({ floating }: { floating: boolean }) {
                     key={href}
                     href={href}
                     aria-current={current(href)}
+                    aria-label={spoken(href, label)}
                     className={cn(
                         'flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-xs text-muted-foreground',
                         'focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ring',
@@ -137,7 +140,6 @@ export function TabBar({ floating }: { floating: boolean }) {
                 >
                     <Icon href={href} icon={icon} />
                     {label}
-                    <News href={href} />
                 </Link>
             ))}
         </nav>

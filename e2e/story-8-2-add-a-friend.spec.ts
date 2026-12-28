@@ -1,8 +1,6 @@
-import { spawn } from 'node:child_process';
-import { once } from 'node:events';
-import { expect, test, type Browser, type Page } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
-import { befriend, newUsername, signUpWithUsername, sql } from './friends-support';
+import { another, befriend, holdUp, newUsername, signUpWithUsername } from './friends-support';
 import {
     collectConsoleErrors,
     expectAccessible,
@@ -11,37 +9,6 @@ import {
     logInAsDemo,
     newAccount,
 } from './support';
-
-/** Someone else, on their own phone. */
-async function another(browser: Browser) {
-    const page = await (await browser.newContext()).newPage();
-
-    return { page, ...(await signUpWithUsername(page)) };
-}
-
-/** Keeps changes to this person waiting, so that everything sent meanwhile really happens at the same moment. */
-async function holdUp(email: string) {
-    const psql = spawn('psql', [process.env.E2E_DATABASE_URL!, '--no-psqlrc', '-qAt', '-v', `email=${email}`]);
-    psql.stdin.write("begin; select pg_backend_pid() from users where email = :'email' for update;\n");
-    const [pid] = (await once(psql.stdout, 'data')) as [Buffer];
-
-    return {
-        /** How many wait for this, in a row behind each other. */
-        waiting: () =>
-            Number(
-                sql(
-                    `with first as (select pid from pg_stat_activity where :pid = any(pg_blocking_pids(pid)))
-                    select count(*) from pg_stat_activity
-                    where pid in (select pid from first) or pg_blocking_pids(pid) && array(select pid from first)`,
-                    { pid: pid.toString().trim() },
-                ),
-            ),
-        release: async () => {
-            psql.stdin.end('commit;\n');
-            await once(psql, 'close');
-        },
-    };
-}
 
 const ask = (page: Page) => page.getByTestId('ask');
 

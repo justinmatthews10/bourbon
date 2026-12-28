@@ -97,6 +97,7 @@ from then on it belongs to its lane.
 - `tests/friends_private.rs` +
 - `e2e/friends-support.ts` +
 - `e2e/friends-page.spec.ts` +
+- `e2e/friends-journey.spec.ts` + (after the merges)
 - `e2e/story-6-2-coming-soon.spec.ts` (lists the places in the navigation)
 - `.env.example`
 - `database/seeders/stash.rs`

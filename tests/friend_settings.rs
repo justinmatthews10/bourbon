@@ -41,16 +41,18 @@ async fn switches_of(person: &User) -> laravel::Result<(bool, bool, bool)> {
     Ok((now.shares_stash, now.shares_wishlist, now.shares_notes))
 }
 
-/// Fails unless the pages for finding someone say nobody is there. Until they're built (story 8.2), that's a 404.
+/// Fails unless the pages for finding someone say nobody is there.
 async fn assert_nobody_found(app: &Application, viewer: &User, name: &str) {
     for (page, field, nobody) in [
         (format!("/friends/find?q={name}"), "found", json!([])),
         (format!("/add/{name}"), "person", Value::Null),
     ] {
-        let response = app.get(&page).acting_as(viewer).await;
-        if response.status() != 404 {
-            response.assert_ok().assert_inertia().equals(field, nobody);
-        }
+        app.get(&page)
+            .acting_as(viewer)
+            .await
+            .assert_ok()
+            .assert_inertia()
+            .equals(field, nobody);
     }
 }
 

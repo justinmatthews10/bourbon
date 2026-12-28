@@ -33,6 +33,7 @@ const SECRETS: [&str; 11] = [
     "\"status\":\"finished\"",
 ];
 const NOTE: &str = "Persimmon and saddle soap";
+const FRIEND: &str = "a friend";
 
 /// Someone with something of everything that friends never see.
 struct Watched {
@@ -113,21 +114,18 @@ fn pages(watched: &Watched) -> Vec<String> {
 }
 
 /// The page as JSON would have it, because inside HTML its quotes are written in another way.
-async fn text_of(app: &Application, viewer: &User, page: &str) -> Option<String> {
+async fn text_of(app: &Application, viewer: &User, page: &str, status: u16) -> String {
     let response = app.get(page).acting_as(viewer).await;
-    // Until the lanes are merged: a page nobody has built yet is a 404.
-    if response.status() == 404 {
-        return None;
-    }
-    Some(response.assert_ok().text().replace("&quot;", "\""))
+    assert_eq!(response.status(), status, "{page}");
+    response.text().replace("&quot;", "\"")
 }
 
 /// Fails if a page says one of the secrets, or the note while `note_shared` is false.
 async fn keeps_secrets(app: &Application, viewer: &User, watched: &Watched, who: &str, note_shared: bool) {
     for page in pages(watched) {
-        let Some(text) = text_of(app, viewer, &page).await else {
-            continue;
-        };
+        let is_theirs = page.starts_with(&format!("/friends/{}", watched.person.id));
+        let status = if is_theirs && who != FRIEND { 404 } else { 200 };
+        let text = text_of(app, viewer, &page, status).await;
         for secret in SECRETS {
             assert!(!text.contains(secret), "{page} tells {who} {secret}");
         }
@@ -172,7 +170,7 @@ async fn sec_friends_every_page_keeps_secrets(app: Application) -> laravel::Resu
     ] {
         share(&mut watched.person, switches).await?;
         let (stash, _, notes) = switches;
-        keeps_secrets(&app, &close, &watched, "a friend", stash && notes).await;
+        keeps_secrets(&app, &close, &watched, FRIEND, stash && notes).await;
         for (viewer, who) in others {
             keeps_secrets(&app, viewer, &watched, who, false).await;
         }
@@ -197,7 +195,7 @@ async fn sec_friends_the_secrets_are_there_to_find(app: Application) -> laravel:
     let known = format!("/catalog/{}", watched.known.id);
     let mut own = String::new();
     for page in ["/shelf", "/shelf?tab=tasted", "/profile", &known] {
-        own += &text_of(&app, &watched.person, page).await.unwrap_or_default();
+        own += &text_of(&app, &watched.person, page, 200).await;
     }
     // No page shows someone's date of birth, not even their own.
     for secret in SECRETS.into_iter().filter(|secret| *secret != "1971-02-03") {

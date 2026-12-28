@@ -11,7 +11,13 @@ import {
 } from './support';
 
 const lines = (page: Page) => page.getByTestId('feed-line');
-const dot = (page: Page) => page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: /^Friends/ });
+const place = (page: Page) => page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: /^Friends/ });
+
+/** The dot on Friends, and what a screen reader says with it. */
+async function expectNews(page: Page, news: boolean) {
+    await expect(place(page)).toHaveAccessibleName(news ? 'Friends, something new' : 'Friends');
+    await expect(place(page).getByTestId('friends-dot')).toHaveCount(news ? 1 : 0);
+}
 
 test('story 8.5: what a friend does shows in the feed, with a dot until it is opened', async ({ page, browser }) => {
     const errors = collectConsoleErrors(page);
@@ -21,7 +27,7 @@ test('story 8.5: what a friend does shows in the feed, with a dot until it is op
     befriend(friend.email, me.email);
     await page.goto('/friends');
     await expect(page.getByTestId('feed')).toContainText('Nothing new from your friends.');
-    const quiet = await dot(page).textContent();
+    await expectNews(page, false);
 
     await openBourbon(other, 'Lantern Moth Barrel Proof');
     await addBottles(other, 3);
@@ -30,10 +36,10 @@ test('story 8.5: what a friend does shows in the feed, with a dot until it is op
     await addBottles(other);
 
     await page.goto('/catalog');
-    await expect(dot(page)).not.toHaveText(quiet!);
-    await dot(page).click();
+    await expectNews(page, true);
+    await place(page).click();
     await expect(lines(page)).toHaveCount(2);
-    await expect(dot(page)).toHaveText(quiet!);
+    await expectNews(page, false);
     const added = lines(page).filter({ hasText: 'added 4 bottles' });
     const rated = lines(page).filter({ hasText: 'rated Lantern Moth Barrel Proof' });
     await expect(rated).toContainText('3.5 of 5 stars');
