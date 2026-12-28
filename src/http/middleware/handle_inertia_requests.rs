@@ -12,7 +12,7 @@ impl inertia::Middleware for HandleInertiaRequests {
         let user: Option<User> = request.user().await?;
 
         Ok(props! {
-            name => laravel::config().app.name.clone(),
+            app_name => laravel::config().app.name.clone(),
             auth => json!({
                 "user": user.map(|user| json!({ "id": user.id, "name": user.name, "email": user.email })),
                 // Only for showing the link. The admin routes check for themselves.

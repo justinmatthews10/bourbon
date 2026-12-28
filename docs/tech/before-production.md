@@ -30,11 +30,12 @@ they are safe to run again. `bin/setup-secrets` asks before it starts, and only 
    production set `DATABASE_ROLES_PRODUCTION`: a release refuses to run without it. A role's rights reach tables that later migrations make.
 6. **Backups.** Make an R2 key for `db-backups` only (read and write), run `bin/setup-secrets backup`, then start `backup.yml` by
    hand once. When that is green, set the GitHub variable `NIGHTLY_BACKUPS` to `on`: every night at 3:17 am Eastern (4:17 in summer).
-7. **Turn on email (story 0.4).** Needs a domain, so it waits for the app's name. Verify the domain in Resend, run
-   `bin/setup-secrets mail` with a key that can only send, and set `MAIL_FROM_ADDRESS_PRODUCTION`. Without it, reset emails are
-   only written to the log. Cloud Run stops the processor once a page has answered, so everyone who asks for a reset waits 3
-   seconds (`RESET_EMAIL_WAIT_MS`) while the email leaves. The alternative, `--no-cpu-throttling`, costs about $45 a month for each
-   copy of the app that stays awake, which the uptime check would cause. A failed send isn't retried: the person asks again.
+7. **Email (story 0.4) starts switched off.** Nothing gets bought (the user, 2026-12-27), so there is no domain, and Resend sends
+   to other people only from a domain you own. Google login works without email. Before launch the app must say so: today
+   "Forgot password?" promises an email even when none can be sent (**to build**).
+   To turn it on for free later: a separate Gmail account with an app password. See "Email without a domain" below.
+   Cloud Run stops the processor once a page has answered, so with email on, everyone who asks for a reset waits 3 seconds
+   (`RESET_EMAIL_WAIT_MS`) while the email leaves. `--no-cpu-throttling` would cost about $45 a month. A failed send isn't retried.
 8. **Turn on Google login.** As in `staging-setup.md`, with a `bourbon-prod` client, the production address, and the GitHub
    variable `GOOGLE_CLIENT_ID_PRODUCTION`.
 9. **Put the bourbon catalog on the hosted site.** The container has the drafts and the approved list. Staging does this
@@ -62,8 +63,40 @@ they are safe to run again. `bin/setup-secrets` asks before it starts, and only 
    runs still needs them. After it, rolling back to a version from before step 5 no longer works.
 
 **The name** is Bourbon Rack for now (`decisions.md` L). `app_name` in `bin/project.sh` is the only place for the hosted app's name.
-Google's login screen still says "Bourbon": change it under Branding in the Google Auth Platform, once there is a domain. An own domain goes in the GitHub variable
-`SITE_HOST_PRODUCTION`; the address that Google gave the app keeps working beside it. Accounts and buckets made here have neutral names.
+Google's login screen still says "Bourbon": change it under Branding in the Google Auth Platform. The live site uses the free address that Google gives it. If
+there is ever a domain, it goes in the GitHub variable `SITE_HOST_PRODUCTION`, and the free address keeps working beside it. Accounts and buckets made here have neutral names.
+
+## What it costs: aim for $0 a month
+Free amounts per month, looked up on 2026-12-27, for about 20 friends. The estimates are ours.
+
+| Service | Free | We'd use | What could cost money |
+|---|---|---|---|
+| Cloud Run | 2 million requests, 180,000 processor-seconds, 360,000 GiB-seconds, 1 GB sent out from North America | a few percent | Nonstop traffic: $0.000024 per processor-second, so at most about $125 for two copies busy all month |
+| Neon (staging and production together) | 100 hours of a full processor (about 400 hours awake at the smallest size), 1 GB, 5 GB sent out | awake while someone uses it, plus the hourly clean-up | Nothing. Over the limit the database stops until the next month |
+| R2 | 10 GB, 1 million writes, 10 million reads | backups under 1 GB; a photo is at most 2 MB, so about 5,000 photos fit | Over 10 GB: $0.015 per GB |
+| Artifact Registry (app images) | 0.5 GB | 0.36 GB now, more once production has its own | $0.10 per GB: a few cents |
+| Secret Manager | 6 secret versions, 10,000 reads | 8 now, about 17 with every step here | $0.06 each: about $0.65. **To build:** one secret per account, so 5 in all and $0 |
+| Logs, uptime check | 50 GiB, 1 million checks | well under 1% | Google may charge for alerts from September 2027 |
+| GitHub Actions (private repository) | 2,000 minutes | 244 in December so far; backups add about 60 | Stops at the limit while the spending limit is $0 (check it once under Billing) |
+
+Google has no hard spending limit. What holds costs down: at most 2 copies of each app (`--max-instances 2`), and the $1 budget that
+emails at 50%, 90% and 100%. An alert doesn't stop anything, so on an unexpected one, look the same day.
+
+Sources: [Cloud Run](https://cloud.google.com/run/pricing), [Neon](https://neon.com/faqs/free-plan-limits-and-quotas),
+[R2](https://developers.cloudflare.com/r2/pricing/), [Artifact Registry](https://cloud.google.com/artifact-registry/pricing),
+[Secret Manager](https://cloud.google.com/secret-manager/pricing), [logs and checks](https://cloud.google.com/products/observability/pricing),
+[GitHub](https://github.com/pricing).
+
+## Email without a domain
+| | Works for | Limit | Against it |
+|---|---|---|---|
+| **Off, Google login only** (start here) | everyone with a Google account | none | Someone with only a password who forgets it can't get back in by themselves |
+| **Separate Gmail account, app password** (next) | everyone | [500 a day](https://support.google.com/mail/answer/22839), maybe less through an app | Google advises against app passwords and can lock an account that sends oddly. The framework has no SMTP (the usual way to hand over email), so we'd add a small part for it |
+| Brevo, checking one address | everyone | 300 a day | It [replaces a Gmail sender](https://help.brevo.com/hc/en-us/articles/14925263522578) with an address of its own, which looks like a scam in a password email |
+| SMTP2GO, checking one address | not with Gmail, probably | | [Refuses addresses whose provider protects them](https://support.smtp2go.com/hc/en-gb/articles/9150216032537), as Gmail does |
+| Resend without a domain | only the account's owner | 100 a day | No use for other people |
+
+Use a new Gmail account, never a personal one: its app password opens the whole mailbox. Port 465 or 587 is open from Google Cloud.
 
 **Left as it is:** someone who can push a `staging/**` branch can also store images, including ones tagged as tested. Branch
 protection needs a paid GitHub plan, and only the owner can push today.
