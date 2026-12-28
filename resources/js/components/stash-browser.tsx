@@ -25,6 +25,7 @@ import {
 import { useStashDetails } from '@/lib/stash-details';
 import { useStashView, type StashView } from '@/lib/stash-view';
 import { useWanted } from '@/lib/stash-wanted';
+import type { Stoppers } from '@/lib/stoppers';
 import { useWide } from '@/lib/wide';
 import type { ShelfState } from '@/types/shelf';
 
@@ -36,6 +37,7 @@ export interface Stash {
     /** `null` for what a friend keeps private. */
     totals: Record<ShelfState, number | null>;
     bourbons: { data: StashBourbon[]; total: number; current_page: number; last_page: number };
+    stoppers: Stoppers;
 }
 
 interface StashBrowserProps {
@@ -53,7 +55,7 @@ interface StashBrowserProps {
 /** Someone's stash with its search, tabs, filters, list or grid, and details: the person's own, or a friend's. */
 export function StashBrowser({ asked, stash, whose = MINE, heading, extraFilter, empty }: StashBrowserProps) {
     const { tab, q, filters } = asked;
-    const { sort, choices, totals, bourbons } = stash;
+    const { sort, choices, totals, bourbons, stoppers } = stash;
     const [typed, setTyped] = useState(q);
     const { wanted, sort: nextSort, addsStep } = useWanted(asked, typed);
     const states = shelfStates.filter((state) => totals[state] !== null);
@@ -116,14 +118,21 @@ export function StashBrowser({ asked, stash, whose = MINE, heading, extraFilter,
                     </StashFilters>
                 )}
                 {q ? (
-                    <StashSearchResults asked={asked} wanted={wanted} bourbons={found} whose={whose} />
+                    <StashSearchResults
+                        asked={asked}
+                        wanted={wanted}
+                        bourbons={found}
+                        stoppers={stoppers}
+                        whose={whose}
+                    />
                 ) : inGrid ? (
-                    <StashGrid bourbons={found} details={details} whose={whose} />
+                    <StashGrid bourbons={found} stoppers={stoppers} details={details} whose={whose} />
                 ) : browsing && onWishlist ? (
                     <Wishlist bourbons={found} whose={whose} onPreview={details.preview} />
                 ) : browsing ? (
                     <StashList
                         bourbons={found}
+                        stoppers={stoppers}
                         whose={whose}
                         alwaysFinished={filters.status === 'finished'}
                         onPreview={details.preview}
@@ -140,9 +149,15 @@ export function StashBrowser({ asked, stash, whose = MINE, heading, extraFilter,
                     address={(page) => stashAddress(wanted, page)}
                 />
             </div>
-            {browsing && wide && <DockedDetails details={details} canKeep={inGrid} whose={whose} />}
+            {browsing && wide && <DockedDetails details={details} stoppers={stoppers} canKeep={inGrid} whose={whose} />}
             {inGrid && !wide && details.kept && (
-                <DetailsSheet key={details.kept.id} bourbon={details.kept} whose={whose} onClose={details.close} />
+                <DetailsSheet
+                    key={details.kept.id}
+                    bourbon={details.kept}
+                    stoppers={stoppers}
+                    whose={whose}
+                    onClose={details.close}
+                />
             )}
         </div>
     );

@@ -3,8 +3,8 @@
 use laravel::db;
 use laravel::model::update;
 
-use crate::models::{Product, ShelfEntry};
-use crate::stash::shelf;
+use crate::models::{Bottle, Product, ShelfEntry};
+use crate::stash::{shelf, stoppers};
 
 /// How many people have this bourbon on their shelf.
 pub async fn people_with(product: &Product) -> laravel::Result<u64> {
@@ -19,6 +19,9 @@ pub async fn people_with(product: &Product) -> laravel::Result<u64> {
 pub async fn move_to_kept(from: &Product, kept: &Product) -> laravel::Result<()> {
     move_entries(from.id, kept.id).await?;
     move_bottles_and_tastings(from.id, kept.id).await?;
+    if !stoppers::has_letter(kept) {
+        update!(Bottle::query().filter(Bottle::product_id.eq(kept.id)) { stopper_letter: None }).await?;
+    }
     shelf::follow_bottles(ShelfEntry::query().filter(ShelfEntry::product_id.eq(kept.id))).await
 }
 

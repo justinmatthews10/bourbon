@@ -15,7 +15,7 @@ mod user;
 
 pub use api_token::ApiToken;
 pub use block::Block;
-pub use bottle::{Bottle, BottleFactory, BottleStatus};
+pub use bottle::{Bottle, BottleFactory, BottleStatus, StopperLetter};
 pub use flavor_tag::{FlavorFamily, FlavorTag};
 pub use friendship::{Friendship, FriendshipState};
 pub use image::{Image, ImageFactory, ImageKind};

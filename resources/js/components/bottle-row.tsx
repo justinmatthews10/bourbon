@@ -33,7 +33,12 @@ function Days({ bottle }: { bottle: Bottle }) {
 }
 
 function Facts({ bottle }: { bottle: Bottle }) {
-    const facts = [`${bottle.size_ml} ml`, bottle.price && `$${bottle.price}`, bottle.store].filter(Boolean);
+    const facts = [
+        `${bottle.size_ml} ml`,
+        bottle.price && `$${bottle.price}`,
+        bottle.store,
+        bottle.stopper_letter && `Stopper ${bottle.stopper_letter}`,
+    ].filter(Boolean);
 
     return (
         <>

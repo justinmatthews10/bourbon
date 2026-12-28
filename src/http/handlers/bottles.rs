@@ -8,10 +8,10 @@ use serde_json::json;
 
 use super::catalog;
 use crate::http::Id;
-use crate::models::{Bottle, BottleStatus, Product, ShelfState, User};
+use crate::models::{Bottle, BottleStatus, Product, ShelfState, StopperLetter, User};
 use crate::photos::{self, PhotoLink};
 use crate::stash::bottles::{self, Changes};
-use crate::stash::{as_typed, shelf, shelf_lines};
+use crate::stash::{as_typed, shelf, shelf_lines, stoppers};
 
 const PER_PAGE: u64 = 10;
 
@@ -27,6 +27,7 @@ struct BottleDetails {
     size_ml: i16,
     opened_on: Option<Date>,
     finished_on: Option<Date>,
+    stopper_letter: Option<StopperLetter>,
     photo: Option<PhotoLink>,
 }
 
@@ -41,6 +42,7 @@ impl BottleDetails {
             size_ml: bottle.size_ml,
             opened_on: bottle.opened_on,
             finished_on: bottle.finished_on,
+            stopper_letter: bottle.stopper_letter,
             photo,
         }
     }
@@ -131,6 +133,7 @@ pub async fn edit(user: Authenticated<User>, Params(Id(id)): Params<Id>) -> lara
         props! {
             product => json!({ "id": product.id, "name": product.name }),
             releases => catalog::release_lines(&product),
+            stoppers => other_stoppers(&user, &product, Some(id)).await?,
             bottle => EditedBottle {
                 details: BottleDetails::new(&bottle, photo),
                 release_id: bottle.release_id,
@@ -138,6 +141,19 @@ pub async fn edit(user: Authenticated<User>, Params(Id(id)): Params<Id>) -> lara
             },
         },
     ))
+}
+
+/// The letters someone has already, for choosing the one of another bottle. `None` if this whiskey's has none.
+pub(super) async fn other_stoppers(
+    user: &User,
+    product: &Product,
+    bottle_id: Option<u64>,
+) -> laravel::Result<Option<Vec<StopperLetter>>> {
+    if !stoppers::has_letter(product) {
+        return Ok(None);
+    }
+    let found = stoppers::of(user, bottle_id).await?;
+    Ok(Some(found.into_iter().map(|stopper| stopper.letter).collect()))
 }
 
 #[laravel::input]

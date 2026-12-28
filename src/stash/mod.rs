@@ -12,6 +12,7 @@ pub mod merge;
 mod new_bottles;
 mod releases;
 pub mod shelf;
+pub mod stoppers;
 pub mod tastings;
 
 pub use lines::{ShelfLine, shelf_lines};

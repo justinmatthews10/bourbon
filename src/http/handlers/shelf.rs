@@ -11,6 +11,7 @@ use crate::models::{Product, ShelfState, User};
 use crate::photos;
 use crate::stash::ShelfLine;
 use crate::stash::listing::{Asked, Shelf};
+use crate::stash::stoppers::{self, Stopper};
 
 /// The same in the list and the grid, so changing the view keeps the place. It fills rows of 5 and of 8.
 const PER_PAGE: u64 = 40;
@@ -34,6 +35,8 @@ pub(super) struct Row {
     my_rating: Option<String>,
     /// A link to their own photo of one of their bottles. Friends never get one.
     my_photo_url: Option<String>,
+    /// Whether its stopper has a letter that counts toward the set.
+    has_stopper_letter: bool,
     #[serde(flatten)]
     line: Option<ShelfLine>,
 }
@@ -52,6 +55,7 @@ pub async fn index(user: Authenticated<User>, Query(asked): Query<Asked>) -> lar
     let page = one_page(&shelf.bourbons(&asked)).await?;
 
     let my_photos = photos::of_bourbons(&user, &ids_on(&page)).await?;
+    let stoppers = stoppers_for(&shelf, &page).await?;
     let bourbons = rows(&shelf, page, my_photos).await?;
 
     Ok(inertia::render(
@@ -64,6 +68,7 @@ pub async fn index(user: Authenticated<User>, Query(asked): Query<Asked>) -> lar
             choices => shelf.choices().await?,
             totals => totals(&shelf).await?,
             bourbons,
+            stoppers,
         },
     ))
 }
@@ -84,8 +89,18 @@ pub(super) async fn rows(
         my_photo_url: own_photos.remove(&product.id),
         line: lines.remove(&product.id),
         mashbill: Mashbill::of(&product),
+        has_stopper_letter: stoppers::has_letter(&product),
         product: ProductSummary::new(&product, photo_urls.remove(&product.id)),
     }))
+}
+
+/// The set, if there's a whiskey on the page to show it with.
+pub(super) async fn stoppers_for(shelf: &Shelf, page: &Paginator<Product>) -> laravel::Result<Option<Vec<Stopper>>> {
+    if page.items().iter().any(stoppers::has_letter) {
+        shelf.stoppers().await
+    } else {
+        Ok(None)
+    }
 }
 
 pub(super) fn ids_on(page: &Paginator<Product>) -> Vec<u64> {

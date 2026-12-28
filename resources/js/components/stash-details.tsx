@@ -8,15 +8,18 @@ import { StashActions } from '@/components/stash-actions';
 import { YourSide } from '@/components/stash-list';
 import { StashPicture } from '@/components/stash-picture';
 import { describeStars, Stars } from '@/components/stars';
+import { StopperSet } from '@/components/stopper-set';
 import { Button } from '@/components/ui/button';
 import { describeAge, describeMashbill, styleNames } from '@/lib/bourbon';
 import { describeShelf } from '@/lib/shelf';
 import { MINE, type StashBourbon, type Whose } from '@/lib/stash';
 import { slotId, type StashDetails } from '@/lib/stash-details';
+import type { Stoppers } from '@/lib/stoppers';
 import { cn } from '@/lib/utils';
 
 interface FactsProps {
     bourbon: StashBourbon;
+    stoppers: Stoppers;
     /** Not beside a list: the same buttons are in its rows. */
     withActions: boolean;
     whose: Whose;
@@ -24,7 +27,7 @@ interface FactsProps {
 }
 
 /** Only what's on the label or in the person's own records, in the order of design.md. */
-function Facts({ bourbon, withActions, whose, headingId }: FactsProps) {
+function Facts({ bourbon, stoppers, withActions, whose, headingId }: FactsProps) {
     const { availability, my_rating: rating } = bourbon;
     // The whiskey's own page shows the bottles and tastings of whoever looks.
     const more = whose.theirs ? 'More about this whiskey' : 'Bottles, tastings and more';
@@ -69,6 +72,9 @@ function Facts({ bourbon, withActions, whose, headingId }: FactsProps) {
                     </p>
                 )}
                 <YourSide bourbon={bourbon} />
+                {bourbon.has_stopper_letter && stoppers && (
+                    <StopperSet key={bourbon.id} stoppers={stoppers} whose={whose} />
+                )}
                 <div className="mt-3 grid gap-2">
                     {withActions && <StashActions bourbon={bourbon} />}
                     <Link
@@ -89,13 +95,14 @@ function Facts({ bourbon, withActions, whose, headingId }: FactsProps) {
 
 interface DockedDetailsProps {
     details: StashDetails;
+    stoppers: Stoppers;
     /** In the grid, where a click keeps one here. */
     canKeep: boolean;
     whose?: Whose;
 }
 
 /** On a wide screen: always there, beside the stash. Dark in light mode too, so everything on it uses the dark colors. */
-export function DockedDetails({ details, canKeep, whose = MINE }: DockedDetailsProps) {
+export function DockedDetails({ details, stoppers, canKeep, whose = MINE }: DockedDetailsProps) {
     const id = React.useId();
     const { shown, kept } = details;
 
@@ -116,6 +123,7 @@ export function DockedDetails({ details, canKeep, whose = MINE }: DockedDetailsP
                     >
                         <Facts
                             bourbon={shown}
+                            stoppers={stoppers}
                             withActions={canKeep && !!kept && !whose.theirs}
                             whose={whose}
                             headingId={id}
@@ -142,12 +150,13 @@ export const DOCKED_ID = 'docked-details';
 
 interface DetailsSheetProps {
     bourbon: StashBourbon;
+    stoppers: Stoppers;
     whose?: Whose;
     onClose: () => void;
 }
 
 /** On a phone or tablet: over the page, from the bottom. */
-export function DetailsSheet({ bourbon, whose = MINE, onClose }: DetailsSheetProps) {
+export function DetailsSheet({ bourbon, stoppers, whose = MINE, onClose }: DetailsSheetProps) {
     const id = React.useId();
     const dialog = React.useRef<HTMLDialogElement>(null);
     const answered = React.useRef(false);
@@ -189,7 +198,7 @@ export function DetailsSheet({ bourbon, whose = MINE, onClose }: DetailsSheetPro
                 </div>
                 {/* The page behind can't be read while this is open. */}
                 <RequestProblem />
-                <Facts bourbon={bourbon} withActions={!whose.theirs} whose={whose} headingId={id} />
+                <Facts bourbon={bourbon} stoppers={stoppers} withActions={!whose.theirs} whose={whose} headingId={id} />
             </div>
         </dialog>
     );

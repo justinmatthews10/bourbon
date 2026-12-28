@@ -5,16 +5,20 @@ import { YourSide } from '@/components/stash-list';
 import { describeStars } from '@/components/stars';
 import { Button } from '@/components/ui/button';
 import { describeShelf } from '@/lib/shelf';
+import { missingLetters, type Stoppers } from '@/lib/stoppers';
 import { countFilters, meansFinished, MINE, type Asked, type StashBourbon, type Whose } from '@/lib/stash';
 
 interface ResultProps {
     bourbon: StashBourbon;
+    stoppers: Stoppers;
     whose: Whose;
     alwaysFinished: boolean;
 }
 
-function Result({ bourbon, whose, alwaysFinished }: ResultProps) {
+function Result({ bourbon, stoppers, whose, alwaysFinished }: ResultProps) {
     const { id, name, brand, state, my_rating: rating } = bourbon;
+    // For the store. A friend's are no shopping list.
+    const missing = !whose.theirs && bourbon.has_stopper_letter && !!stoppers?.length && missingLetters(stoppers);
 
     return (
         <li className="border-b last:border-b-0">
@@ -26,6 +30,11 @@ function Result({ bourbon, whose, alwaysFinished }: ResultProps) {
                 <span className="font-medium wrap-anywhere">{name}</span>
                 {brand !== name && <span className="text-sm wrap-anywhere text-muted-foreground">{brand}</span>}
                 <span data-testid="on-shelf">{describeShelf(state, bourbon, alwaysFinished, whose.theirs)}</span>
+                {missing && (
+                    <span data-testid="stoppers-missing" className="text-sm">
+                        Stoppers: need {missing}
+                    </span>
+                )}
                 {whose.showsStash && (
                     <span data-testid="my-rating" className="text-sm">
                         {rating
@@ -44,11 +53,12 @@ interface StashSearchResultsProps {
     /** With what's in the search box by now. */
     wanted: Asked;
     bourbons: StashBourbon[];
+    stoppers: Stoppers;
     whose?: Whose;
 }
 
 /** The store lookup: every match on the whole shelf, in a plain list. */
-export function StashSearchResults({ asked, wanted, bourbons, whose = MINE }: StashSearchResultsProps) {
+export function StashSearchResults({ asked, wanted, bourbons, stoppers, whose = MINE }: StashSearchResultsProps) {
     const { q, filters } = asked;
     const filtered = countFilters(filters) > 0;
     if (bourbons.length === 0) {
@@ -75,6 +85,7 @@ export function StashSearchResults({ asked, wanted, bourbons, whose = MINE }: St
                 <Result
                     key={bourbon.id}
                     bourbon={bourbon}
+                    stoppers={stoppers}
                     whose={whose}
                     alwaysFinished={meansFinished(q) || filters.status === 'finished'}
                 />

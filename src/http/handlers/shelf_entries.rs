@@ -3,6 +3,7 @@ use laravel::prelude::*;
 use laravel::validation::InvalidInput;
 use serde_json::json;
 
+use super::bottles::other_stoppers;
 use super::catalog;
 use super::shelf::stay_put;
 use crate::catalog::kept_product;
@@ -35,6 +36,7 @@ pub async fn create(
         props! {
             product => json!({ "id": product.id, "name": product.name }),
             releases => catalog::release_lines(&product),
+            stoppers => other_stoppers(&user, &product, None).await?,
             shown,
             shown_newest => bottles::newest(&user, product.id).await?,
             start => start.state,

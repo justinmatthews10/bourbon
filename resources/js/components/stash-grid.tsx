@@ -6,6 +6,7 @@ import { StashPicture } from '@/components/stash-picture';
 import { describeShelf } from '@/lib/shelf';
 import { MINE, type StashBourbon, type Whose } from '@/lib/stash';
 import { slotId, type StashDetails } from '@/lib/stash-details';
+import { countStoppers, stopperLetters, type Stoppers } from '@/lib/stoppers';
 import { cn } from '@/lib/utils';
 import { useWide } from '@/lib/wide';
 
@@ -30,13 +31,15 @@ function moveFocus(event: KeyboardEvent<HTMLUListElement>) {
 
 interface SlotProps {
     bourbon: StashBourbon;
+    stoppers: Stoppers;
     details: StashDetails;
     whose: Whose;
 }
 
-function Slot({ bourbon, details, whose }: SlotProps) {
+function Slot({ bourbon, stoppers, details, whose }: SlotProps) {
     const wide = useWide();
     const { id, name, availability, state } = bourbon;
+    const stopperCount = bourbon.has_stopper_letter && countStoppers(stoppers);
     const kept = details.kept?.id === id;
 
     function press(event: MouseEvent) {
@@ -55,6 +58,7 @@ function Slot({ bourbon, details, whose }: SlotProps) {
                 name,
                 availability && rarityWord(availability),
                 describeShelf(state, bourbon, false, whose.theirs),
+                stopperCount && `stoppers ${stopperCount}`,
             ]
                 .filter(Boolean)
                 .join(', ')}
@@ -73,18 +77,28 @@ function Slot({ bourbon, details, whose }: SlotProps) {
                     <Pips availability={availability} />
                 </span>
             )}
+            {stopperCount && (
+                <span
+                    aria-hidden="true"
+                    data-testid="stopper-tag"
+                    className="absolute -top-2 -right-2 rounded-sm bg-gold px-1 text-[11px] leading-[18px] font-medium text-panel"
+                >
+                    {stoppers?.length}/{stopperLetters.length}
+                </span>
+            )}
         </button>
     );
 }
 
 interface StashGridProps {
     bourbons: StashBourbon[];
+    stoppers: Stoppers;
     details: StashDetails;
     whose?: Whose;
 }
 
 /** One tab as slots. The border and gems show the rarity, the details say it in words. */
-export function StashGrid({ bourbons, details, whose = MINE }: StashGridProps) {
+export function StashGrid({ bourbons, stoppers, details, whose = MINE }: StashGridProps) {
     return (
         <div className="mt-4 rounded-lg border-2 bg-panel p-2.5 min-[360px]:p-3">
             <ul
@@ -94,7 +108,7 @@ export function StashGrid({ bourbons, details, whose = MINE }: StashGridProps) {
             >
                 {bourbons.map((bourbon) => (
                     <li key={bourbon.id}>
-                        <Slot bourbon={bourbon} details={details} whose={whose} />
+                        <Slot bourbon={bourbon} stoppers={stoppers} details={details} whose={whose} />
                     </li>
                 ))}
                 {Array.from({ length: Math.max(0, FEWEST_SLOTS - bourbons.length) }, (_, index) => (
