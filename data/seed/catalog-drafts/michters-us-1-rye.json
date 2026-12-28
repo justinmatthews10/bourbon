@@ -1,0 +1,13 @@
+{
+    "name": "Michter's US*1 Rye",
+    "brand": "Michter's",
+    "distillery": "Michter's",
+    "styles": ["straight_rye", "single_barrel"],
+    "proof": 84.8,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A single barrel Kentucky rye from Michter's, bottled at 84.8 proof. The brand's roots lie in Pennsylvania, the old home of rye.",
+    "aliases": ["Michter's Single Barrel Rye", "Michter's Straight Rye"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178296", "https://data.iowa.gov/catalog/dataset/1029"]
+}

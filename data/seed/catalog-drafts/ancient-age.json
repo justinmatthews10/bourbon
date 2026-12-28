@@ -1,0 +1,12 @@
+{
+    "name": "Ancient Age",
+    "brand": "Ancient Age",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A budget bourbon from Buffalo Trace Distillery, which itself was once named after this brand. It is bottled at 80 proof and usually found on the bottom shelf.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/152711", "https://data.iowa.gov/catalog/dataset/1029"]
+}

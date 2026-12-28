@@ -1,0 +1,13 @@
+{
+    "name": "Red Spot",
+    "brand": "Spot Whiskeys",
+    "distillery": "Midleton",
+    "styles": ["irish"],
+    "proof": 92,
+    "age": 15,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A fifteen-year-old single pot still whiskey that adds Marsala wine casks to the mix. It is 92 proof.",
+    "aliases": ["Red Spot 15 Year"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

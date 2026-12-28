@@ -1,0 +1,13 @@
+{
+    "name": "David Nicholson 1843",
+    "brand": "David Nicholson",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon", "wheated"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A 100 proof wheated bourbon named after a St. Louis grocer who first sold his own whiskey in the 1840s. It is owned by Lux Row.",
+    "aliases": ["David Nicholson"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Woodinville Straight Rye",
+    "brand": "Woodinville",
+    "distillery": "Woodinville Whiskey",
+    "styles": ["straight_rye"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Washington State rye made only from rye, grown on a single farm in Quincy. It is bottled at 90 proof.",
+    "aliases": ["Woodinville Rye"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

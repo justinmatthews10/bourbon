@@ -1,0 +1,13 @@
+{
+    "name": "WhistlePig 10 Year",
+    "brand": "WhistlePig",
+    "distillery": "WhistlePig",
+    "styles": ["straight_rye"],
+    "proof": 100,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The ten-year-old rye that made the Vermont farm famous, bottled at 100 proof. Much of it began in Canada before finishing in Vermont.",
+    "aliases": ["WhistlePig Small Batch Rye", "WhistlePig 10"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186279", "https://data.iowa.gov/catalog/dataset/1029"]
+}

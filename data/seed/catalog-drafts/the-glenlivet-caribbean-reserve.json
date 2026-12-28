@@ -1,0 +1,17 @@
+{
+    "name": "The Glenlivet Caribbean Reserve",
+    "brand": "The Glenlivet",
+    "distillery": "The Glenlivet",
+    "styles": ["scotch_single_malt"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$",
+    "description": "A sweet Glenlivet finished in casks that held Caribbean rum. It has no age statement.",
+    "aliases": ["Glenlivet Caribbean Reserve"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/178693",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

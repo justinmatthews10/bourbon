@@ -1,0 +1,13 @@
+{
+    "name": "Bulleit Rye",
+    "brand": "Bulleit",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_rye"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A rye whiskey made with 95% rye grain in Indiana and bottled at 90 proof. Its green label is a common sight in cocktail bars.",
+    "aliases": ["Bulleit 95 Rye", "Bulleit 95"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/179360", "https://data.iowa.gov/catalog/dataset/1029"]
+}

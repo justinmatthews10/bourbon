@@ -1,0 +1,17 @@
+{
+    "name": "Laphroaig 10 Year",
+    "brand": "Laphroaig",
+    "distillery": "Laphroaig",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": 10,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$",
+    "description": "An Islay malt that people love or hate for its smoke, seaweed and medicine taste. It is ten years old.",
+    "aliases": ["Laphroaig 10"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/179217",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

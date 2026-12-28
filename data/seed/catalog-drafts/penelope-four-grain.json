@@ -1,0 +1,13 @@
+{
+    "name": "Penelope Four Grain",
+    "brand": "Penelope",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_bourbon"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A light 80 proof bourbon blended so that it holds corn, wheat, rye and barley. The brand is named after a founder's daughter.",
+    "aliases": ["Penelope Bourbon", "Penelope Four Grain Straight Bourbon"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

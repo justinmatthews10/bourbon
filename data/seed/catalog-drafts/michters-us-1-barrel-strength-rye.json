@@ -1,0 +1,13 @@
+{
+    "name": "Michter's US*1 Barrel Strength Rye",
+    "brand": "Michter's",
+    "distillery": "Michter's",
+    "styles": ["straight_rye", "single_barrel", "cask_strength"],
+    "proof": 108,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Michter's single barrel rye without the water that brings the regular one down. The proof is written on each bottle and sits around 108 to 110.",
+    "aliases": ["Michter's Barrel Strength Rye"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

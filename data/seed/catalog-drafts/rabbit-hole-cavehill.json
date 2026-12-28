@@ -1,0 +1,17 @@
+{
+    "name": "Rabbit Hole Cavehill",
+    "brand": "Rabbit Hole",
+    "distillery": "Rabbit Hole",
+    "styles": ["straight_bourbon"],
+    "proof": 95,
+    "age": "NAS",
+    "mashbill": { "corn": 70, "rye": 0, "wheat": 10, "barley": 20 },
+    "price_range": "$$$",
+    "description": "A four-grain bourbon from Louisville that uses malted wheat and honey-malted barley beside its corn. It is bottled at 95 proof.",
+    "aliases": ["Cavehill"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/178791",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.rabbitholedistillery.com/pages/beyond-the-label"
+    ]
+}

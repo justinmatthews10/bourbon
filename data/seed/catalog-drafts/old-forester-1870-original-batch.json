@@ -1,0 +1,17 @@
+{
+    "name": "Old Forester 1870 Original Batch",
+    "brand": "Old Forester",
+    "distillery": "Old Forester",
+    "styles": ["straight_bourbon"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": { "corn": 72, "rye": 18, "wheat": 0, "barley": 10 },
+    "price_range": "$$",
+    "description": "A tribute to the first Old Forester, which George Garvin Brown blended from three distilleries. It is the gentlest of the Whiskey Row series at 90 proof.",
+    "aliases": ["OF 1870"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/177676",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.oldforester.com/products/old-forester-86-proof/"
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Powers Gold Label",
+    "brand": "Powers",
+    "distillery": "Midleton",
+    "styles": ["irish"],
+    "proof": 86.4,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A bold blend with plenty of spicy pot still whiskey. It has long been a pub favorite in Ireland.",
+    "aliases": ["Powers", "Powers Gold"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/166756"]
+}

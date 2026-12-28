@@ -1,0 +1,13 @@
+{
+    "name": "Crown Royal",
+    "brand": "Crown Royal",
+    "distillery": "Crown Royal",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "The best-selling Canadian whisky in the United States, famous for its purple bag. It was created for a royal visit in 1939.",
+    "aliases": ["Crown Royal Deluxe", "Crown Royal Fine De Luxe"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

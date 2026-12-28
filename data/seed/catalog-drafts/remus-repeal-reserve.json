@@ -1,0 +1,13 @@
+{
+    "name": "Remus Repeal Reserve",
+    "brand": "Remus",
+    "distillery": "Ross & Squibb (MGP)",
+    "styles": ["straight_bourbon", "high_rye"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A yearly blend of older high-rye bourbons, released to mark the end of Prohibition. Each series has its own number and mix of years.",
+    "aliases": ["George Remus Repeal Reserve"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Redemption High Rye Bourbon",
+    "brand": "Redemption",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_bourbon", "high_rye"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A bourbon with more than a third rye in its recipe, distilled in Indiana. It is bottled at 92 proof.",
+    "aliases": ["Redemption High-Rye"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186092", "https://data.iowa.gov/catalog/dataset/1029"]
+}

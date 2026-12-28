@@ -1,0 +1,13 @@
+{
+    "name": "Breckenridge Bourbon",
+    "brand": "Breckenridge",
+    "distillery": "Breckenridge Distillery",
+    "styles": ["bourbon"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A high-rye style bourbon blended in the ski town of Breckenridge, Colorado, and cut with local mountain water. It is bottled at 86 proof.",
+    "aliases": ["Breckenridge Bourbon Whiskey"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/184580", "https://data.iowa.gov/catalog/dataset/1029"]
+}

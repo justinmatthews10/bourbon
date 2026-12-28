@@ -1,0 +1,13 @@
+{
+    "name": "Old Charter 8",
+    "brand": "Old Charter",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "An old Kentucky brand now made at Buffalo Trace. The 8 used to be an age statement, but today it is only part of the name.",
+    "aliases": ["Old Charter"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

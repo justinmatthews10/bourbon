@@ -1,0 +1,13 @@
+{
+    "name": "Uncle Nearest 1856",
+    "brand": "Uncle Nearest",
+    "distillery": "sourced (Tennessee)",
+    "styles": ["tennessee"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A 100 proof Tennessee whiskey named after Nathan \"Nearest\" Green, a formerly enslaved man who was Jack Daniel's first master distiller.",
+    "aliases": ["Uncle Nearest Premium Aged"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

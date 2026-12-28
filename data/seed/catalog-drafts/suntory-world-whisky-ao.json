@@ -1,0 +1,13 @@
+{
+    "name": "Suntory World Whisky Ao",
+    "brand": "Suntory",
+    "distillery": "Suntory",
+    "styles": ["world_whisky"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A blend of whiskies from Suntory's distilleries in five countries: Japan, Scotland, Ireland, Canada and the United States.",
+    "aliases": ["Ao World Whisky"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

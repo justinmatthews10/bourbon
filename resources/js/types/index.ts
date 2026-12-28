@@ -15,7 +15,19 @@ export type Style =
     | 'high_rye'
     | 'small_batch'
     | 'single_barrel'
-    | 'cask_strength';
+    | 'cask_strength'
+    | 'rye_whiskey'
+    | 'straight_rye'
+    | 'tennessee'
+    | 'wheat_whiskey'
+    | 'american_single_malt'
+    | 'american_whiskey'
+    | 'scotch_single_malt'
+    | 'scotch_blended'
+    | 'irish'
+    | 'canadian'
+    | 'japanese'
+    | 'world_whisky';
 
 /** How hard a bourbon is to find. The app shows it as rarity. */
 export type Availability = 'everyday' | 'wide' | 'limited' | 'allocated' | 'discontinued';

@@ -1,0 +1,13 @@
+{
+    "name": "Joseph Magnus Cigar Blend",
+    "brand": "Joseph Magnus",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_bourbon", "small_batch"],
+    "proof": 110,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A small batch blend of older bourbons finished in Armagnac, sherry and cognac casks. It was made to be sipped with a cigar, and each batch has its own number.",
+    "aliases": ["JMCB"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

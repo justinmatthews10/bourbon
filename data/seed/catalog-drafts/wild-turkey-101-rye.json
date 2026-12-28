@@ -1,0 +1,13 @@
+{
+    "name": "Wild Turkey 101 Rye",
+    "brand": "Wild Turkey",
+    "distillery": "Wild Turkey",
+    "styles": ["straight_rye"],
+    "proof": 101,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A Kentucky rye at Wild Turkey's favorite strength. It is a spicy, low-priced standby for cocktails.",
+    "aliases": ["WT101 Rye"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/176253", "https://data.iowa.gov/catalog/dataset/1029"]
+}

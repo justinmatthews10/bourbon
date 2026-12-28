@@ -1,0 +1,13 @@
+{
+    "name": "Jameson Black Barrel",
+    "brand": "Jameson",
+    "distillery": "Midleton",
+    "styles": ["irish"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Jameson with more pot still whiskey, aged partly in barrels charred a second time. It is sweeter and richer than the standard one.",
+    "aliases": ["Jameson Select Reserve"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178628", "https://data.iowa.gov/catalog/dataset/1029"]
+}

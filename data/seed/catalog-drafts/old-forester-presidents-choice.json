@@ -1,0 +1,13 @@
+{
+    "name": "Old Forester President's Choice",
+    "brand": "Old Forester",
+    "distillery": "Brown-Forman",
+    "styles": ["straight_bourbon", "single_barrel"],
+    "proof": 125,
+    "age": 7,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A single barrel bourbon chosen by Old Forester's president and sold in tiny numbers. The idea goes back to the early 1960s.",
+    "aliases": ["President's Choice"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/179478"]
+}

@@ -1,0 +1,16 @@
+{
+    "name": "Westward Stout Cask",
+    "brand": "Westward",
+    "distillery": "Westward",
+    "styles": ["american_single_malt"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$",
+    "description": "Westward's single malt finished in barrels that held stout from local breweries. It is 92 proof.",
+    "aliases": ["Westward Stout Cask Finish"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.ttb.gov/public-information/featured-stories/ttb-establishes-american-single-malt-whisky-standard-identity"
+    ]
+}

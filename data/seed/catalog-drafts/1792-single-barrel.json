@@ -1,0 +1,12 @@
+{
+    "name": "1792 Single Barrel",
+    "brand": "1792",
+    "distillery": "Barton 1792 Distillery",
+    "styles": ["straight_bourbon", "single_barrel"],
+    "proof": 98.6,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A single barrel version of 1792 from Barton in Bardstown, Kentucky, bottled at 98.6 proof. Each bottle comes from one barrel, so two bottles can taste a little different.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/175257", "https://data.iowa.gov/catalog/dataset/1029"]
+}

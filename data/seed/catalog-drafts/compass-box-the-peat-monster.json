@@ -1,0 +1,17 @@
+{
+    "name": "Compass Box The Peat Monster",
+    "brand": "Compass Box",
+    "distillery": "Compass Box",
+    "styles": ["scotch_blended"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$",
+    "description": "A mix of smoky single malts from London blender Compass Box. It is 92 proof.",
+    "aliases": ["Peat Monster"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/171829",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Joseph Magnus Straight Bourbon",
+    "brand": "Joseph Magnus",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_bourbon"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A bourbon finished in sherry and cognac casks and bottled at 100 proof. The brand was brought back by a great-grandson of the first Joseph Magnus.",
+    "aliases": ["Joseph Magnus Bourbon"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/171779", "https://data.iowa.gov/catalog/dataset/1029"]
+}

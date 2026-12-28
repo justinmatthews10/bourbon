@@ -1,0 +1,13 @@
+{
+    "name": "Penderyn Madeira",
+    "brand": "Penderyn",
+    "distillery": "Penderyn",
+    "styles": ["world_whisky"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The house style of Penderyn, the distillery that brought whisky making back to Wales. It is finished in Madeira casks.",
+    "aliases": ["Penderyn Madeira Finish"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

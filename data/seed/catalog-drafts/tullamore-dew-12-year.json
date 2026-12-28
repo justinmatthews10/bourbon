@@ -1,0 +1,13 @@
+{
+    "name": "Tullamore D.E.W. 12 Year",
+    "brand": "Tullamore D.E.W.",
+    "distillery": "Tullamore",
+    "styles": ["irish"],
+    "proof": 80,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A twelve-year-old Tullamore blend aged in bourbon and sherry casks.",
+    "aliases": ["Tullamore Dew 12 Special Reserve"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/176073", "https://data.iowa.gov/catalog/dataset/1029"]
+}

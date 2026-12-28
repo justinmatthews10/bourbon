@@ -1,0 +1,13 @@
+{
+    "name": "WhistlePig 12 Year Old World",
+    "brand": "WhistlePig",
+    "distillery": "WhistlePig",
+    "styles": ["rye_whiskey"],
+    "proof": 86,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A twelve-year-old rye finished in Madeira, Sauternes and port casks. It is bottled at 86 proof.",
+    "aliases": ["WhistlePig 12", "Old World Rye"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186278", "https://data.iowa.gov/catalog/dataset/1029"]
+}

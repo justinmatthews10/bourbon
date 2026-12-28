@@ -51,7 +51,7 @@ pub async fn catalog_approve(
             Err(error) if review::is_name_taken(&error) => {
                 refused += 1;
                 console.error(format!(
-                    "{file}: The catalog already has a bourbon with this brand and name."
+                    "{file}: The catalog already has a whiskey with this brand and name."
                 ));
             }
             Err(error) => return Err(error),

@@ -1,0 +1,13 @@
+{
+    "name": "Jameson",
+    "brand": "Jameson",
+    "distillery": "Midleton",
+    "styles": ["irish"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "The world's best-selling Irish whiskey, a smooth, triple-distilled blend made in County Cork.",
+    "aliases": ["Jameson Irish Whiskey", "Jameson Original"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/181428", "https://data.iowa.gov/catalog/dataset/1029"]
+}

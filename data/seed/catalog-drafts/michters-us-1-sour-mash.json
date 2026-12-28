@@ -1,0 +1,13 @@
+{
+    "name": "Michter's US*1 Sour Mash",
+    "brand": "Michter's",
+    "distillery": "Michter's",
+    "styles": ["american_whiskey", "small_batch"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A whiskey that is neither quite bourbon nor quite rye, so its label just says sour mash. It brings back the best-selling style of the old Michter's distillery.",
+    "aliases": ["Michter's Sour Mash Whiskey"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178295", "https://data.iowa.gov/catalog/dataset/1029"]
+}

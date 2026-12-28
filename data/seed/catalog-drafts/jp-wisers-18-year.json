@@ -1,0 +1,13 @@
+{
+    "name": "J.P. Wiser's 18 Year",
+    "brand": "J.P. Wiser's",
+    "distillery": "Hiram Walker",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": 18,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "An eighteen-year-old corn-based Canadian whisky, light in style and aged in Ontario.",
+    "aliases": ["JP Wiser's 18"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

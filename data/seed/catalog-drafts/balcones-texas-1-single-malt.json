@@ -1,0 +1,16 @@
+{
+    "name": "Balcones Texas 1 Single Malt",
+    "brand": "Balcones",
+    "distillery": "Balcones",
+    "styles": ["american_single_malt"],
+    "proof": 106,
+    "age": "NAS",
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$",
+    "description": "A rich single malt from Waco, Texas, bottled at 106 proof. Its wins over older Scotches put Texas on the whisky map.",
+    "aliases": ["Balcones 1", "Balcones Texas Single Malt"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.ttb.gov/public-information/featured-stories/ttb-establishes-american-single-malt-whisky-standard-identity"
+    ]
+}

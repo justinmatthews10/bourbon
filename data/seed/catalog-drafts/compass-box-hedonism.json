@@ -1,0 +1,13 @@
+{
+    "name": "Compass Box Hedonism",
+    "brand": "Compass Box",
+    "distillery": "Compass Box",
+    "styles": ["scotch_blended"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A blend made only of grain whiskies, which is very uncommon for a Scotch. It is sweet, light and released once a year.",
+    "aliases": ["Hedonism"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

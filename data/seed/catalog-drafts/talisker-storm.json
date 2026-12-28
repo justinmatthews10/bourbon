@@ -1,0 +1,15 @@
+{
+    "name": "Talisker Storm",
+    "brand": "Talisker",
+    "distillery": "Talisker",
+    "styles": ["scotch_single_malt"],
+    "proof": 91.6,
+    "age": "NAS",
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$",
+    "description": "A Talisker with the smoke and pepper turned up and no age statement. It is 91.6 proof.",
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

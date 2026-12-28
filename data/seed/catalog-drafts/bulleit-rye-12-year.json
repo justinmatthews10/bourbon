@@ -1,0 +1,12 @@
+{
+    "name": "Bulleit Rye 12 Year",
+    "brand": "Bulleit",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_rye"],
+    "proof": 92,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A twelve-year-old version of Bulleit's 95% rye whiskey, bottled at 92 proof. It is a limited release.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

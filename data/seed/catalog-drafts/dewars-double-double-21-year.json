@@ -1,0 +1,13 @@
+{
+    "name": "Dewar's Double Double 21 Year",
+    "brand": "Dewar's",
+    "distillery": "John Dewar & Sons",
+    "styles": ["scotch_blended"],
+    "proof": 92,
+    "age": 21,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A twenty-one-year-old blend put through four stages of aging. It is 92 proof.",
+    "aliases": ["Dewar's Double Double 21"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

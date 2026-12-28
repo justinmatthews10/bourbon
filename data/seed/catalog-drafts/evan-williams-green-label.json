@@ -1,0 +1,13 @@
+{
+    "name": "Evan Williams Green Label",
+    "brand": "Evan Williams",
+    "distillery": "Heaven Hill",
+    "styles": ["straight_bourbon"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "The lightest and usually cheapest Evan Williams, bottled at 80 proof.",
+    "aliases": ["Evan Williams Green"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/175406", "https://data.iowa.gov/catalog/dataset/1029"]
+}

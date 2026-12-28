@@ -1,0 +1,13 @@
+{
+    "name": "Michter's US*1 Toasted Barrel Finish Bourbon",
+    "brand": "Michter's",
+    "distillery": "Michter's",
+    "styles": ["straight_bourbon"],
+    "proof": 91.4,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Michter's small batch bourbon finished in a second barrel that has been toasted but not charred. It helped start the trend for toasted finishes.",
+    "aliases": ["Michter's Toasted Barrel Bourbon"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

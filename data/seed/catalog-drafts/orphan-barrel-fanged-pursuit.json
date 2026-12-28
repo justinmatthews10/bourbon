@@ -1,0 +1,13 @@
+{
+    "name": "Orphan Barrel Fanged Pursuit",
+    "brand": "Orphan Barrel",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["bourbon"],
+    "proof": 92,
+    "age": 17,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A seventeen-year-old bourbon from Diageo's Orphan Barrel series, which bottles old barrels from its warehouses under one-time names.",
+    "aliases": ["Fanged Pursuit"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Russell's Reserve 15 Year",
+    "brand": "Russell's Reserve",
+    "distillery": "Wild Turkey",
+    "styles": ["straight_bourbon", "cask_strength"],
+    "proof": 117.2,
+    "age": 15,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A fifteen-year-old Wild Turkey bourbon bottled at barrel proof, 117.2. It first came out in 2024 as a step above the thirteen-year-old.",
+    "aliases": ["RR15"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186076", "https://data.iowa.gov/catalog/dataset/1029"]
+}

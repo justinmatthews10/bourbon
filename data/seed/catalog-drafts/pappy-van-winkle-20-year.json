@@ -1,0 +1,13 @@
+{
+    "name": "Pappy Van Winkle 20 Year",
+    "brand": "Pappy Van Winkle",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon", "wheated"],
+    "proof": 90.4,
+    "age": 20,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The twenty-year-old wheated bourbon that made Pappy a household name after a famous score in the 1990s. It is bottled at 90.4 proof.",
+    "aliases": ["Pappy 20", "Pappy Van Winkle's Family Reserve 20"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178055", "https://data.iowa.gov/catalog/dataset/1029"]
+}

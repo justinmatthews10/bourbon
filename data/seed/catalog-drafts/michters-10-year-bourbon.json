@@ -1,0 +1,13 @@
+{
+    "name": "Michter's 10 Year Bourbon",
+    "brand": "Michter's",
+    "distillery": "Michter's",
+    "styles": ["straight_bourbon", "single_barrel"],
+    "proof": 94.4,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A ten-year-old single barrel bourbon from Michter's in Louisville, bottled at 94.4 proof. It comes out about once a year and goes quickly.",
+    "aliases": ["Michter's 10"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/185753", "https://data.iowa.gov/catalog/dataset/1029"]
+}

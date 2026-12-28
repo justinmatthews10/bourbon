@@ -1,0 +1,13 @@
+{
+    "name": "Pike Creek 10 Year",
+    "brand": "Pike Creek",
+    "distillery": "Hiram Walker",
+    "styles": ["canadian"],
+    "proof": 84,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A ten-year-old Canadian whisky finished in rum barrels. It is 84 proof.",
+    "aliases": ["Pike Creek"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

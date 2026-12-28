@@ -1,0 +1,12 @@
+{
+    "name": "1792 Sweet Wheat",
+    "brand": "1792",
+    "distillery": "Barton 1792 Distillery",
+    "styles": ["straight_bourbon", "wheated"],
+    "proof": 91.2,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A wheated bourbon from Barton, a distillery better known for spicier recipes with rye. It is released in limited amounts and bottled at 91.2 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178374", "https://data.iowa.gov/catalog/dataset/1029"]
+}

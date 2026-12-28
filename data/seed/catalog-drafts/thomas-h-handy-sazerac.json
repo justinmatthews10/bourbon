@@ -1,0 +1,13 @@
+{
+    "name": "Thomas H. Handy Sazerac",
+    "brand": "Sazerac",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_rye", "cask_strength"],
+    "proof": 127,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The uncut young rye in the yearly Buffalo Trace Antique Collection. It is named after the New Orleans bartender who first put rye in the Sazerac cocktail.",
+    "aliases": ["Thomas Handy", "THH"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,16 @@
+{
+    "name": "Laphroaig 10 Year Cask Strength",
+    "brand": "Laphroaig",
+    "distillery": "Laphroaig",
+    "styles": ["scotch_single_malt", "cask_strength"],
+    "proof": 116,
+    "age": 10,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$$",
+    "description": "The ten-year-old Laphroaig without added water, in numbered yearly batches.",
+    "aliases": ["Laphroaig Cask Strength"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

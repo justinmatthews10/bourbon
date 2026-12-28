@@ -1,0 +1,17 @@
+{
+    "name": "Old Forester 1910 Old Fine Whisky",
+    "brand": "Old Forester",
+    "distillery": "Old Forester",
+    "styles": ["straight_bourbon"],
+    "proof": 93,
+    "age": "NAS",
+    "mashbill": { "corn": 72, "rye": 18, "wheat": 0, "barley": 10 },
+    "price_range": "$$",
+    "description": "A double-barreled bourbon inspired by a 1910 fire that stopped the bottling line and sent the whiskey into second barrels. The second barrel is heavily charred.",
+    "aliases": ["OF 1910"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/177674",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.oldforester.com/products/old-forester-86-proof/"
+    ]
+}

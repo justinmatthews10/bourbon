@@ -1,0 +1,16 @@
+{
+    "name": "Bruichladdich Octomore",
+    "brand": "Bruichladdich",
+    "distillery": "Bruichladdich",
+    "styles": ["scotch_single_malt"],
+    "proof": 118,
+    "age": 5,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$$",
+    "description": "A series that holds the record for the most heavily peated whisky. Each edition is young, strong and has its own number and proof.",
+    "aliases": ["Octomore"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

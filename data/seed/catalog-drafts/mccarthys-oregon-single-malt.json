@@ -1,0 +1,16 @@
+{
+    "name": "McCarthy's Oregon Single Malt",
+    "brand": "McCarthy's",
+    "distillery": "Clear Creek",
+    "styles": ["american_single_malt"],
+    "proof": 100,
+    "age": 6,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$",
+    "description": "The first American single malt of modern times, made in Oregon from Scottish peated barley. This is the six-year-old at 100 proof.",
+    "aliases": ["McCarthys Single Malt"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.ttb.gov/public-information/featured-stories/ttb-establishes-american-single-malt-whisky-standard-identity"
+    ]
+}

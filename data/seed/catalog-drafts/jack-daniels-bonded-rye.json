@@ -1,0 +1,13 @@
+{
+    "name": "Jack Daniel's Bonded Rye",
+    "brand": "Jack Daniel's",
+    "distillery": "Jack Daniel's",
+    "styles": ["straight_rye", "bottled_in_bond"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": { "corn": 18, "rye": 70, "wheat": 0, "barley": 12 },
+    "price_range": "$$",
+    "description": "The 100 proof bonded version of Jack Daniel's rye. It joined the brand's Bonded series after the Tennessee whiskey.",
+    "aliases": ["Jack Daniel's Bottled in Bond Rye"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029", "https://jackdaniels.com/whiskey/single-barrel-rye"]
+}

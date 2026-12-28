@@ -1,0 +1,13 @@
+{
+    "name": "Russell's Reserve 13 Year",
+    "brand": "Russell's Reserve",
+    "distillery": "Wild Turkey",
+    "styles": ["straight_bourbon", "cask_strength"],
+    "proof": 123.8,
+    "age": 13,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A thirteen-year-old barrel proof bourbon from Wild Turkey, made by Eddie Russell. The proof has changed a little from release to release.",
+    "aliases": ["RR13"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

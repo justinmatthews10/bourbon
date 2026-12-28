@@ -1,0 +1,13 @@
+{
+    "name": "Kavalan Distillery Select",
+    "brand": "Kavalan",
+    "distillery": "Kavalan",
+    "styles": ["world_whisky"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A softer, less expensive single malt from Kavalan in Taiwan.",
+    "aliases": ["Kavalan Distillery Select No. 1"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

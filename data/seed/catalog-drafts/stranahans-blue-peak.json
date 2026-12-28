@@ -1,0 +1,16 @@
+{
+    "name": "Stranahan's Blue Peak",
+    "brand": "Stranahan's",
+    "distillery": "Stranahan's",
+    "styles": ["american_single_malt"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$",
+    "description": "A softer Denver single malt that uses a solera, a system in which new whiskey keeps joining old. It is 86 proof.",
+    "aliases": ["Blue Peak"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.ttb.gov/public-information/featured-stories/ttb-establishes-american-single-malt-whisky-standard-identity"
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Nelson's Green Brier Tennessee Whiskey",
+    "brand": "Nelson's Green Brier",
+    "distillery": "Nelson's Green Brier",
+    "styles": ["tennessee"],
+    "proof": 91,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A Nashville whiskey brought back by two brothers whose ancestor ran one of Tennessee's biggest distilleries before Prohibition. The recipe uses wheat, and it is 91 proof.",
+    "aliases": ["Green Brier Tennessee Whiskey"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

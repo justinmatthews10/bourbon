@@ -1,0 +1,17 @@
+{
+    "name": "Jack Daniel's Single Barrel Select",
+    "brand": "Jack Daniel's",
+    "distillery": "Jack Daniel's",
+    "styles": ["tennessee", "single_barrel"],
+    "proof": 94,
+    "age": "NAS",
+    "mashbill": { "corn": 80, "rye": 8, "wheat": 0, "barley": 12 },
+    "price_range": "$$",
+    "description": "Jack Daniel's from one barrel at a time, chosen from the upper floors of the warehouse. It is 94 proof and darker than Old No. 7.",
+    "aliases": ["Jack Daniel's Single Barrel"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/179499",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.jackdaniels.com/articles/our-mash"
+    ]
+}

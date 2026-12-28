@@ -1,0 +1,16 @@
+{
+    "name": "Rabbit Hole Boxergrail",
+    "brand": "Rabbit Hole",
+    "distillery": "Rabbit Hole",
+    "styles": ["straight_rye"],
+    "proof": 95,
+    "age": "NAS",
+    "mashbill": { "corn": 0, "rye": 95, "wheat": 0, "barley": 5 },
+    "price_range": "$$",
+    "description": "A Kentucky rye made with 95% rye grain, named in honor of Louisville's boxing history. It is bottled at 95 proof.",
+    "aliases": ["Boxergrail"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.rabbitholedistillery.com/pages/beyond-the-label"
+    ]
+}

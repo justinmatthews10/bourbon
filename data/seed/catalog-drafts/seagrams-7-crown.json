@@ -1,0 +1,13 @@
+{
+    "name": "Seagram's 7 Crown",
+    "brand": "Seagram's",
+    "distillery": "Seagram's",
+    "styles": ["american_whiskey"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A light American blended whiskey best known as half of a 7 and 7. It was the country's top-selling spirit for years after Prohibition.",
+    "aliases": ["Seagram's 7", "Seven Crown"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/157591", "https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Very Old Barton 100 Proof",
+    "brand": "Very Old Barton",
+    "distillery": "Barton 1792 Distillery",
+    "styles": ["straight_bourbon"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A cheap Kentucky bourbon from Barton with a loyal following at 100 proof. The number 6 on some labels is no longer an age.",
+    "aliases": ["VOB", "VOB 100"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

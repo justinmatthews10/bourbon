@@ -1,0 +1,13 @@
+{
+    "name": "Redbreast 12 Year Cask Strength",
+    "brand": "Redbreast",
+    "distillery": "Midleton",
+    "styles": ["irish", "cask_strength"],
+    "proof": 115,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The twelve-year-old Redbreast without added water, released in numbered batches.",
+    "aliases": ["Redbreast 12 CS"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

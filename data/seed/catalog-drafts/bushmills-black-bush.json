@@ -1,0 +1,13 @@
+{
+    "name": "Bushmills Black Bush",
+    "brand": "Bushmills",
+    "distillery": "Bushmills",
+    "styles": ["irish"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A Bushmills with a lot of malt whiskey in the blend, aged largely in sherry casks. It is rich for its price.",
+    "aliases": ["Black Bush"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/172672", "https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Jack Daniel's 14 Year",
+    "brand": "Jack Daniel's",
+    "distillery": "Jack Daniel's",
+    "styles": ["tennessee"],
+    "proof": 125,
+    "age": 14,
+    "mashbill": { "corn": 80, "rye": 8, "wheat": 0, "barley": 12 },
+    "price_range": "$$$$",
+    "description": "The oldest whiskey in Jack Daniel's age-stated series when it arrived in 2025, bottled at about 125 proof.",
+    "aliases": ["Jack Daniel's 14"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029", "https://www.jackdaniels.com/articles/our-mash"]
+}

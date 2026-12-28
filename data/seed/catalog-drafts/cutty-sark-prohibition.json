@@ -1,0 +1,12 @@
+{
+    "name": "Cutty Sark Prohibition",
+    "brand": "Cutty Sark",
+    "distillery": "Cutty Sark",
+    "styles": ["scotch_blended"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A 100 proof blended Scotch in a black bottle. It honors Captain William McCoy, who smuggled Cutty Sark into America during Prohibition.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

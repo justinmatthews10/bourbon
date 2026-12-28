@@ -1,0 +1,13 @@
+{
+    "name": "Paddy",
+    "brand": "Paddy",
+    "distillery": "Midleton",
+    "styles": ["irish"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A light blend named after Paddy Flaherty, a salesman so well known in Cork's pubs that people asked for his whiskey by his name.",
+    "aliases": ["Paddy Irish Whiskey"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Parker's Heritage Collection",
+    "brand": "Parker's Heritage",
+    "distillery": "Heaven Hill",
+    "styles": ["straight_bourbon"],
+    "proof": 118,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A yearly Heaven Hill release in memory of master distiller Parker Beam, with part of the price going to ALS research. The whiskey is a different kind each year.",
+    "aliases": ["Parkers Heritage", "PHC"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186833", "https://data.iowa.gov/catalog/dataset/1029"]
+}

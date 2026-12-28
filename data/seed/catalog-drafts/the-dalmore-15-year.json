@@ -1,0 +1,16 @@
+{
+    "name": "The Dalmore 15 Year",
+    "brand": "The Dalmore",
+    "distillery": "The Dalmore",
+    "styles": ["scotch_single_malt"],
+    "proof": 80,
+    "age": 15,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$$",
+    "description": "A fifteen-year-old Highland malt finished in three kinds of sherry casks.",
+    "aliases": ["Dalmore 15"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "J.P. Wiser's 42 Year",
+    "brand": "J.P. Wiser's",
+    "distillery": "Hiram Walker",
+    "styles": ["canadian"],
+    "proof": 107,
+    "age": 42,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A forty-two-year-old Wiser's, among the oldest Canadian whiskies sold. It is bottled at about 107 proof.",
+    "aliases": ["Wiser's 42"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

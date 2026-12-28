@@ -1,0 +1,13 @@
+{
+    "name": "Double Eagle Very Rare",
+    "brand": "Eagle Rare",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon"],
+    "proof": 101,
+    "age": 20,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A twenty-year-old bourbon from Buffalo Trace, sold in a crystal decanter with two glass eagles. Only a few hundred are released each year.",
+    "aliases": ["DEVR"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

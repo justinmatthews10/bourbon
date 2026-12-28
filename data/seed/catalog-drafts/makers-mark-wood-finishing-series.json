@@ -1,0 +1,12 @@
+{
+    "name": "Maker's Mark Wood Finishing Series",
+    "brand": "Maker's Mark",
+    "distillery": "Maker's Mark",
+    "styles": ["straight_bourbon", "wheated"],
+    "proof": 111,
+    "age": "NAS",
+    "mashbill": { "corn": 70, "rye": 0, "wheat": 16, "barley": 14 },
+    "price_range": "$$$",
+    "description": "A yearly Maker's Mark finished with a special set of oak staves. Each release aims to bring out one side of the distillery's taste.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029", "https://www.makersmark.com/how-its-made"]
+}

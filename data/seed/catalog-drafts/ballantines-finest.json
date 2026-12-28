@@ -1,0 +1,13 @@
+{
+    "name": "Ballantine's Finest",
+    "brand": "Ballantine's",
+    "distillery": "Ballantine's",
+    "styles": ["scotch_blended"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A light blended Scotch that is huge in Europe. It is 80 proof and low in price.",
+    "aliases": ["Ballantines"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

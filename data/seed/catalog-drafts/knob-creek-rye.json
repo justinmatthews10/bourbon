@@ -1,0 +1,13 @@
+{
+    "name": "Knob Creek Rye",
+    "brand": "Knob Creek",
+    "distillery": "Jim Beam",
+    "styles": ["straight_rye"],
+    "proof": 100,
+    "age": 7,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A 100 proof Kentucky rye from Knob Creek that now carries a seven-year age statement. It is a steady choice for a Manhattan.",
+    "aliases": ["Knob Creek 7 Year Rye"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/179153", "https://data.iowa.gov/catalog/dataset/1029"]
+}

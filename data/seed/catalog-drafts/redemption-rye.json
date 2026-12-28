@@ -1,0 +1,13 @@
+{
+    "name": "Redemption Rye",
+    "brand": "Redemption",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_rye"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A 95% rye whiskey from Indiana at 92 proof. It is low in price and easy to find.",
+    "aliases": ["Redemption Straight Rye"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186091", "https://data.iowa.gov/catalog/dataset/1029"]
+}

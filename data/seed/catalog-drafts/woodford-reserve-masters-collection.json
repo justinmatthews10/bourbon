@@ -1,0 +1,13 @@
+{
+    "name": "Woodford Reserve Master's Collection",
+    "brand": "Woodford Reserve",
+    "distillery": "Woodford Reserve",
+    "styles": ["straight_bourbon"],
+    "proof": 90.4,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A yearly experiment by Woodford Reserve that changes one thing about the usual process, such as the grain, the barrel or the finish.",
+    "aliases": ["Woodford Master's Collection"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

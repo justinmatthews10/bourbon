@@ -1,0 +1,13 @@
+{
+    "name": "WhistlePig HomeStock",
+    "brand": "WhistlePig",
+    "distillery": "WhistlePig",
+    "styles": ["american_whiskey"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A mix of rye, wheat and barley whiskeys from WhistlePig, blended with help from fans during the 2020 lockdown. It is 86 proof.",
+    "aliases": ["HomeStock"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

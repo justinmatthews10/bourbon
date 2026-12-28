@@ -1,0 +1,13 @@
+{
+    "name": "Wild Turkey 101 8 Year",
+    "brand": "Wild Turkey",
+    "distillery": "Wild Turkey",
+    "styles": ["straight_bourbon"],
+    "proof": 101,
+    "age": 8,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Wild Turkey 101 with an eight-year age statement, as the label had decades ago. It was sold only abroad before it returned to the United States.",
+    "aliases": ["Wild Turkey 8 Year"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186075", "https://data.iowa.gov/catalog/dataset/1029"]
+}

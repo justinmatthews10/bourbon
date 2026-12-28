@@ -1,0 +1,13 @@
+{
+    "name": "J.P. Wiser's 24 Year",
+    "brand": "J.P. Wiser's",
+    "distillery": "Hiram Walker",
+    "styles": ["canadian"],
+    "proof": 115,
+    "age": 24,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A twenty-four-year-old Wiser's at high strength, released in small amounts.",
+    "aliases": ["Wiser's 24"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

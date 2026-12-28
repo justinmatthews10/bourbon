@@ -1,0 +1,13 @@
+{
+    "name": "Forty Creek Confederation Oak",
+    "brand": "Forty Creek",
+    "distillery": "Forty Creek",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A Forty Creek finished in barrels made of Canadian white oak. The name points to trees that were already growing when Canada became a country in 1867.",
+    "aliases": ["Forty Creek Confederation Oak Reserve"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

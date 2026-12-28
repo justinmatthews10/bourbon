@@ -1,0 +1,13 @@
+{
+    "name": "Canadian Reserve",
+    "brand": "Canadian Reserve",
+    "distillery": "sourced (Canada)",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "One of the cheapest Canadian whiskies on the shelf, light and meant for mixing.",
+    "aliases": ["Canadian Reserve Whisky"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

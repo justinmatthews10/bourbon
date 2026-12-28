@@ -1,0 +1,13 @@
+{
+    "name": "The Tyrconnell 10 Year Madeira Cask",
+    "brand": "The Tyrconnell",
+    "distillery": "Cooley",
+    "styles": ["irish"],
+    "proof": 92,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A ten-year-old single malt finished in Madeira casks. It is named after a racehorse that won at 100 to 1.",
+    "aliases": ["Tyrconnell Madeira"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

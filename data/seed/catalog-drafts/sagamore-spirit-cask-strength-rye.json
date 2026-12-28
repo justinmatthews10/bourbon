@@ -1,0 +1,13 @@
+{
+    "name": "Sagamore Spirit Cask Strength Rye",
+    "brand": "Sagamore Spirit",
+    "distillery": "Sagamore Spirit",
+    "styles": ["straight_rye", "cask_strength"],
+    "proof": 112.2,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Sagamore's Maryland rye at cask strength, 112.2 proof.",
+    "aliases": ["Sagamore Cask Strength"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

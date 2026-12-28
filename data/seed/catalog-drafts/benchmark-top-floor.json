@@ -1,0 +1,13 @@
+{
+    "name": "Benchmark Top Floor",
+    "brand": "Benchmark",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A Benchmark bourbon drawn from barrels stored on the top floors of the warehouse, where it is hottest and aging goes faster. It is one of the gentler bottles in the line.",
+    "aliases": ["McAfee's Benchmark Top Floor"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178268"]
+}

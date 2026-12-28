@@ -1,0 +1,13 @@
+{
+    "name": "Lux Row Four Grain Double Barrel",
+    "brand": "Lux Row",
+    "distillery": "Lux Row",
+    "styles": ["straight_bourbon"],
+    "proof": 115,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A four-grain bourbon with corn, wheat, rye and malted barley, aged in a second barrel by Lux Row in Bardstown. It is bottled at 115 proof.",
+    "aliases": ["Lux Row Bourbon"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

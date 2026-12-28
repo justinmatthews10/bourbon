@@ -1,0 +1,13 @@
+{
+    "name": "Jack Daniel's 12 Year",
+    "brand": "Jack Daniel's",
+    "distillery": "Jack Daniel's",
+    "styles": ["tennessee"],
+    "proof": 107,
+    "age": 12,
+    "mashbill": { "corn": 80, "rye": 8, "wheat": 0, "barley": 12 },
+    "price_range": "$$$$",
+    "description": "A twelve-year-old Jack Daniel's at 107 proof, released once a year in small amounts.",
+    "aliases": ["Jack Daniel's 12"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029", "https://www.jackdaniels.com/articles/our-mash"]
+}

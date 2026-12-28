@@ -1,0 +1,16 @@
+{
+    "name": "Glenfiddich 15 Year Solera",
+    "brand": "Glenfiddich",
+    "distillery": "Glenfiddich",
+    "styles": ["scotch_single_malt"],
+    "proof": 80,
+    "age": 15,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$",
+    "description": "A Glenfiddich blended in a large solera vat that is never emptied below half. It is fifteen years old and honeyed.",
+    "aliases": ["Glenfiddich 15 Solera Reserve"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

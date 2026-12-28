@@ -1,0 +1,13 @@
+{
+    "name": "Knob Creek Rye 10 Year",
+    "brand": "Knob Creek",
+    "distillery": "Jim Beam",
+    "styles": ["straight_rye"],
+    "proof": 100,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A ten-year-old Knob Creek rye at 100 proof, made in limited amounts.",
+    "aliases": ["Knob Creek 10 Year Rye"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

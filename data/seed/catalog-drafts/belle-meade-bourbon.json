@@ -1,0 +1,13 @@
+{
+    "name": "Belle Meade Bourbon",
+    "brand": "Belle Meade",
+    "distillery": "Nelson's Green Brier",
+    "styles": ["straight_bourbon", "high_rye"],
+    "proof": 90.4,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A high-rye bourbon that helped the Nelson brothers pay for their Nashville distillery. It was later followed by the Nelson Brothers line.",
+    "aliases": ["Belle Meade"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

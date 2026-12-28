@@ -1,0 +1,16 @@
+{
+    "name": "Aberlour A'bunadh",
+    "brand": "Aberlour",
+    "distillery": "Aberlour",
+    "styles": ["scotch_single_malt", "cask_strength"],
+    "proof": 122,
+    "age": "NAS",
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$$",
+    "description": "A cask strength Speyside malt aged only in Oloroso sherry casks. The name means \"of the origin\" in Gaelic, and each numbered batch has its own proof.",
+    "aliases": ["Abunadh"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Willett Pot Still Reserve",
+    "brand": "Willett",
+    "distillery": "Willett",
+    "styles": ["bourbon", "small_batch"],
+    "proof": 94,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A 94 proof small batch bourbon in a bottle shaped like a pot still. The bottle has made it one of the most recognized on the shelf.",
+    "aliases": ["Willett Pot Still"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/157372"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Horse Soldier Barrel Strength",
+    "brand": "Horse Soldier",
+    "distillery": "sourced (Ohio)",
+    "styles": ["straight_bourbon", "cask_strength"],
+    "proof": 110,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The strongest regular bourbon from Horse Soldier, a veteran-owned brand. It is bottled at about 110 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/185950", "https://data.iowa.gov/catalog/dataset/1029"]
+}

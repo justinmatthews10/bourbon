@@ -1,0 +1,12 @@
+{
+    "name": "Bombergers Declaration",
+    "brand": "Bomberger's",
+    "distillery": "Michter's",
+    "styles": ["straight_bourbon", "small_batch"],
+    "proof": 108,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A once-a-year small batch bourbon from Michter's, bottled at 108 proof. The name goes back to the Bomberger family, who ran the old Pennsylvania distillery behind the Michter's story.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

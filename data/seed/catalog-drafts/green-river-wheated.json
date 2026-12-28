@@ -1,0 +1,17 @@
+{
+    "name": "Green River Wheated",
+    "brand": "Green River",
+    "distillery": "Green River Distilling",
+    "styles": ["straight_bourbon", "wheated"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": { "corn": 70, "rye": 0, "wheat": 21, "barley": 9 },
+    "price_range": "$",
+    "description": "The same Owensboro bourbon with wheat in place of rye, for a softer taste. It is bottled at 90 proof.",
+    "aliases": ["Green River Wheated Bourbon"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/185376",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://distiller.com/spirits/green-river-wheated-bourbon"
+    ]
+}

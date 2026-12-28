@@ -1,0 +1,13 @@
+{
+    "name": "Jefferson's Ocean Aged at Sea",
+    "brand": "Jefferson's",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A bourbon whose barrels travel the world on a ship before bottling. Each voyage has its own number, and the rocking and heat change the whiskey along the way.",
+    "aliases": ["Jefferson's Ocean"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178649", "https://data.iowa.gov/catalog/dataset/1029"]
+}

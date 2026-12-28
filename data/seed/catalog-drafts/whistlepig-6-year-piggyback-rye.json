@@ -1,0 +1,13 @@
+{
+    "name": "WhistlePig 6 Year PiggyBack Rye",
+    "brand": "WhistlePig",
+    "distillery": "WhistlePig",
+    "styles": ["rye_whiskey"],
+    "proof": 96.56,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A six-year-old rye made as WhistlePig's cocktail bottle, at 96.56 proof. It was Dave Pickerell's idea, and the pig on the bottle wears the hat of the late master distiller.",
+    "aliases": ["PiggyBack Rye", "WhistlePig PiggyBack"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

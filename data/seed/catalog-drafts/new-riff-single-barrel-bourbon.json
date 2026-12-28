@@ -1,0 +1,16 @@
+{
+    "name": "New Riff Single Barrel Bourbon",
+    "brand": "New Riff",
+    "distillery": "New Riff Distilling",
+    "styles": ["straight_bourbon", "single_barrel", "high_rye", "cask_strength"],
+    "proof": 110,
+    "age": 4,
+    "mashbill": { "corn": 65, "rye": 30, "wheat": 0, "barley": 5 },
+    "price_range": "$$",
+    "description": "A single barrel of New Riff's high-rye bourbon, bottled at barrel strength. Each barrel is marked with its own proof.",
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/185534",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://newriffdistilling.com/spirits/new-riff-bottled-in-bond-bourbon/"
+    ]
+}

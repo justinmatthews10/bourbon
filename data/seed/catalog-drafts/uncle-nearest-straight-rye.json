@@ -1,0 +1,13 @@
+{
+    "name": "Uncle Nearest Straight Rye",
+    "brand": "Uncle Nearest",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["straight_rye"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A 100 proof rye from the brand that honors Nathan \"Nearest\" Green, the man who taught Jack Daniel to distill.",
+    "aliases": ["Uncle Nearest Rye"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

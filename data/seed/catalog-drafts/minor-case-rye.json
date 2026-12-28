@@ -1,0 +1,13 @@
+{
+    "name": "Minor Case Rye",
+    "brand": "Minor Case",
+    "distillery": "Limestone Branch",
+    "styles": ["straight_rye"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A rye finished in sherry casks and named after Minor Case Beam, an ancestor of the brothers who run Limestone Branch. It is 90 proof.",
+    "aliases": ["Minor Case Straight Rye"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Crown Royal XO",
+    "brand": "Crown Royal",
+    "distillery": "Crown Royal",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Crown Royal finished in cognac casks.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/155943", "https://data.iowa.gov/catalog/dataset/1029"]
+}

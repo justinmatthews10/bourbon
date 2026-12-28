@@ -1,0 +1,12 @@
+{
+    "name": "Indri Trini",
+    "brand": "Indri",
+    "distillery": "Piccadily",
+    "styles": ["world_whisky"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "An Indian single malt aged in three kinds of casks: bourbon, wine and PX sherry. It is 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

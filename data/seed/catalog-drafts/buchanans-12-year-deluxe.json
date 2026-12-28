@@ -1,0 +1,13 @@
+{
+    "name": "Buchanan's 12 Year DeLuxe",
+    "brand": "Buchanan's",
+    "distillery": "Buchanan's",
+    "styles": ["scotch_blended"],
+    "proof": 80,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A twelve-year-old blended Scotch with a very large following in Latin America.",
+    "aliases": ["Buchanan's 12"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/179366"]
+}

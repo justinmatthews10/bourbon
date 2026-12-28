@@ -1,0 +1,13 @@
+{
+    "name": "Michter's 20 Year Bourbon",
+    "brand": "Michter's",
+    "distillery": "Michter's",
+    "styles": ["straight_bourbon", "single_barrel"],
+    "proof": 114,
+    "age": 20,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A twenty-year-old single barrel bourbon that Michter's releases only when it has barrels it thinks are good enough. It is among the priciest American whiskeys sold new.",
+    "aliases": ["Michter's 20"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/185752", "https://data.iowa.gov/catalog/dataset/1029"]
+}

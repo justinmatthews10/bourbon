@@ -1,0 +1,13 @@
+{
+    "name": "Daviess County Kentucky Straight Bourbon",
+    "brand": "Daviess County",
+    "distillery": "Lux Row",
+    "styles": ["straight_bourbon"],
+    "proof": 96,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A blend of two Kentucky bourbons, one with wheat and one with rye, bottled at 96 proof. It is named after the county around Owensboro.",
+    "aliases": ["Daviess County"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

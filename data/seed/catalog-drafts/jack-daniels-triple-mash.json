@@ -1,0 +1,13 @@
+{
+    "name": "Jack Daniel's Triple Mash",
+    "brand": "Jack Daniel's",
+    "distillery": "Jack Daniel's",
+    "styles": ["american_whiskey"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A blend of three bonded Jack Daniel's whiskeys: rye, Tennessee whiskey and American malt. It is bottled at 100 proof.",
+    "aliases": ["Jack Daniel's Bonded Triple Mash"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/177657", "https://data.iowa.gov/catalog/dataset/1029"]
+}

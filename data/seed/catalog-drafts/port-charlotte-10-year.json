@@ -1,0 +1,16 @@
+{
+    "name": "Port Charlotte 10 Year",
+    "brand": "Port Charlotte",
+    "distillery": "Bruichladdich",
+    "styles": ["scotch_single_malt"],
+    "proof": 100,
+    "age": 10,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$",
+    "description": "The heavily peated side of the Bruichladdich distillery on Islay. It is ten years old and 100 proof.",
+    "aliases": ["Bruichladdich Port Charlotte", "PC10"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/185606",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

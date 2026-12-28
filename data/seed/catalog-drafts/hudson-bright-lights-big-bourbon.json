@@ -1,0 +1,13 @@
+{
+    "name": "Hudson Bright Lights, Big Bourbon",
+    "brand": "Hudson",
+    "distillery": "Tuthilltown Spirits",
+    "styles": ["straight_bourbon"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A New York straight bourbon from Gardiner, in the Hudson Valley. The distillery was the first in the state to make whiskey after Prohibition.",
+    "aliases": ["Hudson Baby Bourbon", "Hudson Whiskey Bourbon"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,16 @@
+{
+    "name": "Tomatin 12 Year",
+    "brand": "Tomatin",
+    "distillery": "Tomatin",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": 12,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$",
+    "description": "A soft Highland malt from south of Inverness, finished in sherry casks.",
+    "aliases": ["Tomatin 12"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/186204",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

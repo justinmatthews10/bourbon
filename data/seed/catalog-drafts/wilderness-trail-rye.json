@@ -1,0 +1,13 @@
+{
+    "name": "Wilderness Trail Rye",
+    "brand": "Wilderness Trail",
+    "distillery": "Wilderness Trail",
+    "styles": ["straight_rye", "bottled_in_bond"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A sweet mash rye from Danville, Kentucky, with a lower barrel strength than most, which leaves more flavor in the bottle. The bonded version is 100 proof.",
+    "aliases": ["Wilderness Trail Settlers Select", "Wilderness Trail Bottled in Bond Rye"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/175931", "https://data.iowa.gov/catalog/dataset/1029"]
+}

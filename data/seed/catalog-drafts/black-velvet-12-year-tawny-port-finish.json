@@ -1,0 +1,13 @@
+{
+    "name": "Black Velvet 12 Year Tawny Port Finish",
+    "brand": "Black Velvet",
+    "distillery": "Black Velvet",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A twelve-year-old Black Velvet finished in casks that held tawny port. It is bottled at 80 proof.",
+    "aliases": ["Black Velvet Port Finish"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,16 @@
+{
+    "name": "George Dickel Bourbon 8 Year",
+    "brand": "George Dickel",
+    "distillery": "Cascade Hollow",
+    "styles": ["bourbon", "small_batch"],
+    "proof": 90,
+    "age": 8,
+    "mashbill": { "corn": 84, "rye": 8, "wheat": 0, "barley": 8 },
+    "price_range": "$",
+    "description": "An eight-year-old bourbon from a distillery known for Tennessee whisky. It is 90 proof.",
+    "aliases": ["Dickel Bourbon"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/159759",
+        "https://vinepair.com/articles/mash-bills-compared/"
+    ]
+}

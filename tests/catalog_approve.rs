@@ -100,7 +100,7 @@ async fn story_a_1_problems_on_the_list_are_reported(app: Application) -> larave
         .assert_error_output_contains("copper-lantern-bonded.json: Bottled-in-bond is exactly 100 proof.")
         .assert_error_output_contains("never-imported.json: Not imported yet.")
         .assert_error_output_contains(
-            "quiet-creek-wheated.json: The catalog already has a bourbon with this brand and name.",
+            "quiet-creek-wheated.json: The catalog already has a whiskey with this brand and name.",
         )
         .assert_output_contains("Approved 0. Availability changed: 0. Already decided: 0. With problems: 3.");
     Ok(())

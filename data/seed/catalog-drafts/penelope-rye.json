@@ -1,0 +1,13 @@
+{
+    "name": "Penelope Rye",
+    "brand": "Penelope",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_rye"],
+    "proof": 92,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A six-year-old straight rye in Penelope's Classic series. It is bottled at 92 proof.",
+    "aliases": ["Penelope Classic Rye"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Mars Iwai",
+    "brand": "Mars",
+    "distillery": "Mars Shinshu",
+    "styles": ["japanese"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A corn-heavy, bourbon-like blend from the Japanese Alps. It is named after Kiichiro Iwai, an early figure in Japanese whisky.",
+    "aliases": ["Iwai 45", "Mars Iwai 45"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Blood Oath",
+    "brand": "Blood Oath",
+    "distillery": "Lux Row",
+    "styles": ["straight_bourbon"],
+    "proof": 99,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A yearly blend of three bourbons, each release called a Pact and given its own number and finish. The makers share only part of the recipe.",
+    "aliases": ["Blood Oath Pact"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}
