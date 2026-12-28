@@ -1,6 +1,6 @@
 # Phase 7 report: friends
 
-Built and reviewed on 2026-12-28 on `phase/7`. **Not merged into `develop` yet: it waits for the user's approval.**
+Built and reviewed on `phase/7`, approved by the user and merged into `develop`, all on 2026-12-28. Staging and the live site don't have it yet.
 
 ## Stories
 | Story | What it adds | How it was built |
