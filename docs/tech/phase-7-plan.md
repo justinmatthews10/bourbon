@@ -105,6 +105,7 @@ from then on it belongs to its lane.
 - `resources/js/components/main-nav.tsx`
 - `resources/js/pages/Catalog/Show.tsx`
 - `resources/js/pages/Friends/Index.tsx` +
+- `resources/js/pages/Profile/Delete.tsx` (after lane 1: what else is deleted)
 
 **Lane 1: 8.1, then 8.6, then the privacy page**
 - `src/http/handlers/friend_settings.rs` +
