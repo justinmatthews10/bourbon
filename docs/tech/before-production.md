@@ -66,6 +66,10 @@ they are safe to run again. `bin/setup-secrets` asks before it starts, and only 
    at Cloudflare and Resend. Then reset the password of `neondb_owner` on Neon's `staging` branch, run
    `REPLACE=DATABASE_URL bin/setup-secrets staging`, and deploy staging.
 
+**The privacy page** (`resources/js/pages/Privacy.tsx`) says what is kept, where and for how long. Change it, and its date, in the same
+change as the code or setting it describes: turning on email (step 7) adds a company that gets addresses, for one. The photo parts appear by themselves with step 12.
+Both pages show the GitHub variable `CONTACT_EMAIL`, which everyone can read. The live site isn't released without it.
+
 **The name** is Bourbon Rack for now (`decisions.md` L). `app_name` in `bin/project.sh` is the only place for the hosted app's name.
 Google's login screen still says "Bourbon": change it under Branding in the Google Auth Platform. The live site uses the free address that Google gives it. If
 there is ever a domain, it goes in the GitHub variable `SITE_HOST_PRODUCTION`, and the free address keeps working beside it. Accounts and buckets made here have neutral names.

@@ -1,5 +1,6 @@
 import { AuthForm } from '@/components/auth-form';
 import { DateOfBirthField } from '@/components/date-of-birth-field';
+import { AgreeToTerms } from '@/components/legal-links';
 import { AuthLayout } from '@/layouts/auth-layout';
 import type { User } from '@/types';
 
@@ -17,6 +18,7 @@ export default function GoogleRegister({ account: { name, email } }: { account: 
                     </>
                 )}
             </AuthForm>
+            <AgreeToTerms />
             <p className="mt-4 flex flex-wrap items-center justify-center gap-x-2 text-sm">
                 Not you?
                 <a href="/auth/google/redirect" className="inline-flex min-h-11 items-center text-primary underline">

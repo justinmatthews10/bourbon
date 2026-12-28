@@ -13,6 +13,7 @@ pub mod password_reset;
 pub mod phone_logins;
 pub mod photo_uploads;
 pub mod profile;
+pub mod public_pages;
 pub mod recommendations;
 pub mod registration;
 pub mod reset_link;

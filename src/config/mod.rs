@@ -1,3 +1,4 @@
+pub mod contact;
 mod cors;
 mod database;
 mod filesystems;
