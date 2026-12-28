@@ -30,6 +30,7 @@ they are safe to run again. `bin/setup-secrets` asks before it starts, and only 
    production Google login (step 8), then run `bin/setup-secrets production`. Everything in it is new.
 6. **Backups.** Make an R2 key for `db-backups` only (read and write), run `bin/setup-secrets backup`, then start `backup.yml` by
    hand once. When that is green, set the GitHub variable `NIGHTLY_BACKUPS` to `on`: every night at 3:17 am Eastern (4:17 in summer).
+   GitHub's timer didn't start it on the first night, so don't count on nightly backups until Phase 8 (`harness.md`).
    Run `bin/setup-secrets production` first, so the database has its roles.
 7. **Email (story 0.4) starts switched off.** Nothing gets bought (the user, 2026-12-27), so there is no domain, and Resend sends
    to other people only from a domain you own. Google login works without email. The page for a
