@@ -1,0 +1,13 @@
+{
+    "name": "Johnnie Walker Double Black",
+    "brand": "Johnnie Walker",
+    "distillery": "Johnnie Walker",
+    "styles": ["scotch_blended"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A smokier take on Black Label that uses more west coast and island whisky and heavily charred casks.",
+    "aliases": ["JW Double Black"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/168744", "https://data.iowa.gov/catalog/dataset/1029"]
+}

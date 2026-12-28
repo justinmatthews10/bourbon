@@ -1,0 +1,13 @@
+{
+    "name": "Wild Turkey Rare Breed Rye",
+    "brand": "Wild Turkey",
+    "distillery": "Wild Turkey",
+    "styles": ["straight_rye", "cask_strength"],
+    "proof": 112.2,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A barrel proof rye blended from younger and older Wild Turkey barrels, with no water added. It is 112.2 proof.",
+    "aliases": ["Rare Breed Rye"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

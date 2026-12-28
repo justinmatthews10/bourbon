@@ -1,0 +1,17 @@
+{
+    "name": "Old Forester Rye",
+    "brand": "Old Forester",
+    "distillery": "Old Forester",
+    "styles": ["straight_rye"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": { "corn": 15, "rye": 65, "wheat": 0, "barley": 20 },
+    "price_range": "$",
+    "description": "A 100 proof rye with an unusual amount of malted barley, which rounds off the spice. It costs little and is common in cocktail bars.",
+    "aliases": ["Old Forester Straight Rye", "Old Forester Rye 100"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/177690",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.oldforester.com/products/old-forester-100-proof-rye-whisky/"
+    ]
+}

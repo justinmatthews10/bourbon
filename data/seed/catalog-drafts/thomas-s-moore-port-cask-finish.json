@@ -1,0 +1,13 @@
+{
+    "name": "Thomas S. Moore Port Cask Finish",
+    "brand": "Thomas S. Moore",
+    "distillery": "Barton 1792 Distillery",
+    "styles": ["straight_bourbon"],
+    "proof": 98.9,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A high-rye bourbon that spends years, not months, in port casks. It is named after the man who founded the Barton distillery in 1889.",
+    "aliases": ["Thomas S Moore Port"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

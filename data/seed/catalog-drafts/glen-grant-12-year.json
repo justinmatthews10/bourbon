@@ -1,0 +1,16 @@
+{
+    "name": "Glen Grant 12 Year",
+    "brand": "Glen Grant",
+    "distillery": "Glen Grant",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": 12,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$",
+    "description": "A light, crisp Speyside malt that is a favorite in Italy. It is twelve years old and 86 proof.",
+    "aliases": ["Glen Grant 12"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

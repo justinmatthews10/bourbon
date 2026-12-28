@@ -1,0 +1,13 @@
+{
+    "name": "Crown Royal Reserve 12 Year",
+    "brand": "Crown Royal",
+    "distillery": "Crown Royal",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A richer blend of Crown Royal's older whiskies, now with a twelve-year age statement.",
+    "aliases": ["Crown Royal Special Reserve"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/182082", "https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Fighting Cock",
+    "brand": "Fighting Cock",
+    "distillery": "Heaven Hill",
+    "styles": ["straight_bourbon"],
+    "proof": 103,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A 103 proof bourbon from Heaven Hill with a bold label and a low price.",
+    "aliases": ["Fighting Cock 103"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/175414", "https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,16 @@
+{
+    "name": "Glenfarclas 12 Year",
+    "brand": "Glenfarclas",
+    "distillery": "Glenfarclas",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": 12,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$",
+    "description": "A sherried Speyside malt from a distillery the Grant family has owned since 1865. It is 86 proof.",
+    "aliases": ["Glenfarclas 12"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

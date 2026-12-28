@@ -1,0 +1,13 @@
+{
+    "name": "Old Ezra 7 Year Barrel Strength",
+    "brand": "Ezra Brooks",
+    "distillery": "Lux Row",
+    "styles": ["straight_bourbon", "cask_strength"],
+    "proof": 117,
+    "age": 7,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A seven-year-old bourbon bottled at 117 proof, straight from the barrel. It is the top of the Ezra Brooks line and has a following for its value.",
+    "aliases": ["Old Ezra 7"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/180514", "https://data.iowa.gov/catalog/dataset/1029"]
+}

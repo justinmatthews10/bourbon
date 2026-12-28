@@ -1,0 +1,13 @@
+{
+    "name": "Penelope Toasted Barrel",
+    "brand": "Penelope",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_bourbon"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A four-grain bourbon given a second stay in a toasted barrel. It is bottled at 100 proof.",
+    "aliases": ["Penelope Toasted"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/180675", "https://data.iowa.gov/catalog/dataset/1029"]
+}

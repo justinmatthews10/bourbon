@@ -1,0 +1,13 @@
+{
+    "name": "W.L. Weller Full Proof",
+    "brand": "W.L. Weller",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon", "wheated"],
+    "proof": 114,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A wheated bourbon bottled at 114 proof, the strength at which it goes into the barrel. It skips chill filtering.",
+    "aliases": ["Weller Full Proof"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178277", "https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Basil Hayden Toast",
+    "brand": "Basil Hayden",
+    "distillery": "Jim Beam",
+    "styles": ["bourbon"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Basil Hayden bourbon given a second round of aging in a toasted barrel. Brown rice takes the place of rye in the recipe, and it is bottled at a light 80 proof.",
+    "aliases": ["Basil Hayden's Toast"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/171508", "https://data.iowa.gov/catalog/dataset/1029"]
+}

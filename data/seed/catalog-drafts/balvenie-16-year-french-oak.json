@@ -1,0 +1,16 @@
+{
+    "name": "Balvenie 16 Year French Oak",
+    "brand": "Balvenie",
+    "distillery": "Balvenie",
+    "styles": ["scotch_single_malt"],
+    "proof": 95.2,
+    "age": 16,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$$",
+    "description": "A sixteen-year-old Balvenie finished in Pineau des Charentes casks, a fortified wine from western France. It is 95.2 proof.",
+    "aliases": ["Balvenie French Oak"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

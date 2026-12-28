@@ -1,0 +1,17 @@
+{
+    "name": "Stranahan's Original",
+    "brand": "Stranahan's",
+    "distillery": "Stranahan's",
+    "styles": ["american_single_malt"],
+    "proof": 94,
+    "age": "NAS",
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$",
+    "description": "An American single malt from Denver, aged in new charred oak like a bourbon. It is 94 proof.",
+    "aliases": ["Stranahan's Colorado Whiskey"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/177811",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.ttb.gov/public-information/featured-stories/ttb-establishes-american-single-malt-whisky-standard-identity"
+    ]
+}

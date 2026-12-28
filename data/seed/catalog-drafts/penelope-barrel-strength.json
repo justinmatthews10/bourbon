@@ -1,0 +1,12 @@
+{
+    "name": "Penelope Barrel Strength",
+    "brand": "Penelope",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_bourbon", "cask_strength"],
+    "proof": 115,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The full-strength version of Penelope's four-grain bourbon, bottled at about 115 proof depending on the batch.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/180679", "https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,16 @@
+{
+    "name": "The GlenAllachie 10 Year Cask Strength",
+    "brand": "The GlenAllachie",
+    "distillery": "GlenAllachie",
+    "styles": ["scotch_single_malt", "cask_strength"],
+    "proof": 120,
+    "age": 10,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$$",
+    "description": "A ten-year-old Speyside malt bottled in numbered batches at cask strength. The mix of casks and the proof change every time.",
+    "aliases": ["Glenallachie 10 Cask Strength"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

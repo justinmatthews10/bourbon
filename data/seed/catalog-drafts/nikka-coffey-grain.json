@@ -1,0 +1,13 @@
+{
+    "name": "Nikka Coffey Grain",
+    "brand": "Nikka",
+    "distillery": "Nikka",
+    "styles": ["japanese"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A sweet, corn-based whisky with a name that has nothing to do with coffee. It is made in the kind of still Aeneas Coffey patented in 1830.",
+    "aliases": ["Nikka Coffey Grain Whisky"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186147", "https://data.iowa.gov/catalog/dataset/1029"]
+}

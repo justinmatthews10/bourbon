@@ -1,0 +1,13 @@
+{
+    "name": "Redbreast 21 Year",
+    "brand": "Redbreast",
+    "distillery": "Midleton",
+    "styles": ["irish"],
+    "proof": 92,
+    "age": 21,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A twenty-one-year-old single pot still whiskey with deep fruit from bourbon and sherry casks. Many call it the best of the style.",
+    "aliases": ["Redbreast 21"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

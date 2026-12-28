@@ -1,0 +1,17 @@
+{
+    "name": "Glenfiddich 14 Year Bourbon Barrel Reserve",
+    "brand": "Glenfiddich",
+    "distillery": "Glenfiddich",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": 14,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$",
+    "description": "A Glenfiddich finished in new charred oak and made with American whiskey drinkers in mind. It is fourteen years old.",
+    "aliases": ["Glenfiddich 14"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/186055",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

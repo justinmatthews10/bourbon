@@ -1,0 +1,13 @@
+{
+    "name": "WhistlePig 18 Year Double Malt",
+    "brand": "WhistlePig",
+    "distillery": "WhistlePig",
+    "styles": ["straight_rye"],
+    "proof": 92,
+    "age": 18,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "An eighteen-year-old rye that uses both malted rye and malted barley beside plain rye. It is 92 proof.",
+    "aliases": ["WhistlePig 18"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

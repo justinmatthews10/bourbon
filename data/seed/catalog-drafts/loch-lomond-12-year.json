@@ -1,0 +1,17 @@
+{
+    "name": "Loch Lomond 12 Year",
+    "brand": "Loch Lomond",
+    "distillery": "Loch Lomond",
+    "styles": ["scotch_single_malt"],
+    "proof": 92,
+    "age": 12,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$",
+    "description": "A fruity Highland malt from a distillery that uses several shapes of still under one roof. It is 92 proof.",
+    "aliases": ["Loch Lomond 12"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/188412",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

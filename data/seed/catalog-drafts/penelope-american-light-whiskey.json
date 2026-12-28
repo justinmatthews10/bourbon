@@ -1,0 +1,13 @@
+{
+    "name": "Penelope American Light Whiskey",
+    "brand": "Penelope",
+    "distillery": "sourced (MGP)",
+    "styles": ["american_whiskey"],
+    "proof": 139,
+    "age": 17,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A light whiskey, which means it was distilled to a high strength and aged in used barrels. This one is seventeen years old and very strong.",
+    "aliases": ["Penelope Light Whiskey"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,16 @@
+{
+    "name": "Mellow Corn",
+    "brand": "Mellow Corn",
+    "distillery": "Heaven Hill",
+    "styles": ["american_whiskey", "bottled_in_bond"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": { "corn": 80, "rye": 8, "wheat": 0, "barley": 12 },
+    "price_range": "$",
+    "description": "A bonded corn whiskey aged in used barrels, which leaves it pale and sweet. The old-fashioned yellow label and low price have won it many fans.",
+    "aliases": ["Mellow Corn Bottled in Bond"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://vinepair.com/articles/heaven-hill-mash-bill-guide/"
+    ]
+}

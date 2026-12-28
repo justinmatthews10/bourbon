@@ -1,0 +1,12 @@
+{
+    "name": "Pendleton Midnight",
+    "brand": "Pendleton",
+    "distillery": "sourced (Canada)",
+    "styles": ["canadian"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A 90 proof Pendleton with part of the whisky aged in brandy barrels.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "WhistlePig The Boss Hog",
+    "brand": "WhistlePig",
+    "distillery": "WhistlePig",
+    "styles": ["rye_whiskey", "cask_strength"],
+    "proof": 105,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "WhistlePig's top yearly release, a single barrel rye at full strength with a new finish each time. A pewter stopper with a new figure goes with each edition.",
+    "aliases": ["Boss Hog"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

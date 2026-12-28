@@ -1,0 +1,17 @@
+{
+    "name": "Old Fitzgerald Bottled in Bond Decanter",
+    "brand": "Old Fitzgerald",
+    "distillery": "Heaven Hill",
+    "styles": ["straight_bourbon", "bottled_in_bond", "wheated"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": { "corn": 68, "rye": 0, "wheat": 20, "barley": 12 },
+    "price_range": "$$$$",
+    "description": "A bonded wheated bourbon released each spring and fall in a tall decanter. The age changes from release to release, from eight years to nineteen.",
+    "aliases": ["Old Fitz Decanter", "Old Fitzgerald BiB"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/187244",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://vinepair.com/articles/heaven-hill-mash-bill-guide/"
+    ]
+}

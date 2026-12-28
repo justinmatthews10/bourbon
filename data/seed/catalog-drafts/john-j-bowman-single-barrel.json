@@ -1,0 +1,13 @@
+{
+    "name": "John J. Bowman Single Barrel",
+    "brand": "John J. Bowman",
+    "distillery": "A. Smith Bowman",
+    "styles": ["bourbon", "single_barrel"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A 100 proof single barrel bourbon from A. Smith Bowman in Fredericksburg, Virginia. It is named for a pioneer who served as a colonel in early Kentucky.",
+    "aliases": ["John J Bowman"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/182838"]
+}

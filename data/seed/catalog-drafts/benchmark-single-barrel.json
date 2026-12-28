@@ -1,0 +1,13 @@
+{
+    "name": "Benchmark Single Barrel",
+    "brand": "Benchmark",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon", "single_barrel"],
+    "proof": 95,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A low-priced single barrel bourbon from Buffalo Trace's Benchmark line. It is bottled at 95 proof.",
+    "aliases": ["McAfee's Benchmark Single Barrel"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178265", "https://data.iowa.gov/catalog/dataset/1029"]
+}

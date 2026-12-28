@@ -1,0 +1,13 @@
+{
+    "name": "Powers Three Swallow",
+    "brand": "Powers",
+    "distillery": "Midleton",
+    "styles": ["irish"],
+    "proof": 86.4,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A single pot still whiskey named after the three small swallows long printed on Powers bottles.",
+    "aliases": ["Three Swallow"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

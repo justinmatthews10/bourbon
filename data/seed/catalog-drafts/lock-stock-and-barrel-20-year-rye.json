@@ -1,0 +1,13 @@
+{
+    "name": "Lock Stock & Barrel 20 Year Rye",
+    "brand": "Lock Stock & Barrel",
+    "distillery": "sourced (Canada)",
+    "styles": ["straight_rye"],
+    "proof": 112,
+    "age": 20,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A twenty-year-old rye made from nothing but rye grain and bottled near barrel strength. It is one of the oldest ryes on the market.",
+    "aliases": ["Lock Stock and Barrel 20"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

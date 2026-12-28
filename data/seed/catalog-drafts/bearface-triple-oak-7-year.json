@@ -1,0 +1,13 @@
+{
+    "name": "Bearface Triple Oak 7 Year",
+    "brand": "Bearface",
+    "distillery": "Bearface",
+    "styles": ["canadian"],
+    "proof": 86,
+    "age": 7,
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A seven-year-old Canadian whisky aged in three kinds of oak: American, French and Hungarian. The French barrels held red wine first.",
+    "aliases": ["Bearface", "Bearface 7"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

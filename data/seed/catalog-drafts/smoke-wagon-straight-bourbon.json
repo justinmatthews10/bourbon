@@ -1,0 +1,13 @@
+{
+    "name": "Smoke Wagon Straight Bourbon",
+    "brand": "Smoke Wagon",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_bourbon", "high_rye"],
+    "proof": 92.5,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "The everyday bottle from Nevada H&C in Las Vegas, with plenty of rye in the recipe. It is 92.5 proof.",
+    "aliases": ["Smoke Wagon"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/189508", "https://data.iowa.gov/catalog/dataset/1029"]
+}

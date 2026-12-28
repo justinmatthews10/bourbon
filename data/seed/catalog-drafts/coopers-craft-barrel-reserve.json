@@ -1,0 +1,13 @@
+{
+    "name": "Cooper's Craft Barrel Reserve",
+    "brand": "Cooper's Craft",
+    "distillery": "Brown-Forman",
+    "styles": ["straight_bourbon"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "The 100 proof version of Cooper's Craft, aged in barrels with grooves cut into the wood so the bourbon touches more oak.",
+    "aliases": ["Coopers Craft 100"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

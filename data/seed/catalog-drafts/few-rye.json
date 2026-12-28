@@ -1,0 +1,13 @@
+{
+    "name": "FEW Rye",
+    "brand": "FEW",
+    "distillery": "FEW Spirits",
+    "styles": ["rye_whiskey"],
+    "proof": 93,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A rye from Evanston, Illinois, made partly with a wine yeast. It is 93 proof.",
+    "aliases": ["FEW Straight Rye"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

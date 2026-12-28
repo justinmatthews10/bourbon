@@ -1,0 +1,13 @@
+{
+    "name": "Old Elk 10 Year Wheat Whiskey",
+    "brand": "Old Elk",
+    "distillery": "Old Elk Distillery",
+    "styles": ["wheat_whiskey"],
+    "proof": 110,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A ten-year-old wheat whiskey from Old Elk of Fort Collins, Colorado. It is bottled at 110 proof.",
+    "aliases": ["Old Elk Wheat Whiskey"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

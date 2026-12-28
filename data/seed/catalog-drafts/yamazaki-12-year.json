@@ -1,0 +1,13 @@
+{
+    "name": "Yamazaki 12 Year",
+    "brand": "Yamazaki",
+    "distillery": "Yamazaki",
+    "styles": ["japanese"],
+    "proof": 86,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A twelve-year-old single malt from Japan's first whisky distillery, near Kyoto. It helped bring the world to Japanese whisky and is now hard to find.",
+    "aliases": ["The Yamazaki 12"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186910", "https://data.iowa.gov/catalog/dataset/1029"]
+}

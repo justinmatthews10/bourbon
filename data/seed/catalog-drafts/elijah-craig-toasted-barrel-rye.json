@@ -1,0 +1,17 @@
+{
+    "name": "Elijah Craig Toasted Barrel Rye",
+    "brand": "Elijah Craig",
+    "distillery": "Heaven Hill",
+    "styles": ["straight_rye"],
+    "proof": 94,
+    "age": "NAS",
+    "mashbill": { "corn": 35, "rye": 51, "wheat": 0, "barley": 14 },
+    "price_range": "$$",
+    "description": "Elijah Craig Rye finished in a second, toasted barrel. It is a limited 94 proof release.",
+    "aliases": ["Elijah Craig Rye Toasted Barrel"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/182351",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://vinepair.com/articles/heaven-hill-mash-bill-guide/"
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Mars Iwai Tradition",
+    "brand": "Mars",
+    "distillery": "Mars Shinshu",
+    "styles": ["japanese"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A maltier blend than the standard Iwai, with a small touch of smoke.",
+    "aliases": ["Iwai Tradition"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

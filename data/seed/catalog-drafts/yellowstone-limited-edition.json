@@ -1,0 +1,13 @@
+{
+    "name": "Yellowstone Limited Edition",
+    "brand": "Yellowstone",
+    "distillery": "Limestone Branch",
+    "styles": ["straight_bourbon"],
+    "proof": 101,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A yearly 101 proof Yellowstone bourbon, usually finished in a different kind of wine cask each time.",
+    "aliases": ["Yellowstone LE"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/180446", "https://data.iowa.gov/catalog/dataset/1029"]
+}

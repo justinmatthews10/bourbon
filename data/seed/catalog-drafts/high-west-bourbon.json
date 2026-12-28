@@ -1,0 +1,13 @@
+{
+    "name": "High West Bourbon",
+    "brand": "High West",
+    "distillery": "High West",
+    "styles": ["straight_bourbon"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A blend of straight bourbons put together by High West in Utah. It was called American Prairie before and is bottled at 92 proof.",
+    "aliases": ["High West American Prairie", "American Prairie Bourbon"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/175762", "https://data.iowa.gov/catalog/dataset/1029"]
+}

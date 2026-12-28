@@ -18,6 +18,39 @@ pub enum Style {
     SmallBatch,
     SingleBarrel,
     CaskStrength,
+    RyeWhiskey,
+    StraightRye,
+    Tennessee,
+    WheatWhiskey,
+    AmericanSingleMalt,
+    AmericanWhiskey,
+    ScotchSingleMalt,
+    ScotchBlended,
+    Irish,
+    Canadian,
+    Japanese,
+    WorldWhisky,
+}
+
+impl Style {
+    /// Whether it says what the whiskey is, and that isn't a bourbon.
+    pub fn is_other_whiskey(self) -> bool {
+        matches!(
+            self,
+            Self::RyeWhiskey
+                | Self::StraightRye
+                | Self::Tennessee
+                | Self::WheatWhiskey
+                | Self::AmericanSingleMalt
+                | Self::AmericanWhiskey
+                | Self::ScotchSingleMalt
+                | Self::ScotchBlended
+                | Self::Irish
+                | Self::Canadian
+                | Self::Japanese
+                | Self::WorldWhisky
+        )
+    }
 }
 
 /// Roughly what it costs in a store. Never the source of its rarity.

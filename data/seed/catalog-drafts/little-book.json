@@ -1,0 +1,13 @@
+{
+    "name": "Little Book",
+    "brand": "Little Book",
+    "distillery": "Jim Beam",
+    "styles": ["american_whiskey", "cask_strength"],
+    "proof": 118,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A yearly blend by Freddie Noe, whose nickname gave the series its name. Each Chapter mixes different whiskeys and is bottled uncut.",
+    "aliases": ["Little Book Chapter", "Booker's Little Book"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

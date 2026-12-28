@@ -1,0 +1,13 @@
+{
+    "name": "Green River Bourbon",
+    "brand": "Green River",
+    "distillery": "Green River Distilling",
+    "styles": ["straight_bourbon"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "The main bourbon from Green River in Owensboro, the westernmost distillery on the Kentucky Bourbon Trail. It is aged about five years and bottled at 90 proof.",
+    "aliases": ["Green River Kentucky Straight Bourbon"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/185375", "https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Old Tub",
+    "brand": "Old Tub",
+    "distillery": "Jim Beam",
+    "styles": ["straight_bourbon", "bottled_in_bond"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A 100 proof bonded bourbon under the name the Beam family used before Prohibition. It is not chill filtered and was first sold only at the distillery.",
+    "aliases": ["Old Tub Bottled in Bond"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Knob Creek 15 Year",
+    "brand": "Knob Creek",
+    "distillery": "Jim Beam",
+    "styles": ["straight_bourbon", "small_batch"],
+    "proof": 100,
+    "age": 15,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A limited fifteen-year-old Knob Creek bottled at 100 proof. It is one of the older bourbons Jim Beam sells under any name.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/157147"]
+}

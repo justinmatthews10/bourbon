@@ -1,0 +1,12 @@
+{
+    "name": "Ten High",
+    "brand": "Ten High",
+    "distillery": "Barton 1792 Distillery",
+    "styles": ["bourbon"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A bottom-shelf bourbon at 80 proof that has been a cheap mixer since the 1930s.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/148526", "https://data.iowa.gov/catalog/dataset/1029"]
+}

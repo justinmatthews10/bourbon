@@ -1,0 +1,16 @@
+{
+    "name": "Lagavulin Offerman Edition",
+    "brand": "Lagavulin",
+    "distillery": "Lagavulin",
+    "styles": ["scotch_single_malt"],
+    "proof": 92,
+    "age": 11,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$",
+    "description": "A series of eleven-year-old Lagavulins made with actor Nick Offerman, a longtime fan. Later editions add finishes such as Guinness casks.",
+    "aliases": ["Offerman Edition"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

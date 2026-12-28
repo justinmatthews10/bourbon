@@ -1,0 +1,13 @@
+{
+    "name": "Blanton's Straight from the Barrel",
+    "brand": "Blanton's",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon", "single_barrel", "cask_strength"],
+    "proof": 128,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Blanton's bottled straight from one barrel, without adding water. Each barrel has its own proof, usually well above 120, and it was long sold only outside the United States.",
+    "aliases": ["Blanton's SFTB"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

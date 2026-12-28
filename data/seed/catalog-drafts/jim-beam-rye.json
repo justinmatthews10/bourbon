@@ -1,0 +1,13 @@
+{
+    "name": "Jim Beam Rye",
+    "brand": "Jim Beam",
+    "distillery": "Jim Beam",
+    "styles": ["straight_rye"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A low-priced Kentucky rye from Jim Beam. The green-labeled bottle has been sold at 90 proof, and some state lists also show 80.",
+    "aliases": ["Jim Beam Pre-Prohibition Rye"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

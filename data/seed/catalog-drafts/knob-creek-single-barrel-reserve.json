@@ -1,0 +1,13 @@
+{
+    "name": "Knob Creek Single Barrel Reserve",
+    "brand": "Knob Creek",
+    "distillery": "Jim Beam",
+    "styles": ["straight_bourbon", "single_barrel"],
+    "proof": 120,
+    "age": 9,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A nine-year-old Knob Creek from one barrel at a time, bottled at 120 proof. Stores often choose their own barrels of it.",
+    "aliases": ["Knob Creek Single Barrel", "Knob Creek 120"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/155483", "https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Cotswolds Signature Single Malt",
+    "brand": "Cotswolds",
+    "distillery": "Cotswolds",
+    "styles": ["world_whisky"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "An English single malt made from local barley and aged partly in red wine casks. It is 92 proof.",
+    "aliases": ["Cotswolds Single Malt"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

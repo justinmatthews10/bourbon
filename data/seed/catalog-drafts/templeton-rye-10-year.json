@@ -1,0 +1,13 @@
+{
+    "name": "Templeton Rye 10 Year",
+    "brand": "Templeton",
+    "distillery": "Templeton",
+    "styles": ["straight_rye", "single_barrel"],
+    "proof": 104,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A ten-year-old single barrel rye from Templeton of Iowa. It is bottled at 104 proof.",
+    "aliases": ["Templeton 10 Year Single Barrel"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Suntory Toki",
+    "brand": "Suntory",
+    "distillery": "Suntory",
+    "styles": ["japanese"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A light, crisp blend made with highballs in mind. The name means \"time\" in Japanese.",
+    "aliases": ["Toki"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/179237", "https://data.iowa.gov/catalog/dataset/1029"]
+}

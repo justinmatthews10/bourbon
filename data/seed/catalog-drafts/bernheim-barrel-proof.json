@@ -1,0 +1,16 @@
+{
+    "name": "Bernheim Barrel Proof",
+    "brand": "Bernheim",
+    "distillery": "Heaven Hill",
+    "styles": ["wheat_whiskey", "cask_strength"],
+    "proof": 118,
+    "age": "NAS",
+    "mashbill": { "corn": 37, "rye": 0, "wheat": 51, "barley": 12 },
+    "price_range": "$$$",
+    "description": "Bernheim wheat whiskey bottled without added water, released in lettered batches. The proof is around 118 to 125.",
+    "aliases": ["Bernheim Original Barrel Proof"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://vinepair.com/articles/heaven-hill-mash-bill-guide/"
+    ]
+}

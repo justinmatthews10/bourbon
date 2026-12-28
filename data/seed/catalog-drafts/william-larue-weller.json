@@ -1,0 +1,13 @@
+{
+    "name": "William Larue Weller",
+    "brand": "W.L. Weller",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon", "wheated", "cask_strength"],
+    "proof": 133.6,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The uncut wheated bourbon in the Buffalo Trace Antique Collection. It comes out each fall with a new proof and is among the hardest bourbons to buy at list price.",
+    "aliases": ["WLW", "William L Weller"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178092"]
+}

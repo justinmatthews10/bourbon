@@ -1,0 +1,13 @@
+{
+    "name": "Garrison Brothers Small Batch",
+    "brand": "Garrison Brothers",
+    "distillery": "Garrison Brothers",
+    "styles": ["straight_bourbon", "small_batch", "wheated"],
+    "proof": 94,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A wheated Texas bourbon from Hye, in the Hill Country, made by the state's first legal bourbon distillery. The heat ages it fast, and it is bottled at 94 proof.",
+    "aliases": ["Garrison Brothers Texas Straight Bourbon"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

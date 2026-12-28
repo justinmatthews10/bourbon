@@ -1,0 +1,12 @@
+{
+    "name": "Teeling Single Malt",
+    "brand": "Teeling",
+    "distillery": "Teeling",
+    "styles": ["irish"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A single malt that brings together whiskey finished in five kinds of wine casks.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

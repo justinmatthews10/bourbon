@@ -1,0 +1,13 @@
+{
+    "name": "Four Roses Limited Edition Small Batch",
+    "brand": "Four Roses",
+    "distillery": "Four Roses",
+    "styles": ["straight_bourbon", "small_batch", "cask_strength"],
+    "proof": 109,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A yearly blend of Four Roses' older barrels, bottled at barrel strength. The mix of recipes, the ages and the proof change every fall.",
+    "aliases": ["Four Roses LE", "Four Roses LESB"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

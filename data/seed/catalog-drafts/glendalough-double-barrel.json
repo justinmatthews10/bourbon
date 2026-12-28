@@ -1,0 +1,13 @@
+{
+    "name": "Glendalough Double Barrel",
+    "brand": "Glendalough",
+    "distillery": "Glendalough",
+    "styles": ["irish"],
+    "proof": 84,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A single grain whiskey aged in bourbon barrels and finished in sherry casks. The brand comes from the Wicklow Mountains.",
+    "aliases": ["Glendalough Irish Whiskey"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

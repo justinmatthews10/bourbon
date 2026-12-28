@@ -1,0 +1,17 @@
+{
+    "name": "Rittenhouse Rye",
+    "brand": "Rittenhouse",
+    "distillery": "Heaven Hill",
+    "styles": ["straight_rye", "bottled_in_bond"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": { "corn": 35, "rye": 51, "wheat": 0, "barley": 14 },
+    "price_range": "$",
+    "description": "A bonded Kentucky rye named after a square in Philadelphia. Bartenders like it because it is 100 proof, mixes well and costs little.",
+    "aliases": ["Rittenhouse Bonded", "Rittenhouse 100"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/182361",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://vinepair.com/articles/heaven-hill-mash-bill-guide/"
+    ]
+}

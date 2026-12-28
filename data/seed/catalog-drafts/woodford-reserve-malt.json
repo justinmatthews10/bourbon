@@ -1,0 +1,16 @@
+{
+    "name": "Woodford Reserve Malt",
+    "brand": "Woodford Reserve",
+    "distillery": "Woodford Reserve",
+    "styles": ["american_whiskey"],
+    "proof": 90.4,
+    "age": "NAS",
+    "mashbill": { "corn": 47, "rye": 2, "wheat": 0, "barley": 51 },
+    "price_range": "$$",
+    "description": "A Kentucky straight malt whiskey with nearly as much corn as malted barley, so it tastes closer to bourbon than to Scotch. It is 90.4 proof.",
+    "aliases": ["Woodford Reserve Kentucky Straight Malt"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.diffordsguide.com/beer-wine-spirits/8383/woodford-reserve-straight-malt"
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Starlight Carl T. Bourbon",
+    "brand": "Starlight",
+    "distillery": "Starlight Distillery",
+    "styles": ["bourbon"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A bourbon from the Huber family's farm in southern Indiana, where seven generations have worked the land. It is named after an ancestor and is about 92 proof.",
+    "aliases": ["Carl T Bourbon"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

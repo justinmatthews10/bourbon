@@ -1,0 +1,16 @@
+{
+    "name": "The GlenDronach 15 Year Revival",
+    "brand": "The GlenDronach",
+    "distillery": "The GlenDronach",
+    "styles": ["scotch_single_malt"],
+    "proof": 92,
+    "age": 15,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$$",
+    "description": "A fifteen-year-old sherried Highland malt at 92 proof. It went away for a few years and came back in 2018.",
+    "aliases": ["Glendronach 15"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

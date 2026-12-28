@@ -1,0 +1,13 @@
+{
+    "name": "Roe & Co",
+    "brand": "Roe & Co",
+    "distillery": "Roe & Co",
+    "styles": ["irish"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A blend made with cocktails in mind, named after a nineteenth-century Dublin whiskey maker. It is 90 proof.",
+    "aliases": ["Roe and Co"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/156222", "https://data.iowa.gov/catalog/dataset/1029"]
+}

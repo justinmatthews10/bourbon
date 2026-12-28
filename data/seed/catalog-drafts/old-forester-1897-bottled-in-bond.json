@@ -1,0 +1,17 @@
+{
+    "name": "Old Forester 1897 Bottled in Bond",
+    "brand": "Old Forester",
+    "distillery": "Old Forester",
+    "styles": ["straight_bourbon", "bottled_in_bond"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": { "corn": 72, "rye": 18, "wheat": 0, "barley": 10 },
+    "price_range": "$$",
+    "description": "A bonded bourbon that marks the Bottled-in-Bond Act of 1897. It is part of Old Forester's Whiskey Row series.",
+    "aliases": ["OF 1897"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/175935",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.oldforester.com/products/old-forester-86-proof/"
+    ]
+}

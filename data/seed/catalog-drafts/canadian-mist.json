@@ -1,0 +1,12 @@
+{
+    "name": "Canadian Mist",
+    "brand": "Canadian Mist",
+    "distillery": "Canadian Mist",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A cheap, triple-distilled Canadian whisky from the shore of Georgian Bay in Ontario.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/157488", "https://data.iowa.gov/catalog/dataset/1029"]
+}

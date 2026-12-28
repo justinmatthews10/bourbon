@@ -1,0 +1,12 @@
+{
+    "name": "J&B Rare",
+    "brand": "J&B",
+    "distillery": "Justerini & Brooks",
+    "styles": ["scotch_blended"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A very pale, light blended Scotch made for the American market around the time of Prohibition.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/157098", "https://data.iowa.gov/catalog/dataset/1029"]
+}

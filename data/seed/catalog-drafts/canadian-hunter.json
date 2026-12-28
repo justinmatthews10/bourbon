@@ -1,0 +1,13 @@
+{
+    "name": "Canadian Hunter",
+    "brand": "Canadian Hunter",
+    "distillery": "sourced (Canada)",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A very cheap Canadian whisky made for mixing. It is bottled at 80 proof.",
+    "aliases": ["Canadian Hunter Whisky"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/182168"]
+}

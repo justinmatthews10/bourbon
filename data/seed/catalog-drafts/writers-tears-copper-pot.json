@@ -1,0 +1,13 @@
+{
+    "name": "Writers' Tears Copper Pot",
+    "brand": "Writers' Tears",
+    "distillery": "Walsh Whiskey",
+    "styles": ["irish"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A blend of single malt and single pot still with no grain whiskey in it. It is named for the Irish writers who were said to cry whiskey.",
+    "aliases": ["Writers Tears"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

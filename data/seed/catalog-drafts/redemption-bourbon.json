@@ -1,0 +1,13 @@
+{
+    "name": "Redemption Bourbon",
+    "brand": "Redemption",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_bourbon"],
+    "proof": 88,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A straight bourbon from Indiana, sold by a brand that set out to bring rye-heavy whiskeys back. Newer bottles may show a higher proof.",
+    "aliases": ["Redemption Straight Bourbon"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186096", "https://data.iowa.gov/catalog/dataset/1029"]
+}

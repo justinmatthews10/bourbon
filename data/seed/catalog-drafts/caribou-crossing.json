@@ -1,0 +1,13 @@
+{
+    "name": "Caribou Crossing",
+    "brand": "Caribou Crossing",
+    "distillery": "Sazerac",
+    "styles": ["canadian", "single_barrel"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A single barrel Canadian whisky, which is rare in a country known for blending. It is owned by the maker of Buffalo Trace.",
+    "aliases": ["Caribou Crossing Single Barrel"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186880", "https://data.iowa.gov/catalog/dataset/1029"]
+}

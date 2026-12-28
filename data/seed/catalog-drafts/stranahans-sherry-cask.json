@@ -1,0 +1,15 @@
+{
+    "name": "Stranahan's Sherry Cask",
+    "brand": "Stranahan's",
+    "distillery": "Stranahan's",
+    "styles": ["american_single_malt"],
+    "proof": 94,
+    "age": "NAS",
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$",
+    "description": "Stranahan's single malt finished in sherry casks from Spain. It is 94 proof.",
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.ttb.gov/public-information/featured-stories/ttb-establishes-american-single-malt-whisky-standard-identity"
+    ]
+}

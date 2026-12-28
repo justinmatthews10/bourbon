@@ -1,0 +1,13 @@
+{
+    "name": "Legent",
+    "brand": "Legent",
+    "distillery": "Jim Beam",
+    "styles": ["bourbon"],
+    "proof": 94,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A bourbon made by Fred Noe of Jim Beam with Shinji Fukuyo of Suntory in Japan. Part of it is finished in sherry and red wine casks before blending.",
+    "aliases": ["Legent Bourbon"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

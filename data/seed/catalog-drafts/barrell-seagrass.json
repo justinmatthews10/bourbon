@@ -1,0 +1,13 @@
+{
+    "name": "Barrell Seagrass",
+    "brand": "Barrell Craft Spirits",
+    "distillery": "sourced (several distilleries)",
+    "styles": ["rye_whiskey", "cask_strength"],
+    "proof": 118,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A blend of American and Canadian ryes finished in rum, Madeira and apricot brandy casks. It is bottled at cask strength and tastes far fruitier than most ryes.",
+    "aliases": ["Barrell Craft Spirits Seagrass"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

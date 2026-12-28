@@ -1,0 +1,13 @@
+{
+    "name": "Kentucky Owl Rye",
+    "brand": "Kentucky Owl",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_rye"],
+    "proof": 113,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A ten-year-old Kentucky rye that came in a few small, high-proof batches. This entry is based on batch 4.",
+    "aliases": ["Kentucky Owl Straight Rye"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

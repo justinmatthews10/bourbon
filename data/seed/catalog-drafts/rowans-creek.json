@@ -1,0 +1,12 @@
+{
+    "name": "Rowan's Creek",
+    "brand": "Rowan's Creek",
+    "distillery": "Willett",
+    "styles": ["bourbon", "small_batch"],
+    "proof": 100.1,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A small batch bourbon from Willett named after the creek that runs by the distillery. It is bottled at 100.1 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/155840"]
+}

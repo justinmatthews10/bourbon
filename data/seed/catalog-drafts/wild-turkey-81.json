@@ -1,0 +1,13 @@
+{
+    "name": "Wild Turkey 81",
+    "brand": "Wild Turkey",
+    "distillery": "Wild Turkey",
+    "styles": ["straight_bourbon"],
+    "proof": 81,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A softer Wild Turkey for people who find the 101 too strong. It uses the same recipe at 81 proof.",
+    "aliases": ["Wild Turkey Bourbon"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/177662", "https://data.iowa.gov/catalog/dataset/1029"]
+}

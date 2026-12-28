@@ -1,0 +1,13 @@
+{
+    "name": "Nikka From the Barrel",
+    "brand": "Nikka",
+    "distillery": "Nikka",
+    "styles": ["japanese"],
+    "proof": 102.8,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A strong, rich blend in a small square bottle. The malt and grain whiskies rest together in casks after blending.",
+    "aliases": ["Nikka FTB"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186146", "https://data.iowa.gov/catalog/dataset/1029"]
+}

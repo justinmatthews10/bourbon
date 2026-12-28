@@ -1,0 +1,13 @@
+{
+    "name": "Jack Daniel's 10 Year",
+    "brand": "Jack Daniel's",
+    "distillery": "Jack Daniel's",
+    "styles": ["tennessee"],
+    "proof": 97,
+    "age": 10,
+    "mashbill": { "corn": 80, "rye": 8, "wheat": 0, "barley": 12 },
+    "price_range": "$$$$",
+    "description": "The first Jack Daniel's with an age statement in more than a century when it came out in 2021. It is ten years old and 97 proof.",
+    "aliases": ["Jack Daniel's 10"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029", "https://www.jackdaniels.com/articles/our-mash"]
+}

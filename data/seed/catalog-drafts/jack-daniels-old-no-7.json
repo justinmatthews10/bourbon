@@ -1,0 +1,13 @@
+{
+    "name": "Jack Daniel's Old No. 7",
+    "brand": "Jack Daniel's",
+    "distillery": "Jack Daniel's",
+    "styles": ["tennessee"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": { "corn": 80, "rye": 8, "wheat": 0, "barley": 12 },
+    "price_range": "$",
+    "description": "The best-selling American whiskey in the world, from Lynchburg, Tennessee. It drips through ten feet of maple charcoal before aging and is bottled at 80 proof.",
+    "aliases": ["Jack Daniel's", "Jack Daniel's Black Label", "JD"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029", "https://www.jackdaniels.com/articles/our-mash"]
+}

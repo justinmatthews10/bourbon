@@ -1,0 +1,13 @@
+{
+    "name": "Redwood Empire Lost Monarch",
+    "brand": "Redwood Empire",
+    "distillery": "Redwood Empire",
+    "styles": ["american_whiskey"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A California blend of rye and bourbon named after a giant coast redwood. It is 90 proof.",
+    "aliases": ["Lost Monarch"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

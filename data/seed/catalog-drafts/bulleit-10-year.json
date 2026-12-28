@@ -1,0 +1,17 @@
+{
+    "name": "Bulleit 10 Year",
+    "brand": "Bulleit",
+    "distillery": "Bulleit",
+    "styles": ["straight_bourbon", "high_rye"],
+    "proof": 91.2,
+    "age": 10,
+    "mashbill": { "corn": 68, "rye": 28, "wheat": 0, "barley": 4 },
+    "price_range": "$$",
+    "description": "The ten-year-old version of Bulleit's high-rye bourbon. It is bottled at 91.2 proof, only slightly above the regular one.",
+    "aliases": ["Bulleit Bourbon 10"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/182078",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://vinepair.com/articles/mash-bills-compared/"
+    ]
+}

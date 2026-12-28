@@ -1,0 +1,13 @@
+{
+    "name": "Crown Royal Hand Selected Barrel",
+    "brand": "Crown Royal",
+    "distillery": "Crown Royal",
+    "styles": ["canadian", "single_barrel"],
+    "proof": 103,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Crown Royal from one barrel at a time, usually chosen by a store. At 103 proof it is far stronger than the blend in the purple bag.",
+    "aliases": ["Crown Royal Hand Select Barrel", "Crown Royal Single Barrel"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/158861", "https://data.iowa.gov/catalog/dataset/1029"]
+}

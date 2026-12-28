@@ -1,0 +1,13 @@
+{
+    "name": "Canadian Club Classic 12 Year",
+    "brand": "Canadian Club",
+    "distillery": "Hiram Walker",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "The twelve-year-old Canadian Club, richer than the standard one.",
+    "aliases": ["Canadian Club Small Batch Classic 12"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

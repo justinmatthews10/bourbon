@@ -1,0 +1,13 @@
+{
+    "name": "Royal Salute 21 Year",
+    "brand": "Royal Salute",
+    "distillery": "Chivas Brothers",
+    "styles": ["scotch_blended"],
+    "proof": 80,
+    "age": 21,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A twenty-one-year-old blend first made for Queen Elizabeth II's coronation in 1953. It comes in a porcelain flagon.",
+    "aliases": ["Royal Salute 21 Signature Blend"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

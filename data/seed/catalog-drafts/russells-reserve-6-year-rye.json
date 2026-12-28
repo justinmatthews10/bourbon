@@ -1,0 +1,13 @@
+{
+    "name": "Russell's Reserve 6 Year Rye",
+    "brand": "Russell's Reserve",
+    "distillery": "Wild Turkey",
+    "styles": ["straight_rye"],
+    "proof": 90,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A six-year-old Kentucky rye from Wild Turkey at 90 proof. It has a gentler taste than Wild Turkey 101 Rye.",
+    "aliases": ["Russell's Reserve Rye"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

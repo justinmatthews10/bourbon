@@ -1,0 +1,13 @@
+{
+    "name": "Seagram's VO Gold",
+    "brand": "Seagram's",
+    "distillery": "sourced (Canada)",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A smoother, slightly dearer version of Seagram's VO.",
+    "aliases": ["VO Gold"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/157133"]
+}

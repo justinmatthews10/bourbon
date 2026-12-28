@@ -1,0 +1,17 @@
+{
+    "name": "Evan Williams 1783",
+    "brand": "Evan Williams",
+    "distillery": "Heaven Hill",
+    "styles": ["straight_bourbon", "small_batch"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": { "corn": 78, "rye": 10, "wheat": 0, "barley": 12 },
+    "price_range": "$",
+    "description": "A small batch step up from Evan Williams Black, named for the year Evan Williams is said to have started distilling in Louisville. It is bottled at 90 proof.",
+    "aliases": ["Evan Williams 1783 Small Batch"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/175408",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://vinepair.com/articles/heaven-hill-mash-bill-guide/"
+    ]
+}

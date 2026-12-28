@@ -1,0 +1,13 @@
+{
+    "name": "Amrut Fusion",
+    "brand": "Amrut",
+    "distillery": "Amrut",
+    "styles": ["world_whisky"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "An Indian single malt that mixes barley from the Himalayas with peated barley from Scotland. It put Indian whisky on the map.",
+    "aliases": ["Amrut Fusion Single Malt"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

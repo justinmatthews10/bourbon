@@ -1,0 +1,13 @@
+{
+    "name": "Jameson Caskmates IPA Edition",
+    "brand": "Jameson",
+    "distillery": "Midleton",
+    "styles": ["irish"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A Jameson finished in barrels that held India pale ale from an Irish brewery.",
+    "aliases": ["Jameson IPA"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

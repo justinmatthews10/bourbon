@@ -1,0 +1,16 @@
+{
+    "name": "Elijah Craig 18 Year Single Barrel",
+    "brand": "Elijah Craig",
+    "distillery": "Heaven Hill",
+    "styles": ["straight_bourbon", "single_barrel"],
+    "proof": 90,
+    "age": 18,
+    "mashbill": { "corn": 78, "rye": 10, "wheat": 0, "barley": 12 },
+    "price_range": "$$$$",
+    "description": "An eighteen-year-old single barrel bourbon from Heaven Hill. It is one of the oldest bourbons that returns regularly, but there is never much of it.",
+    "aliases": ["Elijah Craig 18", "EC18"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://vinepair.com/articles/heaven-hill-mash-bill-guide/"
+    ]
+}

@@ -1,0 +1,16 @@
+{
+    "name": "Bowmore 12 Year",
+    "brand": "Bowmore",
+    "distillery": "Bowmore",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": 12,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$",
+    "description": "A balanced Islay malt with medium smoke, from the island's oldest distillery, founded in 1779.",
+    "aliases": ["Bowmore 12"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

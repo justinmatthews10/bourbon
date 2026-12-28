@@ -1,0 +1,15 @@
+{
+    "name": "Yellowstone American Single Malt",
+    "brand": "Yellowstone",
+    "distillery": "Limestone Branch",
+    "styles": ["american_single_malt"],
+    "proof": 108,
+    "age": "NAS",
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$",
+    "description": "A single malt from a brand known for bourbon. It is bottled at 108 proof.",
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.ttb.gov/public-information/featured-stories/ttb-establishes-american-single-malt-whisky-standard-identity"
+    ]
+}

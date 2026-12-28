@@ -1,0 +1,12 @@
+{
+    "name": "Kentucky Owl Confiscated",
+    "brand": "Kentucky Owl",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon"],
+    "proof": 96.4,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A 96.4 proof bourbon named for the barrels the government took from Kentucky Owl's founder when Prohibition began.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

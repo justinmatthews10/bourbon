@@ -1,0 +1,13 @@
+{
+    "name": "Angel's Envy Rye",
+    "brand": "Angel's Envy",
+    "distillery": "Louisville Distilling Company",
+    "styles": ["rye_whiskey"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A rye whiskey finished in casks that held Caribbean rum, which makes it one of the sweetest ryes around. It is bottled at 100 proof.",
+    "aliases": ["Angel's Envy Rum Finish"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/168130", "https://data.iowa.gov/catalog/dataset/1029"]
+}

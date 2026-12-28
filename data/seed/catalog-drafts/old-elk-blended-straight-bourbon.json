@@ -1,0 +1,13 @@
+{
+    "name": "Old Elk Blended Straight Bourbon",
+    "brand": "Old Elk",
+    "distillery": "Old Elk Distillery",
+    "styles": ["bourbon"],
+    "proof": 88,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Colorado-based bourbon with an unusually large share of malted barley. It is smooth and mild at 88 proof.",
+    "aliases": ["Old Elk Bourbon"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

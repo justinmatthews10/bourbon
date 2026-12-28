@@ -1,0 +1,16 @@
+{
+    "name": "Bulleit American Single Malt",
+    "brand": "Bulleit",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["american_single_malt"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$",
+    "description": "Bulleit's first single malt, aged in new charred oak and bottled at 90 proof.",
+    "aliases": ["Bulleit Single Malt"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.ttb.gov/public-information/featured-stories/ttb-establishes-american-single-malt-whisky-standard-identity"
+    ]
+}

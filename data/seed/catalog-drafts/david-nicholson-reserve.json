@@ -1,0 +1,13 @@
+{
+    "name": "David Nicholson Reserve",
+    "brand": "David Nicholson",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "The rye-recipe partner to David Nicholson 1843. It is also 100 proof and is easy to spot by its black label.",
+    "aliases": ["David Nicholson Black"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

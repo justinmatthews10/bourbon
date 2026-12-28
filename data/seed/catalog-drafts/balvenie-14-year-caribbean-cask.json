@@ -1,0 +1,17 @@
+{
+    "name": "Balvenie 14 Year Caribbean Cask",
+    "brand": "Balvenie",
+    "distillery": "Balvenie",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": 14,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$$",
+    "description": "A Balvenie finished in casks that held Caribbean rum. It is fourteen years old and leans sweet.",
+    "aliases": ["Balvenie Caribbean Cask"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/175844",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

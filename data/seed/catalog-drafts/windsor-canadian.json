@@ -1,0 +1,12 @@
+{
+    "name": "Windsor Canadian",
+    "brand": "Windsor",
+    "distillery": "Windsor",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A very cheap, light Canadian whisky from Alberta. It sells best in the northern United States.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "High West Bourye",
+    "brand": "High West",
+    "distillery": "High West",
+    "styles": ["american_whiskey"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A blend of straight bourbon and straight rye whiskeys, as its name suggests. High West releases it once a year.",
+    "aliases": ["Bourye"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

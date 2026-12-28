@@ -1,0 +1,13 @@
+{
+    "name": "Ezra Brooks 99",
+    "brand": "Ezra Brooks",
+    "distillery": "Lux Row",
+    "styles": ["straight_bourbon"],
+    "proof": 99,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "The 99 proof Ezra Brooks, made for people who want more strength without paying much more.",
+    "aliases": ["Ezra 99"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/180673"]
+}

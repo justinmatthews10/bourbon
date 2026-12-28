@@ -1,0 +1,13 @@
+{
+    "name": "The Famous Grouse",
+    "brand": "The Famous Grouse",
+    "distillery": "The Famous Grouse",
+    "styles": ["scotch_blended"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A blended Scotch that is a longtime favorite in Scotland, with the country's game bird on the label.",
+    "aliases": ["Famous Grouse"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186049", "https://data.iowa.gov/catalog/dataset/1029"]
+}

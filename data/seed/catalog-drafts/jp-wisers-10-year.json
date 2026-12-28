@@ -1,0 +1,13 @@
+{
+    "name": "J.P. Wiser's 10 Year",
+    "brand": "J.P. Wiser's",
+    "distillery": "Hiram Walker",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A ten-year-old Canadian blend aged in three kinds of barrels in Windsor, Ontario.",
+    "aliases": ["JP Wiser's Triple Barrel 10"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

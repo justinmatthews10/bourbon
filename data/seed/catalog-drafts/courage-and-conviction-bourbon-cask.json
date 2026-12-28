@@ -1,0 +1,16 @@
+{
+    "name": "Courage & Conviction Bourbon Cask",
+    "brand": "Courage & Conviction",
+    "distillery": "Virginia Distillery Company",
+    "styles": ["american_single_malt"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$",
+    "description": "A single malt from the Blue Ridge foothills of Virginia, aged in used bourbon barrels. It is 92 proof.",
+    "aliases": ["Courage and Conviction Bourbon Cask"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.ttb.gov/public-information/featured-stories/ttb-establishes-american-single-malt-whisky-standard-identity"
+    ]
+}

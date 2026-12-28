@@ -1,0 +1,13 @@
+{
+    "name": "Johnnie Walker Red Label",
+    "brand": "Johnnie Walker",
+    "distillery": "Johnnie Walker",
+    "styles": ["scotch_blended"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "The best-selling Scotch in the world, a blend made mostly for mixing.",
+    "aliases": ["Johnnie Walker Red", "JW Red"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/174536", "https://data.iowa.gov/catalog/dataset/1029"]
+}

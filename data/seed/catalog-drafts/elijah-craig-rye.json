@@ -1,0 +1,17 @@
+{
+    "name": "Elijah Craig Rye",
+    "brand": "Elijah Craig",
+    "distillery": "Heaven Hill",
+    "styles": ["straight_rye"],
+    "proof": 94,
+    "age": "NAS",
+    "mashbill": { "corn": 35, "rye": 51, "wheat": 0, "barley": 14 },
+    "price_range": "$",
+    "description": "A Kentucky rye that keeps the rye share just above the legal minimum, so it stays close to bourbon in taste. It is bottled at 94 proof.",
+    "aliases": ["Elijah Craig Straight Rye"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/175394",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://vinepair.com/articles/heaven-hill-mash-bill-guide/"
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Balcones Baby Blue",
+    "brand": "Balcones",
+    "distillery": "Balcones",
+    "styles": ["american_whiskey"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Texas corn whisky made from roasted blue corn in Waco. It was one of the first new Texas whiskies and is 92 proof.",
+    "aliases": ["Baby Blue Corn Whisky"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

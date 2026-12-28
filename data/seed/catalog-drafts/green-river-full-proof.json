@@ -1,0 +1,13 @@
+{
+    "name": "Green River Full Proof",
+    "brand": "Green River",
+    "distillery": "Green River Distilling",
+    "styles": ["straight_bourbon"],
+    "proof": 117.3,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A 117.3 proof version of Green River's bourbon, bottled at the strength it had when it went into the barrel.",
+    "aliases": ["Green River Full Proof Bourbon"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/185377", "https://data.iowa.gov/catalog/dataset/1029"]
+}

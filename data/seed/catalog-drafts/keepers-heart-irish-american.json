@@ -1,0 +1,13 @@
+{
+    "name": "Keeper's Heart Irish + American",
+    "brand": "Keeper's Heart",
+    "distillery": "O'Shaughnessy",
+    "styles": ["irish"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A mix of Irish whiskeys and American rye put together in Minneapolis. It was created by Brian Nation, a former master distiller at Midleton.",
+    "aliases": ["Keepers Heart"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

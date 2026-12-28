@@ -1,0 +1,13 @@
+{
+    "name": "Nikka Yoichi 10 Year",
+    "brand": "Nikka",
+    "distillery": "Yoichi",
+    "styles": ["japanese"],
+    "proof": 90,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A lightly smoky single malt from Hokkaido. The stills are heated by coal fires, as they were when Masataka Taketsuru built the place in 1934.",
+    "aliases": ["Yoichi 10"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

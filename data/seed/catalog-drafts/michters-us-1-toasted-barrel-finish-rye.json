@@ -1,0 +1,13 @@
+{
+    "name": "Michter's US*1 Toasted Barrel Finish Rye",
+    "brand": "Michter's",
+    "distillery": "Michter's",
+    "styles": ["straight_rye", "cask_strength"],
+    "proof": 108,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A barrel strength rye finished in a toasted barrel. Michter's switches its toasted release between bourbon, rye and sour mash from year to year.",
+    "aliases": ["Michter's Toasted Barrel Rye"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

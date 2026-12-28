@@ -1,0 +1,13 @@
+{
+    "name": "E.H. Taylor Straight Rye",
+    "brand": "E.H. Taylor",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_rye", "bottled_in_bond"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A bonded rye with no corn in the recipe, which is rare for a Kentucky rye. It comes from Buffalo Trace and is much harder to find than the small batch bourbon.",
+    "aliases": ["Colonel E.H. Taylor Rye", "EHT Rye"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/170896", "https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Sazerac 18 Year Rye",
+    "brand": "Sazerac",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_rye"],
+    "proof": 90,
+    "age": 18,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The oldest rye in the yearly Buffalo Trace Antique Collection, eighteen years old and 90 proof.",
+    "aliases": ["Sazerac Rye 18", "Saz 18"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178063", "https://data.iowa.gov/catalog/dataset/1029"]
+}

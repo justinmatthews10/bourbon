@@ -1,0 +1,13 @@
+{
+    "name": "Alberta Premium Cask Strength Rye",
+    "brand": "Alberta Premium",
+    "distillery": "Alberta Distillers",
+    "styles": ["canadian", "cask_strength"],
+    "proof": 127,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A Canadian whisky made only from rye and bottled at cask strength. One critic named it the best whisky in the world for 2021, and it sold out at once.",
+    "aliases": ["Alberta Premium Cask Strength"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

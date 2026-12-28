@@ -1,0 +1,13 @@
+{
+    "name": "Redwood Empire Grizzly Beast",
+    "brand": "Redwood Empire",
+    "distillery": "Redwood Empire",
+    "styles": ["straight_bourbon", "bottled_in_bond"],
+    "proof": 100,
+    "age": 5,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A bonded bourbon made in Sonoma County, California, and aged about five years. It takes its name from a giant redwood.",
+    "aliases": ["Grizzly Beast"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

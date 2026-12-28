@@ -1,0 +1,13 @@
+{
+    "name": "Bib & Tucker 6 Year",
+    "brand": "Bib & Tucker",
+    "distillery": "sourced (Tennessee)",
+    "styles": ["bourbon", "small_batch"],
+    "proof": 92,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A six-year-old small batch bourbon distilled in Tennessee and sold in a bottle modeled on old embossed glass. It was 92 proof for years, and newer bottles may show a higher number.",
+    "aliases": ["Bib and Tucker Small Batch"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,15 @@
+{
+    "name": "Glen Scotia Double Cask",
+    "brand": "Glen Scotia",
+    "distillery": "Glen Scotia",
+    "styles": ["scotch_single_malt"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$",
+    "description": "A malt from Campbeltown, once full of distilleries and now home to only a few. It is finished in sherry casks and bottled at 92 proof.",
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

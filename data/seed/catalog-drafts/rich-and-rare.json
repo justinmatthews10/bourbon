@@ -1,0 +1,13 @@
+{
+    "name": "Rich & Rare",
+    "brand": "Rich & Rare",
+    "distillery": "sourced (Canada)",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A bottom-shelf Canadian whisky, often called R&R. It is bottled at 80 proof.",
+    "aliases": ["R&R", "Rich and Rare Canadian"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/182169", "https://data.iowa.gov/catalog/dataset/1029"]
+}

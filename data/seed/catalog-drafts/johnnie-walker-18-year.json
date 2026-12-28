@@ -1,0 +1,13 @@
+{
+    "name": "Johnnie Walker 18 Year",
+    "brand": "Johnnie Walker",
+    "distillery": "Johnnie Walker",
+    "styles": ["scotch_blended"],
+    "proof": 80,
+    "age": 18,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "An eighteen-year-old blend that was called Platinum Label for a time.",
+    "aliases": ["Johnnie Walker Platinum", "JW 18"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/161862", "https://data.iowa.gov/catalog/dataset/1029"]
+}

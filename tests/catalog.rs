@@ -65,7 +65,7 @@ async fn story_2_1_every_allowed_value_can_be_stored(_app: Application) -> larav
         create!(Image::factory() { kind: *kind }).await?;
     }
     let every_style = create!(Product::factory() { styles: Style::VARIANTS.to_vec() }).await?;
-    assert_eq!(every_style.fresh().await?.unwrap().styles.len(), 8);
+    assert_eq!(every_style.fresh().await?.unwrap().styles.len(), Style::VARIANTS.len());
     Ok(())
 }
 

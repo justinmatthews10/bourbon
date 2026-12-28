@@ -1,0 +1,13 @@
+{
+    "name": "Powers John's Lane",
+    "brand": "Powers",
+    "distillery": "Midleton",
+    "styles": ["irish"],
+    "proof": 92,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A twelve-year-old single pot still whiskey named after the old Powers distillery in Dublin. It is 92 proof.",
+    "aliases": ["Powers John's Lane Release"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

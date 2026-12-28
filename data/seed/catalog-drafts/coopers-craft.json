@@ -1,0 +1,12 @@
+{
+    "name": "Cooper's Craft",
+    "brand": "Cooper's Craft",
+    "distillery": "Brown-Forman",
+    "styles": ["straight_bourbon"],
+    "proof": 82.2,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A Brown-Forman bourbon named for the people who build its barrels, since the company runs its own cooperages. It is a mild 82.2 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

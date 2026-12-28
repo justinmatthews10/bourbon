@@ -1,0 +1,12 @@
+{
+    "name": "Old Crow",
+    "brand": "Old Crow",
+    "distillery": "Jim Beam",
+    "styles": ["straight_bourbon"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A very cheap Jim Beam bourbon with a grand past. It is named after James Crow, the chemist who made sour mash a careful, repeatable process.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/179181", "https://data.iowa.gov/catalog/dataset/1029"]
+}

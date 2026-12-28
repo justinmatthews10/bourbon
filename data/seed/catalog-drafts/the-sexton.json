@@ -1,0 +1,13 @@
+{
+    "name": "The Sexton",
+    "brand": "The Sexton",
+    "distillery": "Bushmills",
+    "styles": ["irish"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A single malt in a six-sided black bottle, aged in Oloroso sherry casks. A sexton is the person who digs the graves.",
+    "aliases": ["Sexton Single Malt"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

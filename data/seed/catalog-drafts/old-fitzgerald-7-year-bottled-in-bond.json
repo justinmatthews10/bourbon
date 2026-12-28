@@ -1,0 +1,17 @@
+{
+    "name": "Old Fitzgerald 7 Year Bottled in Bond",
+    "brand": "Old Fitzgerald",
+    "distillery": "Heaven Hill",
+    "styles": ["straight_bourbon", "bottled_in_bond", "wheated"],
+    "proof": 100,
+    "age": 7,
+    "mashbill": { "corn": 68, "rye": 0, "wheat": 20, "barley": 12 },
+    "price_range": "$$$",
+    "description": "A seven-year-old bonded wheated bourbon from Heaven Hill. It brings the Old Fitzgerald name to shelves in a plainer bottle than the famous decanters.",
+    "aliases": ["Old Fitz 7"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/186613",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://vinepair.com/articles/heaven-hill-mash-bill-guide/"
+    ]
+}

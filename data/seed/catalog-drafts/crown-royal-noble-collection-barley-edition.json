@@ -1,0 +1,13 @@
+{
+    "name": "Crown Royal Noble Collection Barley Edition",
+    "brand": "Crown Royal",
+    "distillery": "Crown Royal",
+    "styles": ["canadian"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A Noble Collection release built around barley. It is bottled at 90 proof.",
+    "aliases": ["Crown Royal Barley Edition"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

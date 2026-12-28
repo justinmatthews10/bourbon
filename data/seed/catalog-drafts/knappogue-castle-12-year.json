@@ -1,0 +1,13 @@
+{
+    "name": "Knappogue Castle 12 Year",
+    "brand": "Knappogue Castle",
+    "distillery": "Knappogue Castle",
+    "styles": ["irish"],
+    "proof": 86,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A twelve-year-old single malt aged in bourbon barrels, named after a castle in County Clare.",
+    "aliases": ["Knappogue 12"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

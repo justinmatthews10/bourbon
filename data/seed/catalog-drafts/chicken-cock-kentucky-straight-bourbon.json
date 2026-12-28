@@ -1,0 +1,13 @@
+{
+    "name": "Chicken Cock Kentucky Straight Bourbon",
+    "brand": "Chicken Cock",
+    "distillery": "sourced (Bardstown Bourbon Company)",
+    "styles": ["straight_bourbon"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A modern revival of a brand from the 1850s that was served at the Cotton Club during Prohibition. It is a 90 proof Kentucky straight bourbon.",
+    "aliases": ["Chicken Cock Bourbon"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/188235", "https://data.iowa.gov/catalog/dataset/1029"]
+}
