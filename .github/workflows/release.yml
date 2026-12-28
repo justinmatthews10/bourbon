@@ -59,8 +59,8 @@ jobs:
                   PHOTO_BUCKET: ${{ vars.PHOTO_BUCKET_PRODUCTION }}
                   SITE_HOST: ${{ vars.SITE_HOST_PRODUCTION }}
 
-            - name: Protect the live image from cleanup
-              run: gcloud artifacts docker tags add "$IMAGE" "$REPO/app:production"
+            # The clean-up rule keeps every image with a label that starts with `production`, so older releases stay available.
+            - name: Protect this release's image from cleanup
+              run: bin/mark-image "$IMAGE" "production-$GITHUB_SHA"
               env:
                   IMAGE: ${{ steps.image.outputs.ref }}
-                  REPO: ${{ vars.GCP_IMAGE_REPO }}

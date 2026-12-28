@@ -66,6 +66,6 @@ Done before the scaffold, so Phase 1 starts with nothing left to install.
 | Workload identity pool / provider | `github` / `bourbon-repo`, issuer `token.actions.githubusercontent.com`, condition: repository id `1507943071` **and** owner id `50888228` (renaming the repo or a look-alike repo can't use it) |
 | Deployer | `github-deployer@…`: `roles/run.admin` (project), `roles/artifactregistry.writer` (repo `bourbon` only), act-as `bourbon-run` only. No keys exist |
 | Runtime | `bourbon-run@…` (production) and `bourbon-run-staging@…` (staging). Each reads only its own app key and database URL, plus the shared Resend secret. The R2 key is production's only (staging's old access is still to be removed: `before-production.md`). Set up by `bin/setup-secrets core` |
-| Images | Artifact Registry `us-east5-docker.pkg.dev/bourbon-app-517519/bourbon`; keeps the live image and the 5 newest, deletes the rest after 7 days |
+| Images | Artifact Registry `us-east5-docker.pkg.dev/bourbon-app-517519/bourbon`; keeps every image with a label starting with `production` (each release has its own, `production-<sha>`) and the 5 newest, deletes the rest after 7 days |
 | GitHub repo variables (not secret) | `GCP_PROJECT_ID`, `GCP_REGION`, `GCP_WIF_PROVIDER`, `GCP_DEPLOY_SA`, `GCP_RUN_SA`, `GCP_IMAGE_REPO` |
 | Proof | `gcp-auth-check.yml` (since removed: every deploy proves it) signed in as `github-deployer` with no stored key (run 51230420069) |
