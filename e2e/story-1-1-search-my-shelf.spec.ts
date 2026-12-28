@@ -91,7 +91,7 @@ test('story 1.1: while an answer is late or lost, the page says which search it 
 
     await context.setOffline(true);
     await search(page).fill('moth');
-    await expect(page.getByTestId('request-problem')).toContainText("Couldn't reach Bourbon.");
+    await expect(page.getByTestId('request-problem')).toContainText("Couldn't reach Bourbon Rack.");
     await expect(late).toHaveText('No answer for "moth" yet. This is still the one for "goose".');
     await context.setOffline(false);
     await search(page).press('Enter');

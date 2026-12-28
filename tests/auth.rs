@@ -156,7 +156,7 @@ async fn story_0_2_under_21_rejected(app: Application) -> laravel::Result<()> {
     app.post("/register")
         .form(sign_up_form(turns_21_tomorrow, PASSWORD))
         .await
-        .assert_invalid_messages(&[("date_of_birth", "You must be 21 or older to use Bourbon.")])
+        .assert_invalid_messages(&[("date_of_birth", "You must be 21 or older to use Bourbon Rack.")])
         .assert_guest();
     assert_eq!(User::query().count().await?, 0);
     Ok(())

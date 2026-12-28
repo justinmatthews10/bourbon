@@ -25,7 +25,10 @@ impl ValidationRule for DateOfBirth {
             return Err(field.reject("Check the year of your date of birth."));
         }
         if !has_turned(LEGAL_AGE, born, today) {
-            return Err(field.reject("You must be 21 or older to use Bourbon."));
+            return Err(field.reject(format!(
+                "You must be 21 or older to use {}.",
+                laravel::config().app.name
+            )));
         }
         Ok(())
     }

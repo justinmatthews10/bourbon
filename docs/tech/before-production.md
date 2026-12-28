@@ -61,7 +61,8 @@ they are safe to run again. `bin/setup-secrets` asks before it starts, and only 
 13. **Take the web app's old rights.** `bin/setup-production retire-owner`, after steps 5 and 6. It refuses while anything that
    runs still needs them. After it, rolling back to a version from before step 5 no longer works.
 
-**The name.** `app_name` in `bin/project.sh` is the only place for the hosted app's name. An own domain goes in the GitHub variable
+**The name** is Bourbon Rack for now (`decisions.md` L). `app_name` in `bin/project.sh` is the only place for the hosted app's name.
+Google's login screen still says "Bourbon": change it under Branding in the Google Auth Platform, once there is a domain. An own domain goes in the GitHub variable
 `SITE_HOST_PRODUCTION`; the address that Google gave the app keeps working beside it. Accounts and buckets made here have neutral names.
 
 **Left as it is:** someone who can push a `staging/**` branch can also store images, including ones tagged as tested. Branch

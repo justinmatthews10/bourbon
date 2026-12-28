@@ -251,7 +251,7 @@ test('story_2_6_failed_sending_can_be_tried_again', async ({ page }) => {
     // And now the app can't.
     await page.route('**/photo', (route) => route.abort());
     await page.getByRole('button', { name: 'Try again' }).click();
-    await expect(page.getByTestId('request-problem')).toContainText("Couldn't reach Bourbon.");
+    await expect(page.getByTestId('request-problem')).toContainText("Couldn't reach Bourbon Rack.");
     await expect(photo(page)).toHaveCount(0);
     await page.unroute('**/photo');
 

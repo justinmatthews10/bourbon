@@ -7,7 +7,7 @@ test('harness: welcome page renders with no console errors or a11y violations', 
 
     await page.goto('/');
     await expect(page.getByTestId('welcome')).toBeVisible();
-    await expect(page.getByRole('heading', { level: 1, name: 'Bourbon' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Bourbon Rack' })).toBeVisible();
     await expectAccessible(page, errors);
 });
 

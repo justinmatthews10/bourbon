@@ -175,6 +175,6 @@ for (const undoing of [false, true]) {
 test('story 2.7 regression: a tap that got no answer says so', async ({ page }) => {
     await page.route('**/bottles/*/status', (route) => route.abort());
     await tap(page, /^Open/);
-    await expect(page.getByTestId('request-problem')).toContainText("Couldn't reach Bourbon.");
+    await expect(page.getByTestId('request-problem')).toContainText("Couldn't reach Bourbon Rack.");
     await expect(rows(page)).toHaveCount(2);
 });

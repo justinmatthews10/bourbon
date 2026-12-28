@@ -210,7 +210,7 @@ async fn story_0_4_email_is_plain(app: Application) -> laravel::Result<()> {
     assert_eq!(email.subject(), "Reset your password");
     let text = email.text().unwrap();
     for words in [
-        "your Bourbon account",
+        "your Bourbon Rack account",
         "60 minutes",
         "Ignore this email if it wasn't you.",
         link.as_str(),

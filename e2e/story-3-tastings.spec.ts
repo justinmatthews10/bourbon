@@ -137,7 +137,7 @@ test('story 3.1: offline, the page says so and keeps the rating', async ({ page,
     await context.setOffline(true);
     await page.getByTestId('tasting-submit').click();
     await expect(page.getByTestId('request-problem')).toHaveText(
-        "Couldn't reach Bourbon. Check your connection and try again.",
+        "Couldn't reach Bourbon Rack. Check your connection and try again.",
     );
     await expect(page.getByTestId('stars-chosen')).toHaveText('4 of 5 stars');
 
@@ -213,7 +213,7 @@ test('story 3.4: removing asks first, then the average uses what is left', async
     await page.getByRole('button', { name: 'Remove the tasting from Feb 3, 2026' }).click();
     await context.setOffline(true);
     await dialog.getByRole('button', { name: 'Remove' }).click();
-    await expect(dialog.getByTestId('request-problem')).toContainText("Couldn't reach Bourbon.");
+    await expect(dialog.getByTestId('request-problem')).toContainText("Couldn't reach Bourbon Rack.");
     await context.setOffline(false);
     await dialog.getByRole('button', { name: 'Remove' }).click();
     await expect(page.getByTestId('status')).toHaveText('Tasting removed.');

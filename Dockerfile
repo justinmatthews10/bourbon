@@ -38,6 +38,6 @@ COPY data/seed ./data/seed
 RUN mkdir -p storage/framework storage/logs && chown -R app:app storage
 USER app
 ENV APP_ENV=production APP_DEBUG=false LOG_CHANNEL=stderr SERVER_HOST=0.0.0.0 SERVER_PORT=8080 \
-    SESSION_DRIVER=database SESSION_ENCRYPT=true SESSION_SECURE_COOKIE=true INERTIA_SSR=false
+    SESSION_DRIVER=database SESSION_ENCRYPT=true SESSION_SECURE_COOKIE=true SESSION_COOKIE=bourbon_session INERTIA_SSR=false
 EXPOSE 8080
 ENTRYPOINT ["/usr/bin/tini", "--", "/bin/sh", "-c", "SERVER_PORT=${PORT:-$SERVER_PORT} exec /app/bourbon \"$@\"", "--"]

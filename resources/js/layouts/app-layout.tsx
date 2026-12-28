@@ -5,6 +5,7 @@ import { PlaceIcon, sidebarLink, SidebarNav, TabBar, useCurrent } from '@/compon
 import { RequestProblem } from '@/components/request-problem';
 import { StatusMessage } from '@/components/status-message';
 import { Button } from '@/components/ui/button';
+import { useAppName, usePageTitle } from '@/lib/app-name';
 import { cn } from '@/lib/utils';
 
 /** On phones it stands in for the name, because there's no room for that. */
@@ -44,15 +45,15 @@ export function AppLayout({
             key={user?.id}
             className="flex min-h-svh flex-col lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:grid-rows-[1fr]"
         >
-            <Head title={`${title} - Bourbon`} />
+            <Head title={usePageTitle(title)} />
             {/* A bar on top of small screens, a sidebar on wide ones. */}
             <header className="border-b bg-panel lg:sticky lg:top-0 lg:h-svh lg:overflow-y-auto lg:border-r-2 lg:border-b-0">
                 <div className="flex items-center gap-1 px-4 py-2 sm:gap-3 lg:min-h-full lg:flex-col lg:items-stretch lg:gap-0 lg:px-0 lg:py-4">
                     <Link
                         href="/shelf"
-                        className="inline-flex min-h-11 items-center font-display text-lg font-medium lg:mb-3 lg:px-5 lg:text-xl lg:focus-visible:outline-2 lg:focus-visible:-outline-offset-2 lg:focus-visible:outline-ring"
+                        className="inline-flex min-h-11 items-center font-display leading-tight font-medium min-[375px]:whitespace-nowrap sm:text-lg lg:mb-3 lg:px-5 lg:text-xl lg:focus-visible:outline-2 lg:focus-visible:-outline-offset-2 lg:focus-visible:outline-ring"
                     >
-                        Bourbon
+                        {useAppName()}
                     </Link>
                     <SidebarNav />
                     {admin && (

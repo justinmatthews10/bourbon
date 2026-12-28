@@ -1,9 +1,10 @@
-import { Head, Link, usePage } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 
 import { Button } from '@/components/ui/button';
+import { useAppName } from '@/lib/app-name';
 
 export default function Welcome() {
-    const { name } = usePage().props;
+    const name = useAppName();
 
     return (
         <>

@@ -81,7 +81,7 @@ test('story 1.2 regression: a filter that got no answer is not shown as chosen',
     await openFilters(page);
     await page.route('**/shelf?status=open', (route) => route.abort());
     await status(page).selectOption('open');
-    await expect(page.getByTestId('request-problem')).toContainText("Couldn't reach Bourbon.");
+    await expect(page.getByTestId('request-problem')).toContainText("Couldn't reach Bourbon Rack.");
     await expect(status(page)).toHaveValue('');
 });
 
