@@ -8,7 +8,7 @@
 #   storage    buckets for backups and photos
 #   logs       keeps password reset links out of Google's request log
 #   retire-deployer   takes the rights of the old deployer, which any branch can sign in as
-#   retire-owner      stops the web app and the backup from reading what they no longer need. Run it last.
+#   retire-secrets    deletes the old secrets, which nothing reads any more. Run it last: this can't be undone.
 #
 # What is there already is skipped, so every step is safe to run again. It never reads or shows a secret.
 set -euo pipefail
@@ -235,13 +235,6 @@ take_away() { # what, policy file, role, member, command...
     fi
 }
 
-no_secret() { # account, secret
-    local file
-    file=$(policy "secret-$2" gcloud secrets get-iam-policy "$2" --project "$project")
-    take_away "$1 can no longer read $2" "$file" roles/secretmanager.secretAccessor "serviceAccount:$(sa "$1")" \
-        gcloud secrets remove-iam-policy-binding "$2" --project "$project"
-}
-
 not_yet() { # why. Shows the plan all the same, but never applies it.
     printf '✘ Too early: %s\n' "$1" >&2
     (( ! apply )) || exit 1
@@ -275,8 +268,8 @@ retire-deployer() {
         gcloud projects remove-iam-policy-binding "$project" --condition=None
 }
 
-# Every version that gets visitors must have the web role's address: one that loses its secret stops at its next start.
-uses_web_role() { # service, web secret
+# Every version that gets visitors must have its new secret: one that loses the old ones stops at its next start.
+uses_own_secrets() { # service, secret
     local service revisions revision
     service=$(gcloud run services describe "$1" --project "$project" --region "$region" --format=json) || die "couldn't look at $1"
     revisions=$(jq -r '.status.traffic[]? | select((.percent // 0) > 0) | .revisionName' <<<"$service") || die "couldn't look at $1"
@@ -284,32 +277,37 @@ uses_web_role() { # service, web secret
     for revision in $revisions; do
         gcloud run revisions describe "$revision" --project "$project" --region "$region" --format=json >"$tmp/revision.json" ||
             die "couldn't look at $revision"
-        jq -e --arg secret "$2" 'any(.spec.containers[0].env[]?; .name == "DATABASE_URL" and .valueFrom.secretKeyRef.name == $secret)' \
-            "$tmp/revision.json" >/dev/null || return 1
+        jq -e --arg secret "$2" 'any(.spec.volumes[]?; .secret.secretName == $secret) and
+            all(.spec.containers[0].env[]?; .valueFrom.secretKeyRef == null)' "$tmp/revision.json" >/dev/null || return 1
     done
 }
 
-retire-owner() {
-    local services runs_as
+retire-secrets() {
+    local services secrets name job runs_as
     services=$(gcloud run services list --project "$project" --region "$region" --format='value(metadata.name)') || die "couldn't list the services"
-    uses_web_role bourbon-staging bourbon-staging-web-database-url ||
-        not_yet "staging still uses the owner of the database. Set DATABASE_ROLES_STAGING and deploy."
+    uses_own_secrets bourbon-staging env-web-staging || not_yet "staging still uses the old secrets. Set OWN_SECRETS_STAGING and deploy."
     if grep -qx bourbon <<<"$services"; then
-        uses_web_role bourbon bourbon-prod-web-database-url || not_yet "production still uses the owner of the database."
+        uses_own_secrets bourbon env-web-production || not_yet "production still uses the old secrets."
     fi
-    runs_as=$(gcloud run jobs describe bourbon-backup --project "$project" --region "$region" --format=json |
-        jq -r '.spec.template.spec.template.spec.serviceAccountName // "nobody"') || die "couldn't look at the backup"
-    [[ "$runs_as" == "$(sa backup-job)" ]] || not_yet "the backup still runs as the web app's account. Run backup.yml once."
+    for job in bourbon-backup:backup-job bourbon-staging-migrate:migrate-staging; do
+        runs_as=$(gcloud run jobs describe "${job%:*}" --project "$project" --region "$region" --format=json |
+            jq -r '.spec.template.spec.template.spec.serviceAccountName // "nobody"') || die "couldn't look at ${job%:*}"
+        [[ "$runs_as" == "$(sa "${job#*:}")" ]] || not_yet "${job%:*} still runs as an old account. Start its workflow once."
+    done
 
-    no_secret bourbon-run-staging bourbon-staging-database-url
-    no_secret bourbon-run bourbon-prod-database-url
-    no_secret bourbon-run bourbon-r2-access-key-id
-    no_secret bourbon-run bourbon-r2-secret-access-key
-    no_secret bourbon-run bourbon-resend-api-key
+    secrets=$(gcloud secrets list --project "$project" --format='value(name)') || die "couldn't list the secrets"
+    for name in bourbon-staging-app-key bourbon-staging-database-url bourbon-staging-google-client-secret bourbon-prod-app-key \
+        bourbon-prod-database-url bourbon-r2-access-key-id bourbon-r2-secret-access-key bourbon-resend-api-key; do
+        if grep -qxE "(.*/)?$name" <<<"$secrets"; then
+            change "delete the old secret $name, for good" gcloud secrets delete "$name" --project "$project" --quiet
+        else
+            printf '• already gone: %s\n' "$name"
+        fi
+    done
 }
 
 case "$step" in
-    accounts | storage | logs | retire-deployer | retire-owner) "$step" ;;
+    accounts | storage | logs | retire-deployer | retire-secrets) "$step" ;;
     *) sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac
 (( apply )) || printf '\nNothing was changed. To do it: bin/setup-production %s --apply\n' "$step"

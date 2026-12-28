@@ -40,4 +40,5 @@ USER app
 ENV APP_ENV=production APP_DEBUG=false LOG_CHANNEL=stderr SERVER_HOST=0.0.0.0 SERVER_PORT=8080 \
     SESSION_DRIVER=database SESSION_ENCRYPT=true SESSION_SECURE_COOKIE=true SESSION_COOKIE=bourbon_session INERTIA_SSR=false
 EXPOSE 8080
-ENTRYPOINT ["/usr/bin/tini", "--", "/bin/sh", "-c", "SERVER_PORT=${PORT:-$SERVER_PORT} exec /app/bourbon \"$@\"", "--"]
+# Cloud Run puts the secrets of the account it runs as in /secrets/env (bin/setup-secrets).
+ENTRYPOINT ["/usr/bin/tini", "--", "/bin/sh", "-c", "if [ -f /secrets/env ]; then set -a; . /secrets/env; set +a; fi; SERVER_PORT=${PORT:-$SERVER_PORT} exec /app/bourbon \"$@\"", "--"]

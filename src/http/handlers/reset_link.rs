@@ -7,6 +7,7 @@ use laravel::time::ToSpan;
 use laravel::validation::invalid;
 
 use crate::config::reset_email::ResetEmail;
+use crate::http::handlers::google_login;
 use crate::http::wait;
 use crate::models::User;
 
@@ -26,12 +27,24 @@ pub struct ForgotPassword {
     email: String,
 }
 
+/// The live site starts without email. Then a link would only end up in its log, and nobody should wait for one.
+fn can_email() -> bool {
+    let config = laravel::config();
+    config.mail.default != "log" || !config.app.env.is_production()
+}
+
 pub async fn create() -> Page {
-    inertia::render("auth/ForgotPassword", props! {})
+    inertia::render(
+        "auth/ForgotPassword",
+        props! { can_email => can_email(), google_login => google_login::is_configured() },
+    )
 }
 
 /// Every answer reads the same whether or not the email has an account.
 pub async fn store(passwords: Passwords<User>, Valid(form): Valid<ForgotPassword>) -> laravel::Result<Redirect> {
+    if !can_email() {
+        return Ok(redirect!(create));
+    }
     // Counted for every email, with an account or not. It stops one inbox being flooded.
     let key = format!("reset-link:{}", form.email);
     if let Err(blocked) = rate_limit::attempt(&key, Limit::per_hour(5)).await? {

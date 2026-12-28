@@ -55,7 +55,6 @@ jobs:
                   # Empty until set up: no Google button, emails go to the log, no photos (bin/deploy).
                   GOOGLE_CLIENT_ID: ${{ vars.GOOGLE_CLIENT_ID_PRODUCTION }}
                   MAIL_FROM_ADDRESS: ${{ vars.MAIL_FROM_ADDRESS_PRODUCTION }}
-                  DATABASE_ROLES: ${{ vars.DATABASE_ROLES_PRODUCTION }}
                   PHOTO_BUCKET: ${{ vars.PHOTO_BUCKET_PRODUCTION }}
                   SITE_HOST: ${{ vars.SITE_HOST_PRODUCTION }}
 

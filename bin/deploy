@@ -32,28 +32,21 @@ settings=(
     "TRUST_HOSTING_PROXY=true" "HOSTING_HOST=$hosted"
     "SESSION_DRIVER=database" "CACHE_STORE=database" "QUEUE_CONNECTION=sync"
 )
-secret_settings=("APP_KEY=$secrets-app-key:latest")
+secret_settings=("APP_KEY=$secrets-app-key:latest" "DATABASE_URL=$secrets-database-url:latest") # the older way
 # The job below changes tables, loads the catalog and makes admins. It needs no login, email or photo keys.
 job_env_vars=$(IFS=,; echo "${settings[*]}")
 
-# Each part below is off until its GitHub variable is set, because a deploy fails when a secret it names is missing.
-# So first bin/setup-secrets, then the variable. A comma in one would add settings of its own, so all are checked.
-
-# Changing tables needs the database owner. The web app gets a role that can only read and write rows, and it can't read
-# the owner's secret, so a break-in there can't drop a table.
-owner_url="DATABASE_URL=$secrets-database-url:latest"
-case "$env:${DATABASE_ROLES:-}" in
-    *:on | staging:) ;;
-    production:*) echo "DATABASE_ROLES must be on: production's web app never runs as the database owner" >&2; exit 1 ;;
-    *) echo "DATABASE_ROLES must be on, or not set" >&2; exit 1 ;;
+# Each account has one secret, a file with everything it needs (bin/setup-secrets), because Google's free amount is 6. The
+# web app's holds a database login that can only read and write rows. Changing tables needs the database owner, whose
+# login only the job's account can read, so a break-in on the site can't drop a table.
+case "$env:${OWN_SECRETS:-}" in
+    production:* | staging:on) own_secrets=1 ;;
+    staging:) own_secrets=0 ;; # the older way, until the new secrets are there
+    *) echo "OWN_SECRETS must be on, or not set" >&2; exit 1 ;;
 esac
-if [[ "${DATABASE_ROLES:-}" == on ]]; then
-    secret_settings+=("DATABASE_URL=$secrets-web-database-url:latest")
-    migrator=migrate-$env
-else
-    secret_settings+=("$owner_url")
-    migrator=$account
-fi
+
+# The parts below are off until their GitHub variable is set, and the app doesn't start without the secret it then needs.
+# So first bin/setup-secrets, then the variable. A comma in one would add settings of its own, so all are checked.
 if [[ -n "${GOOGLE_CLIENT_ID:-}" ]]; then
     [[ "$GOOGLE_CLIENT_ID" =~ ^[A-Za-z0-9.-]+$ ]] || { echo "GOOGLE_CLIENT_ID doesn't look like a client ID" >&2; exit 1; }
     settings+=("GOOGLE_CLIENT_ID=$GOOGLE_CLIENT_ID")
@@ -71,21 +64,27 @@ if [[ -n "${PHOTO_BUCKET:-}" ]]; then
         "FILESYSTEM_DISK=s3" "AWS_BUCKET=$PHOTO_BUCKET" "AWS_ENDPOINT=$r2_endpoint"
         "AWS_DEFAULT_REGION=auto" "AWS_USE_PATH_STYLE_ENDPOINT=true"
     )
-    secret_settings+=(
-        "AWS_ACCESS_KEY_ID=photos-$env-access-key-id:latest" "AWS_SECRET_ACCESS_KEY=photos-$env-secret-access-key:latest"
-    )
+    (( own_secrets )) || { echo "PHOTO_BUCKET needs OWN_SECRETS" >&2; exit 1; }
 fi
 
 env_vars=$(IFS=,; echo "${settings[*]}")
-secret_vars=$(IFS=,; echo "${secret_settings[*]}")
+if (( own_secrets )); then
+    migrator=migrate-$env
+    web_secrets=/secrets/env=env-web-$env:latest
+    job_secrets=/secrets/env=env-migrate-$env:latest
+else
+    migrator=$account
+    web_secrets=$(IFS=,; echo "${secret_settings[*]}")
+    job_secrets=$(IFS=,; echo "${secret_settings[*]:0:2}")
+fi
 machine=(--image "$image" --memory 512Mi --cpu 1)
 runtime=(
     "${machine[@]}" --service-account "$account@$project.iam.gserviceaccount.com"
-    --set-env-vars "$env_vars" --set-secrets "$secret_vars"
+    --set-env-vars "$env_vars" --set-secrets "$web_secrets"
 )
 job=(
     "${machine[@]}" --service-account "$migrator@$project.iam.gserviceaccount.com"
-    --set-env-vars "$job_env_vars" --set-secrets "APP_KEY=$secrets-app-key:latest,$owner_url"
+    --set-env-vars "$job_env_vars" --set-secrets "$job_secrets"
 )
 
 echo "▶ migrate ($env)"

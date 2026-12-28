@@ -544,3 +544,28 @@ async fn sec_hosted_copies_make_everyone_wait_for_the_reset_email() {
 
     assert!(started.elapsed().as_millis() >= 400);
 }
+
+#[laravel::test]
+async fn story_0_4_a_live_site_without_email_promises_none() {
+    for (mailer, can_email) in [("log", false), ("resend", true)] {
+        let app = app::testing::configure()
+            .with_envs([
+                ("APP_ENV", "production"),
+                ("APP_URL", "http://localhost"),
+                ("MAIL_MAILER", mailer),
+                ("RESEND_API_KEY", "re_test"),
+            ])
+            .create();
+
+        app.get("/forgot-password")
+            .await
+            .assert_inertia()
+            .equals("can_email", can_email);
+        if !can_email {
+            let answer = ask(&app, "sam@example.test").await;
+            answer
+                .assert_redirect_to("/forgot-password")
+                .assert_session_missing("status");
+        }
+    }
+}

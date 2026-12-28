@@ -15,7 +15,7 @@ case "${1:-}" in
         gcloud run jobs deploy "$job" "${common[@]}" --image "$2" \
             --service-account "backup-job@$project.iam.gserviceaccount.com" \
             --set-env-vars "S3_BUCKET=db-backups,S3_ENDPOINT=$r2_endpoint" \
-            --set-secrets "DATABASE_URL=backup-database-url:latest,S3_ACCESS_KEY_ID=backup-r2-access-key-id:latest,S3_SECRET_ACCESS_KEY=backup-r2-secret-access-key:latest" \
+            --set-secrets /secrets/env=env-backup:latest \
             --memory 1Gi --cpu 1 --max-retries 0 --task-timeout 15m
         ;;
     run) gcloud run jobs execute "$job" "${common[@]}" --wait ;;

@@ -20,19 +20,20 @@ they are safe to run again. `bin/setup-secrets` asks before it starts, and only 
    address is its secret for up to an hour. The app's own log leaves addresses out in production, except on warnings and errors.
    Not covered: Google's request traces, a sample of visits that only people with access to the project can see, may hold such an
    address too. Look at that before turning on email (step 7).
-4. **Take the old deployer's rights, then replace the production secrets.** Deploy staging with the new accounts, then run
-   `bin/setup-production retire-deployer` (it refuses before that deploy) and remove the `GCP_DEPLOY_SA` variable on GitHub. Only
-   then replace the app key and the database password: until now any branch could reach them. First reset the password
-   of `neondb_owner` on Neon's `main` branch. Then `REPLACE=bourbon-prod-database-url bin/setup-secrets core`, and the same
-   with `bourbon-prod-app-key`.
-5. **Database roles.** `bin/setup-secrets database` makes `web` (rows only, can't change tables) and `backup` (can only read),
-   from `docker/database/roles.sql`. Then set the GitHub variable `DATABASE_ROLES_STAGING` to `on`, deploy staging and try it. For
-   production set `DATABASE_ROLES_PRODUCTION`: a release refuses to run without it. A role's rights reach tables that later migrations make.
+4. **New secrets for staging.** `bin/setup-secrets staging`. Each account gets one secret, a file with all it needs, and the site
+   gets a database login that can't change tables (`docker/database/roles.sql`; its rights reach tables that later migrations
+   make). Then set the GitHub variable `OWN_SECRETS_STAGING` to `on`, deploy staging and try it. To go back: remove the variable
+   and deploy.
+5. **Take the old deployer's rights, then make production's secrets.** `bin/setup-production retire-deployer` refuses until
+   staging was deployed by its new account. Then remove the `GCP_DEPLOY_SA` variable on GitHub. Only now reset the password of
+   `neondb_owner` on Neon's `main` branch, because until now any branch of the repository could reach it. Make the
+   production Google login (step 8), then run `bin/setup-secrets production`. Everything in it is new.
 6. **Backups.** Make an R2 key for `db-backups` only (read and write), run `bin/setup-secrets backup`, then start `backup.yml` by
    hand once. When that is green, set the GitHub variable `NIGHTLY_BACKUPS` to `on`: every night at 3:17 am Eastern (4:17 in summer).
+   Run `bin/setup-secrets production` first, so the database has its roles.
 7. **Email (story 0.4) starts switched off.** Nothing gets bought (the user, 2026-12-27), so there is no domain, and Resend sends
-   to other people only from a domain you own. Google login works without email. Before launch the app must say so: today
-   "Forgot password?" promises an email even when none can be sent (**to build**).
+   to other people only from a domain you own. Google login works without email. The page for a
+   forgotten password says so, and points people with a Gmail address to Google login, which opens the same account.
    To turn it on for free later: a separate Gmail account with an app password. See "Email without a domain" below.
    Cloud Run stops the processor once a page has answered, so with email on, everyone who asks for a reset waits 3 seconds
    (`RESET_EMAIL_WAIT_MS`) while the email leaves. `--no-cpu-throttling` would cost about $45 a month. A failed send isn't retried.
@@ -59,8 +60,8 @@ they are safe to run again. `bin/setup-secrets` asks before it starts, and only 
    - Deleting files happens just after the page answers. Cloud Run stops the processor then, so it can wait for the next visit.
    - Photos aren't in the nightly backups, which copy only the database. The owner chose that (`decisions.md` K).
 
-13. **Take the web app's old rights.** `bin/setup-production retire-owner`, after steps 5 and 6. It refuses while anything that
-   runs still needs them. After it, rolling back to a version from before step 5 no longer works.
+13. **Delete the old secrets.** `bin/setup-production retire-secrets`, after steps 4 to 6. It refuses while anything that runs
+   still needs them. **This can't be undone**, and rolling back to a version from before step 4 no longer works after it.
 
 **The name** is Bourbon Rack for now (`decisions.md` L). `app_name` in `bin/project.sh` is the only place for the hosted app's name.
 Google's login screen still says "Bourbon": change it under Branding in the Google Auth Platform. The live site uses the free address that Google gives it. If
@@ -75,7 +76,7 @@ Free amounts per month, looked up on 2026-12-27, for about 20 friends. The estim
 | Neon (staging and production together) | 100 hours of a full processor (about 400 hours awake at the smallest size), 1 GB, 5 GB sent out | awake while someone uses it, plus the hourly clean-up | Nothing. Over the limit the database stops until the next month |
 | R2 | 10 GB, 1 million writes, 10 million reads | backups under 1 GB; a photo is at most 2 MB, so about 5,000 photos fit | Over 10 GB: $0.015 per GB |
 | Artifact Registry (app images) | 0.5 GB | 0.36 GB now, more once production has its own | $0.10 per GB: a few cents |
-| Secret Manager | 6 secret versions, 10,000 reads | 8 now, about 17 with every step here | $0.06 each: about $0.65. **To build:** one secret per account, so 5 in all and $0 |
+| Secret Manager | 6 secret versions, 10,000 reads | 5, one per account. Until step 13 the 8 old ones are there too | $0.06 for each above 6: up to about $0.42 a month until step 13 |
 | Logs, uptime check | 50 GiB, 1 million checks | well under 1% | Google may charge for alerts from September 2027 |
 | GitHub Actions (private repository) | 2,000 minutes | 244 in December so far; backups add about 60 | Stops at the limit while the spending limit is $0 (check it once under Billing) |
 
