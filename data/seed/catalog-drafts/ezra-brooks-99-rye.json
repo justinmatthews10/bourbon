@@ -1,0 +1,13 @@
+{
+    "name": "Ezra Brooks 99 Rye",
+    "brand": "Ezra Brooks",
+    "distillery": "Lux Row",
+    "styles": ["straight_rye"],
+    "proof": 99,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A 99 proof rye at a low price, the partner of Ezra Brooks 99 bourbon.",
+    "aliases": ["Ezra Brooks Rye"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Johnnie Walker Gold Label Reserve",
+    "brand": "Johnnie Walker",
+    "distillery": "Johnnie Walker",
+    "styles": ["scotch_blended"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A creamy, honeyed blend with Clynelish at its center.",
+    "aliases": ["Johnnie Walker Gold", "JW Gold"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

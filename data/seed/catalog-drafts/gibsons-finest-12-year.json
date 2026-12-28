@@ -1,0 +1,13 @@
+{
+    "name": "Gibson's Finest 12 Year",
+    "brand": "Gibson's Finest",
+    "distillery": "Gibson's",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A soft, twelve-year-old Canadian blend. The brand began in Pennsylvania before Prohibition.",
+    "aliases": ["Gibson's 12"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

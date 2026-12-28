@@ -1,0 +1,12 @@
+{
+    "name": "Pendleton Directors' Reserve",
+    "brand": "Pendleton",
+    "distillery": "sourced (Canada)",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The top of the Pendleton line, made with much older Canadian whisky than the standard bottle.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

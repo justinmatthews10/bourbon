@@ -1,0 +1,12 @@
+{
+    "name": "Knob Creek 18 Year",
+    "brand": "Knob Creek",
+    "distillery": "Jim Beam",
+    "styles": ["straight_bourbon", "small_batch"],
+    "proof": 100,
+    "age": 18,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The oldest bourbon Knob Creek has put out, first released for the brand's thirtieth birthday. It is 100 proof and scarce.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/161028"]
+}

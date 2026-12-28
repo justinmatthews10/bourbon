@@ -1,0 +1,13 @@
+{
+    "name": "Tenjaku",
+    "brand": "Tenjaku",
+    "distillery": "Tenjaku",
+    "styles": ["japanese"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A light, inexpensive blend named after the skylark. It works well in a highball.",
+    "aliases": ["Tenjaku Blended Whisky"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/175681", "https://data.iowa.gov/catalog/dataset/1029"]
+}

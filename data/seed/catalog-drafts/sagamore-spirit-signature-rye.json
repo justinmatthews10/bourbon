@@ -1,0 +1,13 @@
+{
+    "name": "Sagamore Spirit Signature Rye",
+    "brand": "Sagamore Spirit",
+    "distillery": "Sagamore Spirit",
+    "styles": ["straight_rye"],
+    "proof": 83,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A rye from the Baltimore waterfront that blends two rye recipes, in the softer Maryland style. It is bottled at 83 proof.",
+    "aliases": ["Sagamore Rye"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

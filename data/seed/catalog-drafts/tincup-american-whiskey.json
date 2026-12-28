@@ -1,0 +1,13 @@
+{
+    "name": "Tincup American Whiskey",
+    "brand": "Tincup",
+    "distillery": "sourced (MGP)",
+    "styles": ["bourbon"],
+    "proof": 84,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A high-rye bourbon blended with a little Colorado single malt and sold with a tin cup as its cap. It honors the miners of the Rocky Mountains.",
+    "aliases": ["Tin Cup"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/172792"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Redbreast 15 Year",
+    "brand": "Redbreast",
+    "distillery": "Midleton",
+    "styles": ["irish"],
+    "proof": 92,
+    "age": 15,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A fifteen-year-old single pot still whiskey, richer in fruit than the twelve and bottled at 92 proof.",
+    "aliases": ["Redbreast 15"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178741", "https://data.iowa.gov/catalog/dataset/1029"]
+}

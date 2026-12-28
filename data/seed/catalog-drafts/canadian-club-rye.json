@@ -1,0 +1,13 @@
+{
+    "name": "Canadian Club Rye",
+    "brand": "Canadian Club",
+    "distillery": "Hiram Walker",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "The rye-focused Canadian Club, spicier than the standard blend. It is bottled at 80 proof.",
+    "aliases": ["CC Rye"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

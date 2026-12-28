@@ -1,0 +1,17 @@
+{
+    "name": "Rabbit Hole Dareringer",
+    "brand": "Rabbit Hole",
+    "distillery": "Rabbit Hole",
+    "styles": ["bourbon", "wheated"],
+    "proof": 93,
+    "age": "NAS",
+    "mashbill": { "corn": 65, "rye": 0, "wheat": 25, "barley": 10 },
+    "price_range": "$$$",
+    "description": "A wheated bourbon finished in casks that held Pedro Ximénez sherry, a very sweet dark wine. It is bottled at 93 proof.",
+    "aliases": ["Dareringer"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/178737",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.rabbitholedistillery.com/pages/beyond-the-label"
+    ]
+}

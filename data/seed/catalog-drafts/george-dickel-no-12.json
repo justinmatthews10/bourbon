@@ -1,0 +1,13 @@
+{
+    "name": "George Dickel No. 12",
+    "brand": "George Dickel",
+    "distillery": "Cascade Hollow",
+    "styles": ["tennessee"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": { "corn": 84, "rye": 8, "wheat": 0, "barley": 8 },
+    "price_range": "$",
+    "description": "A 90 proof Tennessee whisky with a corn-heavy recipe. It is the best known of the Dickels.",
+    "aliases": ["Dickel No. 12", "George Dickel Superior No. 12"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029", "https://vinepair.com/articles/mash-bills-compared/"]
+}

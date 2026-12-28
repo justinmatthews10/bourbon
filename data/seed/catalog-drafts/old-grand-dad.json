@@ -1,0 +1,13 @@
+{
+    "name": "Old Grand-Dad",
+    "brand": "Old Grand-Dad",
+    "distillery": "Jim Beam",
+    "styles": ["straight_bourbon", "high_rye"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "The basic 80 proof bottling of a high-rye bourbon named after Basil Hayden. It is the weakest of the three regular Old Grand-Dads.",
+    "aliases": ["Old Grand Dad 80"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/179184"]
+}

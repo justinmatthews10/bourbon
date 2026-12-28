@@ -1,0 +1,13 @@
+{
+    "name": "Willett Family Estate Bourbon",
+    "brand": "Willett",
+    "distillery": "Willett",
+    "styles": ["straight_bourbon", "single_barrel", "cask_strength"],
+    "proof": 115,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Single barrels chosen by the Willett family and bottled uncut under a purple capsule. Age and proof differ with every barrel, and older ones sell for thousands.",
+    "aliases": ["WFE", "Willett Purple Top"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186700"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Johnny Drum Private Stock",
+    "brand": "Johnny Drum",
+    "distillery": "Willett",
+    "styles": ["bourbon"],
+    "proof": 101,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A 101 proof bourbon from the Willett family's distillery in Bardstown. It has long been a quiet favorite in the Willett lineup.",
+    "aliases": ["Johnny Drum"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/158748"]
+}

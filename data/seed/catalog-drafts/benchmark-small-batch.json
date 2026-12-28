@@ -1,0 +1,13 @@
+{
+    "name": "Benchmark Small Batch",
+    "brand": "Benchmark",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon", "small_batch"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A 90 proof step up from the basic Benchmark, blended from a smaller number of barrels at Buffalo Trace.",
+    "aliases": ["McAfee's Benchmark Small Batch"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178266", "https://data.iowa.gov/catalog/dataset/1029"]
+}

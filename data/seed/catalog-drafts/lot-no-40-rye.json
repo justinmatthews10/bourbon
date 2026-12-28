@@ -1,0 +1,13 @@
+{
+    "name": "Lot No. 40 Rye",
+    "brand": "Lot No. 40",
+    "distillery": "Hiram Walker",
+    "styles": ["canadian"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Canadian whisky made from 100% rye in a copper pot still. It has far more spice than most whisky from Canada.",
+    "aliases": ["Lot 40"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

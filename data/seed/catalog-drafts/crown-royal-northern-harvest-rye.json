@@ -1,0 +1,13 @@
+{
+    "name": "Crown Royal Northern Harvest Rye",
+    "brand": "Crown Royal",
+    "distillery": "Crown Royal",
+    "styles": ["canadian"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A Crown Royal with 90% rye. It surprised everyone when one critic named it the best whisky in the world for 2016.",
+    "aliases": ["Northern Harvest Rye"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

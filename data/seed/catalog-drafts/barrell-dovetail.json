@@ -1,0 +1,13 @@
+{
+    "name": "Barrell Dovetail",
+    "brand": "Barrell Craft Spirits",
+    "distillery": "sourced (several distilleries)",
+    "styles": ["american_whiskey", "cask_strength"],
+    "proof": 123,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A blend of American whiskeys finished in rum, port and Cabernet barrels and bottled at cask strength. The finishing barrels are the point of this one, and the proof changes a little between bottlings.",
+    "aliases": ["Barrell Craft Spirits Dovetail"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Wyoming Whiskey Small Batch",
+    "brand": "Wyoming Whiskey",
+    "distillery": "Wyoming Whiskey",
+    "styles": ["bourbon", "small_batch", "wheated"],
+    "proof": 88,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A wheated bourbon from Kirby, Wyoming, made with grain grown nearby. It is bottled at 88 proof.",
+    "aliases": ["Wyoming Whiskey"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "1792 Bottled in Bond",
+    "brand": "1792",
+    "distillery": "Barton 1792 Distillery",
+    "styles": ["straight_bourbon", "bottled_in_bond"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "The bottled-in-bond 1792, made in one season by one distillery and bottled at 100 proof. It sits between the brand's Small Batch and its much stronger Full Proof.",
+    "aliases": ["1792 BiB"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/158902", "https://data.iowa.gov/catalog/dataset/1029"]
+}

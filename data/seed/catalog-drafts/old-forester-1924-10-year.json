@@ -1,0 +1,13 @@
+{
+    "name": "Old Forester 1924 10 Year",
+    "brand": "Old Forester",
+    "distillery": "Old Forester",
+    "styles": ["straight_bourbon"],
+    "proof": 100,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A ten-year-old bourbon with a different recipe from the rest of Old Forester. It recalls the Prohibition years, when distillers could buy up other makers' barrels.",
+    "aliases": ["OF 1924"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/177682", "https://data.iowa.gov/catalog/dataset/1029"]
+}

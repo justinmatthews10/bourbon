@@ -1,0 +1,13 @@
+{
+    "name": "Blue Spot",
+    "brand": "Spot Whiskeys",
+    "distillery": "Midleton",
+    "styles": ["irish", "cask_strength"],
+    "proof": 117,
+    "age": 7,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A seven-year-old single pot still whiskey at cask strength, aged in bourbon, sherry and Madeira casks. The Spot names come from paint marks a Dublin wine merchant put on his casks.",
+    "aliases": ["Blue Spot 7 Year"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

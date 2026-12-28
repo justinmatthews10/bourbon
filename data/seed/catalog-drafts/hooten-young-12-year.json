@@ -1,0 +1,13 @@
+{
+    "name": "Hooten Young 12 Year",
+    "brand": "Hooten Young",
+    "distillery": "sourced (MGP)",
+    "styles": ["american_whiskey"],
+    "proof": 92,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A twelve-year-old American whiskey aged in used barrels, from a brand started by military veterans. It is 92 proof.",
+    "aliases": ["Hooten Young American Whiskey"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

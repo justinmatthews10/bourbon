@@ -1,0 +1,13 @@
+{
+    "name": "Windsor Reserve",
+    "brand": "Windsor",
+    "distillery": "Alberta Distillers",
+    "styles": ["canadian"],
+    "proof": 93,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A stronger Windsor at about 93 proof, for people who like the standard bottle but want more taste.",
+    "aliases": ["Windsor Canadian Reserve"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

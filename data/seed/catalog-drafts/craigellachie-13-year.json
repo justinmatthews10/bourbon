@@ -1,0 +1,16 @@
+{
+    "name": "Craigellachie 13 Year",
+    "brand": "Craigellachie",
+    "distillery": "Craigellachie",
+    "styles": ["scotch_single_malt"],
+    "proof": 92,
+    "age": 13,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$",
+    "description": "A meaty, slightly sulfury Speyside malt that still cools its spirit in old worm tubs. It is 92 proof.",
+    "aliases": ["Craigellachie 13"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

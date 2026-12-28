@@ -1,0 +1,13 @@
+{
+    "name": "Buzzard's Roost Char #1",
+    "brand": "Buzzard's Roost",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon"],
+    "proof": 105,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A Kentucky straight bourbon finished in a second barrel with only the lightest level of char. Buzzard's Roost builds its whole line around different toast and char levels.",
+    "aliases": ["Buzzards Roost Char 1 Bourbon"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

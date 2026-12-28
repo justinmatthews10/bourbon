@@ -1,0 +1,13 @@
+{
+    "name": "Blue Run High Rye",
+    "brand": "Blue Run",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon", "high_rye"],
+    "proof": 111,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A high-rye Kentucky bourbon at 111 proof from Blue Run, a young brand known for the metal butterfly on its bottle.",
+    "aliases": ["Blue Run High Rye Bourbon"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

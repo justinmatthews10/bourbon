@@ -1,0 +1,13 @@
+{
+    "name": "Peerless Small Batch Bourbon",
+    "brand": "Peerless",
+    "distillery": "Kentucky Peerless",
+    "styles": ["straight_bourbon", "small_batch", "cask_strength"],
+    "proof": 108.3,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A sweet mash bourbon from a family distillery in downtown Louisville, bottled without added water. The proof is different from batch to batch.",
+    "aliases": ["Kentucky Peerless Bourbon"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/184768"]
+}

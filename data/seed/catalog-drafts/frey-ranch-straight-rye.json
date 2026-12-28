@@ -1,0 +1,13 @@
+{
+    "name": "Frey Ranch Straight Rye",
+    "brand": "Frey Ranch",
+    "distillery": "Frey Ranch",
+    "styles": ["straight_rye"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A 100 proof rye grown, distilled and bottled on one farm in Fallon, Nevada.",
+    "aliases": ["Frey Ranch Rye"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

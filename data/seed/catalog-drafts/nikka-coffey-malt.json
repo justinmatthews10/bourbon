@@ -1,0 +1,13 @@
+{
+    "name": "Nikka Coffey Malt",
+    "brand": "Nikka",
+    "distillery": "Nikka",
+    "styles": ["japanese"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A whisky made from malted barley in a tall Coffey still instead of the usual pot still.",
+    "aliases": ["Nikka Coffey Malt Whisky"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186143", "https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Redwood Empire Pipe Dream",
+    "brand": "Redwood Empire",
+    "distillery": "Redwood Empire",
+    "styles": ["straight_bourbon"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A California bourbon named after a tree, as are all of Redwood Empire's whiskeys. The company plants a tree for every bottle sold.",
+    "aliases": ["Pipe Dream Bourbon"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/182226", "https://data.iowa.gov/catalog/dataset/1029"]
+}

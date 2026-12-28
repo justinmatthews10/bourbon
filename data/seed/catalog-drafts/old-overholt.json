@@ -1,0 +1,13 @@
+{
+    "name": "Old Overholt",
+    "brand": "Old Overholt",
+    "distillery": "Jim Beam",
+    "styles": ["straight_rye"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "One of the oldest whiskey names in America, dating to 1810 in Pennsylvania. Today it is a low-priced Kentucky-made rye at 86 proof.",
+    "aliases": ["Old Overholt Rye"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/179151", "https://data.iowa.gov/catalog/dataset/1029"]
+}

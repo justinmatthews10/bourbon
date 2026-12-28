@@ -1,0 +1,12 @@
+{
+    "name": "Black Velvet",
+    "brand": "Black Velvet",
+    "distillery": "Black Velvet",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A very cheap, light Canadian whisky from Lethbridge, Alberta. It is common in the American Midwest.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/185801", "https://data.iowa.gov/catalog/dataset/1029"]
+}

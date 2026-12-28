@@ -1,0 +1,16 @@
+{
+    "name": "Glengoyne 10 Year",
+    "brand": "Glengoyne",
+    "distillery": "Glengoyne",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": 10,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$",
+    "description": "An unpeated malt from north of Glasgow. The stills are in the Highlands, but the casks rest across the road in the Lowlands.",
+    "aliases": ["Glengoyne 10"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

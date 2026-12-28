@@ -1,0 +1,13 @@
+{
+    "name": "Basil Hayden 10 Year",
+    "brand": "Basil Hayden",
+    "distillery": "Jim Beam",
+    "styles": ["straight_bourbon", "high_rye"],
+    "proof": 80,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A ten-year-old version of Basil Hayden's high-rye bourbon, released in limited amounts. It keeps the brand's 80 proof.",
+    "aliases": ["Basil Hayden's 10 Year"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

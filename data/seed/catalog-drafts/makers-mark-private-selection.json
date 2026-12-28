@@ -1,0 +1,13 @@
+{
+    "name": "Maker's Mark Private Selection",
+    "brand": "Maker's Mark",
+    "distillery": "Maker's Mark",
+    "styles": ["straight_bourbon", "wheated", "cask_strength"],
+    "proof": 110,
+    "age": "NAS",
+    "mashbill": { "corn": 70, "rye": 0, "wheat": 16, "barley": 14 },
+    "price_range": "$$$",
+    "description": "A Maker's Mark finished with a mix of wooden staves chosen by a store or club. There are many possible stave mixes, so each pick tastes different.",
+    "aliases": ["Maker's Mark Private Select"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029", "https://www.makersmark.com/how-its-made"]
+}

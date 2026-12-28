@@ -1,0 +1,13 @@
+{
+    "name": "Smooth Ambler Contradiction",
+    "brand": "Smooth Ambler",
+    "distillery": "Smooth Ambler",
+    "styles": ["bourbon"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A mix of the bourbon Smooth Ambler makes in West Virginia and bourbon it buys. That mix is the contradiction in the name.",
+    "aliases": ["Contradiction Bourbon"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178703", "https://data.iowa.gov/catalog/dataset/1029"]
+}

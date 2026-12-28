@@ -1,0 +1,13 @@
+{
+    "name": "Black Velvet 20 Year Heritage Blend",
+    "brand": "Black Velvet",
+    "distillery": "Black Velvet",
+    "styles": ["canadian"],
+    "proof": 90,
+    "age": 20,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A twenty-year-old blend and the oldest Black Velvet in this catalog. It is stronger than the rest at 90 proof.",
+    "aliases": ["Black Velvet 20"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

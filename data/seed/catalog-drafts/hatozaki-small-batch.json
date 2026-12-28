@@ -1,0 +1,13 @@
+{
+    "name": "Hatozaki Small Batch",
+    "brand": "Hatozaki",
+    "distillery": "Kaikyo",
+    "styles": ["japanese", "small_batch"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A blend of malt whiskies bottled at 92 proof, from the shore of the Akashi Strait in Japan.",
+    "aliases": ["Hatozaki Pure Malt"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/185463", "https://data.iowa.gov/catalog/dataset/1029"]
+}

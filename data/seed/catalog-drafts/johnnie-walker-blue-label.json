@@ -1,0 +1,13 @@
+{
+    "name": "Johnnie Walker Blue Label",
+    "brand": "Johnnie Walker",
+    "distillery": "Johnnie Walker",
+    "styles": ["scotch_blended"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The top regular Johnnie Walker, made from rare older casks and long a popular gift. It has no age statement.",
+    "aliases": ["Johnnie Walker Blue", "JW Blue"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/161873"]
+}

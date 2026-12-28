@@ -1,0 +1,13 @@
+{
+    "name": "Hudson Do the Rye Thing",
+    "brand": "Hudson",
+    "distillery": "Tuthilltown Spirits",
+    "styles": ["straight_rye"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A New York straight rye from the Hudson Valley, made mostly from rye grown in the state. It is 92 proof.",
+    "aliases": ["Hudson Manhattan Rye", "Hudson Rye"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Jim Beam Devil's Cut",
+    "brand": "Jim Beam",
+    "distillery": "Jim Beam",
+    "styles": ["straight_bourbon"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A Jim Beam bourbon mixed with whiskey drawn back out of the emptied barrel wood. It is 90 proof and has a heavier oak taste.",
+    "aliases": ["Devil's Cut"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/182454", "https://data.iowa.gov/catalog/dataset/1029"]
+}

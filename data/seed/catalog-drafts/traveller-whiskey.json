@@ -1,0 +1,13 @@
+{
+    "name": "Traveller Whiskey",
+    "brand": "Traveller",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["american_whiskey"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A blended whiskey from Buffalo Trace's Harlen Wheatley and singer Chris Stapleton. Blend No. 40 was the one they picked.",
+    "aliases": ["Traveller Blend No. 40"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178809", "https://data.iowa.gov/catalog/dataset/1029"]
+}

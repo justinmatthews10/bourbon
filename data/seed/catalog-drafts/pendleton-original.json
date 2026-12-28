@@ -1,0 +1,13 @@
+{
+    "name": "Pendleton Original",
+    "brand": "Pendleton",
+    "distillery": "sourced (Canada)",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A Canadian whisky bottled in Oregon with glacier water from Mount Hood. It is named after the Pendleton Round-Up rodeo.",
+    "aliases": ["Pendleton", "Pendleton Blended Canadian"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/172748", "https://data.iowa.gov/catalog/dataset/1029"]
+}

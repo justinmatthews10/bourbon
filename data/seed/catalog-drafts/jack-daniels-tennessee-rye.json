@@ -1,0 +1,13 @@
+{
+    "name": "Jack Daniel's Tennessee Rye",
+    "brand": "Jack Daniel's",
+    "distillery": "Jack Daniel's",
+    "styles": ["straight_rye"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": { "corn": 18, "rye": 70, "wheat": 0, "barley": 12 },
+    "price_range": "$",
+    "description": "Jack Daniel's rye whiskey, made with 70% rye and dripped through maple charcoal like the rest of the family. It is bottled at 90 proof.",
+    "aliases": ["Jack Daniel's Rye", "Jack Rye"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029", "https://jackdaniels.com/whiskey/single-barrel-rye"]
+}

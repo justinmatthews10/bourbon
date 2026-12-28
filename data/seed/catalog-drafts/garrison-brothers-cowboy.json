@@ -1,0 +1,13 @@
+{
+    "name": "Garrison Brothers Cowboy",
+    "brand": "Garrison Brothers",
+    "distillery": "Garrison Brothers",
+    "styles": ["straight_bourbon", "wheated", "cask_strength"],
+    "proof": 141,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "An uncut, unfiltered yearly bourbon from Garrison Brothers in Texas. It is among the strongest bourbons sold, often well over 130 proof.",
+    "aliases": ["Garrison Brothers Cowboy Bourbon"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

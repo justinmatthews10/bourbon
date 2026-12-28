@@ -1,0 +1,13 @@
+{
+    "name": "High West Campfire",
+    "brand": "High West",
+    "distillery": "High West",
+    "styles": ["american_whiskey"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A blend of bourbon, rye and smoky Scotch, thought up at a campfire. It is one of very few whiskeys to join the three.",
+    "aliases": ["Campfire Whiskey"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/171408", "https://data.iowa.gov/catalog/dataset/1029"]
+}

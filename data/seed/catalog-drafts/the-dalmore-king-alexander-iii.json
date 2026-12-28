@@ -1,0 +1,16 @@
+{
+    "name": "The Dalmore King Alexander III",
+    "brand": "The Dalmore",
+    "distillery": "The Dalmore",
+    "styles": ["scotch_single_malt"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$$",
+    "description": "A Dalmore put together from six kinds of casks. It is named after the king whom a Mackenzie chief is said to have saved from a stag.",
+    "aliases": ["Dalmore King Alexander"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

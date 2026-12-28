@@ -1,0 +1,13 @@
+{
+    "name": "Isaac Bowman Port Barrel Finished",
+    "brand": "Isaac Bowman",
+    "distillery": "A. Smith Bowman",
+    "styles": ["straight_bourbon"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Virginia bourbon finished in port barrels, bottled at 92 proof. It comes from the A. Smith Bowman Distillery.",
+    "aliases": ["Isaac Bowman Port Finish"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/182839", "https://data.iowa.gov/catalog/dataset/1029"]
+}

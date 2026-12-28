@@ -1,0 +1,13 @@
+{
+    "name": "Virgin Bourbon 101",
+    "brand": "Virgin Bourbon",
+    "distillery": "Heaven Hill",
+    "styles": ["straight_bourbon"],
+    "proof": 101,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A budget Heaven Hill bourbon at 101 proof. It is sold in only some states and is known as a strong pour for little money.",
+    "aliases": ["Virgin 101"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Forty Creek Copper Pot Reserve",
+    "brand": "Forty Creek",
+    "distillery": "Forty Creek",
+    "styles": ["canadian"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A bolder, stronger Forty Creek at 86 proof, still at a modest price.",
+    "aliases": ["Forty Creek Copper Pot"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

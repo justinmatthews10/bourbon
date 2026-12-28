@@ -1,0 +1,17 @@
+{
+    "name": "Woodford Reserve Rye",
+    "brand": "Woodford Reserve",
+    "distillery": "Woodford Reserve",
+    "styles": ["straight_rye"],
+    "proof": 90.4,
+    "age": "NAS",
+    "mashbill": { "corn": 33, "rye": 53, "wheat": 0, "barley": 14 },
+    "price_range": "$$",
+    "description": "A Kentucky rye with a little more than half rye in its recipe, so it leans toward bourbon. It is 90.4 proof.",
+    "aliases": ["Woodford Reserve Straight Rye"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/175930",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.diffordsguide.com/beer-wine-spirits/6060/woodford-reserve-straight-rye"
+    ]
+}

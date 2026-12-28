@@ -1,0 +1,16 @@
+{
+    "name": "New Riff Bottled in Bond Rye",
+    "brand": "New Riff",
+    "distillery": "New Riff Distilling",
+    "styles": ["straight_rye", "bottled_in_bond"],
+    "proof": 100,
+    "age": 4,
+    "mashbill": { "corn": 0, "rye": 100, "wheat": 0, "barley": 0 },
+    "price_range": "$$",
+    "description": "A bonded rye made with nothing but rye, 5% of it malted. It comes from Newport, Kentucky, and isn't chill filtered.",
+    "aliases": ["New Riff Rye"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://newriffdistilling.com/spirits/new-riff-bottled-in-bond-rye/"
+    ]
+}

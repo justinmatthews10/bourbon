@@ -1,0 +1,16 @@
+{
+    "name": "Mortlach 12 Year",
+    "brand": "Mortlach",
+    "distillery": "Mortlach",
+    "styles": ["scotch_single_malt"],
+    "proof": 86.8,
+    "age": 12,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$",
+    "description": "A heavy, meaty Speyside malt from Dufftown's oldest distillery. It is 86.8 proof.",
+    "aliases": ["Mortlach 12 The Wee Witchie"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Chivas Regal 12 Year",
+    "brand": "Chivas Regal",
+    "distillery": "Chivas Brothers",
+    "styles": ["scotch_blended"],
+    "proof": 80,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A mellow blended Scotch built around the Strathisla single malt. It is twelve years old.",
+    "aliases": ["Chivas 12", "Chivas Regal"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178772", "https://data.iowa.gov/catalog/dataset/1029"]
+}

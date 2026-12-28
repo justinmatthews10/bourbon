@@ -1,0 +1,13 @@
+{
+    "name": "Bowman Brothers Small Batch",
+    "brand": "Bowman Brothers",
+    "distillery": "A. Smith Bowman",
+    "styles": ["bourbon", "small_batch"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A 90 proof small batch bourbon from A. Smith Bowman, a Virginia distillery owned by Sazerac. It is named after four brothers who fought in the American Revolution.",
+    "aliases": ["Bowman Brothers"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178725"]
+}

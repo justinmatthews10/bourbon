@@ -1,0 +1,12 @@
+{
+    "name": "Paul John Edited",
+    "brand": "Paul John",
+    "distillery": "Paul John",
+    "styles": ["world_whisky"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A Goan single malt with a small amount of peated whisky in the mix. It is 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

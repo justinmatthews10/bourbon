@@ -1,0 +1,13 @@
+{
+    "name": "James E. Pepper 1776 Bourbon",
+    "brand": "James E. Pepper",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_bourbon", "high_rye"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A high-rye straight bourbon at 100 proof from a revived Lexington brand. The original Pepper family distilled in Kentucky from the time of the Revolution.",
+    "aliases": ["1776 Bourbon", "Old Pepper Bourbon"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

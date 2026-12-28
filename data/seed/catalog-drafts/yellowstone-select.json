@@ -1,0 +1,13 @@
+{
+    "name": "Yellowstone Select",
+    "brand": "Yellowstone",
+    "distillery": "Limestone Branch",
+    "styles": ["straight_bourbon"],
+    "proof": 93,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A 93 proof bourbon from a brand named for the national park, which opened in 1872. It is run by Stephen and Paul Beam, whose family has distilled for seven generations.",
+    "aliases": ["Yellowstone Bourbon"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/180786", "https://data.iowa.gov/catalog/dataset/1029"]
+}

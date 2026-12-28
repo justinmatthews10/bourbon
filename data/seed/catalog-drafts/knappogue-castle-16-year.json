@@ -1,0 +1,13 @@
+{
+    "name": "Knappogue Castle 16 Year",
+    "brand": "Knappogue Castle",
+    "distillery": "Knappogue Castle",
+    "styles": ["irish"],
+    "proof": 86,
+    "age": 16,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A sixteen-year-old single malt that moves from bourbon barrels to sherry casks.",
+    "aliases": ["Knappogue 16 Twin Wood"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

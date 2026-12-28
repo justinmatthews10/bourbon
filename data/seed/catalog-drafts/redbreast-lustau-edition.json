@@ -1,0 +1,13 @@
+{
+    "name": "Redbreast Lustau Edition",
+    "brand": "Redbreast",
+    "distillery": "Midleton",
+    "styles": ["irish"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A Redbreast finished in Oloroso sherry casks from the Lustau winery in Jerez. It is 92 proof.",
+    "aliases": ["Redbreast Lustau"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

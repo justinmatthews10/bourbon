@@ -1,0 +1,16 @@
+{
+    "name": "Edradour 10 Year",
+    "brand": "Edradour",
+    "distillery": "Edradour",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": 10,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$",
+    "description": "A sherried Highland malt from a tiny farm distillery near Pitlochry.",
+    "aliases": ["Edradour 10"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

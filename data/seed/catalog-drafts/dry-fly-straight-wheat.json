@@ -1,0 +1,13 @@
+{
+    "name": "Dry Fly Straight Wheat",
+    "brand": "Dry Fly",
+    "distillery": "Dry Fly Distilling",
+    "styles": ["wheat_whiskey"],
+    "proof": 90,
+    "age": 3,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A wheat whiskey from Spokane, Washington, made only from local wheat. It is at least three years old and 90 proof.",
+    "aliases": ["Dry Fly Wheat Whiskey"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

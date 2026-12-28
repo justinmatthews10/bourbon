@@ -1,0 +1,13 @@
+{
+    "name": "King of Kentucky Small Batch",
+    "brand": "King of Kentucky",
+    "distillery": "Brown-Forman",
+    "styles": ["straight_bourbon", "small_batch"],
+    "proof": 105,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A twelve-year-old bourbon from Brown-Forman, sold in numbered batches that each have their own proof. This entry uses the 105 proof of batch 1. The King of Kentucky name is very hard to find in any form.",
+    "aliases": ["King of Kentucky"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/179465"]
+}

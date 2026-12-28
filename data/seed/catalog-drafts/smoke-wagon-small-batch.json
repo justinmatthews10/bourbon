@@ -1,0 +1,12 @@
+{
+    "name": "Smoke Wagon Small Batch",
+    "brand": "Smoke Wagon",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_bourbon", "small_batch", "high_rye"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A 100 proof small batch blend from Las Vegas that sits between Smoke Wagon's standard and uncut bourbons.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "High West Rendezvous Rye",
+    "brand": "High West",
+    "distillery": "High West",
+    "styles": ["rye_whiskey"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A richer rye blend from High West that uses older whiskey than Double Rye. It was the bottle that first made the Utah company known.",
+    "aliases": ["Rendezvous Rye"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,16 @@
+{
+    "name": "The Glenlivet 18 Year",
+    "brand": "The Glenlivet",
+    "distillery": "The Glenlivet",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": 18,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$$",
+    "description": "An eighteen-year-old Speyside malt aged in several kinds of oak, including sherry casks.",
+    "aliases": ["Glenlivet 18"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

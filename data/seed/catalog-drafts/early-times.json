@@ -1,0 +1,13 @@
+{
+    "name": "Early Times",
+    "brand": "Early Times",
+    "distillery": "Barton 1792 Distillery",
+    "styles": ["bourbon"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "An old Kentucky brand at a low price, bottled at 80 proof. It was once among the best-selling bourbons in America.",
+    "aliases": ["Early Times Kentucky"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/157245", "https://data.iowa.gov/catalog/dataset/1029"]
+}

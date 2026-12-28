@@ -1,0 +1,13 @@
+{
+    "name": "Wilderness Trail High Rye Bottled in Bond",
+    "brand": "Wilderness Trail",
+    "distillery": "Wilderness Trail",
+    "styles": ["straight_bourbon", "bottled_in_bond", "high_rye", "small_batch"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "The high-rye partner to Wilderness Trail's wheated bourbon. It is also bonded and made with sweet mash in Danville, Kentucky.",
+    "aliases": ["Wilderness Trail High Rye"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,16 @@
+{
+    "name": "Cedar Ridge The QuintEssential",
+    "brand": "Cedar Ridge",
+    "distillery": "Cedar Ridge",
+    "styles": ["american_single_malt"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$",
+    "description": "An Iowa single malt that passes through many kinds of casks before a solera brings them together. It is 92 proof.",
+    "aliases": ["QuintEssential Single Malt", "QuintEssential Signature Blend"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.ttb.gov/public-information/featured-stories/ttb-establishes-american-single-malt-whisky-standard-identity"
+    ]
+}

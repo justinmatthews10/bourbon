@@ -1,0 +1,13 @@
+{
+    "name": "Heaven Hill Grain to Glass",
+    "brand": "Heaven Hill",
+    "distillery": "Heaven Hill",
+    "styles": ["straight_bourbon"],
+    "proof": 107,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A Heaven Hill bourbon made from one variety of corn grown for the project and named on the label. It is aged six years and comes out once a year.",
+    "aliases": ["Heaven Hill Grain to Glass Bourbon"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/185771", "https://data.iowa.gov/catalog/dataset/1029"]
+}

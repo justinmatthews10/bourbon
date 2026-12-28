@@ -1,0 +1,13 @@
+{
+    "name": "TX Blended Whiskey",
+    "brand": "TX",
+    "distillery": "Firestone & Robertson",
+    "styles": ["american_whiskey"],
+    "proof": 82,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A sweet and easy blended whiskey from Fort Worth, topped with a stopper wrapped in boot leather. It is 82 proof.",
+    "aliases": ["TX Whiskey"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178687", "https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Templeton Rye 4 Year",
+    "brand": "Templeton",
+    "distillery": "Templeton",
+    "styles": ["straight_rye"],
+    "proof": 80,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "An Iowa brand that claims a link to Al Capone's favorite drink. The rye was first distilled in Indiana, and the company has since built its own distillery in Templeton.",
+    "aliases": ["Templeton Rye", "Templeton The Good Stuff"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

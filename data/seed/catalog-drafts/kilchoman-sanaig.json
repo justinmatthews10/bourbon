@@ -1,0 +1,16 @@
+{
+    "name": "Kilchoman Sanaig",
+    "brand": "Kilchoman",
+    "distillery": "Kilchoman",
+    "styles": ["scotch_single_malt"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$",
+    "description": "The more sherried of Kilchoman's two main malts, with the same Islay smoke. It is 92 proof.",
+    "aliases": ["Sanaig"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

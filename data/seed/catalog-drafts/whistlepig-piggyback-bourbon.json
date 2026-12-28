@@ -1,0 +1,13 @@
+{
+    "name": "WhistlePig PiggyBack Bourbon",
+    "brand": "WhistlePig",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["bourbon"],
+    "proof": 100,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A six-year-old bourbon at 100 proof from WhistlePig, a Vermont farm distillery famous for rye.",
+    "aliases": ["PiggyBack Bourbon"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/175784", "https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Lohin McKinnon Single Malt",
+    "brand": "Lohin McKinnon",
+    "distillery": "Central City",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A single malt from British Columbia, made by a company that began as a craft brewery.",
+    "aliases": ["Lohin McKinnon"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

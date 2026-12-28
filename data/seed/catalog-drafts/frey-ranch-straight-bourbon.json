@@ -1,0 +1,13 @@
+{
+    "name": "Frey Ranch Straight Bourbon",
+    "brand": "Frey Ranch",
+    "distillery": "Frey Ranch",
+    "styles": ["straight_bourbon"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A four-grain Nevada bourbon from a farm that grows all its own grain in Fallon. It is bottled at 90 proof.",
+    "aliases": ["Frey Ranch Bourbon"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186145", "https://data.iowa.gov/catalog/dataset/1029"]
+}

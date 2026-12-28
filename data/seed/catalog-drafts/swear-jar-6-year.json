@@ -1,0 +1,13 @@
+{
+    "name": "Swear Jar 6 Year",
+    "brand": "Swear Jar",
+    "distillery": "sourced (Canada)",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A six-year-old Canadian whisky from a brand that also sells sweet flavored bottles. This is the plain one.",
+    "aliases": ["Swear Jar"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

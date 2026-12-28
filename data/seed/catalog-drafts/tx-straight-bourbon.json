@@ -1,0 +1,13 @@
+{
+    "name": "TX Straight Bourbon",
+    "brand": "TX",
+    "distillery": "Firestone & Robertson",
+    "styles": ["straight_bourbon"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Fort Worth bourbon made with Texas corn and wheat, using a wild yeast found on a pecan. It is 90 proof.",
+    "aliases": ["TX Bourbon"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178792", "https://data.iowa.gov/catalog/dataset/1029"]
+}

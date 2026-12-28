@@ -1,0 +1,13 @@
+{
+    "name": "Grant's Triple Wood",
+    "brand": "Grant's",
+    "distillery": "William Grant & Sons",
+    "styles": ["scotch_blended"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A low-priced family-owned blended Scotch, aged in three kinds of wood and sold in a three-sided bottle.",
+    "aliases": ["Grants Blended Scotch", "Grant's Family Reserve"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186053", "https://data.iowa.gov/catalog/dataset/1029"]
+}

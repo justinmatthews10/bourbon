@@ -1,0 +1,13 @@
+{
+    "name": "Orphan Barrel Night Sage 25 Year",
+    "brand": "Orphan Barrel",
+    "distillery": "sourced (Canada)",
+    "styles": ["canadian"],
+    "proof": 90,
+    "age": 25,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A twenty-five-year-old Canadian whisky in Diageo's Orphan Barrel series, which sells old barrels under one-time names.",
+    "aliases": ["Night Sage"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

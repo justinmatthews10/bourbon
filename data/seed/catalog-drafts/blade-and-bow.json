@@ -1,0 +1,13 @@
+{
+    "name": "Blade and Bow",
+    "brand": "Blade and Bow",
+    "distillery": "Stitzel-Weller",
+    "styles": ["straight_bourbon"],
+    "proof": 91,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Diageo bourbon tied to the old Stitzel-Weller distillery near Louisville. It uses a solera system, in which some older bourbon always stays behind to blend with the new.",
+    "aliases": ["Blade & Bow"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/155362", "https://data.iowa.gov/catalog/dataset/1029"]
+}

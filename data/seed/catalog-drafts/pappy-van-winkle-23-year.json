@@ -1,0 +1,13 @@
+{
+    "name": "Pappy Van Winkle 23 Year",
+    "brand": "Pappy Van Winkle",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon", "wheated"],
+    "proof": 95.6,
+    "age": 23,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The oldest of the Van Winkle bourbons, with twenty-three years in oak. It is one of the most wanted bottles in American whiskey.",
+    "aliases": ["Pappy 23", "Pappy Van Winkle's Family Reserve 23"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/166918"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Early Times Bottled in Bond",
+    "brand": "Early Times",
+    "distillery": "Barton 1792 Distillery",
+    "styles": ["straight_bourbon", "bottled_in_bond"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A 100 proof bonded bourbon from an old Kentucky brand that Sazerac bought from Brown-Forman in 2020. It is a popular low-priced pick for cocktails.",
+    "aliases": ["Early Times BiB"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

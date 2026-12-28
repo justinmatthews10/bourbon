@@ -1,0 +1,13 @@
+{
+    "name": "The Dubliner",
+    "brand": "The Dubliner",
+    "distillery": "Dublin Liberties",
+    "styles": ["irish"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A light, inexpensive blend aged in bourbon barrels and named for the people of Dublin.",
+    "aliases": ["Dubliner Irish Whiskey"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

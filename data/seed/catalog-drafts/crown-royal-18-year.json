@@ -1,0 +1,13 @@
+{
+    "name": "Crown Royal 18 Year",
+    "brand": "Crown Royal",
+    "distillery": "Crown Royal",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": 18,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "An eighteen-year-old blend and one of the oldest whiskies Crown Royal has sold.",
+    "aliases": ["Crown Royal Extra Rare 18"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/154742", "https://data.iowa.gov/catalog/dataset/1029"]
+}

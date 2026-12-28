@@ -1,0 +1,13 @@
+{
+    "name": "Proper No. Twelve",
+    "brand": "Proper No. Twelve",
+    "distillery": "Bushmills",
+    "styles": ["irish"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A light blend started by fighter Conor McGregor and named after his Dublin neighborhood, Crumlin.",
+    "aliases": ["Proper Twelve"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

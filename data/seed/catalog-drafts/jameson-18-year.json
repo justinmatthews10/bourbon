@@ -1,0 +1,13 @@
+{
+    "name": "Jameson 18 Year",
+    "brand": "Jameson",
+    "distillery": "Midleton",
+    "styles": ["irish"],
+    "proof": 80,
+    "age": 18,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "An eighteen-year-old Jameson blend aged in bourbon and sherry casks.",
+    "aliases": ["Jameson 18"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

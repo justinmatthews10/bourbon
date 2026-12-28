@@ -1,0 +1,16 @@
+{
+    "name": "Clermont Steep American Single Malt",
+    "brand": "Clermont Steep",
+    "distillery": "Jim Beam",
+    "styles": ["american_single_malt"],
+    "proof": 94,
+    "age": "NAS",
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$",
+    "description": "The first single malt from the Jim Beam distillery, made from American barley and aged five years. It is 94 proof.",
+    "aliases": ["Clermont Steep"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.ttb.gov/public-information/featured-stories/ttb-establishes-american-single-malt-whisky-standard-identity"
+    ]
+}

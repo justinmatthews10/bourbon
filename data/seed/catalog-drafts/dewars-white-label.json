@@ -1,0 +1,13 @@
+{
+    "name": "Dewar's White Label",
+    "brand": "Dewar's",
+    "distillery": "John Dewar & Sons",
+    "styles": ["scotch_blended"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "One of America's best-selling blended Scotches. Aberfeldy is the main malt in the mix.",
+    "aliases": ["Dewars"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/162185", "https://data.iowa.gov/catalog/dataset/1029"]
+}

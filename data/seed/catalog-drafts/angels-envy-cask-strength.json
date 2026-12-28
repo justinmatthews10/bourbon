@@ -1,0 +1,16 @@
+{
+    "name": "Angel's Envy Cask Strength",
+    "brand": "Angel's Envy",
+    "distillery": "Louisville Distilling Company",
+    "styles": ["straight_bourbon", "cask_strength"],
+    "proof": 122,
+    "age": "NAS",
+    "mashbill": { "corn": 72, "rye": 18, "wheat": 0, "barley": 10 },
+    "price_range": "$$$$",
+    "description": "A yearly, stronger release of Angel's Envy's port-finished bourbon, bottled at the strength it comes out of the barrel. The proof is different each year.",
+    "aliases": ["Angel's Envy Barrel Strength"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.angelsenvy.com/us/en/guide/whiskey-content/the-story-behind-bourbons-traditional-mash-bill/"
+    ]
+}

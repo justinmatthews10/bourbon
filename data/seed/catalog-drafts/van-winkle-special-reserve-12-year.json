@@ -1,0 +1,13 @@
+{
+    "name": "Van Winkle Special Reserve 12 Year",
+    "brand": "Van Winkle",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon", "wheated"],
+    "proof": 90.4,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A twelve-year-old wheated bourbon that collectors call Lot B. It sits between Old Rip Van Winkle 10 and the Pappy bottles.",
+    "aliases": ["Lot B", "Van Winkle Lot B"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178081"]
+}

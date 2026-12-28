@@ -1,0 +1,17 @@
+{
+    "name": "The Singleton 12 Year",
+    "brand": "The Singleton",
+    "distillery": "Glendullan",
+    "styles": ["scotch_single_malt"],
+    "proof": 80,
+    "age": 12,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$",
+    "description": "A soft, low-priced Speyside malt from Dufftown. In the United States the Singleton name is used for whisky from Glendullan.",
+    "aliases": ["The Singleton of Glendullan 12", "Singleton 12"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/156282",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

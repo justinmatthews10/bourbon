@@ -1,0 +1,16 @@
+{
+    "name": "Jura 10 Year",
+    "brand": "Jura",
+    "distillery": "Isle of Jura",
+    "styles": ["scotch_single_malt"],
+    "proof": 80,
+    "age": 10,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$",
+    "description": "A light malt from the only distillery on Jura, an island with far more deer than people.",
+    "aliases": ["Isle of Jura 10"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

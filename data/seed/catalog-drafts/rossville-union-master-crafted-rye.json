@@ -1,0 +1,13 @@
+{
+    "name": "Rossville Union Master Crafted Rye",
+    "brand": "Rossville Union",
+    "distillery": "Ross & Squibb (MGP)",
+    "styles": ["straight_rye"],
+    "proof": 94,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A rye from the Indiana distillery that made 95% rye famous, sold under its own brand. It is 94 proof.",
+    "aliases": ["Rossville Union Rye"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

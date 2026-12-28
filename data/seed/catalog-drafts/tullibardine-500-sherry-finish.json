@@ -1,0 +1,16 @@
+{
+    "name": "Tullibardine 500 Sherry Finish",
+    "brand": "Tullibardine",
+    "distillery": "Tullibardine",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$",
+    "description": "A Highland malt finished in 500-liter sherry casks, which is where the number comes from.",
+    "aliases": ["Tullibardine 500"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

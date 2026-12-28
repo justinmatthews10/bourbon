@@ -1,0 +1,16 @@
+{
+    "name": "Aberlour 16 Year",
+    "brand": "Aberlour",
+    "distillery": "Aberlour",
+    "styles": ["scotch_single_malt"],
+    "proof": 80,
+    "age": 16,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$$",
+    "description": "The sixteen-year-old Aberlour, also aged in bourbon and sherry casks.",
+    "aliases": ["Aberlour 16 Double Cask"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

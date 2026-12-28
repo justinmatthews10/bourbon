@@ -1,0 +1,12 @@
+{
+    "name": "Paul John Nirvana",
+    "brand": "Paul John",
+    "distillery": "Paul John",
+    "styles": ["world_whisky"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A soft, low-priced single malt from Goa, on India's west coast.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

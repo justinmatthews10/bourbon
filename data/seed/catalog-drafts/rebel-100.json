@@ -1,0 +1,13 @@
+{
+    "name": "Rebel 100",
+    "brand": "Rebel",
+    "distillery": "Lux Row",
+    "styles": ["straight_bourbon", "wheated"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A wheated bourbon at 100 proof and a friendly price. The brand was called Rebel Yell until 2020.",
+    "aliases": ["Rebel Yell 100", "Rebel Bourbon 100 Proof"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/180667", "https://data.iowa.gov/catalog/dataset/1029"]
+}

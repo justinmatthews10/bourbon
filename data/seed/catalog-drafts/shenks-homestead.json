@@ -1,0 +1,13 @@
+{
+    "name": "Shenk's Homestead",
+    "brand": "Shenk's",
+    "distillery": "Michter's",
+    "styles": ["american_whiskey", "small_batch"],
+    "proof": 91.2,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A small yearly sour mash whiskey from Michter's, named after the farmer who founded the original distillery in 1753. It doesn't claim to be bourbon.",
+    "aliases": ["Shenks Homestead Sour Mash"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

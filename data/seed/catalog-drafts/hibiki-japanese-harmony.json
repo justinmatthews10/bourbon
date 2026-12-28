@@ -1,0 +1,13 @@
+{
+    "name": "Hibiki Japanese Harmony",
+    "brand": "Hibiki",
+    "distillery": "Suntory",
+    "styles": ["japanese"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A silky Suntory blend in a bottle with 24 sides, one for each season of the old Japanese calendar.",
+    "aliases": ["Hibiki", "Hibiki Harmony"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/171494", "https://data.iowa.gov/catalog/dataset/1029"]
+}

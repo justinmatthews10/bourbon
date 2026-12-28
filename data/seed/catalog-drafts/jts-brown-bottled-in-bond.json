@@ -1,0 +1,16 @@
+{
+    "name": "J.T.S. Brown Bottled in Bond",
+    "brand": "J.T.S. Brown",
+    "distillery": "Heaven Hill",
+    "styles": ["straight_bourbon", "bottled_in_bond"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": { "corn": 78, "rye": 10, "wheat": 0, "barley": 12 },
+    "price_range": "$",
+    "description": "A very cheap bonded bourbon from Heaven Hill. The name is known from the film The Hustler, in which Paul Newman's character orders it.",
+    "aliases": ["JTS Brown Bonded"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://vinepair.com/articles/heaven-hill-mash-bill-guide/"
+    ]
+}

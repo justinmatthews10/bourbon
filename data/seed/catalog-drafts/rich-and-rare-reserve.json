@@ -1,0 +1,13 @@
+{
+    "name": "Rich & Rare Reserve",
+    "brand": "Rich & Rare",
+    "distillery": "sourced (Canada)",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A small step up from Rich & Rare, and still very cheap.",
+    "aliases": ["R&R Reserve"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/156110", "https://data.iowa.gov/catalog/dataset/1029"]
+}

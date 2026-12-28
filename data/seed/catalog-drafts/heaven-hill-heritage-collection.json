@@ -1,0 +1,13 @@
+{
+    "name": "Heaven Hill Heritage Collection",
+    "brand": "Heaven Hill",
+    "distillery": "Heaven Hill",
+    "styles": ["straight_bourbon"],
+    "proof": 118,
+    "age": 17,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A yearly series of very old Heaven Hill whiskeys. The first was a seventeen-year-old bourbon at about 118 proof, and later editions use other ages and grains.",
+    "aliases": ["Heaven Hill Heritage"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

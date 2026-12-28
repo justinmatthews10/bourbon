@@ -1,0 +1,13 @@
+{
+    "name": "Barrell Bourbon",
+    "brand": "Barrell Craft Spirits",
+    "distillery": "sourced (several distilleries)",
+    "styles": ["bourbon", "cask_strength"],
+    "proof": 116,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A series of numbered blends of bourbons from several states, each bottled at cask strength. Barrell Craft Spirits buys and blends whiskey instead of distilling it, and every batch has its own recipe and proof.",
+    "aliases": ["Barrell Bourbon Batch", "BCS Bourbon"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

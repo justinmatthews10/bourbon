@@ -1,0 +1,13 @@
+{
+    "name": "Midleton Barry Crockett Legacy",
+    "brand": "Midleton",
+    "distillery": "Midleton",
+    "styles": ["irish"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A single pot still whiskey named after the master distiller who was born on the grounds of the Midleton distillery. It is 92 proof.",
+    "aliases": ["Barry Crockett Legacy"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

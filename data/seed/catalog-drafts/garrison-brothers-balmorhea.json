@@ -1,0 +1,13 @@
+{
+    "name": "Garrison Brothers Balmorhea",
+    "brand": "Garrison Brothers",
+    "distillery": "Garrison Brothers",
+    "styles": ["straight_bourbon", "wheated"],
+    "proof": 115,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A Texas bourbon aged twice, each time in a new oak barrel, and bottled at 115 proof. The second barrel gives it a very dark, sweet style.",
+    "aliases": ["Balmorhea"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "J.P. Wiser's Deluxe",
+    "brand": "J.P. Wiser's",
+    "distillery": "Hiram Walker",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "The everyday Wiser's, a light and inexpensive blend with a long history in Canada.",
+    "aliases": ["Wiser's Deluxe"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

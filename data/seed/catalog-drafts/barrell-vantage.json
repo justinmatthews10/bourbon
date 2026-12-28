@@ -1,0 +1,13 @@
+{
+    "name": "Barrell Vantage",
+    "brand": "Barrell Craft Spirits",
+    "distillery": "sourced (several distilleries)",
+    "styles": ["bourbon", "cask_strength"],
+    "proof": 114,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A cask strength blend of bourbons finished in three kinds of new oak: Mizunara, French and toasted American. It comes from Barrell Craft Spirits in Louisville, a blender that buys its whiskey.",
+    "aliases": ["Barrell Craft Spirits Vantage"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Canadian LTD",
+    "brand": "Canadian LTD",
+    "distillery": "sourced (Canada)",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A light, low-priced Canadian whisky, usually found on the bottom shelf.",
+    "aliases": ["Canadian Limited"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

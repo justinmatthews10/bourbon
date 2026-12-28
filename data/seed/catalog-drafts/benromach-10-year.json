@@ -1,0 +1,16 @@
+{
+    "name": "Benromach 10 Year",
+    "brand": "Benromach",
+    "distillery": "Benromach",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": 10,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$",
+    "description": "A Speyside malt with a trace of smoke, as whisky from the area had in the past. It comes from one of the region's smallest distilleries.",
+    "aliases": ["Benromach 10"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

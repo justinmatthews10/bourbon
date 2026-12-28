@@ -1,0 +1,13 @@
+{
+    "name": "Wilderness Trail Small Batch Bottled in Bond",
+    "brand": "Wilderness Trail",
+    "distillery": "Wilderness Trail",
+    "styles": ["straight_bourbon", "bottled_in_bond", "wheated", "small_batch"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A wheated bonded bourbon from Danville, Kentucky. It uses sweet mash, which means every batch starts fresh instead of reusing part of the last one.",
+    "aliases": ["Wilderness Trail Wheated", "Wilderness Trail Yellow Label"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

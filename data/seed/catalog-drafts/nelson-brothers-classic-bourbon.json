@@ -1,0 +1,13 @@
+{
+    "name": "Nelson Brothers Classic Bourbon",
+    "brand": "Nelson Brothers",
+    "distillery": "Nelson's Green Brier",
+    "styles": ["bourbon"],
+    "proof": 93.3,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A blend of bourbons from Nashville's Nelson brothers, bottled at 93.3 proof.",
+    "aliases": ["Nelson Bros Classic"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

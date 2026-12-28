@@ -1,0 +1,13 @@
+{
+    "name": "Redemption Wheated Bourbon",
+    "brand": "Redemption",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_bourbon", "wheated"],
+    "proof": 96,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A bourbon with an unusually high share of wheat, from a brand best known for rye. It is 96 proof.",
+    "aliases": ["Redemption Wheated"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

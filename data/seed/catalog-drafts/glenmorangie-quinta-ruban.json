@@ -1,0 +1,17 @@
+{
+    "name": "Glenmorangie Quinta Ruban",
+    "brand": "Glenmorangie",
+    "distillery": "Glenmorangie",
+    "styles": ["scotch_single_malt"],
+    "proof": 92,
+    "age": 14,
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$",
+    "description": "A Glenmorangie finished in ruby port casks from Portugal, which add dark chocolate and mint tastes. It is 92 proof.",
+    "aliases": ["Quinta Ruban 14"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/168695",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Bushmills 10 Year",
+    "brand": "Bushmills",
+    "distillery": "Bushmills",
+    "styles": ["irish"],
+    "proof": 80,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A ten-year-old single malt, triple distilled in the Irish way from malted barley.",
+    "aliases": ["Bushmills 10 Single Malt"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/172660", "https://data.iowa.gov/catalog/dataset/1029"]
+}

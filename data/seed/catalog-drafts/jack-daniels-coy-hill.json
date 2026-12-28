@@ -1,0 +1,13 @@
+{
+    "name": "Jack Daniel's Coy Hill",
+    "brand": "Jack Daniel's",
+    "distillery": "Jack Daniel's",
+    "styles": ["tennessee", "single_barrel", "cask_strength"],
+    "proof": 135,
+    "age": "NAS",
+    "mashbill": { "corn": 80, "rye": 8, "wheat": 0, "barley": 12 },
+    "price_range": "$$$",
+    "description": "Jack Daniel's from the highest warehouse on the property, where heat pushes the proof up. The first Coy Hill bottles went past 148 proof.",
+    "aliases": ["Coy Hill High Proof"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/182653", "https://www.jackdaniels.com/articles/our-mash"]
+}

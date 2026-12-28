@@ -1,0 +1,13 @@
+{
+    "name": "Kavalan Classic Single Malt",
+    "brand": "Kavalan",
+    "distillery": "Kavalan",
+    "styles": ["world_whisky"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A tropical-fruity single malt from Taiwan, whose first whisky distillery opened in 2005.",
+    "aliases": ["Kavalan Classic"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

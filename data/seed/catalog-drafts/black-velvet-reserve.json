@@ -1,0 +1,13 @@
+{
+    "name": "Black Velvet Reserve",
+    "brand": "Black Velvet",
+    "distillery": "Black Velvet",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A step up from the standard Black Velvet, still low in price. It is bottled at 80 proof.",
+    "aliases": ["Black Velvet Reserve Canadian"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

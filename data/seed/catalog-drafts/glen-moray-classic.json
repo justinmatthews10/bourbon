@@ -1,0 +1,16 @@
+{
+    "name": "Glen Moray Classic",
+    "brand": "Glen Moray",
+    "distillery": "Glen Moray",
+    "styles": ["scotch_single_malt"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$",
+    "description": "A low-priced Speyside single malt from Elgin. It is light and aged in bourbon barrels.",
+    "aliases": ["Glen Moray Elgin Classic"],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

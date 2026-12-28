@@ -1,0 +1,12 @@
+{
+    "name": "Starward Solera",
+    "brand": "Starward",
+    "distillery": "Starward",
+    "styles": ["world_whisky"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A single malt from Melbourne aged in casks that held apera, Australia's version of sherry.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

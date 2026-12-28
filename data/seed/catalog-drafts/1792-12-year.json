@@ -1,0 +1,13 @@
+{
+    "name": "1792 12 Year",
+    "brand": "1792",
+    "distillery": "Barton 1792 Distillery",
+    "styles": ["straight_bourbon", "small_batch"],
+    "proof": 96.6,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "The oldest regular member of the 1792 family, aged twelve years at Barton in Bardstown. It is bottled at 96.6 proof and comes out in small amounts.",
+    "aliases": ["1792 Aged Twelve Years"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/176376", "https://data.iowa.gov/catalog/dataset/1029"]
+}

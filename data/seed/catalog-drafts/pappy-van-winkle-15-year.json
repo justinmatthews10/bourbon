@@ -1,0 +1,13 @@
+{
+    "name": "Pappy Van Winkle 15 Year",
+    "brand": "Pappy Van Winkle",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon", "wheated"],
+    "proof": 107,
+    "age": 15,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A fifteen-year-old wheated bourbon at 107 proof and, for many fans, the best balanced Pappy. Stores usually hand it out by lottery.",
+    "aliases": ["Pappy 15", "Pappy Van Winkle's Family Reserve 15"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178051", "https://data.iowa.gov/catalog/dataset/1029"]
+}

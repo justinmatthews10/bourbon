@@ -1,0 +1,12 @@
+{
+    "name": "Jim Beam Single Barrel",
+    "brand": "Jim Beam",
+    "distillery": "Jim Beam",
+    "styles": ["straight_bourbon", "single_barrel"],
+    "proof": 95,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A single barrel version of Jim Beam that skips the usual blending of many barrels. This is the 95 proof bottling, and some markets have a stronger one.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

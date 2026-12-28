@@ -1,0 +1,12 @@
+{
+    "name": "Kings County Peated Bourbon",
+    "brand": "Kings County",
+    "distillery": "Kings County Distillery",
+    "styles": ["bourbon"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A bourbon that borrows from Scotland: some of its barley is dried over peat smoke. It comes from Kings County in Brooklyn and is 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

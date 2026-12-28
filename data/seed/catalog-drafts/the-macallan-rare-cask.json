@@ -1,0 +1,17 @@
+{
+    "name": "The Macallan Rare Cask",
+    "brand": "The Macallan",
+    "distillery": "The Macallan",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": { "corn": 0, "rye": 0, "wheat": 0, "barley": 100 },
+    "price_range": "$$$$",
+    "description": "A dark Macallan with no age statement, made from a small share of the casks at the distillery.",
+    "aliases": ["Macallan Rare Cask"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/185350",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3"
+    ]
+}

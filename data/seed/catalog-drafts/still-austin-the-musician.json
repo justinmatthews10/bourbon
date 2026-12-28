@@ -1,0 +1,16 @@
+{
+    "name": "Still Austin The Musician",
+    "brand": "Still Austin",
+    "distillery": "Still Austin",
+    "styles": ["straight_bourbon", "high_rye"],
+    "proof": 98.4,
+    "age": "NAS",
+    "mashbill": { "corn": 70, "rye": 25, "wheat": 0, "barley": 5 },
+    "price_range": "$$",
+    "description": "A Texas bourbon made only from grain grown in the state, bottled at 98.4 proof. The label shows a painted musician.",
+    "aliases": ["Still Austin Straight Bourbon", "The Musician"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/177755",
+        "https://stillaustin.com/booze/straight-bourbon-whiskey/"
+    ]
+}

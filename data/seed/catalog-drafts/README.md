@@ -18,7 +18,7 @@ cargo run -- catalog:approve
 ```
 
 It leaves alone anything an admin changed or decided since the import, and refuses an entry that breaks a label rule. The
-first 50 were approved by the owner on 2026-12-27.
+first 50 were approved by the owner on 2026-12-27, and the other whiskeys later the same day.
 
 ```json
 {
@@ -40,15 +40,15 @@ first 50 were approved by the owner on 2026-12-27.
 | Field | What to write |
 |---|---|
 | `name`, `brand`, `distillery` | Text. For sourced bourbon: `"sourced (MGP)"` |
-| `styles` | One or more of `bourbon`, `straight_bourbon`, `bottled_in_bond`, `wheated`, `high_rye`, `small_batch`, `single_barrel`, `cask_strength` |
+| `styles` | One or more of `bourbon`, `straight_bourbon`, `bottled_in_bond`, `wheated`, `high_rye`, `small_batch`, `single_barrel`, `cask_strength`. For anything but bourbon, also `rye_whiskey`, `straight_rye`, `tennessee`, `wheat_whiskey`, `american_single_malt`, `american_whiskey`, `scotch_single_malt`, `scotch_blended`, `irish`, `canadian`, `japanese`, `world_whisky` |
 | `proof` | A number, at most 2 decimal places |
 | `age` | Whole years, or `"NAS"` for no age statement |
 | `mashbill` | All four grains as whole percentages, 100 or less in total, or `"undisclosed"` |
-| `price_range` | `$`, `$$`, `$$$` or `$$$$` |
+| `price_range` | `$` under $35, `$$` to $57.99, `$$$` to $100, `$$$$` above |
 | `description` | One paragraph, never copied from a producer or a store |
 | `aliases` | Optional. Other names people search for |
 | `releases` | Optional. `kind` is `batch`, `year` or `pick`. `proof` only when it differs from the product's |
-| `sources` | The web pages used: the producer's own page and the TTB label record |
+| `sources` | The web pages used: the producer's own page, the TTB label record, or a state price list |
 
 There's no `availability` (the admin sets it on approval) and no image (each needs its own license record). Any other
 field is reported as a mistake. The label rules, such as bottled-in-bond being exactly 100 proof, are checked too.

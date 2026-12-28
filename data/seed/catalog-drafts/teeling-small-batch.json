@@ -1,0 +1,13 @@
+{
+    "name": "Teeling Small Batch",
+    "brand": "Teeling",
+    "distillery": "Teeling",
+    "styles": ["irish", "small_batch"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A blend finished in rum casks and bottled at 92 proof. Teeling opened Dublin's first new distillery in more than a century.",
+    "aliases": ["Teeling"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/169151", "https://data.iowa.gov/catalog/dataset/1029"]
+}
