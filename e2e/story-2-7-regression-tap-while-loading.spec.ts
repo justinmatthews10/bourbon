@@ -62,7 +62,7 @@ test('story 2.7 regression: finishing a bottle right after typing keeps the sear
     await box(page).fill('lantern');
     await tap(page, /^Finish/);
     await expectSearched(page);
-    await expectSaid(page, 'Moved to Tasted.');
+    await expectSaid(page, "It's under Finished now.");
 });
 
 test('story 2.7 regression: Undo while a search loads keeps the search', async ({ page }) => {
@@ -104,13 +104,13 @@ test('story 2.7 regression: opening a bottle while an order loads keeps the orde
 test('story 2.7 regression: finishing a bottle while another tab loads goes on to that tab', async ({ page }) => {
     await tap(page, /^Open/);
     await expect(status(page)).toContainText('opened.');
-    await chooseSlowly(page, () => page.getByRole('link', { name: /^Tasted/ }).click());
+    await chooseSlowly(page, () => page.getByRole('link', { name: /^Finished/ }).click());
     await tap(page, /^Finish/);
-    await expect(page.locator('[aria-current=page]', { hasText: 'Tasted' })).toBeVisible();
+    await expect(page.locator('[aria-current=page]', { hasText: 'Finished' })).toBeVisible();
     await expect(rows(page)).toHaveCount(1);
     await expect(rows(page)).toContainText(TAPPED);
-    expect(asked(page)).toEqual({ tab: 'tasted' });
-    await expectSaid(page, 'Moved to Tasted.');
+    expect(asked(page)).toEqual({ tab: 'finished' });
+    await expectSaid(page, "It's under Finished now.");
 });
 
 const choices = {

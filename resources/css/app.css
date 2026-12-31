@@ -50,6 +50,8 @@
     /* Around the bottle, so a white cap shows on a light slot and a black one on a dark slot. */
     --bottle-edge: oklch(0.3 0.03 55 / 0.45);
     --bottle-glass: oklch(0.58 0.12 58);
+    /* Clear glass: a finished one. */
+    --bottle-empty: oklch(0.91 0.01 145);
     --bottle-label: oklch(0.95 0.022 85);
     --bottle-ink: oklch(0.27 0.03 55);
     --bottle-bourbon: oklch(0.42 0.07 50);

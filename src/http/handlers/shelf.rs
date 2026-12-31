@@ -7,7 +7,7 @@ use laravel::prelude::*;
 use serde::Serialize;
 
 use super::catalog::{self, Mashbill, ProductSummary};
-use crate::models::{Product, ShelfState, User};
+use crate::models::{Product, User};
 use crate::photos;
 use crate::stash::ShelfLine;
 use crate::stash::listing::{Asked, Shelf};
@@ -41,13 +41,6 @@ pub(super) struct Row {
     line: Option<ShelfLine>,
 }
 
-#[derive(Default, Serialize)]
-struct Totals {
-    owned: i64,
-    tasted: i64,
-    wishlist: i64,
-}
-
 #[laravel::auth::page(home)]
 pub async fn index(user: Authenticated<User>, Query(asked): Query<Asked>) -> laravel::Result<Page> {
     let asked = asked.tidied();
@@ -66,7 +59,7 @@ pub async fn index(user: Authenticated<User>, Query(asked): Query<Asked>) -> lar
             filters => asked.filters(),
             sort => shelf.sort(),
             choices => shelf.choices().await?,
-            totals => totals(&shelf).await?,
+            totals => shelf.totals().await?,
             bourbons,
             stoppers,
         },
@@ -116,16 +109,4 @@ pub(super) async fn one_page(bourbons: &Builder<Product>) -> laravel::Result<Pag
         return bourbons().page(page.last_page()).await;
     }
     Ok(page)
-}
-
-async fn totals(shelf: &Shelf) -> laravel::Result<Totals> {
-    let mut totals = Totals::default();
-    for (state, count) in shelf.totals().await? {
-        match state {
-            ShelfState::Owned => totals.owned = count,
-            ShelfState::Tasted => totals.tasted = count,
-            ShelfState::Wishlist => totals.wishlist = count,
-        }
-    }
-    Ok(totals)
 }

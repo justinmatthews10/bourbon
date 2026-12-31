@@ -81,7 +81,7 @@ async fn story_2_7_last_finished_moves_to_tasted(app: Application) -> laravel::R
     let finish = json!({ "status": "finished", "shown": "sealed", "on": "2026-04-02" });
     set_status(&app, &person, &bottle, "PUT", finish)
         .await
-        .assert_session_has("status", "Last bottle of Zinc Heron finished. Moved to Tasted.");
+        .assert_session_has("status", "Last bottle of Zinc Heron finished. It's under Finished now.");
 
     assert_eq!(shelf_state(&person, &product).await?, Some(Tasted));
     app.get(format!("/catalog/{}", product.id))

@@ -39,7 +39,7 @@ test('story 1.2: filters combine, and Back takes the last one off again', async 
     await expect(count(page)).toHaveText('Nothing here matches: Open bottles.');
     await expect(page.getByTestId('none-left')).toBeVisible();
     await page.getByRole('link', { name: 'Clear filters' }).click();
-    await expect(rows(page)).toHaveCount(2);
+    await expect(rows(page)).toHaveCount(1);
     await expect(count(page)).toBeEmpty();
     await expect(filtersButton(page)).toBeFocused();
     await expect(page).toHaveURL(/\/shelf\?tab=tasted$/);
@@ -61,7 +61,10 @@ test('story 1.2: filters narrow a search down, by state too', async ({ page }) =
     await page.getByRole('searchbox').fill('distilling');
     await expect(count(page)).toHaveText('6 whiskeys match "distilling"');
     await choose(page, 'In my stash as', 'Tasted');
-    await expect(count(page)).toHaveText('2 whiskeys match "distilling": Tasted');
+    await expect(count(page)).toHaveText('1 whiskey matches "distilling": Tasted');
+    await choose(page, 'In my stash as', 'Finished');
+    await expect(count(page)).toHaveText('2 whiskeys match "distilling": Finished');
+    await choose(page, 'In my stash as', 'Tasted');
     await page.getByRole('searchbox').fill('owl');
     await expect(count(page)).toHaveText('1 whiskey matches "owl": Tasted');
     await page.getByRole('link', { name: 'Clear filters' }).click();

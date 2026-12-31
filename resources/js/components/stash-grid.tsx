@@ -5,7 +5,7 @@ import { Pips, rarityColor, rarityWord } from '@/components/rarity';
 import { DOCKED_ID } from '@/components/stash-details';
 import { StashPicture } from '@/components/stash-picture';
 import { markWords } from '@/lib/friends';
-import { describeShelf } from '@/lib/shelf';
+import { describeFinished, describeShelf } from '@/lib/shelf';
 import { MINE, type StashBourbon, type Whose } from '@/lib/stash';
 import { slotId, type StashDetails } from '@/lib/stash-details';
 import { countStoppers, stopperLetters, type Stoppers } from '@/lib/stoppers';
@@ -35,10 +35,11 @@ interface SlotProps {
     bourbon: StashBourbon;
     stoppers: Stoppers;
     details: StashDetails;
+    onFinished: boolean;
     whose: Whose;
 }
 
-function Slot({ bourbon, stoppers, details, whose }: SlotProps) {
+function Slot({ bourbon, stoppers, details, onFinished, whose }: SlotProps) {
     const wide = useWide();
     const { id, name, availability, state } = bourbon;
     const stopperCount = bourbon.has_stopper_letter && countStoppers(stoppers);
@@ -60,7 +61,7 @@ function Slot({ bourbon, stoppers, details, whose }: SlotProps) {
             aria-label={[
                 name,
                 availability && rarityWord(availability),
-                describeShelf(state, bourbon, false, whose.theirs),
+                onFinished ? describeFinished(bourbon) : describeShelf(state, bourbon, false, whose.theirs),
                 stopperCount && `stoppers ${stopperCount}`,
                 mark && markWords[mark],
             ]
@@ -75,7 +76,7 @@ function Slot({ bourbon, stoppers, details, whose }: SlotProps) {
                 availability ? rarityColor(availability) : 'text-trim',
             )}
         >
-            <StashPicture bourbon={bourbon} className="h-9 w-10" />
+            <StashPicture bourbon={bourbon} empty={onFinished} className="h-9 w-10" />
             {availability && (
                 <span className="text-[8px] leading-[10px] tracking-[-1px]">
                     <Pips availability={availability} />
@@ -102,11 +103,13 @@ interface StashGridProps {
     bourbons: StashBourbon[];
     stoppers: Stoppers;
     details: StashDetails;
+    /** On the Finished tab: drawn as empty glass. */
+    onFinished?: boolean;
     whose?: Whose;
 }
 
 /** One tab as slots. The border and gems show the rarity, the details say it in words. */
-export function StashGrid({ bourbons, stoppers, details, whose = MINE }: StashGridProps) {
+export function StashGrid({ bourbons, stoppers, details, onFinished = false, whose = MINE }: StashGridProps) {
     return (
         <div className={cn('rounded-lg border-2 bg-panel p-2.5 min-[360px]:p-3', whose.theirs ? 'mt-3' : 'mt-4')}>
             <ul
@@ -116,7 +119,13 @@ export function StashGrid({ bourbons, stoppers, details, whose = MINE }: StashGr
             >
                 {bourbons.map((bourbon) => (
                     <li key={bourbon.id}>
-                        <Slot bourbon={bourbon} stoppers={stoppers} details={details} whose={whose} />
+                        <Slot
+                            bourbon={bourbon}
+                            stoppers={stoppers}
+                            details={details}
+                            onFinished={onFinished}
+                            whose={whose}
+                        />
                     </li>
                 ))}
                 {Array.from({ length: Math.max(0, FEWEST_SLOTS - bourbons.length) }, (_, index) => (

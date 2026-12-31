@@ -108,7 +108,7 @@ async fn story_2_9_finishing_keeps_a_letter_and_removing_takes_it(app: Applicati
     let product = blantons("Blanton's Original").await?;
     let bottle = add(&person, &product, StopperLetter::T).await?;
     bottles::finish(&person, bottle.id, BottleStatus::Sealed, date(2026, 4, 2)).await?;
-    assert_eq!(letters(&shown(&app, &person, "/shelf?tab=tasted").await), ["T"]);
+    assert_eq!(letters(&shown(&app, &person, "/shelf?tab=finished").await), ["T"]);
 
     remove(&person, &bottle).await?;
     assert!(stoppers::of(&person, None).await?.is_empty());

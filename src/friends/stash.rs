@@ -8,7 +8,7 @@ use serde::Serialize;
 use super::Friend;
 use super::compare::{Mark, Overlap};
 use crate::models::{Product, ShelfState, User};
-use crate::stash::listing::{self, Shelf};
+use crate::stash::listing::{self, Shelf, Tab};
 use crate::stash::{shelf_lines, tastings};
 
 /// What only a friend's stash can be asked, beside what one's own can.
@@ -52,10 +52,10 @@ impl Asked {
 /// those they tasted.
 fn applies(overlap: Overlap, friend: &Friend, listed: &listing::Asked) -> bool {
     friend.shares_stash()
-        && match listed.only_state() {
-            Some(ShelfState::Owned) | None => true,
-            Some(ShelfState::Tasted) => overlap == Overlap::New,
-            Some(ShelfState::Wishlist) => false,
+        && match listed.only_tab() {
+            Some(Tab::Owned) | None => true,
+            Some(Tab::Tasted) => overlap == Overlap::New,
+            Some(Tab::Finished | Tab::Wishlist) => false,
         }
 }
 

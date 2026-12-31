@@ -2,6 +2,9 @@ import type { StopperLetter } from '@/lib/stoppers';
 
 export type ShelfState = 'owned' | 'tasted' | 'wishlist';
 
+/** A tab of the stash page. Finished is only in one's own: friends see those whiskeys under Tasted. */
+export type StashTab = ShelfState | 'finished';
+
 export type BottleStatus = 'sealed' | 'open' | 'finished';
 
 /** How many bottles of one bourbon the person has or had. */
@@ -10,6 +13,7 @@ export type BottleCounts = Record<BottleStatus, number>;
 /** What lists of bourbons say about one that's on the person's shelf. */
 export interface ShelfLine extends BottleCounts {
     state: ShelfState;
+    last_finished_on: string | null;
     /** Ids of the bottles the one-tap buttons are about. */
     next_to_open: number | null;
     next_to_finish: number | null;

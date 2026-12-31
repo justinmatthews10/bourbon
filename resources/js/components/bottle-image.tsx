@@ -37,8 +37,15 @@ function labelLines(name: string) {
     return lines.map(shorten);
 }
 
+interface DrawingProps {
+    product: Product;
+    small: boolean;
+    empty: boolean;
+    className?: string;
+}
+
 /** For a brand we haven't drawn. Hidden from screen readers: the name and style are beside it. */
-function BottleIllustration({ product, small, className }: { product: Product; small: boolean; className?: string }) {
+function BottleIllustration({ product, small, empty, className }: DrawingProps) {
     const band = bands.find(([style]) => product.styles.includes(style))?.[1] ?? 'fill-(--bottle-bourbon)';
     const lines = labelLines(product.name);
 
@@ -47,7 +54,7 @@ function BottleIllustration({ product, small, className }: { product: Product; s
             <rect x="46" y="4" width="28" height="22" rx="4" className={band} />
             <path
                 d="M49 26h22v30c0 10 33 14 33 36v92a12 12 0 0 1-12 12H28a12 12 0 0 1-12-12V92c0-22 33-26 33-36z"
-                className="fill-(--bottle-glass)"
+                className={empty ? 'fill-(--bottle-empty)' : 'fill-(--bottle-glass)'}
             />
             <rect x="16" y="100" width="88" height="76" className="fill-(--bottle-label)" />
             <rect x="16" y="100" width="88" height="8" className={band} />
@@ -71,20 +78,24 @@ function BottleIllustration({ product, small, className }: { product: Product; s
 export function BottleImage({
     product,
     small = false,
+    empty = false,
     className,
 }: {
     product: Product;
     /** Beside the name in a list, where the picture adds nothing for a screen reader. */
     small?: boolean;
+    /** Draws it without whiskey. */
+    empty?: boolean;
     className?: string;
 }) {
     const [brokenUrl, setBrokenUrl] = useState<string | null>(null);
 
     if (!product.photo_url || product.photo_url === brokenUrl) {
         const look = lookFor(product);
-        if (look) return <DrawnBottle product={product} look={look} small={small} className={className} />;
+        if (look)
+            return <DrawnBottle product={product} look={look} small={small} empty={empty} className={className} />;
 
-        return <BottleIllustration product={product} small={small} className={className} />;
+        return <BottleIllustration product={product} small={small} empty={empty} className={className} />;
     }
 
     return (

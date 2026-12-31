@@ -11,6 +11,13 @@ const byStash: Sort[] = ['my_rating', 'open_first'];
 export function StashSort({ asked, sort, whose = MINE }: { asked: Asked; sort: Sort; whose?: Whose }) {
     const offered = (Object.keys(sortNames) as Sort[]).filter((sort) => whose.showsStash || !byStash.includes(sort));
 
+    const names = {
+        ...sortNames,
+        ...(whose.theirs && { my_rating: 'Their rating' }),
+        // The server then goes by the day they were finished.
+        ...(asked.tab === 'finished' && { recently_added: 'Recently finished' }),
+    };
+
     function choose(sort: Sort) {
         // With the rest of the address, so the page comes back with the same tab and filters.
         router.put(
@@ -33,7 +40,7 @@ export function StashSort({ asked, sort, whose = MINE }: { asked: Asked; sort: S
             >
                 {offered.map((value) => (
                     <option key={value} value={value}>
-                        {whose.theirs && value === 'my_rating' ? 'Their rating' : sortNames[value]}
+                        {names[value]}
                     </option>
                 ))}
             </Select>

@@ -79,7 +79,7 @@ test('story_7_13: my own value counts for a bottle without a store price', async
 
     await openBourbon(page, 'Tin Rooster');
     await page.getByRole('button', { name: /^Finish this/ }).click();
-    await expect(page.getByTestId('shelf-state')).toContainText('Tasted');
+    await expect(page.getByTestId('shelf-state')).toHaveText('Finished');
     await page.goto('/analytics');
     await expect(tile(page).getByTestId('figure')).toHaveText('Nothing in your stash now');
     await expect(tile(page)).not.toContainText('own value');

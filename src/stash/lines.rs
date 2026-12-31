@@ -1,6 +1,7 @@
 use std::collections::HashMap;
 
 use laravel::db;
+use laravel::time::civil::Date;
 use serde::Serialize;
 
 use crate::models::{ShelfState, User};
@@ -14,6 +15,7 @@ pub struct ShelfLine {
     pub sealed: i64,
     pub open: i64,
     pub finished: i64,
+    pub last_finished_on: Option<Date>,
     /// The sealed bottle they've had the longest. One without a purchase date comes last: nobody knows how long.
     pub next_to_open: Option<u64>,
     /// The bottle that has been open the longest.
@@ -24,6 +26,7 @@ impl ShelfLine {
     /// No finished bottles, and no bottle's id.
     pub(super) fn keep_to_what_friends_see(&mut self) {
         self.finished = 0;
+        self.last_finished_on = None;
         self.next_to_open = None;
         self.next_to_finish = None;
     }
@@ -44,6 +47,7 @@ pub(super) async fn lines_of(user_id: u64, product_ids: &[u64]) -> laravel::Resu
             count(*) filter (where bottles.status = 'sealed') as sealed,
             count(*) filter (where bottles.status = 'open') as open,
             count(*) filter (where bottles.status = 'finished') as finished,
+            max(bottles.finished_on) filter (where bottles.status = 'finished') as last_finished_on,
             (array_agg(bottles.id order by bottles.purchase_date nulls last, bottles.id)
                 filter (where bottles.status = 'sealed'))[1] as next_to_open,
             (array_agg(bottles.id order by bottles.opened_on, bottles.id)
