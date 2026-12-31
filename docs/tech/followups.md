@@ -80,14 +80,18 @@ app (SEC-2): one always stayed, and both went once the lock was taken out.
 - [ ] `StashBrowser` is about 90 lines, over the size guide of about 60. (STD-12)
 
 ## Phase 6
-- [ ] **Decide with the user:** the empty spending card says "Add prices and purchase dates", also to someone who has those but bought everything in one month. "Purchases in 2 different months" would be clearer. The words come from story 7.2. (UX-5)
 - [ ] The names of the half-star buttons (rating form) and of some stash slots leave out the text they show, which can trip voice control. Fix them, then take `label-content-name-mismatch` out of `disableRules` in `e2e/support.ts`.
-- [ ] At 320px each month of the spending chart is 21px wide to tap, under the 24px we want. The arrow keys and the table work. (UX-4)
 - [ ] A whiskey name in a right-to-left script scrambles the price and stars in the best-buy sentence. `<bdi>` around names should fix it. (QA-4)
 - [ ] `summary-tiles.tsx` repeats the markup of `Card` in `chart-card.tsx`. (STD-3)
 - [ ] `RankedBars` has an `accent` option nobody uses. (STD-4)
 - [ ] The proof ranges are typed twice in `src/analytics/proof.rs`, and the minimums of the charts have three different names. (STD-5)
-- [ ] The stats go by the server's date (UTC). Around midnight, someone's newest month or number of days can be one off.
+- [ ] Rarity mix shows the pips below the word, and its table only the word. Elsewhere they're beside it. (stats update, UX-5)
+- [ ] Someone with 3 or more bottles, all without a rarity or style, still reads "Add 3 bottles". The note says why. (stats update, BUG-1)
+- [ ] The stats say both "shelf" and "stash", and so do other pages. Pick one. (stats update, UX-7)
+- [ ] The order of the rarities is in `src/analytics/rarities.rs` and in `resources/js/components/rarity.tsx`. (stats update, STD-5)
+- [ ] `on_shelf` counts bottles in `buy_again.rs` and whiskeys in `not_tried.rs`. (stats update, STD-7)
+- [ ] The names of the tests in `e2e/analytics-page.spec.ts` don't follow the `story_<id>_<slug>` pattern. (stats update, STD-9)
+- [ ] `phase-6-plan.md`, `phases/phase-6.md` and `docs/design/prototype.html` still describe the two removed stats, as history. (stats update, STD-1 to 3)
 - [ ] Build the Docker image once before the next deploy: the `Dockerfile` has a new line for the demo shelf, tried only outside Docker.
 
 ## For later phases

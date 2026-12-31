@@ -1,4 +1,5 @@
-import type { Style } from '@/types';
+import type { StashBourbon } from '@/lib/stash';
+import type { Product, Style } from '@/types';
 
 // Amounts of money come as text with two decimals, like "45.50", and stars with one, like "4.3".
 // A `chart` that is `null` has too little to draw yet.
@@ -14,26 +15,6 @@ export interface Summary {
     /** The average over the open bottles. `null` without an open bottle that has a price. */
     per_pour: string | null;
     per_pour_not_counted: number;
-}
-
-/** The last 12 months (story 7.2). */
-export interface Spending {
-    chart: {
-        /** All 12, oldest first. */
-        months: SpendingMonth[];
-        /** Where in `months` the most was spent. `null` if everything was free. */
-        highest: number | null;
-    } | null;
-    /** Bottles without a price, a purchase date, or both. */
-    not_counted: number;
-}
-
-export interface SpendingMonth {
-    /** Its first day: `2026-05-01`. */
-    month: string;
-    spent: string;
-    /** Bottles with a price, $0 included. */
-    bottles: number;
 }
 
 /** Rating against price paid (story 7.3). */
@@ -67,19 +48,6 @@ export interface Flavors {
     tagged: number;
 }
 
-/** How long an open bottle lasts (story 7.5). */
-export interface BottleLife {
-    chart: {
-        median_days: number;
-        /** Finished bottles that lasted under 30 days, 30 to 89, 90 to 179, 180 to 364, and 365 or more. */
-        bins: [number, number, number, number, number];
-    } | null;
-    /** Finished without an opened date. */
-    not_counted: number;
-    /** Open the longest right now, also when there's no chart. */
-    longest_open: { product_id: number; name: string; opened_on: string; days: number } | null;
-}
-
 /** How strong the bottles on the shelf are (story 7.6). */
 export interface Proof {
     chart: {
@@ -100,14 +68,93 @@ export interface Styles {
     not_counted: number;
 }
 
+/** Loved whiskeys with one bottle left or none (story 7.8). */
+export interface BuyAgain {
+    /** At most 10. The most stars first. */
+    whiskeys: {
+        id: number;
+        /** The average of their ratings, 4 or more. */
+        stars: string;
+        /** Sealed or open bottles. */
+        on_shelf: 0 | 1;
+        /** Whether they ever had a bottle, finished ones included. */
+        had_bottle: boolean;
+        /** For their newest bottle with a price. `null` without one. */
+        last_paid: string | null;
+    }[];
+    /** Also those that didn't fit. */
+    total: number;
+}
+
+/** Whiskeys on the shelf without a rating (story 7.9). */
+export interface NotTried {
+    /** At most 10. Those with an open bottle first. */
+    whiskeys: { id: number; is_open: boolean }[];
+    /** Also those that didn't fit. */
+    total: number;
+    /** Whiskeys with a sealed or open bottle, rated or not. */
+    on_shelf: number;
+}
+
+/** Whose whiskey fills the shelf (story 7.10). */
+export interface Distilleries {
+    chart: {
+        /** At most 8, the most bottles first. */
+        distilleries: ({ name: string } & DistilleryFigures)[];
+        /** How many have as many bottles as the first one, itself and those that didn't fit included. */
+        tied: number;
+        /** Bottles whose maker bought the whiskey from someone else, or doesn't say. */
+        bought_in: DistilleryFigures | null;
+    } | null;
+}
+
+export interface DistilleryFigures {
+    bottles: number;
+    /** The average of all their ratings. `null` without any. */
+    stars: string | null;
+}
+
+/** How hard to find the bottles on the shelf are (story 7.11). */
+export interface Rarities {
+    /** Sealed or open bottles that are Common, Uncommon, Rare, Epic, and Legendary. */
+    chart: [number, number, number, number, number] | null;
+    /** Sealed or open bottles of a whiskey without a rarity. */
+    not_counted: number;
+}
+
+/** Styles with 2 or more rated whiskeys (story 7.12). */
+export interface BestStyles {
+    /** The page puts those with the same place and number of whiskeys in order by the name people see. */
+    chart:
+        | {
+              style: Style;
+              /** By stars before rounding, so two that look the same can be 1 and 2. */
+              place: number;
+              /** The average of its whiskeys' own averages. */
+              stars: string;
+              whiskeys: number;
+          }[]
+        | null;
+    /** Rated whiskeys without a style. */
+    not_counted: number;
+}
+
+/** What the lists say about a whiskey. */
+export type ListedWhiskey = Product & Pick<StashBourbon, 'my_photo_url'>;
+
 /** `/analytics` */
 export interface AnalyticsProps {
     /** `null` for someone who never had a bottle. */
     summary: Summary | null;
-    spending: Spending;
+    buy_again: BuyAgain;
+    not_tried: NotTried;
+    distilleries: Distilleries;
+    styles: Styles;
+    best_styles: BestStyles;
+    rarities: Rarities;
     price_and_rating: PriceAndRating;
     flavors: Flavors;
-    bottle_life: BottleLife;
     proof: Proof;
-    styles: Styles;
+    /** Those in the two lists, by id. */
+    whiskeys: Record<number, ListedWhiskey>;
 }

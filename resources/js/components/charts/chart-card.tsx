@@ -91,6 +91,24 @@ export function ChartCard({ id, title, summary, note, table, children }: ChartCa
     );
 }
 
+interface ListCardProps extends CardProps {
+    /** What the list says, in one line. */
+    summary: string;
+    /** That there are more, if so. */
+    note?: ReactNode;
+}
+
+/** For a list instead of a chart. It says everything in words, so it needs no table. */
+export function ListCard({ id, title, summary, note, children }: ListCardProps) {
+    return (
+        <Card id={id} title={title}>
+            <p data-testid="summary-line">{summary}</p>
+            {children}
+            {note && <Note>{note}</Note>}
+        </Card>
+    );
+}
+
 interface EmptyChartProps extends Omit<CardProps, 'children'> {
     /** What to add to get the chart. */
     line: string;
