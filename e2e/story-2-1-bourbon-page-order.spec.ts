@@ -89,7 +89,7 @@ test('story 2.1: after adding, the page says so by name and shows where to go ne
 
     await addBottles(page);
     await page.getByRole('link', { name: 'Add another whiskey' }).click();
-    await expect(page).toHaveURL(/\/catalog$/);
+    await expect(page).toHaveURL(/\/catalog\?add=owned$/);
 
     await openBourbon(page, NAME);
     await addBottles(page);

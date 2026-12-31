@@ -28,7 +28,7 @@ export function SummaryTiles({ summary, atStorePrices }: SummaryTilesProps) {
     }
 
     const { sealed, open, finished, paid, per_pour: perPour } = summary;
-    const noPaid = sealed + open ? 'No prices yet' : 'Nothing on your shelf now';
+    const noPaid = sealed + open ? 'No prices yet' : 'Nothing in your stash now';
     const noPerPour = open ? 'No prices yet' : 'No open bottles now';
 
     return (
@@ -41,7 +41,7 @@ export function SummaryTiles({ summary, atStorePrices }: SummaryTilesProps) {
                 {title}
             </h2>
             <dl className="grid gap-5 sm:grid-cols-2">
-                <Tile id="paid" label="Paid for what's on your shelf" notCounted={summary.paid_not_counted}>
+                <Tile id="paid" label="Paid for what's in your stash" notCounted={summary.paid_not_counted}>
                     {paid === null ? <InWords>{noPaid}</InWords> : <Figure>{money(paid)}</Figure>}
                 </Tile>
                 <StorePricesTile onShelf={sealed + open} {...atStorePrices} />
@@ -77,7 +77,7 @@ function StorePricesTile({
     if (!onShelf) {
         return (
             <Tile {...tile}>
-                <InWords>Nothing on your shelf now</InWords>
+                <InWords>Nothing in your stash now</InWords>
             </Tile>
         );
     }

@@ -6,7 +6,7 @@ import { collectConsoleErrors, expectAccessible, expectNoSidewaysScroll } from '
 
 const PREVIEW = '/friends/preview';
 const main = (page: Page) => page.getByRole('main');
-const tabs = (page: Page) => page.getByRole('navigation', { name: 'Sam’s shelf' });
+const tabs = (page: Page) => page.getByRole('navigation', { name: 'Sam’s stash' });
 
 async function withShelf(page: Page) {
     const me = await signUpWithUsername(page);
@@ -71,11 +71,11 @@ test('story 8.9: the preview is my page as a friend sees it, and changes nothing
     await expect(page).toHaveURL(/\/friends\/preview\?tab=wishlist$/);
     await expect(page.getByTestId('shelf-row')).toContainText(SOME[3]);
     await expectOnlyAPreview(page);
-    await page.getByRole('searchbox', { name: 'Search Sam’s shelf' }).fill('paper');
+    await page.getByRole('searchbox', { name: 'Search Sam’s stash' }).fill('paper');
     await expect(page.getByTestId('shelf-result')).toHaveCount(4);
     await expectOnlyAPreview(page);
     await page.getByRole('button', { name: /^Filters/ }).click();
-    await page.getByLabel('On their shelf as').selectOption('tasted');
+    await page.getByLabel('In their stash as').selectOption('tasted');
     await expect(page.getByTestId('shelf-result')).toHaveCount(1);
     await expect(page).toHaveURL(/\/friends\/preview\?tab=wishlist&q=paper&state=tasted$/);
     await page.getByRole('searchbox').fill('nothing like this');

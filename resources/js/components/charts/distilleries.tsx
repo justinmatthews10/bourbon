@@ -24,7 +24,7 @@ export function DistilleriesChart({ distilleries: { chart } }: { distilleries: D
             summary={
                 tied > 0
                     ? describeMost(['top distillery', 'top distilleries', 'distilleries'], distilleries, tied)
-                    : 'Every bottle on your shelf is bought in or undisclosed.'
+                    : 'Every bottle in your stash is bought in or undisclosed.'
             }
             note={
                 boughtIn &&
@@ -36,7 +36,7 @@ export function DistilleriesChart({ distilleries: { chart } }: { distilleries: D
             }}
         >
             <RankedBars
-                name="Bottles on your shelf by distillery"
+                name="Bottles in your stash by distillery"
                 bars={bars.map(({ name, bottles, rating }) => ({
                     name,
                     detail: rating,

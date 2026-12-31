@@ -3,7 +3,7 @@ import { Link } from '@inertiajs/react';
 import { StashBrowser, type Stash } from '@/components/stash-browser';
 import { Button } from '@/components/ui/button';
 import { AppLayout } from '@/layouts/app-layout';
-import { shelfStates } from '@/lib/shelf';
+import { findAddress, shelfStates } from '@/lib/shelf';
 import type { Asked } from '@/lib/stash';
 import type { ShelfState } from '@/types/shelf';
 
@@ -25,7 +25,7 @@ function Empty({ tab }: { tab: ShelfState }) {
             <h2 className="text-lg font-medium">{title}</h2>
             <p className="mt-2">{text}</p>
             <Button asChild size="touch" className="mt-4">
-                <Link href={tab === 'tasted' ? '/catalog?rate=true' : '/catalog'}>{button}</Link>
+                <Link href={tab === 'tasted' ? '/catalog?rate=true' : findAddress(tab)}>{button}</Link>
             </Button>
         </section>
     );
@@ -33,6 +33,7 @@ function Empty({ tab }: { tab: ShelfState }) {
 
 export default function ShelfIndex({ tab, q, filters, ...stash }: Omit<Asked, 'path'> & Stash) {
     const isEmpty = shelfStates.every((state) => stash.totals[state] === 0);
+    const adding = tab === 'wishlist' && !q ? 'wishlist' : 'owned';
 
     return (
         <AppLayout title="Your stash">
@@ -40,12 +41,12 @@ export default function ShelfIndex({ tab, q, filters, ...stash }: Omit<Asked, 'p
                 asked={{ path: '/shelf', tab, q, filters }}
                 stash={stash}
                 heading={
-                    <div className="mb-4 flex min-h-11 flex-wrap items-center justify-between gap-2">
+                    <div className="flex min-h-11 flex-wrap items-center justify-between gap-2">
                         <h1 className="font-display text-2xl font-medium tracking-wide">Your stash</h1>
                         {!isEmpty && (
                             <Button asChild size="touch">
-                                <Link href="/catalog">
-                                    {tab === 'wishlist' && !q ? 'Add to wishlist' : 'Add bottle'}
+                                <Link href={findAddress(adding)}>
+                                    {adding === 'wishlist' ? 'Add to wishlist' : 'Add bottle'}
                                 </Link>
                             </Button>
                         )}

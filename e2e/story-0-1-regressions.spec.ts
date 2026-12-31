@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-import { fillSignUp, logInAsDemo, newAccount } from './support';
+import { fillSignUp, logInAsDemo, logOut, newAccount } from './support';
 
 test('story 0.1 regression: signing up offline says why and keeps the form', async ({ page, context }) => {
     const account = newAccount();
@@ -28,6 +28,7 @@ test('story 0.1 regression: a new login attempt clears the old message', async (
 
 test('story 0.1 regression: logging out offline says why', async ({ page, context }) => {
     await logInAsDemo(page);
+    await page.goto('/profile');
     await context.setOffline(true);
     await page.getByTestId('logout').click();
 
@@ -54,7 +55,7 @@ for (const [status, message] of [
 
 test('story 0.1 regression: Back after logging out does not show the account', async ({ page }) => {
     await logInAsDemo(page);
-    await page.getByTestId('logout').click();
+    await logOut(page);
     await expect(page.getByTestId('welcome')).toBeVisible();
 
     await page.goBack();
@@ -64,6 +65,7 @@ test('story 0.1 regression: Back after logging out does not show the account', a
 
 test('story 0.1 regression: Back is safe when the session had already ended', async ({ page, context }) => {
     await logInAsDemo(page);
+    await page.goto('/profile');
     await context.clearCookies({ name: 'bourbon_session' });
     await page.getByTestId('logout').click();
     await expect(page.getByTestId('welcome')).toBeVisible();
@@ -81,7 +83,7 @@ test('story 0.1 regression: Back is safe after logging out in another tab', asyn
 
     const other = await context.newPage();
     await other.goto('/shelf');
-    await other.getByTestId('logout').click();
+    await logOut(other);
     await expect(other.getByTestId('welcome')).toBeVisible();
 
     await page.goBack();

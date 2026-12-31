@@ -225,7 +225,7 @@ async fn story_2_4_a_choice_that_cannot_be_made_says_so(app: Application) -> lar
     .await
     .assert_session_has(
         "status",
-        "Your shelf changed after you opened that page, so nothing was changed. This is how it is now.",
+        "Your stash changed after you opened that page, so nothing was changed. This is how it is now.",
     );
     add_bottles(&person, &product, &NewBottles::default()).await?;
     add(&app, &person, &product, json!({ "state": "tasted", "shown": "owned" }))

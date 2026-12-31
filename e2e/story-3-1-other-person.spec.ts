@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-import { logIn, newAccount, openBourbon, signUpNew } from './support';
+import { logIn, logOut, newAccount, openBourbon, signUpNew } from './support';
 
 const NAME = 'Velvet Plough Bonded';
 const OTHER_ACCOUNT = "You're logged in to a different account now, so nothing was changed.";
@@ -9,7 +9,7 @@ const OTHER_ACCOUNT = "You're logged in to a different account now, so nothing w
 async function changePersonInAnotherTab(page: Page, person: ReturnType<typeof newAccount>) {
     const other = await page.context().newPage();
     await other.goto('/shelf');
-    await other.getByTestId('logout').click();
+    await logOut(other);
     await expect(other.getByTestId('welcome')).toBeVisible();
     await logIn(other, person.email, person.password);
     await other.close();

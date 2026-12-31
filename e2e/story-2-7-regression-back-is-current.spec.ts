@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-import { addBottles, logIn, newAccount, openBourbon, rate, signUpNew } from './support';
+import { addBottles, logIn, logOut, newAccount, openBourbon, rate, signUpNew } from './support';
 
 const NAME = 'Marble Goose Wheated';
 const heading = (page: Page, name: string) => page.getByRole('heading', { level: 1, name });
@@ -143,7 +143,7 @@ test("sec: what is typed after Back doesn't end up on the page of whoever logged
 
     const other = await page.context().newPage();
     await other.goto('/shelf');
-    await other.getByTestId('logout').click();
+    await logOut(other);
     await expect(other.getByTestId('welcome')).toBeVisible();
     await logIn(other, sam.email, sam.password);
 

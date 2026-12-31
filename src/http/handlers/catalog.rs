@@ -10,7 +10,8 @@ use crate::catalog::photo_license::license_url;
 use crate::catalog::{kept_product, search_text};
 use crate::friends::on_bourbon;
 use crate::models::{
-    Availability, Image, ImageKind, PriceRange, Product, ProductAlias, ProductStatus, ReleaseKind, Style, User,
+    Availability, Image, ImageKind, PriceRange, Product, ProductAlias, ProductStatus, ReleaseKind, ShelfState, Style,
+    User,
 };
 use crate::stash::shelf_lines;
 
@@ -23,6 +24,8 @@ pub struct Search {
     /// To rate one instead of adding one.
     #[default]
     rate: bool,
+    /// To add one as this, from the stash.
+    add: Option<ShelfState>,
 }
 
 /// Where a suggestion stands. Only the person who sent it ever sees one that isn't approved.
@@ -160,7 +163,7 @@ pub async fn index(user: Authenticated<User>, Query(search): Query<Search>) -> l
         .paginate(PER_PAGE)
         .await?
         .appends([("q", &q)]);
-    let rate = search.rate;
+    let Search { rate, add, .. } = search;
 
     // The list can shrink after a page was bookmarked or left open.
     if products.current_page() > products.last_page() {
@@ -176,7 +179,7 @@ pub async fn index(user: Authenticated<User>, Query(search): Query<Search>) -> l
         ProductSummary::new(&product, photo_url)
     });
 
-    Ok(inertia::render("Catalog/Index", props! { q, rate, products, mine, my_ratings }).into_response())
+    Ok(inertia::render("Catalog/Index", props! { q, rate, add, products, mine, my_ratings }).into_response())
 }
 
 pub async fn show(user: Authenticated<User>, Params(id): Params<i64>, session: Session) -> laravel::Result<Response> {

@@ -34,7 +34,7 @@ export function StyleMixChart({ styles: { chart, counted, not_counted: notCounte
             table={{ head: ['Style', 'Bottles'], rows: bars.map(({ name, bottles }) => [name, String(bottles)]) }}
         >
             <RankedBars
-                name="Bottles on your shelf by style"
+                name="Bottles in your stash by style"
                 bars={bars.map(({ name, bottles }) => ({
                     name,
                     size: bottles,

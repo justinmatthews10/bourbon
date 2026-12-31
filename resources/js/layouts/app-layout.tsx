@@ -1,10 +1,9 @@
-import { Form, Head, Link, usePage } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 import * as React from 'react';
 
 import { PlaceIcon, sidebarLink, SidebarNav, TabBar, useCurrent } from '@/components/main-nav';
 import { RequestProblem } from '@/components/request-problem';
 import { StatusMessage } from '@/components/status-message';
-import { Button } from '@/components/ui/button';
 import { useAppName, usePageTitle } from '@/lib/app-name';
 import { cn } from '@/lib/utils';
 
@@ -78,20 +77,6 @@ export function AppLayout({ title, children }: { title: string; children: React.
                         <PersonIcon />
                         <span className="hidden truncate sm:inline">{user?.name}</span>
                     </Link>
-                    <Form action="/logout" method="post" className="lg:mt-2 lg:px-4">
-                        {({ processing }) => (
-                            <Button
-                                type="submit"
-                                variant="outline"
-                                size="touch"
-                                disabled={processing}
-                                data-testid="logout"
-                                className="lg:w-full"
-                            >
-                                {processing ? 'Logging out…' : 'Log out'}
-                            </Button>
-                        )}
-                    </Form>
                 </div>
             </header>
             <main className="mx-auto w-full max-w-[67rem] min-w-0 flex-1 p-4 lg:py-6">

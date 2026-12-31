@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-import { logInAsDemo } from './support';
+import { logInAsDemo, logOut } from './support';
 
 const appName = (page: Page) => page.getByRole('link', { name: 'Bourbon Rack', exact: true });
 
@@ -14,7 +14,7 @@ async function openStashThenCatalog(page: Page) {
 async function logOutInAnotherTab(page: Page) {
     const other = await page.context().newPage();
     await other.goto('/shelf');
-    await other.getByTestId('logout').click();
+    await logOut(other);
     await expect(other.getByTestId('welcome')).toBeVisible();
     await other.close();
 }
@@ -61,7 +61,7 @@ test('sec: Back is safe after the server dropped the session', async ({ page, br
 
 test('sec: Back is safe after logging out', async ({ page }) => {
     await openStashThenCatalog(page);
-    await page.getByTestId('logout').click();
+    await logOut(page);
     await expect(page.getByTestId('welcome')).toBeVisible();
 
     await expectBackIsSafe(page);

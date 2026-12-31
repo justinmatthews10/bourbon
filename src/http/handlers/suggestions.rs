@@ -36,6 +36,7 @@ pub async fn store(user: Authenticated<User>, request: Request) -> laravel::Resu
 
     Ok(match suggest::suggest(&user, &form, &answer.different_from).await? {
         Outcome::Sent(product) => {
+            inertia::flash("sent", product.id)?;
             redirect!(catalog::show, product.id).with("status", format!("“{}” is sent for review.", product.name))
         }
         Outcome::AlreadySent(product) => redirect!(catalog::show, product.id).with(

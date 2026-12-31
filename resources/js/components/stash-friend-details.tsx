@@ -108,7 +108,7 @@ function YourSide({ mine, takesFocus }: { mine: StashBourbon['mine']; takesFocus
     return (
         <div data-testid="your-side">
             <p ref={line} tabIndex={-1} className="font-medium text-tip-gold outline-none">
-                You: {mine ? inWords(mine.state, 'your') : 'not on your shelf yet'}
+                You: {mine ? inWords(mine.state, 'your') : 'not in your stash yet'}
             </p>
             {mine?.rating && <StarsInWords stars={mine.rating} />}
         </div>

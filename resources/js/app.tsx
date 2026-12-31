@@ -6,11 +6,13 @@ import { askBeforeLeaving } from '@/lib/ask-before-leaving';
 import { forgetOtherPersonsHistory } from '@/lib/other-persons-history';
 import { refreshOnBack } from '@/lib/refresh-on-back';
 import { sendShownPerson } from '@/lib/shown-person';
+import { tellTimeZone } from '@/lib/time-zone';
 
 if (typeof document !== 'undefined') {
     askBeforeLeaving();
     forgetOtherPersonsHistory();
     sendShownPerson();
+    tellTimeZone();
     leaveWhatIsGone();
     refreshOnBack();
 }

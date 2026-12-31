@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-import { logIn, logInAsDemo, newAccount, signUp } from './support';
+import { logIn, logInAsDemo, logOut, newAccount, signUp } from './support';
 
 const FIRST = 'Second Demo User';
 const SECOND = 'Admin User';
@@ -20,7 +20,7 @@ async function changePersonInAnotherTab(page: Page) {
 
     const other = await page.context().newPage();
     await other.goto('/shelf');
-    await other.getByTestId('logout').click();
+    await logOut(other);
     await expect(other.getByTestId('welcome')).toBeVisible();
     await logIn(other, 'admin@example.test');
     await other.close();

@@ -44,7 +44,7 @@ function CompareChips({ asked, chips }: { asked: Asked; chips: Chips }) {
     );
 }
 
-interface FriendControlsProps {
+interface StashControlsProps {
     /** What the page shows. */
     shown: ShelfState;
     q: string;
@@ -65,11 +65,12 @@ interface FriendControlsProps {
     count: ReactNode;
 }
 
-/** Everything above a friend's bottles, in as little room as it takes. */
-export function FriendControls(props: FriendControlsProps) {
+/** Everything above the bottles, in as little room as it takes. */
+export function StashControls(props: StashControlsProps) {
     const { shown, q, wanted, whose, choices, chips, totals, states, onType, addsStep, canFilter, children, count } =
         props;
     const [open, setOpen] = useState(false);
+    const owner = whose.theirs ? firstNamePossessive(whose.name) : 'your';
     const canCompare = canFilter && !!chips && overlaps.some((overlap) => chips[overlap] !== null);
 
     return (
@@ -78,7 +79,7 @@ export function FriendControls(props: FriendControlsProps) {
                 <div className="mt-3 flex items-start gap-2">
                     <div className="min-w-0 flex-1">
                         <SearchBox
-                            label={`Search ${firstNamePossessive(whose.name)} shelf`}
+                            label={`Search ${owner} stash`}
                             compact
                             q={q}
                             address={(q) => stashAddress({ ...wanted, q })}
@@ -91,7 +92,7 @@ export function FriendControls(props: FriendControlsProps) {
             )}
             {!q && states.length > 1 && (
                 <StashTabs
-                    label={`${firstNamePossessive(whose.name)} shelf`}
+                    label={whose.theirs ? `${owner} stash` : 'Your stash'}
                     shown={shown}
                     wanted={wanted}
                     totals={totals}

@@ -2,10 +2,9 @@ import { useState, type ReactNode } from 'react';
 
 import { MatchCount } from '@/components/match-count';
 import { PageLinks } from '@/components/page-links';
-import { SearchBox } from '@/components/search-box';
+import { StashControls } from '@/components/stash-controls';
 import { DetailsSheet, DockedDetails } from '@/components/stash-details';
-import { NoneLeft, StashFilters, StashTabs } from '@/components/stash-filters';
-import { FriendControls } from '@/components/stash-friend-controls';
+import { NoneLeft } from '@/components/stash-filters';
 import { FriendList, FriendWishlist } from '@/components/stash-friend-list';
 import { StashGrid } from '@/components/stash-grid';
 import { StashList } from '@/components/stash-list';
@@ -75,7 +74,6 @@ export function StashBrowser({ asked, stash, whose = MINE, heading, empty }: Sta
     const showsDetails = browsing || (!q && !!details.shown);
     const canKeep = showsDetails && !onWishlist && view === 'grid';
     const inGrid = browsing && canKeep;
-    const shelf = `${whose.theirs ? 'their' : 'your'} shelf`;
     const chooseView = (view: StashView) => {
         setView(view);
         // Only the grid can keep one.
@@ -100,42 +98,22 @@ export function StashBrowser({ asked, stash, whose = MINE, heading, empty }: Sta
         >
             <div className="min-w-0">
                 {heading}
-                {whose.theirs ? (
-                    <FriendControls
-                        shown={tab}
-                        q={q}
-                        wanted={wanted}
-                        whose={whose}
-                        choices={choices}
-                        chips={chips}
-                        totals={totals}
-                        states={states}
-                        onType={setTyped}
-                        addsStep={addsStep}
-                        canFilter={canFilter}
-                        count={count}
-                    >
-                        {arranged}
-                    </FriendControls>
-                ) : (
-                    <>
-                        {states.some((state) => totals[state] !== 0) && (
-                            <SearchBox
-                                label="Search your shelf"
-                                q={q}
-                                address={(q) => stashAddress({ ...wanted, q })}
-                                onType={setTyped}
-                                addsStep={addsStep}
-                            />
-                        )}
-                        {!q && <StashTabs label="Your shelf" shown={tab} wanted={wanted} totals={totals} />}
-                        {canFilter && (
-                            <StashFilters asked={wanted} choices={choices} count={count}>
-                                {arranged}
-                            </StashFilters>
-                        )}
-                    </>
-                )}
+                <StashControls
+                    shown={tab}
+                    q={q}
+                    wanted={wanted}
+                    whose={whose}
+                    choices={choices}
+                    chips={chips}
+                    totals={totals}
+                    states={states}
+                    onType={setTyped}
+                    addsStep={addsStep}
+                    canFilter={canFilter}
+                    count={count}
+                >
+                    {arranged}
+                </StashControls>
                 {q ? (
                     <StashSearchResults
                         asked={asked}
@@ -169,7 +147,7 @@ export function StashBrowser({ asked, stash, whose = MINE, heading, empty }: Sta
                     states.length > 0 && empty
                 )}
                 <PageLinks
-                    label={`Pages of ${shelf}`}
+                    label={`Pages of ${whose.theirs ? 'their' : 'your'} stash`}
                     page={bourbons.current_page}
                     last={bourbons.last_page}
                     address={(page) => stashAddress(wanted, page)}

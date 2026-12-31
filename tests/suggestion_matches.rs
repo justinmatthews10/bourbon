@@ -93,6 +93,7 @@ async fn sec_a_hidden_match_is_never_hinted_at(app: Application) -> laravel::Res
     page.component("Catalog/Show")
         .equals("product.id", products[1].id)
         .equals("status", "“Zinc Heron” is sent for review.")
+        .flash("sent", products[1].id)
         .missing_flash("matches");
     assert_eq!(stored(&hidden).await?.updated_at, hidden.updated_at);
     Ok(())
