@@ -47,13 +47,6 @@ export interface FoundPerson {
     request: number | null;
 }
 
-/** `/friends/find` */
-export interface FindProps {
-    q: string;
-    /** At most 10. */
-    found: FoundPerson[];
-}
-
 /**
  * Someone the person asked, who hasn't said yes (story 8.8). One who said no is in the same list, in the same place and
  * with the same data: nothing here may tell the two apart.
@@ -63,6 +56,17 @@ export interface SentRequest {
     id: number;
     /** `null` after they removed it. */
     username: string | null;
+}
+
+/** `/friends/find` (story 8.8) */
+export interface FindProps {
+    q: string;
+    /** At most 10. */
+    found: FoundPerson[];
+    /** The whole address. `null` without a username. */
+    share_url: string | null;
+    /** Newest first. */
+    sent: SentRequest[];
 }
 
 /** `/add/{username}` */
@@ -98,6 +102,18 @@ export interface FriendCard extends Friend {
     more: number;
     /** What there is to find for the person looking. `null` without anything. */
     hint: { kind: 'want' | 'new'; count: number } | null;
+}
+
+/** `/friends` */
+export interface FriendsProps {
+    settings: FriendSettings;
+    /** The whole address. `null` without a username. */
+    share_url: string | null;
+    requests: FriendRequest[];
+    /** By name. */
+    friends: FriendCard[];
+    /** A few lines. */
+    latest: NewsLine[];
 }
 
 /** `/friends/sharing` (story 8.9) */
@@ -227,28 +243,4 @@ export interface NewsProps {
     lines: NewsLine[];
     page: number;
     last_page: number;
-}
-
-// What follows goes away with the page parts that still use it. Each lane deletes its own.
-
-// Lane 1, with components/friend-list.tsx.
-
-/** In the friend list. */
-export interface ListedFriend extends Friend {
-    /** The server's proof that this page showed them, for blocking them. */
-    shown: string;
-}
-
-/** `/friends` */
-export interface FriendsProps {
-    settings: FriendSettings;
-    /** The whole address. `null` without a username. */
-    share_url: string | null;
-    requests: FriendRequest[];
-    /** Becomes `FriendCard[]`. */
-    friends: ListedFriend[];
-    /** A few lines. */
-    latest: NewsLine[];
-    /** Moves to `SharingProps`. */
-    blocked: BlockedPerson[];
 }

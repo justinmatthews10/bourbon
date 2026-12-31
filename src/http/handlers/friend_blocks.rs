@@ -1,6 +1,8 @@
+use laravel::inertia;
 use laravel::prelude::*;
 
 use super::friend_removal::to_friends;
+use super::friend_settings;
 use crate::friends::blocks;
 use crate::http::Id;
 use crate::models::User;
@@ -25,5 +27,7 @@ pub async fn store(user: Authenticated<User>, Valid(form): Valid<Person>) -> lar
 
 pub async fn destroy(user: Authenticated<User>, Params(Id(id)): Params<Id>) -> laravel::Result<Redirect> {
     blocks::unblock(&user, id).await?;
-    to_friends("Unblocked. You aren't friends again until one of you asks.")
+    let status = "Unblocked. You aren't friends again until one of you asks.";
+    inertia::flash("stays", true)?;
+    Ok(redirect!(friend_settings::show).with("status", status))
 }

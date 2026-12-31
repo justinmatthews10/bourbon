@@ -1,53 +1,100 @@
-import { AddFriend } from '@/components/add-friend';
-import { FriendList } from '@/components/friend-list';
+import { Link } from '@inertiajs/react';
+
+import { FriendCard } from '@/components/friend-card';
 import { FriendRequests } from '@/components/friend-requests';
 import { FriendSettingsForm } from '@/components/friend-settings';
+import { Icon, iconButton } from '@/components/icon';
 import { NewsLines } from '@/components/news-lines';
-import { ShareUsername } from '@/components/share-username';
+import { ShareLink } from '@/components/share-link';
+import { Button } from '@/components/ui/button';
 import { AppLayout } from '@/layouts/app-layout';
-import type { FriendsProps } from '@/types/friends';
+import { cn } from '@/lib/utils';
+import type { FriendsProps, NewsLine } from '@/types/friends';
 
-const jump = 'inline-flex min-h-11 items-center underline';
-
-/** Past the news, which can be long. */
-function Below({ canAdd }: { canAdd: boolean }) {
+function Top({ canAdd }: { canAdd: boolean }) {
     return (
-        <nav aria-label="On this page" className="-my-2 flex flex-wrap gap-x-6">
-            <a href="#your-friends" className={jump}>
-                Your friends
-            </a>
+        <div className="flex min-h-11 items-center gap-2">
+            <h1 className="min-w-0 flex-1 font-display text-2xl font-medium">Friends</h1>
+            <Link href="/friends/sharing" aria-label="What friends see" className={cn(iconButton, 'border')}>
+                <Icon name="settings" className="size-5.5" />
+            </Link>
             {canAdd && (
-                <a href="#add-a-friend" className={jump}>
-                    Add a friend
-                </a>
+                <Button asChild variant="outline" size="touch">
+                    <Link href="/friends/find">Add friend</Link>
+                </Button>
             )}
-        </nav>
+        </div>
     );
 }
 
-export default function FriendsIndex({ settings, share_url: url, requests, blocked, friends, latest }: FriendsProps) {
+/** Empty slots, as in an empty stash. `url` is `null` until they have a username. */
+function Nobody({ url }: { url: string | null }) {
+    return (
+        <section data-testid="friends-empty" className="rounded-lg border-2 bg-panel p-4">
+            <div aria-hidden="true" className="mb-5 flex justify-center gap-2.5">
+                {Array.from({ length: 5 }, (_, place) => (
+                    <span key={place} className="aspect-square max-w-[52px] flex-1 rounded-md bg-slot" />
+                ))}
+            </div>
+            <h2 className="text-lg font-medium">No friends here yet.</h2>
+            <p className="mt-1.5">
+                When you both say yes, you can look through each other's stash and see what they're looking for.
+                {url === null && ' Pick a username first.'}
+            </p>
+            {url !== null && (
+                <div className="mt-5 grid gap-2">
+                    <ShareLink url={url} />
+                    <Button asChild variant="outline" size="touch">
+                        <Link href="/friends/find">Search for a username</Link>
+                    </Button>
+                </div>
+            )}
+        </section>
+    );
+}
+
+function Latest({ lines }: { lines: NewsLine[] }) {
+    return (
+        <section aria-labelledby="latest" data-testid="latest" className="rounded-lg border-2 bg-panel px-4 pt-2 pb-4">
+            <div className="flex items-center justify-between gap-3">
+                <h2 id="latest" className="text-lg font-medium">
+                    Latest
+                </h2>
+                <Link
+                    href="/friends/news"
+                    aria-label="See all news"
+                    className="inline-flex min-h-11 items-center underline"
+                >
+                    See all
+                </Link>
+            </div>
+            <NewsLines lines={lines} />
+        </section>
+    );
+}
+
+export default function FriendsIndex({ settings, share_url: url, requests, friends, latest }: FriendsProps) {
     return (
         <AppLayout title="Friends">
-            <div className="mx-auto grid max-w-[720px] gap-4">
-                <h1 className="font-display text-2xl font-medium">Friends</h1>
-                {friends.length > 0 && <Below canAdd={settings.username !== null} />}
+            <div className="mx-auto grid max-w-[720px] gap-4 lg:max-w-[1280px]">
+                <Top canAdd={url !== null && friends.length > 0} />
                 {settings.username === null && <FriendSettingsForm settings={settings} />}
                 <FriendRequests requests={requests} />
                 {friends.length > 0 ? (
-                    <NewsLines lines={latest} />
+                    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-6">
+                        <ul
+                            aria-label="Your friends"
+                            className="grid gap-4 lg:grid-cols-[repeat(auto-fill,minmax(320px,1fr))]"
+                        >
+                            {friends.map((friend) => (
+                                <FriendCard key={friend.id} friend={friend} />
+                            ))}
+                        </ul>
+                        <Latest lines={latest} />
+                    </div>
                 ) : (
-                    <section data-testid="friends-empty" className="rounded-lg border-2 bg-panel p-4">
-                        <h2 className="text-lg font-medium">No friends here yet.</h2>
-                        <p className="mt-2">
-                            {settings.username === null
-                                ? 'Pick a username first. Then you can search for a friend, or share yours.'
-                                : 'Search for a username, or share yours.'}
-                        </p>
-                    </section>
+                    <Nobody url={url} />
                 )}
-                {settings.username !== null && <AddFriend />}
-                {url && <ShareUsername url={url} />}
-                <FriendList friends={friends} blocked={blocked} />
             </div>
         </AppLayout>
     );

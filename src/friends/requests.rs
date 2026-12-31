@@ -334,6 +334,39 @@ pub async fn waiting_for(user: &User) -> laravel::Result<Vec<Waiting>> {
     waiting.collect()
 }
 
+/// Someone the person asked, who hasn't said yes. Says nothing that would tell whether they said no: no state, and no
+/// time, because the row's own changes with an answer.
+#[derive(Debug, Serialize)]
+pub struct Sent {
+    /// The request's, for taking it back.
+    id: u64,
+    username: Option<String>,
+}
+
+/// Newest first, by when they were asked. An answer changes neither that nor the request's number.
+pub async fn sent_by(user: &User) -> laravel::Result<Vec<Sent>> {
+    let rows = Friendship::query()
+        .filter(Friendship::involves(user.id) & Friendship::asked_by.eq(user.id))
+        .filter(Friendship::state.ne(FriendshipState::Accepted) & Friendship::taken_back.eq(false))
+        .order_by(Friendship::id.desc())
+        .get()
+        .await?;
+    let ids: Vec<_> = rows.iter().map(|row| row.other(user.id)).collect();
+    let people = User::query()
+        .filter(User::id.is_in(ids))
+        .filter(not_blocked(user))
+        .get()
+        .await?;
+    let sent = rows.into_iter().filter_map(|row| {
+        let person = people.iter().find(|person| person.id == row.other(user.id))?;
+        Some(Sent {
+            id: row.id,
+            username: person.username.clone(),
+        })
+    });
+    Ok(sent.collect())
+}
+
 fn waits_for(user: &User) -> Condition {
     Friendship::involves(user.id) & Friendship::asked_by.ne(user.id) & Friendship::state.eq(FriendshipState::Waiting)
 }
