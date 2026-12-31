@@ -105,8 +105,8 @@ app (SEC-2): one always stayed, and both went once the lock was taken out.
 - [ ] The rule for "bought in" is in `src/friends/stats.rs` and in `src/analytics/distilleries.rs`. (STD-4)
 - [ ] "Keeps their stash private" and stars with their number are written out on each page of a friend. (STD-6, STD-7)
 - [ ] On "What friends see", saving a new username or unblocking someone drops a switch that was changed and not saved, without asking. So does opening the preview for someone without a username, with what they typed. (UX-7)
-- [ ] Whoever asked someone and later finds that person's new username in search sees that they asked them before. It was like this before Phase 10, and it doesn't tell what the answer was. (round 2, SEC-4)
-- [ ] After a tap on "Add to your wishlist" on the page of someone who isn't a friend anymore, nothing says that the whiskey was saved. (BUG-1)
+- [ ] Whoever asked someone and later finds that person's new username in search sees that they asked them before. It was like this before Phase 10, and it doesn't tell what the answer was. (SEC-4, QA-7)
+- [ ] After a tap on "Add to your wishlist" on the page of someone who isn't a friend anymore, nothing says that the whiskey was saved. (BUG-2, QA-6)
 - [ ] Lighthouse isn't installed, although `harness.md` lists it. Install it, or take it out of the checks of the UX reviewer.
 
 ## For later phases
