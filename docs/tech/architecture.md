@@ -64,7 +64,7 @@ Our additions: `e2e/` (Playwright), `docker/` (Dockerfile, compose), `bin/check`
 | Shelf | My Shelf (tabs Owned/Tasted/Wishlist, search, filters), owned details, bottle status | 1.x, 2.3, 2.4, 2.6, 2.7 |
 | Tastings | rate/review on bourbon page, history | 3.x |
 | Friends | feed, requests, search, a friend's profile and stash, friends on the bourbon page | 8.x |
-| Analytics | one page: summary tiles + 6 charts, each with a table view; aggregates computed in SQL, scoped to the current user | 7.x |
+| Analytics | one page: summary tiles, 2 lists of whiskeys and 7 charts, each chart with a table view; aggregates computed in SQL, scoped to the current user | 7.x |
 | Export | download JSON/CSV; `/api/me/export` | 6.1 |
 | Admin | catalog approval queue, merge | A.x |
 

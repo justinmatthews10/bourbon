@@ -36,7 +36,7 @@ The genre influences are classic fantasy MMOs: item rarity tiers, tooltip line o
 | Friends: feed, requests, list, search (8.2, 8.3, 8.5) | Light | News and answers have to be quick to read |
 | A friend's stash (8.4) | As your own stash | The same grid, list and search, without buttons that change it |
 | Username and what friends see (8.1) | Plain | Principle 6: privacy |
-| Stats page (7.x) | Light | Gold-trimmed header; charts follow the dataviz rules, and rarity colors are never used for chart series |
+| Stats page (7.x) | Light | Gold-trimmed header; charts follow the dataviz rules, and rarity colors are never used for chart series. Its two lists show whiskeys as the stash list does |
 | Sign up, log in, age gate, reset (0.1–0.4) | Plain | Principle 6 |
 | Profile, export, delete account (0.3, 6.1) | Plain | Principle 6 |
 | Errors and validation messages | Plain | Principle 6 |
@@ -139,7 +139,7 @@ The stash opens as a list. The Grid/List switch beside Sort is remembered on tha
 Desktop-only extras, all optional, since every action also works by click and touch:
 - Hover previews follow WCAG 2.2 SC 1.4.13: they appear on focus too, stay while hovered, and close with Esc.
 - Keyboard: arrow keys move between slots, Enter opens a bottle, Esc closes it.
-- The Stats page shows its charts two per row.
+- The Stats page shows its lists and charts two per row.
 
 Built with Tailwind's `sm` / `lg` breakpoints (640 / 1024). The `ux-reviewer` takes screenshots at 375px and 1280px (already in its brief).
 

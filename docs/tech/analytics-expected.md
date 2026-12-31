@@ -1,6 +1,6 @@
 # Analytics: the numbers worked out by hand
 
-From the fixture shelf `tests/fixtures/analytics_shelf/shelf.json`, with today frozen at **June 15, 2026**, written before any code (2026-12-28).
+From the fixture shelf `tests/fixtures/analytics_shelf/shelf.json`, with today frozen at **June 15, 2026**, written before any code (2026-12-28; 7.8 to 7.12 on 2026-12-30).
 If the app shows something else, the app is wrong, or this page is: work it out again by hand, and never copy the app's answer here.
 Bottles are named by their `n`, tastings as t1 to t11.
 
@@ -17,25 +17,6 @@ Bottles are named by their `n`, tastings as t1 to t11.
 | 15 | 20 x 44.36 / 375 | 2.3659 |
 
   Average: 10.2028 / 4 = 2.5507, shown as **$2.55**. Not counted: **1** open bottle (8).
-
-## 7.2 Spending, July 2025 to June 2026
-| Month | Bottles | Spent |
-|---|---|---|
-| Jul 2025 | none | $0 |
-| Aug | 10, 11 | $50 |
-| Sep | 13 | $110 |
-| Oct | none | $0 |
-| Nov | 1, 3 | $100 |
-| Dec | 9 ($0), 14 | $35 |
-| Jan 2026 | 4 | $50 |
-| Feb | none (7 has no price) | $0 |
-| Mar | 2, 5 | **$120** |
-| Apr | none | $0 |
-| May | 15 | $20 |
-| Jun | none | $0 |
-
-Total $485 for 11 bottles. "You spent the most in March ($120)." Not counted: **5** (6, 7, 8, 16, 17: no price, no purchase date, or neither).
-Bottle 12 (June 20, 2025) is older than the 12 months. It is left out without being in that note, because nothing is missing from it.
 
 ## 7.3 Rating vs price paid
 Average price over all bottles with a price, Finished included. Average stars over all tastings.
@@ -70,19 +51,6 @@ At 4 stars or more: t1, t3, t4, t5, t6, t7, t11 = **7**, of which **6** have tag
 
 Same share: by name. Tobacco (t7, 1/7) is ninth and doesn't show. Note: "6 of 7 top-rated tastings have tags".
 
-## 7.5 How long an open bottle lasts
-| Bottle | Opened | Finished | Days |
-|---|---|---|---|
-| 10 | 2025-08-10 | 2025-08-30 | 20 |
-| 17 | 2025-10-01 | 2025-10-31 | 30 |
-| 11 | 2025-09-01 | 2025-10-16 | 45 |
-| 13 | 2025-09-20 | 2025-12-19 | 90 |
-| 12 | 2025-07-01 | 2026-01-17 | 200 |
-| 16 | 2024-05-01 | 2025-05-01 | 365 |
-
-Median: (45 + 90) / 2 = 67.5, shown as **68 days** (half a day rounds up). Bins: **1 / 2 / 1 / 1 / 1**. 30, 90 and 365 are each the first day of their bin.
-Left out: **1** finished without being opened (14). Open the longest: **Cedar Wren** (6), since December 24, 2025, **173 days**.
-
 ## 7.6 Proof spread
 | Bin | Bottles on the shelf | Count | Tastings | Average stars |
 |---|---|---|---|---|
@@ -109,3 +77,45 @@ The 10 bottles on the shelf: 1, 2, 3, 4, 5, 6, 7, 8, 9, 15.
 | Single barrel | 7 | 1 |
 
 Same count: by the name people see. Not counted: **1** (15, whose whiskey has no style).
+
+## 7.8 Buy again
+Stars of 4.0 or more, and at most 1 bottle on the shelf.
+
+| Whiskey | Stars | On the shelf | Last paid |
+|---|---|---|---|
+| **Dusty Compass** | 4.5 | 1 (7): "1 left" | $55 for 12, because 7 has no price |
+| **Hollow Thimble** | 4.0 | none, and never had one: "Not in your stash" | nothing |
+
+Not in the list: Brass Kettledrum and Cedar Wren have 4.5 stars but 2 bottles each, and Amber Finch has 3.5 stars.
+
+## 7.9 Not tried yet
+The 6 whiskeys on the shelf are Amber Finch, Brass Kettledrum, Cedar Wren, Dusty Compass, Ember Teacup and Gravel Moon. All have a rating, so **0 of 6**: "You've rated every
+whiskey in your stash."
+
+## 7.10 Top distilleries
+| Distillery | Bottles on the shelf | Count | Stars of all ratings | Average |
+|---|---|---|---|---|
+| Quill Hollow | 1, 2, 3, 4, 5, 6 | **6** | 4, 3, 4.5, 4.5, 4, 5 = 25 / 6 | 4.17, shown as **4.2** |
+| Tern Rock | 7, 8, 9 | **3** | 4.5, 2.5 | **3.5** |
+| Bought in or undisclosed | 15 | **1** | 3.5, 3 | 3.25, shown as **3.3** |
+
+Lowmoor and Cinder Vale have nothing on the shelf.
+
+## 7.11 Rarity mix
+| Rarity | Bottles on the shelf | Count |
+|---|---|---|
+| Common | 6 | 1 |
+| Uncommon | 1, 2 | 2 |
+| Rare | 3, 4, 7 | 3 |
+| Epic | 5 (Batch 2 has its own), 8, 9 | 3 |
+| Legendary | none | 0 |
+
+Not counted: **1** (15, whose whiskey has no rarity).
+
+## 7.12 Best-rated styles
+| Style | Rated whiskeys | Average |
+|---|---|---|
+| Wheated | Brass Kettledrum 4.5, Cedar Wren 4.5 | **4.5** |
+| Bourbon | Amber Finch 3.5, Brass Kettledrum 4.5, Cedar Wren 4.5, Dusty Compass 4.5, Ember Teacup 2.5 = 19.5 / 5 | **3.9** |
+
+Every other style has fewer than 2 rated whiskeys. Not counted: **1** rated whiskey without a style (Gravel Moon).

@@ -2,13 +2,14 @@
 //!
 //! Every function here takes only the person it's about, and every query is limited to that person's rows. Figures are
 //! compared before they're rounded. `chart: None` means there's too little to draw yet.
-//!
-//! "Today" is always `laravel::time::today()`, never the database's own clock, so that tests can set it.
 
-pub mod bottle_life;
+pub mod best_styles;
+pub mod buy_again;
+pub mod distilleries;
 pub mod flavors;
+pub mod not_tried;
 pub mod price_and_rating;
 pub mod proof;
-pub mod spending;
+pub mod rarities;
 pub mod styles;
 pub mod summary;

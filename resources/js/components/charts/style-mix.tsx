@@ -2,15 +2,10 @@ import { ChartCard, EmptyChart } from '@/components/charts/chart-card';
 import { RankedBars } from '@/components/charts/ranked-bars';
 import { styleNames } from '@/lib/bourbon';
 import { count } from '@/lib/count';
+import { describeMost } from '@/lib/describe-most';
 import type { Styles } from '@/types/analytics';
 
 const card = { id: 'style-mix', title: 'Style mix' };
-const inWords = new Intl.ListFormat('en-US');
-
-interface Bar {
-    name: string;
-    bottles: number;
-}
 
 export function StyleMixChart({ styles: { chart, counted, not_counted: notCounted } }: { styles: Styles }) {
     const missing = notCounted > 0 && `Not counted: ${count(notCounted, 'bottle')} of a whiskey without a style.`;
@@ -27,7 +22,7 @@ export function StyleMixChart({ styles: { chart, counted, not_counted: notCounte
     return (
         <ChartCard
             {...card}
-            summary={mostCommon(bars)}
+            summary={describeMost(['most common style', 'most common styles', 'styles'], bars)}
             note={
                 (overlap || missing) && (
                     <>
@@ -49,14 +44,4 @@ export function StyleMixChart({ styles: { chart, counted, not_counted: notCounte
             />
         </ChartCard>
     );
-}
-
-function mostCommon(bars: Bar[]) {
-    const { bottles } = bars[0];
-    const names = bars.filter((bar) => bar.bottles === bottles).map(({ name }) => name);
-    const number = count(bottles, 'bottle');
-    if (names.length === 1) return `Your most common style is ${names[0]}, with ${number}.`;
-    if (names.length > 3) return `${names.length} styles are tied for the most, with ${number} each.`;
-
-    return `Your most common styles are ${inWords.format(names)}, with ${number} each.`;
 }
