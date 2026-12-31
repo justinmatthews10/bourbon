@@ -61,7 +61,7 @@ export default function SuggestionsCreate({ name }: { name: string }) {
     const matches = usePage().flash.matches as Match[] | undefined;
 
     return (
-        <AppLayout title="Add a missing whiskey" tabBarAtEnd>
+        <AppLayout title="Add a missing whiskey">
             <div className="mx-auto max-w-[480px]">
                 <Link href="/catalog" className="inline-flex min-h-11 items-center text-primary underline">
                     Back to the catalog

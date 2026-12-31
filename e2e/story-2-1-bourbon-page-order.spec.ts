@@ -1,6 +1,14 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 
-import { addBottles, openBourbon, rate, signUpNew } from './support';
+import {
+    addBottles,
+    collectConsoleErrors,
+    expectAccessible,
+    expectNoSidewaysScroll,
+    openBourbon,
+    rate,
+    signUpNew,
+} from './support';
 
 const NAME = 'Velvet Plough Bonded';
 const PHONE = { width: 375, height: 667 };
@@ -50,21 +58,43 @@ test('story 2.1: on a phone, the page starts with the name and what can be done'
     await expectInOrder(name, page.getByTestId('shelf-bar'), facts(page), bottles(page), tastings(page));
 });
 
-test('story 2.3: after adding, the new bottle is ready to open', async ({ page }) => {
-    await page.setViewportSize(PHONE);
+test('story 2.1: after adding, the page says so by name and shows where to go next', async ({ page }) => {
+    const errors = collectConsoleErrors(page);
     await signUpNew(page);
-    await openBourbon(page, NAME);
-    await addBottles(page, 2);
+    for (const size of [PHONE, { width: 320, height: 568 }, { width: 1280, height: 800 }]) {
+        await page.setViewportSize(size);
+        await openBourbon(page, NAME);
+        await addBottles(page, 2);
 
-    const open = page
-        .getByTestId('bottle')
-        .first()
-        .getByRole('button', { name: /^Open this/ });
-    await expect(open).toBeFocused();
-    await expect(open).toHaveAccessibleDescription('Added 2 bottles to your stash.');
-    await expect(open).toBeInViewport({ ratio: 1 });
-    expect(await isUncovered(open)).toBe(true);
-    await expect(status(page)).toBeInViewport({ ratio: 1 });
+        await expect(status(page)).toHaveText(`Added 2 bottles of ${NAME} to your stash.`);
+        await expect(status(page)).toBeFocused();
+        const panel = page.getByTestId('added');
+        await expect(panel).toBeInViewport({ ratio: 1 });
+        await expect(panel.getByRole('link')).toHaveText(['View my stash', 'Add another whiskey', 'Rate a pour']);
+        // Only one button is filled in: not the one that adds, which would look as if that still had to be done.
+        const color = (link: Locator) => link.evaluate((element) => getComputedStyle(element).backgroundColor);
+        const add = page.getByRole('link', { name: 'Add bottle' });
+        expect(await color(add)).toBe(await color(panel.getByRole('link', { name: 'Add another whiskey' })));
+        expect(await color(add)).not.toBe(await color(panel.getByRole('link', { name: 'View my stash' })));
+        await expectNoSidewaysScroll(page);
+    }
+    for (const colorScheme of ['light', 'dark'] as const) {
+        await page.emulateMedia({ colorScheme });
+        await expectAccessible(page, errors);
+    }
+
+    await page.getByTestId('added').getByRole('link', { name: 'Rate a pour' }).click();
+    await expect(page.getByTestId('tasting-form')).toBeVisible();
+    await expect(page.getByTestId('added')).toHaveCount(0);
+
+    await addBottles(page);
+    await page.getByRole('link', { name: 'Add another whiskey' }).click();
+    await expect(page).toHaveURL(/\/catalog$/);
+
+    await openBourbon(page, NAME);
+    await addBottles(page);
+    await page.getByRole('link', { name: 'View my stash' }).click();
+    await expect(page.getByTestId('shelf-row')).toContainText(NAME);
 });
 
 test('story 2.7: nothing with keyboard focus is behind the notice or the tab bar', async ({ page }) => {

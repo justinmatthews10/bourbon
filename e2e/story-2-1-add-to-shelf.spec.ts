@@ -29,7 +29,7 @@ test('story_2_1_add_owned_in_3_taps', async ({ page }) => {
     await tap(page.getByRole('radio', { name: 'Owned' }));
     await tap(save(page));
 
-    await expect(status(page)).toHaveText('Added to your stash.');
+    await expect(status(page)).toHaveText(`Added ${WITH_RELEASES} to your stash.`);
     expect(taps).toBe(3);
     await expect(shelfState(page)).toHaveText('Owned · 1 sealed');
     await expect(page.getByTestId('bottle')).toHaveCount(1);
@@ -66,7 +66,7 @@ test('stories 2.2 and 2.3: a release, a price and three at once', async ({ page 
     await field(page, 'How many?').fill('3');
     await save(page).click();
 
-    await expect(status(page)).toHaveText('Added 3 bottles to your stash.');
+    await expect(status(page)).toHaveText(`Added 3 bottles of ${WITH_RELEASES} to your stash.`);
     await expect(page.getByTestId('bottle')).toHaveCount(3);
     for (const bottle of await page.getByTestId('bottle').all()) {
         await expect(bottle).toContainText('Sealed · Batch A124');
@@ -90,6 +90,7 @@ test('story 2.4: from the wishlist to found it, and to tasted by hand', async ({
     await page.getByRole('link', { name: `Found it: ${PLAIN}` }).click();
     await save(page).click();
     await expect(status(page)).toHaveText(`Found it. ${PLAIN} moved to your stash.`);
+    await expect(page.getByTestId('added')).toBeVisible();
     await expect(shelfState(page)).toHaveText('Owned · 1 sealed');
 });
 
@@ -118,6 +119,7 @@ test('story 2.1: the same form sent several times at once adds one bottle', asyn
     await page.goBack();
     await save(page).click();
     await expect(status(page)).toContainText('Nothing was added this time.');
+    await expect(page.getByTestId('added')).toHaveCount(0);
     await expect(shelfState(page)).toHaveText('Owned · 2 sealed');
 });
 

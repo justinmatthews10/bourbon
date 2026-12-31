@@ -91,7 +91,7 @@ export default function ProfileShow({
     const { user } = usePage().props.auth;
 
     return (
-        <AppLayout title="Your profile" tabBarAtEnd>
+        <AppLayout title="Your profile">
             <div className="max-w-sm">
                 <h1 className="mb-5 text-2xl font-medium">Your profile</h1>
                 <AccountForm

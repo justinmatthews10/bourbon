@@ -30,7 +30,7 @@ export default function BottlesEdit({ product, releases, stoppers, bottle }: Edi
     const version = useFilledFrom(bottle.version);
 
     return (
-        <AppLayout title="Change this bottle" tabBarAtEnd>
+        <AppLayout title="Change this bottle">
             <div className="mx-auto max-w-[480px]">
                 <Link
                     href={`/catalog/${product.id}`}

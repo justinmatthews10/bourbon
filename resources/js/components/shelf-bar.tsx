@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 
 import { ChooseState } from '@/components/choose-state';
 import { ConfirmRemove } from '@/components/confirm-remove';
@@ -40,6 +40,8 @@ interface ShelfBarProps {
 /** Whether it's on the person's shelf, and what they can do about it. */
 export function ShelfBar({ product, mine, onRate }: ShelfBarProps) {
     const { state, has_history: hasHistory } = mine;
+    // Right after adding one, it would look as if that still had to be done.
+    const { added } = usePage().flash;
 
     return (
         <section aria-label="Your shelf" data-testid="shelf-bar" className="rounded-lg border-2 bg-panel p-4">
@@ -47,7 +49,7 @@ export function ShelfBar({ product, mine, onRate }: ShelfBarProps) {
                 {state ? describeShelf(state, mine) : 'Not on your shelf'}
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
-                <Button asChild size="touch">
+                <Button asChild variant={added ? 'outline' : 'default'} size="touch">
                     <Link href={addAddress(product.id, 'owned')}>
                         {state === 'wishlist' ? 'Found it' : 'Add bottle'}
                     </Link>

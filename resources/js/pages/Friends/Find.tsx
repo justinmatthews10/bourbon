@@ -22,7 +22,7 @@ export default function FriendsFind({ q, found }: FindProps) {
     const enough = typed.trim().replace(/^@/, '').length >= SHORTEST;
 
     return (
-        <AppLayout title="Add a friend" tabBarAtEnd>
+        <AppLayout title="Add a friend">
             <div className="mx-auto max-w-[720px]">
                 <h1 className="mb-4 font-display text-2xl font-medium">Add a friend</h1>
                 <AddFriend q={q} onType={setTyped} />

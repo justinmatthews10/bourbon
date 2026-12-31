@@ -108,26 +108,31 @@ pub async fn store(
 }
 
 async fn add_bottles(user: &User, product: &Product, new: &NewBottles) -> laravel::Result<Redirect> {
-    let status = match bottles::add(user, product.id, new).await? {
-        None if was_merged(product).await? => return bottle_not_saved(product.id.cast_signed()).await,
-        None => {
-            "Nothing was added this time. Either the form was sent twice, or your bottles changed after you opened \
-                 it. This is how it is now."
-                .to_owned()
+    let page = redirect!(catalog::show, product.id);
+    let Some(added) = bottles::add(user, product.id, new).await? else {
+        if was_merged(product).await? {
+            return bottle_not_saved(product.id.cast_signed()).await;
         }
-        Some(added) => {
-            // The page goes to its Open button. The newest one is on top.
-            inertia::flash("added", added.bottles.last().map(|bottle| bottle.id))?;
-            if added.state_before == Some(ShelfState::Wishlist) {
-                format!("Found it. {} moved to your stash.", product.name)
-            } else if added.bottles.len() > 1 {
-                format!("Added {} bottles to your stash.", added.bottles.len())
-            } else {
-                "Added to your stash.".to_owned()
-            }
-        }
+        return Ok(page.with(
+            "status",
+            "Nothing was added this time. Either the form was sent twice, or your bottles changed after you opened it. \
+             This is how it is now.",
+        ));
     };
-    Ok(redirect!(catalog::show, product.id).with("status", status))
+    let message = if added.state_before == Some(ShelfState::Wishlist) {
+        format!("Found it. {} moved to your stash.", product.name)
+    } else if added.bottles.len() > 1 {
+        format!(
+            "Added {} bottles of {} to your stash.",
+            added.bottles.len(),
+            product.name
+        )
+    } else {
+        format!("Added {} to your stash.", product.name)
+    };
+    // Not a `status`: the browser keeps that with the page, and shows it again after Back.
+    inertia::flash("added", json!({ "product": product.id, "message": message }))?;
+    Ok(page)
 }
 
 /// A merge can finish between looking the bourbon up and changing something about it.

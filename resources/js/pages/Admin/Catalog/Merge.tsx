@@ -19,7 +19,7 @@ const linkStyle = 'inline-flex min-h-11 items-center text-primary underline';
 
 export default function CatalogMerge({ entry, q, found, most_results: mostResults }: CatalogMergeProps) {
     return (
-        <AppLayout title={`Merge ${entry.name}`} tabBarAtEnd>
+        <AppLayout title={`Merge ${entry.name}`}>
             <div className="max-w-2xl">
                 <Link href={`/admin/catalog/${entry.id}`} className={`${linkStyle} wrap-anywhere`}>
                     Back to {entry.name}

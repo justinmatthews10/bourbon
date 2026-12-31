@@ -26,16 +26,7 @@ function PersonIcon() {
     );
 }
 
-export function AppLayout({
-    title,
-    tabBarAtEnd = false,
-    children,
-}: {
-    title: string;
-    /** For pages with a form, and admin pages: the tab bar then never floats over a field, button or link. */
-    tabBarAtEnd?: boolean;
-    children: React.ReactNode;
-}) {
+export function AppLayout({ title, children }: { title: string; children: React.ReactNode }) {
     const { user, admin } = usePage().props.auth;
     const current = useCurrent();
 
@@ -108,7 +99,7 @@ export function AppLayout({
                 <StatusMessage />
                 {children}
             </main>
-            <TabBar floating={!tabBarAtEnd} />
+            <TabBar />
         </div>
     );
 }

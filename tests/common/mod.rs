@@ -14,6 +14,9 @@ use laravel::testing::{MakesHttpRequests, TestResponse};
 use laravel::validation::InvalidInput;
 use serde_json::Value;
 
+/// Where the session keeps the message for the panel after adding bottles.
+pub const ADDED: &str = "inertia.flash_data.added.message";
+
 pub const PASSWORD: &str = "copper kettle on the porch";
 
 pub async fn user_with_password(email: &str) -> laravel::Result<User> {

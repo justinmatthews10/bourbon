@@ -135,7 +135,7 @@ export default function ShelfAdd({ product, releases, stoppers, shown, shown_new
     }
 
     return (
-        <AppLayout title={`Add ${product.name}`} tabBarAtEnd>
+        <AppLayout title={`Add ${product.name}`}>
             <div className="mx-auto max-w-[480px]">
                 <Link
                     href={`/catalog/${product.id}`}
