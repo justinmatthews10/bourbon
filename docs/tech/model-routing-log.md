@@ -40,3 +40,4 @@ Each time a reviewer ran on a different model than its default (`.claude/model-r
 | 2026-12-31 | Phase 10 (8.7 to 8.13) together | 1 | bug, qa | opus | removing, blocking and privacy; news that merges |
 | 2026-12-31 | Phase 10 (8.7 to 8.13) together | 1 | ux | opus | new page layouts |
 | 2026-12-31 | Phase 10 (8.7 to 8.13) together | 1 | standards | sonnet | diff over 400 lines |
+| 2026-12-31 | Phase 10 (8.7 to 8.13) together | 2 | bug, qa, ux | opus | same reasons as round 1 |
