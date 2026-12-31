@@ -60,7 +60,7 @@ fn several(count: u8) -> NewBottles {
 }
 
 async fn feed_of(me: &User, page: u64) -> laravel::Result<Value> {
-    Ok(serde_json::to_value(feed::page(&friends(me).await?, page).await?)?)
+    Ok(serde_json::to_value(feed::page(me, &friends(me).await?, page).await?)?)
 }
 
 /// The lines of a page as short sentences.
@@ -143,7 +143,7 @@ async fn story_8_5_shows_what_friends_did_newest_first(app: Application) -> lara
         "stars": "4",
         "tasted_on": null,
     });
-    app.get("/friends")
+    app.get("/friends/news")
         .acting_as(&me)
         .await
         .assert_ok()
@@ -420,7 +420,7 @@ async fn story_8_5_dot_until_opened(app: Application) -> laravel::Result<()> {
     add_one(&sam, &heron).await?;
     assert!(dot(&app, &me).await && !dot(&app, &loner).await);
     // `me` is still from before it was opened.
-    app.get("/friends")
+    app.get("/friends/news")
         .acting_as(&me)
         .await
         .assert_inertia()
@@ -484,7 +484,7 @@ async fn story_8_5_many_friends_take_no_more_queries(app: Application) -> larave
             let friend = friend_of(&me, &format!("Friend {number}")).await?;
             add_one(&friend, &heron).await?;
         }
-        for path in ["/shelf", "/friends", "/friends?page=2"] {
+        for path in ["/shelf", "/friends", "/friends/news", "/friends/news?page=2"] {
             queries.store(0, Ordering::Relaxed);
             app.get(path).acting_as(&me).await.assert_ok();
             counts.push(queries.load(Ordering::Relaxed));
@@ -493,6 +493,6 @@ async fn story_8_5_many_friends_take_no_more_queries(app: Application) -> larave
     }
     println!("queries: {counts:?}");
     assert!(counts[0] > 0);
-    assert_eq!(counts[..3], counts[3..]);
+    assert_eq!(counts[..4], counts[4..]);
     Ok(())
 }

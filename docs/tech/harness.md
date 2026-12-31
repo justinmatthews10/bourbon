@@ -154,6 +154,8 @@ Each phase ends with `bin/check` green on the Mac and a merge into `develop`. CI
 
 **Exit items:** two nights in a row started by the timer, a restored backup with real rows in it, and a test alert that arrived for a missed night.
 
+**Phase 10: the friends redesign** (stories 8.7–8.13; the user, 2026-12-31). Groundwork alone, then four builders side by side, one shared review. Who owns which file and what was settled first: `phase-10-plan.md`. **Exit items:** `sec_friends_every_page_keeps_secrets` opens every new address, and the numbers of `friend-stats-expected.md` match.
+
 (The map and visits, formerly Phase 5, are parked: `docs/product/optional-features.md` → Parked.)
 
 ## 6b. Story → tables → tests → phase
@@ -204,6 +206,13 @@ Every MVP story, the tables it touches, its planned test names (HTTP unless mark
 | 8.4 Friend's profile and stash | users, shelf_entries, bottles, tastings, tasting_flavor_tags, products | `story_8_4_uses_my_sort`, `story_8_4_killed_is_an_ordinary_word`, `story_8_4_finished_shows_as_tasted`, `story_8_4_in_common`, `story_8_4_switched_off_tabs_are_gone`, `story_8_4_a_big_stash_takes_no_more_queries`; e2e no button changes anything | 7 |
 | 8.5 Feed | bottles, tastings, shelf_entries, users | `story_8_5_groups_a_day_of_bottles`, `story_8_5_found_needs_shared_wishlist`, `story_8_5_undo_removes_the_line`, `story_8_5_dot_until_opened`, `story_8_5_many_friends_take_no_more_queries` | 7 |
 | 8.6 Friends on a whiskey's page | shelf_entries, bottles, tastings | `story_8_6_only_friends_listed`, `story_8_6_notes_follow_the_switch`, `story_8_6_many_friends_take_no_more_queries` | 7 |
+| 8.7 Friends page | friendships, users, shelf_entries, bottles, products | `story_8_7_one_meaning_for_what_we_have_in_common`, `sec_8_7_a_private_stash_has_nothing_to_compare`, `sec_8_7_unapproved_and_finished_never_count_as_owned`, `story_8_7_cards_show_the_4_newest_they_own`, `story_8_7_hint_prefers_what_i_want`, `sec_8_7_cards_follow_the_switches`, `story_8_7_many_friends_take_no_more_queries`; e2e `story-8-7-friends-page.spec.ts`: the first card without scrolling at 390 by 844 | 10 |
+| 8.8 Add a friend | friendships, users | `story_8_8_lists_whom_i_asked`, `sec_8_8_declined_looks_like_waiting`; e2e `story-8-8-add-a-friend.spec.ts` | 10 |
+| 8.9 What friends see | users, blocks | `story_8_9_new_pages_are_there_and_never_kept`, `sec_8_9_the_preview_is_only_ever_about_me`, `sec_8_9_the_preview_shows_what_a_friend_sees`; e2e `story-8-9-sharing.spec.ts`, `story-8-9-preview.spec.ts` | 10 |
+| 8.10 A friend's stash | shelf_entries, bottles, tastings, tasting_flavor_tags, products | `story_8_10_chips_count_what_they_leave`, `story_8_10_chips_that_cannot_apply_are_gone`, `sec_8_10_the_top_of_a_friends_page_follows_the_switches`, `sec_8_10_notes_follow_the_switch`, `story_8_10_a_big_stash_takes_no_more_queries`; e2e `story-8-10-friends-stash.spec.ts`: where the first bottle starts, and adding to my wishlist in place | 10 |
+| 8.11 You and a friend | shelf_entries, bottles, tastings, products | `story_8_11_four_lists`, `story_8_11_furthest_apart_first`, `story_8_11_only_bottles_i_still_have`, `sec_8_11_lists_follow_the_switches`, `story_8_11_long_lists_say_how_many_more`; e2e `story-8-11-together.spec.ts` | 10 |
+| 8.12 A friend's stats | shelf_entries, tastings, tasting_flavor_tags, products | `story_8_12_matches_the_numbers_by_hand`, `sec_8_12_only_the_visible_shelf_counts`, `sec_8_12_a_private_stash_has_no_stats`; e2e `story-8-12-stats.spec.ts` | 10 |
+| 8.13 News | bottles, tastings, shelf_entries, users | `story_8_13_a_day_of_adding_is_one_line`, `story_8_13_added_found_and_rated_are_one_line`, `story_8_13_undo_removes_the_part_or_the_line`, `story_8_13_found_needs_shared_wishlist`, `story_8_13_dot_until_opened`, `story_8_13_many_friends_take_no_more_queries`; e2e `story-8-13-news.spec.ts` | 10 |
 
 Tables with no story of their own: `api_tokens` (Phase 5 API, needed by 6.1's `/api/me/export`), `sessions`/cache (infrastructure).
 

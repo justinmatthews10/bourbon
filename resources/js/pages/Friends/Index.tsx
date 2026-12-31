@@ -2,7 +2,7 @@ import { AddFriend } from '@/components/add-friend';
 import { FriendList } from '@/components/friend-list';
 import { FriendRequests } from '@/components/friend-requests';
 import { FriendSettingsForm } from '@/components/friend-settings';
-import { FriendsFeed } from '@/components/friends-feed';
+import { NewsLines } from '@/components/news-lines';
 import { ShareUsername } from '@/components/share-username';
 import { AppLayout } from '@/layouts/app-layout';
 import type { FriendsProps } from '@/types/friends';
@@ -25,7 +25,7 @@ function Below({ canAdd }: { canAdd: boolean }) {
     );
 }
 
-export default function FriendsIndex({ settings, share_url: url, requests, blocked, friends, feed }: FriendsProps) {
+export default function FriendsIndex({ settings, share_url: url, requests, blocked, friends, latest }: FriendsProps) {
     return (
         <AppLayout title="Friends">
             <div className="mx-auto grid max-w-[720px] gap-4">
@@ -34,7 +34,7 @@ export default function FriendsIndex({ settings, share_url: url, requests, block
                 {settings.username === null && <FriendSettingsForm settings={settings} />}
                 <FriendRequests requests={requests} />
                 {friends.length > 0 ? (
-                    <FriendsFeed feed={feed} />
+                    <NewsLines lines={latest} />
                 ) : (
                     <section data-testid="friends-empty" className="rounded-lg border-2 bg-panel p-4">
                         <h2 className="text-lg font-medium">No friends here yet.</h2>

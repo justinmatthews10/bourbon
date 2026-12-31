@@ -92,8 +92,13 @@ enum Kind {
     Found,
 }
 
+/// The newest few, for the Friends page.
+pub async fn latest(_viewer: &User, _friends: &[Friend]) -> laravel::Result<Vec<Line>> {
+    Ok(Vec::new())
+}
+
 /// A page past the end shows the last one.
-pub async fn page(friends: &[Friend], page: u64) -> laravel::Result<Feed> {
+pub async fn page(_viewer: &User, friends: &[Friend], page: u64) -> laravel::Result<Feed> {
     // The database can't hold a higher number.
     let asked = i64::try_from(page).unwrap_or(i64::MAX).max(1);
     let lines = db::table(news(friends)?)
@@ -234,7 +239,7 @@ pub async fn any_new(user: &User) -> laravel::Result<bool> {
         .await
 }
 
-/// The person has the Friends page open now.
+/// The person has Friends or its news open now.
 pub async fn seen(user: &User) -> laravel::Result<()> {
     let (user_id, now) = (user.id, laravel::now().timestamp());
     db::query!("update users set friends_seen_at = {now} where id = {user_id}")

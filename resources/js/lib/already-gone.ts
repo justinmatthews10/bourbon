@@ -5,8 +5,12 @@ import { giveUpForm } from '@/lib/ask-before-leaving';
 /** A change to one bottle or tasting. */
 const ONE_OF_MINE = /^\/(bottles|tastings)\/\d+/;
 
-/** A friend's stash, whichever part of it, or the order of it. */
-const A_FRIEND = /^\/friends\/\d+(\/sort)?$/;
+/** A page about one friend, or the order of their stash. */
+const A_FRIEND = /^\/friends\/\d+(\/(sort|stats|together))?$/;
+
+/** Whether a page is about one friend, so nothing of it may stay once they aren't. */
+export const isAboutFriend = (component: string) =>
+    ['Friends/Show', 'Friends/Stats', 'Friends/Together'].includes(component);
 
 /**
  * Whoever isn't a friend anymore gets a 404 for that friend's page, the same as for someone who doesn't exist. This goes

@@ -123,6 +123,12 @@ Each record: the decision, why, and what it rules out. Date: 2026-12-12.
 - **Saying no is quiet.** Nobody is told they were declined, removed or blocked.
 - **No likes, comments, emails or phone notifications.** Friends has a dot.
 
+**The redesign (2026-12-31, stories 8.7 to 8.13).** Decided by the user, with drawings of every page. What friends see doesn't change.
+- **The Stats tab follows the stash switch.** It says nothing that someone couldn't count on the Stash tab, so there's no new switch. It counts whiskeys: a number of bottles or a date would say how much someone buys or drinks.
+- **"You want", "New to you" and "Both own" replace "In common".** They mean the same on every page (`src/friends/compare.rs`): they own it and it's on my wishlist; they own or tasted it and it isn't on my shelf at all; we both own it.
+- **"You have, they want" is only for me to see.** Nothing tells the friend, and nothing asks anyone to buy, sell or swap (F).
+- **News is about whiskeys, not bottles.** "Added 24 bottles" is now "added 6 whiskeys".
+
 **Rules out:** followers, public profiles, contact upload, feeds of strangers.
 
 ## N. Blanton's letters (2026-12-28)

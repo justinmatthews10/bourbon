@@ -70,8 +70,8 @@ app (SEC-2): one always stayed, and both went once the lock was taken out.
 - [ ] Until email is set up on staging, a password reset writes its working link to staging's private log. Set up email before real people use staging.
 
 ## Phase 7
-- [ ] **List the requests someone sent on Friends,** with Take back. Now they have to search for the person again. One that was declined must look the same as one that waits. (UX-6, a small extra)
-- [ ] Links in the news are 20px high instead of 44px. The accessibility standard allows that inside a sentence. (UX-4)
+- [x] (Phase 10, story 8.8) **List the requests someone sent on Friends,** with Take back. Now they have to search for the person again. One that was declined must look the same as one that waits. (UX-6, a small extra)
+- [x] (Phase 10, story 8.13) Links in the news are 20px high instead of 44px. The accessibility standard allows that inside a sentence. (UX-4)
 - [ ] When removing a bottle or tasting fails without a connection, the keyboard loses its place in the question. Remove and Block of friends have the fix: `aria-disabled` in `ChangeButton`. (UX-9)
 - [ ] On Back, a former friend's page can show for a moment, until the server answers. Without a connection it stays.
 - [ ] A new page with something of a friend's has to be added to `showsFriends` in `resources/js/lib/refresh-on-back.ts`, or Back shows it as it was. (STD-13)

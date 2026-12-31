@@ -5,10 +5,10 @@ use laravel::rate_limit::Limit;
 
 use crate::http::handlers::{
     account_deletion, admin, analytics, bottle_photos, bottle_status, bottles, catalog, exports, friend_blocks,
-    friend_removal, friend_requests, friend_search, friend_settings, friend_stash, friends, google_login,
-    google_registration, google_relogin, password_reset, phone_logins, photo_uploads, profile, public_pages,
-    recommendations, registration, reset_link, session, shelf, shelf_entries, shelf_sort, suggestions, tastings,
-    welcome,
+    friend_news, friend_preview, friend_removal, friend_requests, friend_search, friend_settings, friend_stash,
+    friend_stats, friend_together, friends, google_login, google_registration, google_relogin, password_reset,
+    phone_logins, photo_uploads, profile, public_pages, recommendations, registration, reset_link, session, shelf,
+    shelf_entries, shelf_sort, suggestions, tastings, welcome,
 };
 use crate::http::middleware::{
     never_cached, no_referrer, no_reset_while_logged_in, only_the_person_shown, require_admin,
@@ -87,7 +87,13 @@ pub fn routes(route: &mut Router) {
                 route.get("/friends/find", friend_search::index);
                 route.get("/add/{username}", friend_requests::create);
             });
+        route.get("/friends/news", friend_news::index);
+        route.get("/friends/sharing", friend_settings::show);
+        route.get("/friends/preview", friend_preview::show);
+        // After every other address below /friends.
         route.get("/friends/{friend}", friend_stash::show);
+        route.get("/friends/{friend}/stats", friend_stats::show);
+        route.get("/friends/{friend}/together", friend_together::show);
         route.get("/profile", profile::show);
         route.put("/profile", profile::update);
         route.delete("/profile/phone-logins", phone_logins::destroy);

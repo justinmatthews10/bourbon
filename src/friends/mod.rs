@@ -5,10 +5,15 @@
 
 pub mod access;
 pub mod blocks;
+pub mod cards;
+pub mod compare;
 pub mod feed;
 pub mod lock;
 pub mod on_bourbon;
+pub mod profile;
 pub mod requests;
 pub mod stash;
+pub mod stats;
+pub mod together;
 
-pub use access::{Friend, friend, friends};
+pub use access::{Friend, as_friends_see, friend, friends};

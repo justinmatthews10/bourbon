@@ -1,9 +1,11 @@
 use laravel::db;
+use laravel::inertia::{self, Page, props};
 use laravel::model::update;
 use laravel::prelude::*;
 use laravel::validation::invalid;
 use serde::Serialize;
 
+use crate::friends::blocks;
 use crate::models::User;
 use crate::rules::Username;
 
@@ -23,6 +25,17 @@ pub fn of(user: &User) -> Settings {
         shares_wishlist: user.shares_wishlist,
         shares_notes: user.shares_notes,
     }
+}
+
+/// Everything about what friends see, in one place.
+pub async fn show(user: Authenticated<User>) -> laravel::Result<Page> {
+    Ok(inertia::render(
+        "Friends/Sharing",
+        props! {
+            settings => of(&user),
+            blocked => blocks::blocked_by(&user).await?,
+        },
+    ))
 }
 
 #[laravel::input]

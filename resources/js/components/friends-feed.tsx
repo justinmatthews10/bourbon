@@ -110,7 +110,7 @@ export function FriendsFeed({ feed }: { feed: Feed }) {
                 label="Pages of news"
                 page={feed.page}
                 last={feed.last_page}
-                address={(page) => `/friends?page=${page}`}
+                address={(page) => `/friends/news?page=${page}`}
                 previous="Newer"
                 next="Older"
             />

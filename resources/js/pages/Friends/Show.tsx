@@ -7,7 +7,10 @@ import { stashAddress, type Asked } from '@/lib/stash';
 import type { FriendProfile } from '@/types/friends';
 import type { ShelfState } from '@/types/shelf';
 
-type FriendProps = Omit<Asked, 'path'> & Stash & { profile: FriendProfile };
+type FriendProps = Omit<Asked, 'path'> & Stash & { profile: OldProfile };
+
+/** Until `FriendHeader` takes its place. */
+type OldProfile = Pick<FriendProfile, 'friend' | 'shares' | 'counts'> & { flavors: string[] };
 
 const emptyWords: Record<ShelfState, string> = {
     owned: 'No bottles here yet.',
@@ -15,7 +18,7 @@ const emptyWords: Record<ShelfState, string> = {
     wishlist: 'Their wishlist is empty.',
 };
 
-function Profile({ profile: { friend, shares, counts, flavors } }: { profile: FriendProfile }) {
+function Profile({ profile: { friend, shares, counts, flavors } }: { profile: OldProfile }) {
     const kept = [!shares.stash && 'stash', !shares.wishlist && 'wishlist'].filter(Boolean).join(' and ');
 
     return (
