@@ -15,8 +15,9 @@ use serde_json::{Value, json};
 use common::analytics::{bought, fixture_person, from, own, rated, shown};
 use common::bourbon;
 
-const PARTS: [&str; 11] = [
+const PARTS: [&str; 12] = [
     "summary",
+    "at_store_prices",
     "buy_again",
     "not_tried",
     "distilleries",
@@ -54,6 +55,10 @@ async fn story_7_a_new_person_sees_that_nothing_is_there_yet(app: Application) -
         .assert_inertia()
         .component("Analytics/Index")
         .equals("summary", Value::Null)
+        .equals(
+            "at_store_prices",
+            json!({ "total": null, "not_counted": 0, "own_values": 0, "oldest_price_on": null }),
+        )
         .equals("buy_again", json!({ "whiskeys": [], "total": 0 }))
         .equals("not_tried", json!({ "whiskeys": [], "total": 0, "on_shelf": 0 }))
         .equals("distilleries", json!({ "chart": null }))

@@ -11,10 +11,30 @@ import {
     StylesField,
 } from '@/components/bourbon-fields';
 import { ClearOnSubmit } from '@/components/clear-on-submit';
+import { Field } from '@/components/field';
 import { FocusFirstError } from '@/components/focus-first-error';
 import { ReleaseFields } from '@/components/release-fields';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { describeDay } from '@/lib/dates';
 import type { Entry } from '@/types/admin';
+
+function StorePriceField({ entry, error }: { entry: Entry; error?: string }) {
+    const from = entry.store_price_on && ` This one is from ${describeDay(entry.store_price_on)}.`;
+
+    return (
+        <Field
+            name="store_price"
+            label="Store price, in dollars"
+            hint={`An estimate for a 750 ml bottle. Leave it empty if you don't know.${from ?? ''}`}
+            error={error}
+        >
+            {(control) => (
+                <Input {...control} inputMode="decimal" autoComplete="off" defaultValue={entry.store_price ?? ''} />
+            )}
+        </Field>
+    );
+}
 
 /** Every field of a catalog entry. Approving saves them too. */
 export function ReviewForm({ entry }: { entry: Entry }) {
@@ -44,6 +64,7 @@ export function ReviewForm({ entry }: { entry: Entry }) {
                         <StrengthFields {...part} />
                         <GrainFields {...part} />
                         <PriceField {...part} />
+                        <StorePriceField entry={entry} error={errors.store_price} />
                         <AvailabilityField
                             name="availability"
                             value={entry.availability}

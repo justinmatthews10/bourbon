@@ -57,24 +57,29 @@ fn usual_size() -> i16 {
     750
 }
 
-/// Reads the form's numbers the way people type them, before they're checked. "$1,200.50" loses its dollar sign and its
-/// thousands comma. Any other comma stays, so "45,50" is refused instead of becoming 4,550.
+/// Reads the form's numbers the way people type them, before they're checked.
 pub fn as_typed(form: &mut Map<String, Value>) {
     // Emptied by hand, which isn't the same as left out: that means one.
     if form.get("count") == Some(&Value::Null) {
         form.insert("count".to_owned(), 0.into());
     }
-    let Some(Value::String(price)) = form.get_mut("price") else {
+    amount_as_typed(form, "price");
+}
+
+/// "$1,200.50" loses its dollar sign and its thousands comma. Any other comma stays, so "45,50" is refused instead of
+/// becoming 4,550.
+pub fn amount_as_typed(form: &mut Map<String, Value>, field: &str) {
+    let Some(Value::String(written)) = form.get_mut(field) else {
         return;
     };
-    let typed = price.trim();
+    let typed = written.trim();
     let amount = typed.strip_prefix('$').map_or(typed, str::trim_start);
     let whole = amount.split_once('.').map_or(amount, |(whole, _)| whole);
     let mut groups = whole.split(',');
     let first = groups.next().is_some_and(|digits| (1..=3).contains(&digits.len()));
     if !whole.contains(',') {
-        *price = amount.to_owned();
+        *written = amount.to_owned();
     } else if first && groups.all(|digits| digits.len() == 3) {
-        *price = amount.replace(',', "");
+        *written = amount.replace(',', "");
     }
 }

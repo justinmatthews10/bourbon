@@ -5,6 +5,7 @@ import { BottleImage } from '@/components/bottle-image';
 import { FriendsOnBourbon } from '@/components/friends-on-bourbon';
 import { MyBottles } from '@/components/my-bottles';
 import { MyTastings } from '@/components/my-tastings';
+import { OutsideLink } from '@/components/outside-link';
 import { Rarity, rarityColor } from '@/components/rarity';
 import { ReviewBadge } from '@/components/review-badge';
 import { ShelfBar } from '@/components/shelf-bar';
@@ -108,20 +109,6 @@ function Tooltip({ product }: { product: ProductDetails }) {
                 )}
             </div>
         </div>
-    );
-}
-
-function OutsideLink({ href, children }: { href: string; children: React.ReactNode }) {
-    return (
-        <a
-            href={href}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="inline-flex min-h-11 items-center underline wrap-anywhere"
-        >
-            {children}
-            <span className="sr-only"> (opens in a new tab)</span>
-        </a>
     );
 }
 

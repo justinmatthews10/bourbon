@@ -32,7 +32,7 @@ Each record: the decision, why, and what it rules out. Date: 2026-12-12.
 
 ## F. Trust and legal
 - 21+ age gate at signup.
-- No selling, price brokering, or trading of bottles.
+- No selling, price brokering, or trading of bottles. A store price is an estimate of what a bottle costs new, not an offer (J).
 - Shelves, bottles and tastings are private by default. Friends a person agreed to can see part of them (M).
 - Users can export and delete all their data.
 - Every catalog image has a recorded source and license (see `catalog.md`).
@@ -88,18 +88,22 @@ Each record: the decision, why, and what it rules out. Date: 2026-12-12.
 - **"Recently added" goes by when it was added to the app,** not by the purchase date: the later of when the bourbon went on the shelf and when its newest bottle was added. Otherwise a bottle added without a date lands at the end. To turn it around: `sorted` in `src/stash/listing.rs`. Provisional default chosen by the project coordinator on 2026-12-27, not the user's answer. The user's answer wins.
 - **No "/" shortcut to the search box.** Accessibility guidelines (WCAG 2.1.4) want a way to turn off shortcuts of a single key, because voice control can set them off by accident. To turn it around: `resources/js/components/search-box.tsx`. Provisional default chosen by the project coordinator on 2026-12-27, not the user's answer. The user's answer wins.
 
-## J. Analytics: "value" means what you paid (2026-12-22)
-**Decision:** The analytics page (Job 7) reports only money you actually recorded, never what a bottle is worth today. F and `catalog.md` ("Not in the catalog") rule out market and resale prices, and the app has no source for them.
+## J. Analytics: what you paid, and what it costs in a store (2026-12-22, changed 2026-12-30)
+**Decision:** The analytics page (Job 7) reports money you recorded, and since 2026-12-30 also what your shelf costs **at store prices**. It never says what a bottle would sell for. F and `catalog.md` ("Not in the catalog") rule out market and resale prices.
+- **At store prices** (story 7.13, approved by the user on 2026-12-30): Sealed and Open bottles, an open one in full, Finished ones never. A bottle counts for your own value, or else for the whiskey's store price × `size_ml` ÷ 750. With neither it's "not counted". `price_range` is not a price and is never turned into one.
+- **It's an estimate, and looks like one:** always "About", to the dollar under $100 and to $10 from there on. Halves go up, and only the sum is rounded.
+- **Store prices** are for a 750 ml bottle. They come from a list based on Iowa Liquor Products (State of Iowa, CC BY 4.0), loaded by `catalog:prices`, or from an admin. What an admin set stays when a list is loaded. The page credits the State of Iowa and says how old the oldest price is.
+- **Your own value** is for one bottle and only for you: no friend, stranger or admin page shows it. It stays when the bottle is opened or finished, and is in your export.
 - **Paid for what's on your shelf:** the sum of `price` over bottles that are Sealed or Open. Open bottles count at full price, because fill level isn't tracked (B).
 - **Last paid** (story 7.8): the `price` of the newest purchase that has one, Finished bottles included. Bottles without a purchase date count as the oldest.
 - **Cost per pour:** `price ÷ (size_ml ÷ 44.36)`. A pour is 1.5 US fl oz (44.36 ml), the US standard drink, so a 750 ml bottle holds about 16.9 pours. This needs the bottle's size, so `bottles.size_ml` is added (375 / 700 / 750 / 1000 / 1750, default 750, so adding a bottle takes no extra tap).
 - **Missing data is never zero:** a bottle with no price is left out and counted in a "not counted: N bottles" note under the figure. A $0 price is allowed only if you type 0 (a gift).
-- **Words:** labels say "Paid", "Last paid" and "Cost per pour". The page never says "worth", "market", "resale" or "value" alone.
+- **Words:** "Paid" is what you typed, "store price" is the estimate. Other labels say "Last paid" and "Cost per pour". The page never says "worth", "market" or "resale", and "value" only as "your own value".
 - **Small numbers:** each chart has a minimum amount of data before it draws; below it, the chart is replaced by one line saying what to add.
 - **Changed by the user on 2026-12-30:** spending by month and how long an open bottle lasts are gone. Buy again, Not tried yet, Top distilleries, Rarity mix and Best-rated styles came in their place (stories 7.8 to 7.12).
 - **Bought-in whiskey is one group** in Top distilleries: "sourced (MGP)" says where a brand bought it, or that it won't say, not who made it.
 
-**Rules out:** market or auction prices, "your collection is worth $X", price-trend lines per bourbon.
+**Rules out:** market or auction prices, "your collection is worth $X", price-trend lines per bourbon, and guessing a price that isn't known.
 
 ## L. The name is Bourbon Rack, for now (2026-12-27)
 **Decision:** People see "Bourbon Rack" everywhere: page titles, header, login and sign-up, emails and the home screen. "Bourbon" alone means the drink.
@@ -114,7 +118,7 @@ Each record: the decision, why, and what it rules out. Date: 2026-12-12.
 - **Usernames are how people are found.** Picking one is the choice to be findable, so nobody who already uses the app shows up by themselves. Search shows usernames only, never names, emails or numbers. Searching by name or email would tell strangers who has an account, which login and password reset avoid (story 0.1, 0.4).
 - **Both say yes.** One asks, the other accepts. A share link only opens the right username, so a forwarded one gives nothing away and it can be used again.
 - **What friends see:** name, username, and by switch: stash with stars and flavors (starts on), wishlist (on), written notes (off, because people wrote them when the app promised nobody could read them).
-- **Never, whatever the switches say:** price, store, every bottle date, finished bottles, photos, email, date of birth, whiskeys that aren't approved.
+- **Never, whatever the switches say:** price, own value, the total at store prices, store, every bottle date, finished bottles, photos, email, date of birth, whiskeys that aren't approved.
 - **Finished bottles stay private** because the app never shows how much or how fast someone drinks (`design.md` principle 4). For the same reason there are no leaderboards.
 - **Saying no is quiet.** Nobody is told they were declined, removed or blocked.
 - **No likes, comments, emails or phone notifications.** Friends has a dot.

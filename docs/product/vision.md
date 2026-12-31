@@ -15,7 +15,7 @@ Bourbon enthusiasts, from someone with a dozen bottles to a serious collector, w
 3. Rate and review: half-star rating, nose/palate/finish notes, flavor tags.
 4. Shared bourbon catalog (our own database) with a stock image for every bourbon.
 5. Export of all personal data.
-6. Analytics: what you paid, cost per pour, and charts of what you drink and love (no market values).
+6. Analytics: what you paid, what your shelf costs at store prices, cost per pour, and charts of what you drink and love (no market values).
 
 ## Non-goals (for now)
 - Buying, selling, trading or price brokering of bottles.

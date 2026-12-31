@@ -24,6 +24,7 @@ fn unchanged(bottle: &Bottle) -> Changes {
             size_ml: bottle.size_ml,
             ..NewBottles::default()
         },
+        own_value: bottle.own_value.clone(),
         opened_on: bottle.opened_on,
         finished_on: bottle.finished_on,
     }
@@ -146,6 +147,7 @@ async fn story_2_8_edit_changes_everything_but_the_status(_app: Application) -> 
             size_ml: 375,
             ..NewBottles::default()
         },
+        own_value: None,
         opened_on: Some(date(2026, 3, 1)),
         finished_on: Some(date(2026, 3, 1)),
     };

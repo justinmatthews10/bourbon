@@ -11,5 +11,6 @@ pub mod not_tried;
 pub mod price_and_rating;
 pub mod proof;
 pub mod rarities;
+pub mod store_prices;
 pub mod styles;
 pub mod summary;

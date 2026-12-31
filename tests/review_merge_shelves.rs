@@ -3,6 +3,7 @@ mod common;
 use app::models::{Bottle, BottleStatus, Product, Release, ReleaseKind, ShelfState, Tasting, User};
 use app::stash::{NewBottles, bottles};
 use laravel::model::{create, update};
+use laravel::numeric::Decimal;
 use laravel::prelude::*;
 use laravel::testing::prelude::*;
 use laravel::time::civil::date;
@@ -230,5 +231,44 @@ async fn story_a_1_merge_page_counts_the_people_it_affects(app: Application) -> 
     put_on_shelf(&User::factory().create().await?, &from, Some(ShelfState::Wishlist)).await?;
     people(2).await;
     app.get(&path).acting_as(&admin).await.assert_dont_see("Quill Harrow");
+    Ok(())
+}
+
+#[laravel::test]
+async fn story_7_13_merge_keeps_own_values_and_one_store_price(app: Application) -> laravel::Result<()> {
+    let day = |month| date(2026, month, 1);
+    for (on_from, on_kept, expected) in [
+        (Some(("40", 5)), Some(("60", 6)), Some(("60", 6))),
+        (Some(("40", 5)), None, Some(("40", 5))),
+        (None, Some(("60", 6)), Some(("60", 6))),
+        (None, None, None),
+    ] {
+        let (mut from, mut kept) = two_bourbons().await?;
+        for (product, price) in [(&mut from, on_from), (&mut kept, on_kept)] {
+            let Some((price, month)) = price else { continue };
+            update!(product {
+                store_price: price.parse::<Decimal>()?,
+                store_price_on: day(month),
+            })
+            .await?;
+        }
+        let person = User::factory().create().await?;
+        let mut bottle = add_bottles(&person, &from, &NewBottles::default()).await?.remove(0);
+        update!(bottle {
+            own_value: Decimal::from(150)
+        })
+        .await?;
+
+        merge(&app, &from, &kept).await?;
+
+        let now = stored(&kept).await?;
+        let expected = expected.map(|(price, month)| Ok::<_, laravel::Error>((price.parse::<Decimal>()?, day(month))));
+        assert_eq!(now.store_price.zip(now.store_price_on), expected.transpose()?);
+        let bottle = Bottle::find_or_fail(bottle.id).await?;
+        assert_eq!(
+            (bottle.product_id, bottle.own_value),
+            (kept.id, Some(Decimal::from(150)))
+        );
+    }
     Ok(())
 }

@@ -41,7 +41,7 @@ they are safe to run again. `bin/setup-secrets` asks before it starts, and only 
 8. **Turn on Google login.** As in `staging-setup.md`, with a `bourbon-prod` client, the production address, and the GitHub
    variable `GOOGLE_CLIENT_ID_PRODUCTION`.
 9. **Put the bourbon catalog on the hosted site.** The container has the drafts and the approved list. Staging does this
-   by itself. For production: after a deploy, run the migrate job twice with other arguments: `catalog:import`, then `catalog:approve`. Both are safe to run again.
+   by itself. For production: after a deploy, run the migrate job twice with other arguments: `catalog:import`, then `catalog:approve`. Both are safe to run again. Then `catalog:prices` with the date of the list, `2026-12-01` for the first one (`docs/product/catalog.md`). It needs the user's yes.
 10. **Give stock photos a public home.** The bourbon page reads them from the `public` disk, which on Cloud Run is wiped with
    the container. Before adding the first licensed photo, point that disk at `bourbon-public` and allow its address in
    `img-src` (`src/http/middleware/browser_protections.rs`). Until then every bourbon shows our drawing.

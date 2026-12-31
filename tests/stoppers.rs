@@ -194,6 +194,7 @@ async fn story_2_9_refused_where_there_is_none(app: Application) -> laravel::Res
     let bottle = common::add_one(&person, &other).await?;
     let changes = bottles::Changes {
         details: with(StopperLetter::B),
+        own_value: None,
         opened_on: None,
         finished_on: None,
     };
@@ -284,7 +285,7 @@ async fn story_2_9_the_export_has_the_letter(_app: Application) -> laravel::Resu
     assert_eq!(export["bourbons"][0]["bottles"][0]["stopper_letter"], "N:");
     let csv = app::export::csv::bottles(&app::export::of(&person).await?);
     assert!(
-        csv.contains("Stopper letter\r\n") && csv.trim_end().ends_with(",N:"),
+        csv.contains(",Stopper letter,") && csv.trim_end().ends_with(",N:,"),
         "{csv}"
     );
     Ok(())
