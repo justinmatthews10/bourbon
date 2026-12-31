@@ -1,0 +1,12 @@
+{
+    "name": "The Glenrothes 15 Year",
+    "brand": "The Glenrothes",
+    "distillery": "Glenrothes",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": 15,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The fifteen-year-old sherried Speyside malt in a round bottle. It is bottled at 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

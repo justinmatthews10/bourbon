@@ -1,0 +1,12 @@
+{
+    "name": "The Macallan M",
+    "brand": "The Macallan",
+    "distillery": "The Macallan",
+    "styles": ["scotch_single_malt"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A very expensive Macallan in a six-sided crystal decanter. It is 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

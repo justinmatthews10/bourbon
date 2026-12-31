@@ -1,0 +1,15 @@
+{
+    "name": "Knob Creek 21 Year",
+    "brand": "Knob Creek",
+    "distillery": "Jim Beam",
+    "styles": ["straight_bourbon"],
+    "proof": 100,
+    "age": 21,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The oldest Knob Creek, first sold in 2025. It is bottled at 100 proof.",
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/170341",
+        "https://knobcreek.com/whiskies/21-year-old-bourbon-whiskey"
+    ]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Widow Jane Paradigm",
+    "brand": "Widow Jane",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["rye_whiskey"],
+    "proof": 93,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A blend of ryes, some made in Brooklyn and some bought elsewhere. It is 93 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

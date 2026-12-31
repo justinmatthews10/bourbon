@@ -1,0 +1,13 @@
+{
+    "name": "Jim Beam Pin Bottle",
+    "brand": "Jim Beam",
+    "distillery": "Jim Beam",
+    "styles": ["straight_bourbon"],
+    "proof": 86.8,
+    "age": 8,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Eight-year-old Beam in a glass bowling pin, a remake of a bottle from the 1950s. It is 86.8 proof.",
+    "aliases": ["Jim Beam Bowling Pin"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186294", "https://data.iowa.gov/catalog/dataset/1029"]
+}

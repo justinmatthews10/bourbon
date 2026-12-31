@@ -1,0 +1,12 @@
+{
+    "name": "Uncle Nearest Single Barrel",
+    "brand": "Uncle Nearest",
+    "distillery": "sourced (Tennessee)",
+    "styles": ["tennessee", "single_barrel"],
+    "proof": 120.2,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Tennessee whiskey from one barrel at a time, named for the man who taught Jack Daniel to distill. It is bottled at 120.2 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/184748", "https://data.iowa.gov/catalog/dataset/1029"]
+}

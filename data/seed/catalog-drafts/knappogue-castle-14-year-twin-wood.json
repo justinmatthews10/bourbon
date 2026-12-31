@@ -1,0 +1,12 @@
+{
+    "name": "Knappogue Castle 14 Year Twin Wood",
+    "brand": "Knappogue Castle",
+    "distillery": "Knappogue Castle",
+    "styles": ["irish"],
+    "proof": 92,
+    "age": 14,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "An Irish single malt aged in bourbon and sherry casks. It is 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

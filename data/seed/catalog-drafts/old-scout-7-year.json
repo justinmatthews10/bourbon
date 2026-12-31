@@ -1,0 +1,12 @@
+{
+    "name": "Old Scout 7 Year",
+    "brand": "Smooth Ambler",
+    "distillery": "Smooth Ambler",
+    "styles": ["straight_bourbon"],
+    "proof": 99,
+    "age": 7,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Old Scout with seven years on the label. It is bottled at 99 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

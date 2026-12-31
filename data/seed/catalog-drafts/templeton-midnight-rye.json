@@ -1,0 +1,12 @@
+{
+    "name": "Templeton Midnight Rye",
+    "brand": "Templeton",
+    "distillery": "Templeton",
+    "styles": ["rye_whiskey"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A darker rye from the Iowa brand. It is bottled at 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

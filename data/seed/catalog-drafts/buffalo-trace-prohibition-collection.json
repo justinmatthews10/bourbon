@@ -1,0 +1,23 @@
+{
+    "name": "Buffalo Trace Prohibition Collection",
+    "brand": "Buffalo Trace",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["american_whiskey"],
+    "proof": 110,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A boxed set of small bottles that bring back brands the distillery sold as medicine during Prohibition. Each bottle has its own label and proof.",
+    "releases": [
+        { "kind": "batch", "label": "Old Stagg", "proof": 132.4 },
+        { "kind": "batch", "label": "Golden Wedding", "proof": 107 },
+        { "kind": "batch", "label": "Three Feathers", "proof": 100 },
+        { "kind": "batch", "label": "Walnut Hill", "proof": 90 },
+        { "kind": "batch", "label": "Spiritus Frumenti" }
+    ],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/178255",
+        "https://whiskyadvocate.com/buffalo-trace-prohibition-collection-whiskey-review",
+        "https://www.buffalotracedistillery.com/content/dam/sazerac/corporate/news/press-releases/2023/buffalo-trace/2023-09-26-btd-prohibition-collection.pdf"
+    ]
+}

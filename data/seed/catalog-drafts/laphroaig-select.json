@@ -1,0 +1,12 @@
+{
+    "name": "Laphroaig Select",
+    "brand": "Laphroaig",
+    "distillery": "Laphroaig",
+    "styles": ["scotch_single_malt"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A milder Laphroaig that uses several kinds of cask. It is bottled at 80 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/179225", "https://data.iowa.gov/catalog/dataset/1029"]
+}

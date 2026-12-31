@@ -1,0 +1,12 @@
+{
+    "name": "Brook Hill 15 Year Bourbon",
+    "brand": "Brook Hill",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon", "single_barrel", "cask_strength"],
+    "proof": 140.58,
+    "age": 15,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A fifteen-year-old single barrel bourbon at an unusually high proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/185846"]
+}

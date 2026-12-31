@@ -1,0 +1,12 @@
+{
+    "name": "Oban Little Bay",
+    "brand": "Oban",
+    "distillery": "Oban",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A sweeter Oban finished in small casks. Little bay is what Oban means in Gaelic. It is 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Thomas S. Moore Cabernet Sauvignon Cask Finish",
+    "brand": "Thomas S. Moore",
+    "distillery": "Barton 1792 Distillery",
+    "styles": ["straight_bourbon"],
+    "proof": 95.3,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Kentucky bourbon with a long second aging in cabernet sauvignon wine casks. It is bottled at 95.3 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

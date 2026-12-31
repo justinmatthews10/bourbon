@@ -1,0 +1,12 @@
+{
+    "name": "Kurayoshi 12 Year",
+    "brand": "Kurayoshi",
+    "distillery": "Matsui",
+    "styles": ["japanese"],
+    "proof": 92,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "An older malt whisky blended and bottled in Tottori, Japan. It is 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

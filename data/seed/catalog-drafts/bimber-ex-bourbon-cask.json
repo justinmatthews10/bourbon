@@ -1,0 +1,13 @@
+{
+    "name": "Bimber Ex-Bourbon Cask",
+    "brand": "Bimber",
+    "distillery": "Bimber",
+    "styles": ["world_whisky"],
+    "proof": 102,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A London single malt from a small distillery that malts its own barley on the floor. It is bottled at 102 proof.",
+    "releases": [{ "kind": "batch", "label": "4" }],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

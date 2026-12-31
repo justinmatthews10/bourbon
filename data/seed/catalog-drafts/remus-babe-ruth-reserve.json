@@ -1,0 +1,12 @@
+{
+    "name": "Remus Babe Ruth Reserve",
+    "brand": "Remus",
+    "distillery": "Ross & Squibb (MGP)",
+    "styles": ["straight_bourbon"],
+    "proof": 111,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Bourbon in a baseball-themed bottle for Babe Ruth. It is bottled at 111 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

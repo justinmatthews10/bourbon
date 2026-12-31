@@ -1,0 +1,12 @@
+{
+    "name": "Black Saddle Bourbon",
+    "brand": "Black Saddle",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Kentucky bourbon bottled in California. It is bottled at 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

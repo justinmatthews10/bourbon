@@ -1,0 +1,12 @@
+{
+    "name": "Bernheim 20th Anniversary",
+    "brand": "Bernheim",
+    "distillery": "Heaven Hill",
+    "styles": ["wheat_whiskey"],
+    "proof": 115,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A stronger, ten-year-old bottling that marks twenty years of the wheat whiskey. It is bottled at 115 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,16 @@
+{
+    "name": "Penelope Cigar Sessions",
+    "brand": "Penelope",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_bourbon"],
+    "proof": 117.4,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A series of finished bourbons made to drink with a cigar. The proof differs between releases.",
+    "releases": [
+        { "kind": "batch", "label": "Chapter 1", "proof": 101 },
+        { "kind": "batch", "label": "Chapter 2" }
+    ],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/181372", "https://data.iowa.gov/catalog/dataset/1029"]
+}

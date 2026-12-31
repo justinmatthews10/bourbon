@@ -1,0 +1,12 @@
+{
+    "name": "Sam Houston Small Batch Reserve",
+    "brand": "Sam Houston",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["bourbon", "small_batch"],
+    "proof": 108,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A bourbon named for the first president of the Republic of Texas. It is 108 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

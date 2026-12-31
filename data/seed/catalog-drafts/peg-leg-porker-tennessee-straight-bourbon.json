@@ -1,0 +1,12 @@
+{
+    "name": "Peg Leg Porker Tennessee Straight Bourbon",
+    "brand": "Peg Leg Porker",
+    "distillery": "sourced (Tennessee)",
+    "styles": ["straight_bourbon"],
+    "proof": 90,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Bourbon from a Nashville barbecue pitmaster, filtered through hickory charcoal he burned himself. It is 90 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/182997", "https://data.iowa.gov/catalog/dataset/1029"]
+}

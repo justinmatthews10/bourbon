@@ -1,0 +1,12 @@
+{
+    "name": "Tattersall Straight Rye",
+    "brand": "Tattersall",
+    "distillery": "Tattersall Distilling",
+    "styles": ["straight_rye"],
+    "proof": 100,
+    "age": 3,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Rye from a Minnesota company with a distillery in River Falls, Wisconsin. It is 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

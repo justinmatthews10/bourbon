@@ -1,0 +1,12 @@
+{
+    "name": "Jefferson's Rye",
+    "brand": "Jefferson's",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["rye_whiskey"],
+    "proof": 88,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "The everyday rye in the Jefferson's range. It is bottled at 88 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178659", "https://data.iowa.gov/catalog/dataset/1029"]
+}

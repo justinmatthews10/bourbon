@@ -1,0 +1,12 @@
+{
+    "name": "First West Extra Aged",
+    "brand": "15 Stars",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["straight_bourbon"],
+    "proof": 100,
+    "age": 8,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "First West bourbon with eight years on the label. It is 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

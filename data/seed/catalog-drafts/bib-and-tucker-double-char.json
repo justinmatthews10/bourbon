@@ -1,0 +1,12 @@
+{
+    "name": "Bib & Tucker Double Char",
+    "brand": "Bib & Tucker",
+    "distillery": "sourced (Tennessee)",
+    "styles": ["straight_bourbon"],
+    "proof": 88,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Bourbon with a second rest in another heavily charred barrel. It is 88 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186094", "https://data.iowa.gov/catalog/dataset/1029"]
+}

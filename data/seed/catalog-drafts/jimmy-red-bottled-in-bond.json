@@ -1,0 +1,13 @@
+{
+    "name": "Jimmy Red Bottled in Bond",
+    "brand": "Jimmy Red",
+    "distillery": "High Wire Distilling",
+    "styles": ["straight_bourbon", "bottled_in_bond"],
+    "proof": 100,
+    "age": 5,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A bonded South Carolina bourbon made from a red corn that was nearly lost. It is 100 proof.",
+    "aliases": ["High Wire Jimmy Red"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/185380"]
+}

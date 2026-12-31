@@ -1,0 +1,12 @@
+{
+    "name": "Benchmark Rye",
+    "brand": "Benchmark",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["rye_whiskey"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A low-priced rye that joined the Benchmark bourbons. It is bottled at 100 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/172264", "https://data.iowa.gov/catalog/dataset/1029"]
+}

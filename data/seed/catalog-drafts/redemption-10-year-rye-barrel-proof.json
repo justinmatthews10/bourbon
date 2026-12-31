@@ -1,0 +1,12 @@
+{
+    "name": "Redemption 10 Year Rye Barrel Proof",
+    "brand": "Redemption",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_rye", "cask_strength"],
+    "proof": 116,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Ten-year-old Indiana rye with no water added. It is 116 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,16 @@
+{
+    "name": "Little Book The Infinite",
+    "brand": "Little Book",
+    "distillery": "Jim Beam",
+    "styles": ["american_whiskey", "cask_strength"],
+    "proof": 120.8,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A blend that keeps going. Freddie Noe holds some back each time and builds the next one on top of it. The proof differs between releases.",
+    "releases": [
+        { "kind": "batch", "label": "II" },
+        { "kind": "batch", "label": "III", "proof": 118.3 }
+    ],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/169146"]
+}

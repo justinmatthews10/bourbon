@@ -1,0 +1,12 @@
+{
+    "name": "Starward Nova",
+    "brand": "Starward",
+    "distillery": "Starward",
+    "styles": ["world_whisky"],
+    "proof": 82,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Melbourne single malt aged in Australian red wine barrels. It is 82 proof.",
+    "sources": ["https://www.diffordsguide.com/beer-wine-spirits/7363/starward-nova"]
+}

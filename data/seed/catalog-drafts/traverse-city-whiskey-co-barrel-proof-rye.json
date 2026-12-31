@@ -1,0 +1,12 @@
+{
+    "name": "Traverse City Whiskey Co. Barrel Proof Rye",
+    "brand": "Traverse City Whiskey Co.",
+    "distillery": "Traverse City Whiskey Co.",
+    "styles": ["straight_rye", "cask_strength"],
+    "proof": 118,
+    "age": 5,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The Michigan rye with no water added. It is bottled at 118 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

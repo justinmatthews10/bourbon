@@ -1,0 +1,12 @@
+{
+    "name": "Penderyn Legend",
+    "brand": "Penderyn",
+    "distillery": "Penderyn",
+    "styles": ["world_whisky"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A Welsh single malt finished in Madeira casks, with a dragon on the box. It is bottled at 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

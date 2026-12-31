@@ -1,0 +1,12 @@
+{
+    "name": "Jack Daniel's McLaren Prestige",
+    "brand": "Jack Daniel's",
+    "distillery": "Jack Daniel's",
+    "styles": ["tennessee"],
+    "proof": 117,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The expensive bottle in the McLaren racing series, much stronger than the yearly edition. It is 117 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

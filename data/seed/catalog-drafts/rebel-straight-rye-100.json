@@ -1,0 +1,12 @@
+{
+    "name": "Rebel Straight Rye 100",
+    "brand": "Rebel",
+    "distillery": "Lux Row",
+    "styles": ["straight_rye"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "The rye in the Rebel family. It is 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

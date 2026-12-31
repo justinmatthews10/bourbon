@@ -1,0 +1,12 @@
+{
+    "name": "Nikka Yoichi",
+    "brand": "Nikka",
+    "distillery": "Nikka",
+    "styles": ["japanese"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A smoky, coastal single malt from Nikka's first distillery in Hokkaido. It is bottled at 90 proof.",
+    "sources": ["https://nikka.com/en/brands/yoichi_miyagikyo/products/"]
+}

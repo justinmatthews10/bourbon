@@ -1,0 +1,12 @@
+{
+    "name": "Loch Lomond Original",
+    "brand": "Loch Lomond",
+    "distillery": "Loch Lomond",
+    "styles": ["scotch_single_malt"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A low-priced Highland malt with a hint of smoke. It is 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

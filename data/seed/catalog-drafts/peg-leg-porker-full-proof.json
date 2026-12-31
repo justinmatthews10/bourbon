@@ -1,0 +1,12 @@
+{
+    "name": "Peg Leg Porker Full Proof",
+    "brand": "Peg Leg Porker",
+    "distillery": "sourced (Tennessee)",
+    "styles": ["straight_bourbon"],
+    "proof": 120,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The pitmaster's bourbon at a much stronger proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

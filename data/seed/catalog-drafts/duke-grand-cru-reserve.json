@@ -1,0 +1,12 @@
+{
+    "name": "Duke Grand Cru Reserve",
+    "brand": "Duke",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["bourbon"],
+    "proof": 110,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "John Wayne's bourbon with a wine barrel finish. It is 110 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

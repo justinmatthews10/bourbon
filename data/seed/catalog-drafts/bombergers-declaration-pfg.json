@@ -1,0 +1,13 @@
+{
+    "name": "Bomberger's Declaration PFG",
+    "brand": "Bomberger's",
+    "distillery": "Michter's",
+    "styles": ["straight_bourbon"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Bomberger's Declaration with extra time in barrels made from very fine grained French oak. It is 100 proof.",
+    "aliases": ["Bomberger's PFG"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

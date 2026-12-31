@@ -1,0 +1,12 @@
+{
+    "name": "Masterson's 10 Year Straight Rye",
+    "brand": "Masterson's",
+    "distillery": "sourced (Canada)",
+    "styles": ["rye_whiskey"],
+    "proof": 90,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A ten-year-old rye made in Canada and named for the lawman Bat Masterson. It is bottled at 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

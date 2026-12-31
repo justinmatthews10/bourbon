@@ -1,0 +1,12 @@
+{
+    "name": "Penelope American Light Whiskey 18 Year",
+    "brand": "Penelope",
+    "distillery": "sourced (MGP)",
+    "styles": ["american_whiskey", "cask_strength"],
+    "proof": 140,
+    "age": 18,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "An even older and stronger light whiskey than the first one. It is bottled at 140 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

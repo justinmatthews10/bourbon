@@ -1,0 +1,28 @@
+{
+    "name": "Old Forester The 117 Series",
+    "brand": "Old Forester",
+    "distillery": "Old Forester",
+    "styles": ["straight_bourbon"],
+    "proof": 110,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Small experiments from Old Forester's Louisville distillery at 117 West Main Street, each with its own proof. Some releases are rye or have a finish.",
+    "aliases": ["Old Forester 117 Series"],
+    "releases": [
+        { "kind": "batch", "label": "High Angels' Share" },
+        { "kind": "batch", "label": "Warehouse K" },
+        { "kind": "batch", "label": "1910 Extra Old", "proof": 93 },
+        { "kind": "batch", "label": "Whiskey Row Fire", "proof": 100 },
+        { "kind": "batch", "label": "Warehouse H", "proof": 98 },
+        { "kind": "batch", "label": "Bottled in Bond", "proof": 100 },
+        { "kind": "batch", "label": "Scotch Cask Finish", "proof": 93 },
+        { "kind": "batch", "label": "Rum Cask Finish", "proof": 95 },
+        { "kind": "batch", "label": "Warehouse I", "proof": 95 },
+        { "kind": "batch", "label": "Bottled in Bond Rye", "proof": 100 },
+        { "kind": "batch", "label": "Prohibition Era Still Proof", "proof": 130 },
+        { "kind": "batch", "label": "High Angels' Share Rye" },
+        { "kind": "batch", "label": "Triple Char", "proof": 115 }
+    ],
+    "sources": ["https://canawineco.com/pages/old-forester-117-series-release-history-archive"]
+}

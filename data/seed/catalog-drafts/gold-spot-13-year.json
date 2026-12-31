@@ -1,0 +1,13 @@
+{
+    "name": "Gold Spot 13 Year",
+    "brand": "Spot Whiskeys",
+    "distillery": "Midleton",
+    "styles": ["irish"],
+    "proof": 92.4,
+    "age": 13,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Made to mark 135 years of the Mitchell family, the Dublin merchants behind the Spot whiskeys. It is 92.4 proof.",
+    "aliases": ["Gold Spot"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

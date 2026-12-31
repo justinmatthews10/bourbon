@@ -1,0 +1,12 @@
+{
+    "name": "George Dickel Leopold Bros Collaboration Rye",
+    "brand": "George Dickel",
+    "distillery": "Cascade Hollow",
+    "styles": ["rye_whiskey"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A blend of Dickel rye and rye from the old-style three chamber still at Leopold Bros in Denver. It is bottled at 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

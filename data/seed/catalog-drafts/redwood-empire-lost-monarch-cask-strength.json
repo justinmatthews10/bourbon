@@ -1,0 +1,12 @@
+{
+    "name": "Redwood Empire Lost Monarch Cask Strength",
+    "brand": "Redwood Empire",
+    "distillery": "Redwood Empire",
+    "styles": ["american_whiskey", "cask_strength"],
+    "proof": 117,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The rye and bourbon blend with no water added. It is bottled at 117 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

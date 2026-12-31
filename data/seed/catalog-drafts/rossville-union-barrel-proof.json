@@ -1,0 +1,12 @@
+{
+    "name": "Rossville Union Barrel Proof",
+    "brand": "Rossville Union",
+    "distillery": "Ross & Squibb (MGP)",
+    "styles": ["straight_rye", "cask_strength"],
+    "proof": 117,
+    "age": 7,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Rye from the big Indiana distillery that supplies half the rye in America, at full strength. It is 117 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

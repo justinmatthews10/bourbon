@@ -1,0 +1,12 @@
+{
+    "name": "Duck Club High Brass",
+    "brand": "Duck Club",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["bourbon"],
+    "proof": 110,
+    "age": 5,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "The stronger Duck Club, named for a kind of shotgun shell. It is 110 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

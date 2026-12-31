@@ -1,0 +1,12 @@
+{
+    "name": "Ardbeg Blaaack",
+    "brand": "Ardbeg",
+    "distillery": "Ardbeg",
+    "styles": ["scotch_single_malt"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The 2020 Ardbeg Day bottle, a sheep joke that marks twenty years of the Ardbeg Committee. It is bottled at 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

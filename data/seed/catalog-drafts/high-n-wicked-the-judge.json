@@ -1,0 +1,12 @@
+{
+    "name": "High N' Wicked The Judge",
+    "brand": "High N' Wicked",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon"],
+    "proof": 104,
+    "age": 14,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A fourteen-year-old Kentucky bourbon that won wide praise. It is 104 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

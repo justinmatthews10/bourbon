@@ -1,0 +1,12 @@
+{
+    "name": "Remus Highest Rye",
+    "brand": "Remus",
+    "distillery": "Ross & Squibb (MGP)",
+    "styles": ["straight_bourbon", "high_rye"],
+    "proof": 109,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Bourbon made with as much rye as the law leaves room for. It is 109 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Sierra Norte Black Corn",
+    "brand": "Sierra Norte",
+    "distillery": "Sierra Norte",
+    "styles": ["world_whisky"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Mexican whiskey from Oaxaca made mostly from old black corn. It is bottled at 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

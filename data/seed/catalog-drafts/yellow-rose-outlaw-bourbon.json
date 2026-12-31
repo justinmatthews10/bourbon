@@ -1,0 +1,12 @@
+{
+    "name": "Yellow Rose Outlaw Bourbon",
+    "brand": "Yellow Rose",
+    "distillery": "Yellow Rose Distilling",
+    "styles": ["bourbon"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "An all-corn bourbon from Houston's first legal whiskey distillery. It is bottled at 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

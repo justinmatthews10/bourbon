@@ -1,0 +1,17 @@
+{
+    "name": "O.F.C. Vintage Bourbon",
+    "brand": "O.F.C.",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Very old bourbon sold by the year it was distilled, in a crystal bottle. O.F.C. was the distillery's name in the 1870s. It is bottled at 90 proof.",
+    "aliases": ["OFC Vintage", "Old Fashioned Copper"],
+    "releases": [
+        { "kind": "year", "label": "1995" },
+        { "kind": "year", "label": "2006" }
+    ],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178278", "https://data.iowa.gov/catalog/dataset/1029"]
+}

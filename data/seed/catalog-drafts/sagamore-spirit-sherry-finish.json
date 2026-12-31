@@ -1,0 +1,12 @@
+{
+    "name": "Sagamore Spirit Sherry Finish",
+    "brand": "Sagamore Spirit",
+    "distillery": "Sagamore Spirit",
+    "styles": ["straight_rye"],
+    "proof": 106,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Maryland rye finished in sherry casks. It is bottled at 106 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

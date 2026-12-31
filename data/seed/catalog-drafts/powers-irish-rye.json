@@ -1,0 +1,12 @@
+{
+    "name": "Powers Irish Rye",
+    "brand": "Powers",
+    "distillery": "Midleton",
+    "styles": ["irish"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "An Irish whiskey made entirely from rye grown in County Wexford. It is bottled at 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

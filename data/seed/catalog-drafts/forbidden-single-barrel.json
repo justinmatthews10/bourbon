@@ -1,0 +1,12 @@
+{
+    "name": "Forbidden Single Barrel",
+    "brand": "Forbidden",
+    "distillery": "Bardstown Bourbon Company",
+    "styles": ["bourbon", "wheated", "single_barrel"],
+    "proof": 113,
+    "age": 7,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "An expensive wheated bourbon from Marianne Eaves, Kentucky's first female master distiller since Prohibition. It is 113 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/181171"]
+}

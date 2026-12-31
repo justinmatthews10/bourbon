@@ -1,0 +1,12 @@
+{
+    "name": "Barrell Gold Label Dovetail",
+    "brand": "Barrell Craft Spirits",
+    "distillery": "sourced (several distilleries)",
+    "styles": ["american_whiskey", "cask_strength"],
+    "proof": 120,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The gold label version of Dovetail, built from some of Barrell's oldest whiskey. It is bottled at 120 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

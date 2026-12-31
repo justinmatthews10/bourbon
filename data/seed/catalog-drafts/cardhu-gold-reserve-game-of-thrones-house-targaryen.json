@@ -1,0 +1,13 @@
+{
+    "name": "Cardhu Gold Reserve Game of Thrones House Targaryen",
+    "brand": "Cardhu",
+    "distillery": "Cardhu",
+    "styles": ["scotch_single_malt"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "One of the Game of Thrones single malts from 2018, each matched with a house from the show. It is bottled at 80 proof.",
+    "aliases": ["Game of Thrones House Targaryen"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

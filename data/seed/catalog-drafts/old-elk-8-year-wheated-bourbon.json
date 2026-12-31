@@ -1,0 +1,12 @@
+{
+    "name": "Old Elk 8 Year Wheated Bourbon",
+    "brand": "Old Elk",
+    "distillery": "Old Elk Distillery",
+    "styles": ["straight_bourbon", "wheated"],
+    "proof": 100,
+    "age": 8,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "An eight-year-old bourbon made with a lot of wheat. It is 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

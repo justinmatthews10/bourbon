@@ -1,0 +1,12 @@
+{
+    "name": "The Tyrconnell Sherry Cask Finish",
+    "brand": "The Tyrconnell",
+    "distillery": "Cooley",
+    "styles": ["irish"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "An Irish single malt finished in sherry casks and named for a racehorse that won at 100 to 1. It is 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

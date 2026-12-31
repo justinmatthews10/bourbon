@@ -1,0 +1,12 @@
+{
+    "name": "Balvenie 14 Year The Week of Peat",
+    "brand": "Balvenie",
+    "distillery": "Balvenie",
+    "styles": ["scotch_single_malt"],
+    "proof": 96.6,
+    "age": 14,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A smoky Balvenie, made during the one week a year when the distillery burns peat. It is 96.6 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

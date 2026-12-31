@@ -1,0 +1,12 @@
+{
+    "name": "Lagavulin Distillers Edition",
+    "brand": "Lagavulin",
+    "distillery": "Lagavulin",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The smoky Islay malt finished in sweet Pedro Ximénez sherry casks. It is 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

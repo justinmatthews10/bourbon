@@ -1,0 +1,12 @@
+{
+    "name": "Glenfarclas 105",
+    "brand": "Glenfarclas",
+    "distillery": "Glenfarclas",
+    "styles": ["scotch_single_malt", "cask_strength"],
+    "proof": 120,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A cask strength sherried malt, one of the first of its kind. It is 120 proof.",
+    "sources": ["https://www.diffordsguide.com/beer-wine-spirits/2917/glenfarclas-glenfarclas-105"]
+}

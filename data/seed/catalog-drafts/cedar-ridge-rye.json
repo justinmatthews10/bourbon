@@ -1,0 +1,12 @@
+{
+    "name": "Cedar Ridge Rye",
+    "brand": "Cedar Ridge",
+    "distillery": "Cedar Ridge",
+    "styles": ["rye_whiskey"],
+    "proof": 86,
+    "age": 2,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "The Iowa distillery's regular rye. It is 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

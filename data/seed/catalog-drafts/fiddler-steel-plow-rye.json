@@ -1,0 +1,13 @@
+{
+    "name": "Fiddler Steel Plow Rye",
+    "brand": "Fiddler",
+    "distillery": "ASW Distillery",
+    "styles": ["rye_whiskey"],
+    "proof": 112,
+    "age": 8,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The rye partner to the John Deere bourbon. It is bottled at 112 proof.",
+    "aliases": ["Fiddler John Deere Rye"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/182975", "https://data.iowa.gov/catalog/dataset/1029"]
+}

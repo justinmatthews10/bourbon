@@ -1,0 +1,12 @@
+{
+    "name": "Kentucky Owl Maighstir Edition",
+    "brand": "Kentucky Owl",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["bourbon"],
+    "proof": 100,
+    "age": 8,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A Kentucky bourbon made with a Scottish master blender. It is 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

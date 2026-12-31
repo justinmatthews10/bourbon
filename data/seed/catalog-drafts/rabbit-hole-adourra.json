@@ -1,0 +1,12 @@
+{
+    "name": "Rabbit Hole Adourra",
+    "brand": "Rabbit Hole",
+    "distillery": "Rabbit Hole",
+    "styles": ["bourbon"],
+    "proof": 104,
+    "age": 9,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A nine-year-old limited bourbon in the Founder's Collection. It is 104 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

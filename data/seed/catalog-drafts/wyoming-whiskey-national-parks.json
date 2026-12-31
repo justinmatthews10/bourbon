@@ -1,0 +1,18 @@
+{
+    "name": "Wyoming Whiskey National Parks",
+    "brand": "Wyoming Whiskey",
+    "distillery": "Wyoming Whiskey",
+    "styles": ["straight_bourbon"],
+    "proof": 105,
+    "age": 5,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A yearly bottle with painted scenery on the label that raises money for America's national parks. The proof differs between releases.",
+    "aliases": ["Wyoming Whiskey National Parks Edition"],
+    "releases": [
+        { "kind": "batch", "label": "No. 3" },
+        { "kind": "batch", "label": "No. 4", "proof": 98 },
+        { "kind": "batch", "label": "No. 5", "proof": 96 }
+    ],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

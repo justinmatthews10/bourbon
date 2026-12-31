@@ -1,0 +1,13 @@
+{
+    "name": "Loch Lomond The Open Special Edition",
+    "brand": "Loch Lomond",
+    "distillery": "Loch Lomond",
+    "styles": ["scotch_single_malt"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A yearly golf bottle for The Open Championship, with its own cask finish. It is 92 proof.",
+    "releases": [{ "kind": "year", "label": "2022" }],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

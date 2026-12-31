@@ -1,0 +1,13 @@
+{
+    "name": "Four Roses Limited Edition Small Batch Al Young",
+    "brand": "Four Roses",
+    "distillery": "Four Roses",
+    "styles": ["straight_bourbon", "small_batch"],
+    "proof": 107.6,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The 2017 limited edition, made for Al Young's fifty years with Four Roses. It is bottled at 107.6 proof.",
+    "aliases": ["Four Roses Al Young 50th Anniversary"],
+    "sources": ["https://fourrosesbourbon.com/bourbon/limited-edition"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Glenfiddich 23 Year Grand Cru",
+    "brand": "Glenfiddich",
+    "distillery": "Glenfiddich",
+    "styles": ["scotch_single_malt"],
+    "proof": 80,
+    "age": 23,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A Glenfiddich finished in casks that held French sparkling wine. It is bottled at 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

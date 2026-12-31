@@ -1,0 +1,12 @@
+{
+    "name": "Aberfeldy 20 Year",
+    "brand": "Aberfeldy",
+    "distillery": "Aberfeldy",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": 20,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The oldest regular Aberfeldy on American shelves. It is bottled at 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

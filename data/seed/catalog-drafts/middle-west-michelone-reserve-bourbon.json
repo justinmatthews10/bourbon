@@ -1,0 +1,12 @@
+{
+    "name": "Middle West Michelone Reserve Bourbon",
+    "brand": "Middle West",
+    "distillery": "Middle West Spirits",
+    "styles": ["bourbon", "wheated"],
+    "proof": 95,
+    "age": 5,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A wheated bourbon from Columbus, Ohio, named for the founder's grandparents. It is 95 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

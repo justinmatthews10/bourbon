@@ -1,0 +1,13 @@
+{
+    "name": "Barrell Cask Finish Series Armagnac",
+    "brand": "Barrell Craft Spirits",
+    "distillery": "sourced (several distilleries)",
+    "styles": ["bourbon", "cask_strength"],
+    "proof": 113,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Cask strength bourbon finished in casks that held Armagnac, a French brandy. It is 113 proof.",
+    "aliases": ["Barrell Armagnac"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

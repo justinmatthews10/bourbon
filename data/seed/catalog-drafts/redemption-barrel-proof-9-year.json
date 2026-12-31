@@ -1,0 +1,12 @@
+{
+    "name": "Redemption Barrel Proof 9 Year",
+    "brand": "Redemption",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_bourbon", "cask_strength"],
+    "proof": 106,
+    "age": 9,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Nine-year-old Indiana bourbon with no water added. It is bottled at 106 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

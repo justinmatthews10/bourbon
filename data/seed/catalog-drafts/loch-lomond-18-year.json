@@ -1,0 +1,12 @@
+{
+    "name": "Loch Lomond 18 Year",
+    "brand": "Loch Lomond",
+    "distillery": "Loch Lomond",
+    "styles": ["scotch_single_malt"],
+    "proof": 92,
+    "age": 18,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "An older malt from a distillery with unusual straight-necked stills. It is bottled at 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

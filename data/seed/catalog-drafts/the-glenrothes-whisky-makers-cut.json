@@ -1,0 +1,12 @@
+{
+    "name": "The Glenrothes Whisky Maker's Cut",
+    "brand": "The Glenrothes",
+    "distillery": "Glenrothes",
+    "styles": ["scotch_single_malt"],
+    "proof": 97.6,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A stronger Glenrothes aged only in first-fill sherry casks. It is 97.6 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Fiddler Toasted Rye",
+    "brand": "Fiddler",
+    "distillery": "ASW Distillery",
+    "styles": ["rye_whiskey"],
+    "proof": 112,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Rye with a second rest in a toasted barrel. It is bottled at 112 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Uncle Nearest Single Barrel Rye",
+    "brand": "Uncle Nearest",
+    "distillery": "sourced (Tennessee)",
+    "styles": ["rye_whiskey", "single_barrel"],
+    "proof": 120,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Rye from one barrel at a time under the Uncle Nearest name. It is bottled at 120 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/184746"]
+}

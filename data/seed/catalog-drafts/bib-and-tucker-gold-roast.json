@@ -1,0 +1,12 @@
+{
+    "name": "Bib & Tucker Gold Roast",
+    "brand": "Bib & Tucker",
+    "distillery": "sourced (Tennessee)",
+    "styles": ["bourbon"],
+    "proof": 92,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Bib & Tucker finish that takes its idea from roasted coffee. It is 92 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186093", "https://data.iowa.gov/catalog/dataset/1029"]
+}

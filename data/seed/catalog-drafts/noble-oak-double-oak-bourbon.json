@@ -1,0 +1,12 @@
+{
+    "name": "Noble Oak Double Oak Bourbon",
+    "brand": "Noble Oak",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["bourbon"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "Bourbon finished with sherry-seasoned oak. The brand plants trees with its sales. It is bottled at 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

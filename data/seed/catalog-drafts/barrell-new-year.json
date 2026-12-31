@@ -1,0 +1,19 @@
+{
+    "name": "Barrell New Year",
+    "brand": "Barrell Craft Spirits",
+    "distillery": "sourced (several distilleries)",
+    "styles": ["bourbon", "cask_strength"],
+    "proof": 110,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A cask strength blend that comes out each winter with the coming year on the label. The proof differs between releases.",
+    "aliases": ["Barrell Bourbon New Year"],
+    "releases": [
+        { "kind": "year", "label": "2027" },
+        { "kind": "year", "label": "2025", "proof": 112 },
+        { "kind": "year", "label": "2022", "proof": 115 },
+        { "kind": "year", "label": "2020", "proof": 109 }
+    ],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186929", "https://data.iowa.gov/catalog/dataset/1029"]
+}

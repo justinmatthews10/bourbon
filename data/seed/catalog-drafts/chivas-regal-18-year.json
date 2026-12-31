@@ -1,0 +1,12 @@
+{
+    "name": "Chivas Regal 18 Year",
+    "brand": "Chivas Regal",
+    "distillery": "Chivas Brothers",
+    "styles": ["scotch_blended"],
+    "proof": 80,
+    "age": 18,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The eighteen-year-old Chivas in a blue box. It is 80 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178598"]
+}

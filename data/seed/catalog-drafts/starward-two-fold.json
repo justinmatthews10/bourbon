@@ -1,0 +1,15 @@
+{
+    "name": "Starward Two-Fold",
+    "brand": "Starward",
+    "distillery": "Starward",
+    "styles": ["world_whisky"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A Melbourne blend of malt and wheat whisky aged in Australian red wine barrels. It is 80 proof.",
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.bevnet.com/spirits/2019/starward-two-fold-double-grain-australian-whisky-launches"
+    ]
+}

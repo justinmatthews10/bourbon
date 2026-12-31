@@ -43,12 +43,14 @@ Entries that break a rule can't be approved without fixing.
    The kept entry keeps its store price, or takes the other's if it has none. If an admin changed the price of either, no list fills it in later.
 6. Descriptions are written fresh, never copied from producer or retailer marketing text.
 
-**Seed:** 50 approved bourbons, then about 600 more bourbons, ryes, Scotches, Irish and other whiskeys (December 2026), then grow from user submissions.
+**Seed:** 50 approved bourbons, then about 600 more bourbons, ryes, Scotches, Irish and other whiskeys (December 2026), then about 1,200 that were still missing, special labels included, then grow from user submissions.
 
-Names, proofs, ages and prices of the second set were matched to two public state price lists: North Carolina ABC (exact proof and shelf price) and Iowa Liquor Products (CC BY 4.0, State of Iowa). Iowa's list drops the decimals of a proof and shows what stores pay, so its prices were raised by a third, the usual gap to North Carolina's. Descriptions are our own words and haven't all been checked.
+Names, proofs, ages and prices of the second and third sets were matched to two public state price lists: North Carolina ABC (exact proof and shelf price) and Iowa Liquor Products (CC BY 4.0, State of Iowa). Iowa's list drops the decimals of a proof and shows what stores pay, so its prices were raised by a third, the usual gap to North Carolina's. A whiskey in neither list has the page its facts came from in its `sources`. Descriptions are our own words and haven't all been checked.
+
+A bottle sold with a new label every year, such as Woodford Reserve's Kentucky Derby bottle, is a whiskey of its own with a release per year. Left out: flavored whiskeys, liqueurs, anything under 80 proof, stores' own barrel picks and most brands sold in one state only.
 
 ## Store prices
-`data/seed/store-prices.csv` has the approximate price of 600 whiskeys, based on Iowa Liquor Products (State of Iowa, CC BY 4.0), as of 2026-12-01. Each row names a draft file without `.json`, the price, and the size it's for.
+`data/seed/store-prices.csv` has the approximate price of 1,726 whiskeys, as of 2026-12-01. It's based on Iowa Liquor Products (State of Iowa, CC BY 4.0), or on North Carolina ABC's shelf price for one that Iowa doesn't list. Each row names a draft file without `.json`, the price, and the size it's for.
 
 `cargo run -- catalog:prices 2026-12-01` loads it, after `catalog:import` and `catalog:approve`. The date is the day the prices are from.
 - It scales a price for another size, such as 700 ml, to 750 ml.

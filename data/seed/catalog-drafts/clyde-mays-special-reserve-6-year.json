@@ -1,0 +1,12 @@
+{
+    "name": "Clyde May's Special Reserve 6 Year",
+    "brand": "Clyde May's",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["straight_bourbon"],
+    "proof": 110,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A stronger, older bourbon from Clyde May's. It is 110 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

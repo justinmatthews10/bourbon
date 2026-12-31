@@ -1,0 +1,12 @@
+{
+    "name": "Oak & Eden Rye & Rumba",
+    "brand": "Oak & Eden",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["rye_whiskey"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Rye with a twisted stick of rum-soaked oak inside the bottle. It is 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

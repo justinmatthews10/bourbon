@@ -1,0 +1,13 @@
+{
+    "name": "Aberfeldy 18 Year Red Wine Cask",
+    "brand": "Aberfeldy",
+    "distillery": "Aberfeldy",
+    "styles": ["scotch_single_malt"],
+    "proof": 92,
+    "age": 18,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Part of a series finished in red wine casks. This one used Italian sangiovese. It is bottled at 92 proof.",
+    "aliases": ["Aberfeldy 18 Year Sangiovese"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/184108", "https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Limavady Single Barrel",
+    "brand": "Limavady",
+    "distillery": "Limavady",
+    "styles": ["irish"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A single malt sold one barrel at a time, from Northern Ireland. It is bottled at 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

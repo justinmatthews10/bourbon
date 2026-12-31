@@ -1,0 +1,17 @@
+{
+    "name": "Glenmorangie Grand Vintage",
+    "brand": "Glenmorangie",
+    "distillery": "Glenmorangie",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Old Glenmorangie from a single year, priced for collectors. It is 86 proof.",
+    "releases": [
+        { "kind": "year", "label": "1996" },
+        { "kind": "year", "label": "1997" },
+        { "kind": "year", "label": "1998" }
+    ],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

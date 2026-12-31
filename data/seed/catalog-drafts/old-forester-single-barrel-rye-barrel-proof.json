@@ -1,0 +1,12 @@
+{
+    "name": "Old Forester Single Barrel Rye Barrel Proof",
+    "brand": "Old Forester",
+    "distillery": "Old Forester",
+    "styles": ["straight_rye", "single_barrel", "cask_strength"],
+    "proof": 124,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Old Forester's rye from one barrel at a time with no water added. It is 124 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/179475"]
+}

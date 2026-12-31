@@ -1,0 +1,13 @@
+{
+    "name": "Barrell Cask Finish Series PX Sherry",
+    "brand": "Barrell Craft Spirits",
+    "distillery": "sourced (several distilleries)",
+    "styles": ["bourbon", "cask_strength"],
+    "proof": 116,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Cask strength bourbon finished in sweet Pedro Ximénez sherry casks. It is bottled at 116 proof.",
+    "aliases": ["Barrell PX Sherry"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

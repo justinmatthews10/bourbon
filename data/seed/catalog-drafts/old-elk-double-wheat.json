@@ -1,0 +1,12 @@
+{
+    "name": "Old Elk Double Wheat",
+    "brand": "Old Elk",
+    "distillery": "Old Elk Distillery",
+    "styles": ["american_whiskey"],
+    "proof": 107,
+    "age": 8,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Wheated bourbon and wheat whiskey blended together. It is 107 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

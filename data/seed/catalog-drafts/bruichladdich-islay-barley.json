@@ -1,0 +1,12 @@
+{
+    "name": "Bruichladdich Islay Barley",
+    "brand": "Bruichladdich",
+    "distillery": "Bruichladdich",
+    "styles": ["scotch_single_malt"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Made only from barley grown by farmers on Islay. It is bottled at 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "White Horse",
+    "brand": "White Horse",
+    "distillery": "Diageo",
+    "styles": ["scotch_blended"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "An old blend with Lagavulin somewhere in its history. It is 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

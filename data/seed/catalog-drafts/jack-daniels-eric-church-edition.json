@@ -1,0 +1,13 @@
+{
+    "name": "Jack Daniel's Eric Church Edition",
+    "brand": "Jack Daniel's",
+    "distillery": "Jack Daniel's",
+    "styles": ["tennessee", "single_barrel"],
+    "proof": 94,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A Single Barrel Select edition made with the country singer Eric Church. It is 94 proof.",
+    "aliases": ["Jack Daniel's Eric Church Single Barrel"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Reservoir Holland's Ghost",
+    "brand": "Reservoir",
+    "distillery": "Reservoir Distillery",
+    "styles": ["american_whiskey"],
+    "proof": 107,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A blend of Virginia whiskeys with a second rest in another cask. It is bottled at 107 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/177869"]
+}

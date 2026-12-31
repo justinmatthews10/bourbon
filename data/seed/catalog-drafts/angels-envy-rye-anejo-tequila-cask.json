@@ -1,0 +1,13 @@
+{
+    "name": "Angel's Envy Rye Añejo Tequila Cask",
+    "brand": "Angel's Envy",
+    "distillery": "Louisville Distilling Company",
+    "styles": ["rye_whiskey"],
+    "proof": 104,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Rye finished in barrels that held añejo tequila. It is 104 proof.",
+    "aliases": ["Angel's Envy Cellar Collection Tequila"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

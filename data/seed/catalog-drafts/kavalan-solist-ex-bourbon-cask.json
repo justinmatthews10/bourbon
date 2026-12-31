@@ -1,0 +1,12 @@
+{
+    "name": "Kavalan Solist Ex-Bourbon Cask",
+    "brand": "Kavalan",
+    "distillery": "Kavalan",
+    "styles": ["world_whisky", "cask_strength"],
+    "proof": 112,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A cask strength Taiwanese malt from one bourbon barrel at a time. It is 112 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

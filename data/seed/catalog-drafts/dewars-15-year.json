@@ -1,0 +1,12 @@
+{
+    "name": "Dewar's 15 Year",
+    "brand": "Dewar's",
+    "distillery": "John Dewar & Sons",
+    "styles": ["scotch_blended"],
+    "proof": 80,
+    "age": 15,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "The fifteen-year-old Dewar's, blended and then aged again. It is 80 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/163847", "https://data.iowa.gov/catalog/dataset/1029"]
+}

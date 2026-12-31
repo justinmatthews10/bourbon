@@ -1,0 +1,12 @@
+{
+    "name": "Copperworks American Single Malt",
+    "brand": "Copperworks",
+    "distillery": "Copperworks Distilling",
+    "styles": ["american_single_malt"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Seattle single malt made by former brewers, starting from a proper craft beer. It is bottled at 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

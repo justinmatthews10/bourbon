@@ -1,0 +1,12 @@
+{
+    "name": "Colkegan Single Malt",
+    "brand": "Colkegan",
+    "distillery": "Santa Fe Spirits",
+    "styles": ["american_single_malt"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "New Mexico single malt made with some barley smoked over mesquite. It is 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

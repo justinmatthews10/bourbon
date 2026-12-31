@@ -1,0 +1,12 @@
+{
+    "name": "Cedar Ridge Bottled in Bond Rye",
+    "brand": "Cedar Ridge",
+    "distillery": "Cedar Ridge",
+    "styles": ["rye_whiskey", "bottled_in_bond"],
+    "proof": 100,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "The Iowa distillery's bonded rye. It is bottled at 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

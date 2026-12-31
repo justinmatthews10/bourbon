@@ -1,0 +1,12 @@
+{
+    "name": "Kilbeggan Small Batch Rye",
+    "brand": "Kilbeggan",
+    "distillery": "Kilbeggan",
+    "styles": ["irish"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A rare Irish whiskey made with rye. It is bottled at 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

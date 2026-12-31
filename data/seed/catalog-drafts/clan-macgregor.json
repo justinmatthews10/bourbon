@@ -1,0 +1,12 @@
+{
+    "name": "Clan MacGregor",
+    "brand": "Clan MacGregor",
+    "distillery": "William Grant & Sons",
+    "styles": ["scotch_blended"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "One of the cheapest blends on the shelf. It is 80 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/182668", "https://data.iowa.gov/catalog/dataset/1029"]
+}

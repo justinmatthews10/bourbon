@@ -1,8 +1,32 @@
-import { amber, black, cream, dark, gold, look, navy, pale, silver, white, wood, type Looks } from './look';
+import {
+    amber,
+    black,
+    blue,
+    cream,
+    dark,
+    gold,
+    green,
+    greenGlass,
+    look,
+    navy,
+    orange,
+    pale,
+    purple,
+    red,
+    silver,
+    teal,
+    white,
+    wine,
+    wood,
+    yellow,
+    type Looks,
+} from './look';
 
 /** Whiskeys from Ireland, Canada, Japan and everywhere else but America and Scotland. */
 export const world: Looks = {
     // Ireland
+    '2 Gingers': [look('tall', 'cap', green, 'panel', cream, orange, pale)],
+    Boann: [look('tapered', 'cork', gold, 'panel', white, navy)],
     Bushmills: [
         look('square', 'cap', '#1d1d20', 'panel', '#f0ead8', '#24221f', '#dba544'),
         {
@@ -10,16 +34,21 @@ export const world: Looks = {
             'Bushmills 10 Year': { topColor: '#24563b', paper: '#24563b', ink: '#efe0b0' },
             'Bushmills 12 Year': { topColor: '#24427a', paper: '#24427a', ink: '#efe0b0' },
             'Bushmills 21 Year': { topColor: '#6d1a2b', paper: '#33241d', ink: gold, whiskey: dark },
+            'Bushmills Prohibition Recipe Peaky Blinders': { paper: black, ink: cream },
         },
     ],
     Clonakilty: [look('dumpy', 'cork', '#26262a', 'band', '#26262a', white, pale)],
+    Clontarf: [look('tall', 'cork', black, 'strip', cream, black, pale)],
     Connemara: [look('tall', 'foil', '#24563b', 'panel', '#24563b', '#efe0b0', '#3a5a35')],
     Dingle: [look('dumpy', 'cork', '#24457a', 'panel', '#1f4f6d', '#f0dcae', '#e0b04c')],
     Drumshanbo: [look('apothecary', 'cork', '#c9a37a', 'full', '#f2ead8', '#7a3a24', '#e6c36a')],
+    Fercullen: [look('tall', 'cork', navy, 'panel', navy, cream)],
     Glendalough: [
         look('squat', 'cork', '#26262a', 'printed', white, '#33241a', '#e6b84c'),
         { 'Glendalough Double Barrel': { whiskey: amber, ink: cream } },
     ],
+    'Hell-Cat Maggie': [look('tall', 'cork', black, 'panel', cream, red, pale)],
+    Hinch: [look('flask', 'cork', black, 'panel', cream, wine)],
     Jameson: [
         look('tall', 'foil', '#7a1f2c', 'panel', '#f0e6cc', '#24563b', '#2f6a45'),
         {
@@ -33,13 +62,17 @@ export const world: Looks = {
                 ink: gold,
                 whiskey: amber,
             },
+            'Jameson MLS Edition': { paper: navy, ink: white },
         },
     ],
     "Keeper's Heart": [look('dumpy', 'cork', wood, 'arch', '#24563b', '#efe0b0')],
+    Kilbeggan: [look('tall', 'cap', wine, 'panel', cream, wine, pale)],
     'Knappogue Castle': [
         look('tall', 'foil', '#24427a', 'panel', '#f0ead8', '#24427a', '#e0b04c'),
         { 'Knappogue Castle 16 Year': { topColor: '#6d1a2b', ink: '#6d1a2b', whiskey: amber } },
     ],
+    Limavady: [look('tall', 'cork', black, 'panel', black, cream)],
+    "McConnell's": [look('square', 'cork', green, 'panel', cream, green)],
     'Method and Madness': [look('column', 'cork', '#26262a', 'printed', white, '#26201c', '#dba544')],
     Midleton: [
         look('square', 'cork', '#6b4a2a', 'panel', '#f0e6cc', '#33241a'),
@@ -72,6 +105,7 @@ export const world: Looks = {
         },
     ],
     'Roe & Co': [look('cylinder', 'cork', '#4f8a8f', 'band', '#3f7f86', '#f0e6cc', '#d99a34')],
+    Silkie: [look('round', 'cork', teal, 'panel', white, teal, pale)],
     Slane: [look('square', 'cap', '#1d1d20', 'arch', '#efe4c6', '#7a1f1f', '#1f1c1c')],
     'Spot Whiskeys': [
         look('tall', 'foil', '#24563b', 'panel', '#efe8d2', '#24563b', '#c4832b'),
@@ -86,13 +120,17 @@ export const world: Looks = {
         {
             'Teeling Single Malt': { paper: '#26241f', ink: '#d9b566' },
             'Teeling Single Grain': { paper: '#7a2430', ink: '#f0dcb8' },
+            'Teeling Notre Dame Edition': { paper: navy, ink: gold },
         },
     ],
     'The Busker': [look('square', 'cork', '#26262a', 'band', '#c9562c', white, pale)],
     'The Dubliner': [look('square', 'cap', '#1d1d20', 'panel', '#1d2a33', '#e6cf97', '#d99a34')],
     'The Irishman': [look('tall', 'foil', '#33302e', 'panel', '#efe6cc', '#5a3a1c', '#dba544')],
+    'The Pogues': [look('tall', 'cap', black, 'panel', black, white)],
+    'The Quiet Man': [look('tall', 'cork', black, 'panel', cream, black, pale)],
     'The Sexton': [look('faceted', 'cork', '#1d1d20', 'oval', '#cfc6b2', '#1d1d20', '#1f1d1c')],
     'The Tyrconnell': [look('tall', 'foil', '#8a2a3a', 'panel', '#efe4c6', '#8a2a3a', '#dba544')],
+    'The Whistler': [look('round', 'cork', blue, 'panel', cream, blue)],
     'Tullamore D.E.W.': [
         look('square', 'cap', '#26352f', 'band', '#24452f', '#efe0b0', '#d0912f'),
         {
@@ -100,6 +138,8 @@ export const world: Looks = {
             'Tullamore D.E.W. XO Caribbean Rum Cask': { topColor: '#b5742a', paper: '#c98a3c', ink: black },
         },
     ],
+    'Two Stacks': [look('cylinder', 'cork', black, 'panel', cream, orange)],
+    Waterford: [look('faceted', 'cork', blue, 'panel', blue, white, pale)],
     'West Cork': [look('dumpy', 'cork', '#26262a', 'panel', '#efe8d2', '#b0562a', '#dba544')],
     "Writers' Tears": [
         look('tall', 'foil', '#8a5a34', 'panel', '#efe4c6', '#5a3a1c', '#dba544'),
@@ -177,6 +217,7 @@ export const world: Looks = {
             'Crown Royal Noble Collection Barley Edition': { paper: '#c49a45', ink: black },
             'Crown Royal Noble Collection Rye 16 Year': { paper: '#24452f', ink: gold },
             'Crown Royal Noble Collection Winter Wheat': { paper: '#8fb0c4', ink: navy },
+            'Crown Royal Deluxe Realtree Camo Edition': { paper: '#5b6338', ink: cream },
         },
     ],
     'Forty Creek': [
@@ -215,6 +256,7 @@ export const world: Looks = {
             'Pendleton Midnight': { label: 'panel', paper: '#1d2433', ink: '#dfe6ea', whiskey: dark },
             'Pendleton 1910 Rye': { shape: 'column', ink: '#fbe6bd', whiskey: amber },
             "Pendleton Directors' Reserve": { label: 'panel', paper: '#33241a', ink: gold, whiskey: dark },
+            'Pendleton Vikings Edition': { label: 'panel', paper: purple, ink: '#f3d98b' },
         },
     ],
     'Pike Creek': [look('tall', 'cork', '#1d1d20', 'panel', '#33485a', '#efe0b0')],
@@ -225,15 +267,27 @@ export const world: Looks = {
     'Royal Winston': [look('decanter', 'ball', gold, 'printed', white, '#5a2a12', '#d99a34')],
     Windsor: [
         look('tall', 'cap', '#24427a', 'panel', '#f0e6cc', '#24427a', '#d99a34'),
-        { 'Windsor Reserve': { topColor: '#1d1d20', paper: '#1d1d20', ink: gold } },
+        {
+            'Windsor Reserve': { topColor: '#1d1d20', paper: '#1d1d20', ink: gold },
+            'Windsor Outdoors Edition': { paper: orange, ink: black },
+        },
     ],
 
     // Japan
+    Hakushu: [look('tapered', 'cap', green, 'panel', cream, black, greenGlass)],
     Hatozaki: [
         look('dumpy', 'cork', '#26262a', 'panel', white, '#24427a', '#e6b84c'),
         { 'Hatozaki Small Batch': { paper: '#24427a', ink: white, whiskey: pale } },
     ],
-    Hibiki: [look('faceted', 'ball', '#d9d2c4', 'panel', '#f4ecdc', '#26201c', '#c4782b')],
+    Hibiki: [
+        look('faceted', 'ball', '#d9d2c4', 'panel', '#f4ecdc', '#26201c', '#c4782b'),
+        {
+            'Hibiki Japanese Harmony Momoyama Edition': { paper: gold, ink: wine },
+        },
+    ],
+    Kaiyo: [look('round', 'cork', black, 'band', cream, black, pale)],
+    Kujira: [look('round', 'cork', navy, 'panel', white, navy, pale)],
+    Kurayoshi: [look('square', 'cork', black, 'panel', cream, black)],
     Mars: [
         look('tall', 'cap', '#1d1d20', 'panel', '#26262a', white, '#c4782b'),
         { 'Mars Iwai Tradition': { paper: '#6f7f8a', ink: white, whiskey: amber } },
@@ -254,6 +308,9 @@ export const world: Looks = {
             'Nikka Yoichi 10 Year': { topColor: '#24427a', paper: '#f4efe2', ink: '#24427a' },
         },
     ],
+    Ohishi: [look('round', 'cork', black, 'panel', cream, black)],
+    Shinobu: [look('round', 'cork', black, 'panel', cream, black, pale)],
+    Shizuoka: [look('round', 'cork', navy, 'panel', white, navy, pale)],
     Suntory: [
         look('square', 'cap', '#26262a', 'band', '#f4efe2', '#26262a', '#e6c36a'),
         {
@@ -265,9 +322,16 @@ export const world: Looks = {
                 ink: white,
                 whiskey: '#c4782b',
             },
+            'Suntory Toki Black': { topColor: black, paper: black, ink: white },
         },
     ],
     Tenjaku: [look('square', 'cap', '#1d1d20', 'panel', '#f4efe2', '#7a1f1f', '#e0b04c')],
+    Yamato: [
+        look('decanter', 'cork', black, 'panel', black, gold),
+        {
+            'Yamato Lady Tomoe Edition': { paper: red, ink: '#f3d98b' },
+        },
+    ],
     Yamazaki: [look('tall', 'foil', '#4b3a24', 'panel', '#efe6cc', '#26201c', '#d0912f')],
 
     // Everywhere else
@@ -275,16 +339,25 @@ export const world: Looks = {
         look('tall', 'foil', '#26262a', 'panel', '#7a2a1c', '#f0d9a0'),
         { 'Amrut Single Malt': { topColor: '#24427a', paper: '#efe6d2', ink: '#24427a' } },
     ],
+    Bastille: [look('tall', 'cap', navy, 'panel', white, navy)],
+    Bimber: [look('round', 'cork', black, 'panel', cream, red)],
     Cotswolds: [look('dumpy', 'cork', wood, 'panel', '#f0ead8', '#a5562a', '#c4782b')],
     Indri: [look('dumpy', 'cork', '#26262a', 'panel', '#26262a', '#e0963c')],
     Kavalan: [
         look('column', 'foil', gold, 'band', '#24508f', '#f0dcae'),
         { 'Kavalan Classic Single Malt': { paper: '#7a1f2c' } },
     ],
+    Legacy: [look('square', 'cork', black, 'panel', black, gold)],
+    'Lucky Cat': [look('round', 'cork', red, 'panel', white, red, pale)],
+    Mackmyra: [look('slim', 'cork', black, 'panel', white, black, pale)],
+    'Milk & Honey': [look('square', 'cork', black, 'panel', white, black, pale)],
     'Paul John': [
         look('dumpy', 'foil', '#e0963c', 'panel', '#efe6d2', '#b5562a', pale),
         { 'Paul John Nirvana': { topColor: '#24508f', ink: '#24508f' } },
     ],
     Penderyn: [look('column', 'cork', '#26262a', 'strip', '#1d1d20', '#e0b04c', '#e0b04c')],
+    Pōkeno: [look('round', 'cork', teal, 'panel', white, teal, pale)],
+    Rampur: [look('flask', 'cork', gold, 'panel', cream, wine)],
+    'Sierra Norte': [look('square', 'cork', wood, 'panel', yellow, black)],
     Starward: [look('dumpy', 'cork', wood, 'panel', '#26262a', '#e6cf97', '#a5481a')],
 };

@@ -1,0 +1,12 @@
+{
+    "name": "Garrison Brothers Laguna Madre",
+    "brand": "Garrison Brothers",
+    "distillery": "Garrison Brothers",
+    "styles": ["straight_bourbon"],
+    "proof": 101,
+    "age": 8,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Texas bourbon with extra years in rare Limousin oak barrels. It is 101 proof.",
+    "sources": ["https://www.garrisonbros.com/laguna-madre"]
+}

@@ -1,0 +1,17 @@
+{
+    "name": "The Macallan Harmony Collection",
+    "brand": "The Macallan",
+    "distillery": "The Macallan",
+    "styles": ["scotch_single_malt"],
+    "proof": 88,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A yearly bottle built around one flavor idea, in a box made from leftover natural materials. The proof differs between releases.",
+    "releases": [
+        { "kind": "batch", "label": "Intense Arabica" },
+        { "kind": "batch", "label": "Vibrant Oak" },
+        { "kind": "batch", "label": "Fresh Coconut", "proof": 92.6 }
+    ],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/185353", "https://data.iowa.gov/catalog/dataset/1029"]
+}

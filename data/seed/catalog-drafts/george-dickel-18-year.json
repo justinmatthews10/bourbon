@@ -1,0 +1,12 @@
+{
+    "name": "George Dickel 18 Year",
+    "brand": "George Dickel",
+    "distillery": "Cascade Hollow",
+    "styles": ["bourbon"],
+    "proof": 90,
+    "age": 18,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "An eighteen-year-old bourbon from the Tennessee distillery better known for its No. 12. It is bottled at 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

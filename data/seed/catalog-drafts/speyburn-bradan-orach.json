@@ -1,0 +1,12 @@
+{
+    "name": "Speyburn Bradan Orach",
+    "brand": "Speyburn",
+    "distillery": "Speyburn",
+    "styles": ["scotch_single_malt"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A cheap single malt. The name is Gaelic for golden salmon. It is bottled at 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,15 @@
+{
+    "name": "Jefferson's Marian McLain",
+    "brand": "Jefferson's",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["bourbon"],
+    "proof": 102,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A blend of five bourbons named for a woman jailed for selling whiskey in 1799, an ancestor of the founder. It is bottled at 102 proof.",
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.drinkhacker.com/2025/10/22/review-jeffersons-marian-mclain-bourbon/"
+    ]
+}

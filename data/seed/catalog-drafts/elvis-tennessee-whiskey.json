@@ -1,0 +1,13 @@
+{
+    "name": "Elvis Tennessee Whiskey",
+    "brand": "Elvis",
+    "distillery": "sourced (Tennessee)",
+    "styles": ["tennessee"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Tennessee whiskey with Elvis Presley on the label. It is 90 proof.",
+    "aliases": ["Elvis Tiger Man"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

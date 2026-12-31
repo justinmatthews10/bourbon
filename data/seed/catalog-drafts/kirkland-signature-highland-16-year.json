@@ -1,0 +1,12 @@
+{
+    "name": "Kirkland Signature Highland 16 Year",
+    "brand": "Kirkland Signature",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["scotch_single_malt"],
+    "proof": 92,
+    "age": 16,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Costco's sixteen-year-old Scotch from an unnamed Highland distillery. It is bottled at 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

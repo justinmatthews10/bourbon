@@ -1,0 +1,12 @@
+{
+    "name": "Westward Cask Strength",
+    "brand": "Westward",
+    "distillery": "Westward",
+    "styles": ["american_single_malt", "cask_strength"],
+    "proof": 125,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The Portland single malt with no water added. It is bottled at 125 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

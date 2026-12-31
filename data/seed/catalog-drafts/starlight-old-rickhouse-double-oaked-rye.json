@@ -1,0 +1,12 @@
+{
+    "name": "Starlight Old Rickhouse Double Oaked Rye",
+    "brand": "Starlight",
+    "distillery": "Starlight Distillery",
+    "styles": ["straight_rye"],
+    "proof": 112,
+    "age": 5,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Indiana rye with a second rest in new American oak. It is 112 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

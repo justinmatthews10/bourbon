@@ -1,0 +1,13 @@
+{
+    "name": "The Macallan 12 Year Triple Cask",
+    "brand": "The Macallan",
+    "distillery": "The Macallan",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The lightest Macallan twelve, aged in bourbon and two kinds of sherry cask. It is bottled at 86 proof.",
+    "aliases": ["Macallan Fine Oak 12 Year"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

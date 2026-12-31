@@ -1,0 +1,12 @@
+{
+    "name": "Courage & Conviction Cuvée Cask",
+    "brand": "Courage & Conviction",
+    "distillery": "Virginia Distillery Company",
+    "styles": ["american_single_malt"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Virginia single malt aged in red wine casks that were shaved, toasted and charred again. It is 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

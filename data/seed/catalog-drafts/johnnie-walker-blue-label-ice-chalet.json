@@ -1,0 +1,12 @@
+{
+    "name": "Johnnie Walker Blue Label Ice Chalet",
+    "brand": "Johnnie Walker",
+    "distillery": "Johnnie Walker",
+    "styles": ["scotch_blended"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A Blue Label made for ski season with the fashion brand Perfect Moment. It is 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

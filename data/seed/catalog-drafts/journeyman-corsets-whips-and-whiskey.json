@@ -1,0 +1,12 @@
+{
+    "name": "Journeyman Corsets, Whips and Whiskey",
+    "brand": "Journeyman",
+    "distillery": "Journeyman Distillery",
+    "styles": ["wheat_whiskey", "cask_strength"],
+    "proof": 117,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A strong wheat whiskey named for what the Michigan factory used to make. It is bottled at 117 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

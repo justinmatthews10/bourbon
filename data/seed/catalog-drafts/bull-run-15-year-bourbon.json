@@ -1,0 +1,12 @@
+{
+    "name": "Bull Run 15 Year Bourbon",
+    "brand": "Bull Run",
+    "distillery": "Bull Run Distillery",
+    "styles": ["bourbon"],
+    "proof": 107,
+    "age": 15,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A fifteen-year-old bourbon from a Portland, Oregon distillery. It is 107 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

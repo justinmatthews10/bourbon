@@ -1,0 +1,13 @@
+{
+    "name": "Duke Kentucky Straight Bourbon",
+    "brand": "Duke",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon"],
+    "proof": 88,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A bourbon made with John Wayne's family, based on bottles from his own collection. It is bottled at 88 proof.",
+    "aliases": ["Duke Bourbon"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

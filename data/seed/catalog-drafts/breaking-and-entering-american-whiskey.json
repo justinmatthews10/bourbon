@@ -1,0 +1,12 @@
+{
+    "name": "Breaking & Entering American Whiskey",
+    "brand": "St. George",
+    "distillery": "St. George Spirits",
+    "styles": ["american_whiskey"],
+    "proof": 86,
+    "age": 3,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A blend of bourbon, rye and malt whiskey from Alameda, California. It is 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

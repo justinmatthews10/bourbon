@@ -1,0 +1,12 @@
+{
+    "name": "Cragganmore Distillers Edition",
+    "brand": "Cragganmore",
+    "distillery": "Cragganmore",
+    "styles": ["scotch_single_malt"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Cragganmore finished in port casks. It is bottled at 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

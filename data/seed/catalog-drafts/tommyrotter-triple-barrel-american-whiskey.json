@@ -1,0 +1,12 @@
+{
+    "name": "Tommyrotter Triple Barrel American Whiskey",
+    "brand": "Tommyrotter",
+    "distillery": "Tommyrotter Distillery",
+    "styles": ["american_whiskey"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Buffalo, New York blend finished in red wine casks. It is 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

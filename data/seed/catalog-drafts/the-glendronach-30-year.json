@@ -1,0 +1,13 @@
+{
+    "name": "The GlenDronach 30 Year",
+    "brand": "The GlenDronach",
+    "distillery": "The GlenDronach",
+    "styles": ["scotch_single_malt"],
+    "proof": 93.6,
+    "age": 30,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Thirty years in Pedro Ximénez and oloroso sherry casks. It is bottled at 93.6 proof.",
+    "aliases": ["GlenDronach Grandeur"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Jameson Distiller's Safe",
+    "brand": "Jameson",
+    "distillery": "Midleton",
+    "styles": ["irish"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Part of a series about the people at the distillery, this one the head distiller. It is bottled at 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

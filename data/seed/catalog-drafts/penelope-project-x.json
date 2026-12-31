@@ -1,0 +1,20 @@
+{
+    "name": "Penelope Project X",
+    "brand": "Penelope",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_bourbon", "single_barrel"],
+    "proof": 108,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Small finishing experiments sold through single shops, each with its own cask and proof.",
+    "releases": [
+        { "kind": "batch", "label": "Oloroso Sherry" },
+        { "kind": "batch", "label": "Armagnac", "proof": 110 },
+        { "kind": "batch", "label": "1964 Cognac", "proof": 111 },
+        { "kind": "batch", "label": "PX Sherry", "proof": 112 },
+        { "kind": "batch", "label": "St. Croix du Mont" },
+        { "kind": "batch", "label": "Double Port", "proof": 105 }
+    ],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/180516", "https://data.iowa.gov/catalog/dataset/1029"]
+}

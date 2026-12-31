@@ -1,0 +1,12 @@
+{
+    "name": "Middle West Dark Pumpernickel Rye",
+    "brand": "Middle West",
+    "distillery": "Middle West Spirits",
+    "styles": ["rye_whiskey"],
+    "proof": 96,
+    "age": 3,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "An Ohio rye that tastes like the dark bread it is named for. It is 96 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

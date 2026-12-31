@@ -1,0 +1,13 @@
+{
+    "name": "Jack Daniel's Sinatra Select",
+    "brand": "Jack Daniel's",
+    "distillery": "Jack Daniel's",
+    "styles": ["tennessee"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Named for Frank Sinatra, who loved Old No. 7. The barrels have grooves cut inside so the whiskey meets more wood. It is bottled at 90 proof.",
+    "aliases": ["Jack Daniel's Sinatra"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

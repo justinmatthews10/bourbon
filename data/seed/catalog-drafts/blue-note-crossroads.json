@@ -1,0 +1,14 @@
+{
+    "name": "Blue Note Crossroads",
+    "brand": "Blue Note",
+    "distillery": "sourced (Tennessee)",
+    "styles": ["bourbon"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Bourbon finished with toasted French oak, from a Memphis bottler. It is bottled at 100 proof.",
+    "sources": [
+        "https://www.bevnet.com/spirits/2021/introducing-blue-note-crossroads-a-100-proof-bourbon-finished-with-toasted-french-oak"
+    ]
+}

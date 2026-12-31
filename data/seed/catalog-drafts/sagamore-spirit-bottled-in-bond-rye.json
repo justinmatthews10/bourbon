@@ -1,0 +1,12 @@
+{
+    "name": "Sagamore Spirit Bottled in Bond Rye",
+    "brand": "Sagamore Spirit",
+    "distillery": "Sagamore Spirit",
+    "styles": ["straight_rye", "bottled_in_bond"],
+    "proof": 100,
+    "age": 7,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A bonded Maryland rye from Baltimore. It is bottled at 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Old Louisville Whiskey Co. Straight Bourbon",
+    "brand": "Old Louisville Whiskey Co.",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["straight_bourbon"],
+    "proof": 114,
+    "age": 7,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A strong bourbon from a small Louisville bottler. It is bottled at 114 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

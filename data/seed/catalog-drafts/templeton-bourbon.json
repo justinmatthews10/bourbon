@@ -1,0 +1,12 @@
+{
+    "name": "Templeton Bourbon",
+    "brand": "Templeton",
+    "distillery": "Templeton",
+    "styles": ["straight_bourbon"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A bourbon from an Iowa brand best known for rye. It is bottled at 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

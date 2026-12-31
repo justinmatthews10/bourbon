@@ -1,0 +1,13 @@
+{
+    "name": "Johnnie Walker Black Label Squid Game Edition",
+    "brand": "Johnnie Walker",
+    "distillery": "Johnnie Walker",
+    "styles": ["scotch_blended"],
+    "proof": 80,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Black Label with the walking man dressed as a player from the Netflix show Squid Game. It is 80 proof.",
+    "aliases": ["Johnnie Walker Squid Game"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Glenmorangie A Tale of Cake",
+    "brand": "Glenmorangie",
+    "distillery": "Glenmorangie",
+    "styles": ["scotch_single_malt"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A limited bottle finished in Tokaji wine casks and dreamed up over birthday cake. It is 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

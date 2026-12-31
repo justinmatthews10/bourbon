@@ -1,0 +1,12 @@
+{
+    "name": "Drumshanbo Single Malt",
+    "brand": "Drumshanbo",
+    "distillery": "The Shed",
+    "styles": ["irish"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A single malt from the County Leitrim distillery that makes Gunpowder gin. It is bottled at 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Orphan Barrel Fable & Folly",
+    "brand": "Orphan Barrel",
+    "distillery": "sourced (several distilleries)",
+    "styles": ["american_whiskey"],
+    "proof": 90,
+    "age": 14,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A blend of corn, rye and bourbon whiskeys, with a storybook label. It is bottled at 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

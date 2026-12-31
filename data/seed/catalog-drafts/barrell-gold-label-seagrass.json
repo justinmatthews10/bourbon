@@ -1,0 +1,12 @@
+{
+    "name": "Barrell Gold Label Seagrass",
+    "brand": "Barrell Craft Spirits",
+    "distillery": "sourced (several distilleries)",
+    "styles": ["rye_whiskey", "cask_strength"],
+    "proof": 128,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The gold label version of Seagrass, built from some of Barrell's oldest whiskey. It is 128 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

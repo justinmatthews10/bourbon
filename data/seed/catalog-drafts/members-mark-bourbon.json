@@ -1,0 +1,12 @@
+{
+    "name": "Member's Mark Bourbon",
+    "brand": "Member's Mark",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["bourbon"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "The cheap store bourbon at Sam's Club. It is 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

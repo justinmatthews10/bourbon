@@ -1,0 +1,13 @@
+{
+    "name": "MGP Chapter One Out of the Shadows 10 Year",
+    "brand": "MGP",
+    "distillery": "Ross & Squibb (MGP)",
+    "styles": ["bourbon"],
+    "proof": 111,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The first bourbon sold under the name of the big Indiana distillery that has filled bottles for dozens of other brands. It is bottled at 111 proof.",
+    "aliases": ["MGP 10 Year Bourbon"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186311", "https://data.iowa.gov/catalog/dataset/1029"]
+}

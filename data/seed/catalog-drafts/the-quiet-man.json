@@ -1,0 +1,12 @@
+{
+    "name": "The Quiet Man",
+    "brand": "The Quiet Man",
+    "distillery": "sourced (Ireland)",
+    "styles": ["irish"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A Derry whiskey named for the founder's father, a bartender who told no tales. It is 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

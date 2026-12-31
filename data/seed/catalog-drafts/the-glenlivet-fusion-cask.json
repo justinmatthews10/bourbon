@@ -1,0 +1,12 @@
+{
+    "name": "The Glenlivet Fusion Cask",
+    "brand": "The Glenlivet",
+    "distillery": "The Glenlivet",
+    "styles": ["scotch_single_malt"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Finished in casks built from both rum and bourbon barrels. It is 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

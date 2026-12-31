@@ -1,0 +1,12 @@
+{
+    "name": "Woodinville 6 Year",
+    "brand": "Woodinville",
+    "distillery": "Woodinville Whiskey",
+    "styles": ["straight_bourbon"],
+    "proof": 90,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Washington State bourbon with six years on the label. It is 90 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178325", "https://data.iowa.gov/catalog/dataset/1029"]
+}

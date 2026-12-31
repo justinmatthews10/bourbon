@@ -1,0 +1,13 @@
+{
+    "name": "Suntory Toki Black",
+    "brand": "Suntory",
+    "distillery": "Suntory",
+    "styles": ["japanese"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A slightly smoky version of the everyday Suntory blend. It is 86 proof.",
+    "aliases": ["Toki Black"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

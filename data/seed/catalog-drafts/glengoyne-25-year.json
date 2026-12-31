@@ -1,0 +1,12 @@
+{
+    "name": "Glengoyne 25 Year",
+    "brand": "Glengoyne",
+    "distillery": "Glengoyne",
+    "styles": ["scotch_single_malt"],
+    "proof": 96,
+    "age": 25,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Twenty-five years in sherry casks. It is bottled at 96 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Knappogue Castle 21 Year",
+    "brand": "Knappogue Castle",
+    "distillery": "Knappogue Castle",
+    "styles": ["irish"],
+    "proof": 92,
+    "age": 21,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The oldest regular single malt from Knappogue Castle. It is bottled at 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

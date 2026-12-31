@@ -1,0 +1,12 @@
+{
+    "name": "Bowmore Aston Martin 21 Year",
+    "brand": "Bowmore",
+    "distillery": "Bowmore",
+    "styles": ["scotch_single_malt"],
+    "proof": 102.8,
+    "age": 21,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A yearly Islay malt made with the British sports car maker. It is bottled at 102.8 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/170342"]
+}

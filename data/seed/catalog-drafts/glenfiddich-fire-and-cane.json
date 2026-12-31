@@ -1,0 +1,12 @@
+{
+    "name": "Glenfiddich Fire & Cane",
+    "brand": "Glenfiddich",
+    "distillery": "Glenfiddich",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A smoky Glenfiddich finished in rum casks. It is 86 proof.",
+    "sources": ["https://whiskyadvocate.com/Glenfiddich-Fire-and-Cane-43"]
+}

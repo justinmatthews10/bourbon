@@ -1,0 +1,13 @@
+{
+    "name": "Buffalo Trace White Dog Wheated Mash",
+    "brand": "Buffalo Trace",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["american_whiskey"],
+    "proof": 114,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "The clear, unaged spirit that goes into the barrel for the distillery's wheated bourbons. It is bottled at 114 proof.",
+    "aliases": ["White Dog Wheat"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

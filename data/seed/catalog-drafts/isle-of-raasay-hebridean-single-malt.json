@@ -1,0 +1,12 @@
+{
+    "name": "Isle of Raasay Hebridean Single Malt",
+    "brand": "Isle of Raasay",
+    "distillery": "Isle of Raasay",
+    "styles": ["scotch_single_malt"],
+    "proof": 92.8,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A lightly smoky malt from the first legal distillery on Raasay, in a bottle that looks like the island's rock. It is bottled at 92.8 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

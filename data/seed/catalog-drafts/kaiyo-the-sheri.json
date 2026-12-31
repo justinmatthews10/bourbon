@@ -1,0 +1,13 @@
+{
+    "name": "Kaiyo The Sheri",
+    "brand": "Kaiyo",
+    "distillery": "sourced (Japan)",
+    "styles": ["japanese"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A malt finished in sweet sherry casks and mizunara oak. It is 92 proof.",
+    "aliases": ["Kaiyo PX Sherry"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

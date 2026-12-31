@@ -1,0 +1,12 @@
+{
+    "name": "Nc'nean Organic Single Malt",
+    "brand": "Nc'nean",
+    "distillery": "Nc'nean",
+    "styles": ["scotch_single_malt"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A young organic malt from the west coast in a bottle made of recycled glass. It is 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

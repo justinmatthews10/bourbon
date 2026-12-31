@@ -1,0 +1,12 @@
+{
+    "name": "Coalition Sauternes Barriques Rye",
+    "brand": "Coalition",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_rye"],
+    "proof": 94,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Kentucky rye finished in barrels that held Sauternes, a sweet white wine. It is 94 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

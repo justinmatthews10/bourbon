@@ -1,0 +1,13 @@
+{
+    "name": "Cedar Ridge Slipknot Anniversary Edition",
+    "brand": "Cedar Ridge",
+    "distillery": "Cedar Ridge",
+    "styles": ["american_whiskey"],
+    "proof": 103,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "An anniversary bottle of Slipknot's whiskey with an Iowa label. It is 103 proof.",
+    "aliases": ["Slipknot Anniversary Iowa"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

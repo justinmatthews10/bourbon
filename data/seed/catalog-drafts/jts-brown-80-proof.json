@@ -1,0 +1,12 @@
+{
+    "name": "J.T.S. Brown 80 Proof",
+    "brand": "J.T.S. Brown",
+    "distillery": "Heaven Hill",
+    "styles": ["straight_bourbon"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "The milder version of an old Kentucky brand that Paul Newman's character orders in The Hustler. It is bottled at 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

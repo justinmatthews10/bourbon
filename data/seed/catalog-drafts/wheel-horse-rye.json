@@ -1,0 +1,12 @@
+{
+    "name": "Wheel Horse Rye",
+    "brand": "Wheel Horse",
+    "distillery": "Green River Distilling",
+    "styles": ["straight_rye"],
+    "proof": 101,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "The good-value Kentucky rye from the same maker. It is bottled at 101 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

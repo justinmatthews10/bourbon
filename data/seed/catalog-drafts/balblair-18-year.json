@@ -1,0 +1,12 @@
+{
+    "name": "Balblair 18 Year",
+    "brand": "Balblair",
+    "distillery": "Balblair",
+    "styles": ["scotch_single_malt"],
+    "proof": 92,
+    "age": 18,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A Highland malt with a finish in Spanish oak casks. It is bottled at 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

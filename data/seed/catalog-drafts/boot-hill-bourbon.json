@@ -1,0 +1,12 @@
+{
+    "name": "Boot Hill Bourbon",
+    "brand": "Boot Hill",
+    "distillery": "Boot Hill Distillery",
+    "styles": ["bourbon"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Bourbon from Dodge City, Kansas, made with grain from the owners' farms. It is 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Amrut Bagheera",
+    "brand": "Amrut",
+    "distillery": "Amrut",
+    "styles": ["world_whisky"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "An Indian single malt finished in sherry casks and named for the panther in The Jungle Book. It is bottled at 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

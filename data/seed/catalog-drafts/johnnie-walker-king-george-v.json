@@ -1,0 +1,13 @@
+{
+    "name": "Johnnie Walker King George V",
+    "brand": "Johnnie Walker",
+    "distillery": "Johnnie Walker",
+    "styles": ["scotch_blended"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A step above Blue Label, made in the style of the blend the king's household ordered. It is bottled at 86 proof.",
+    "aliases": ["John Walker & Sons King George V"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

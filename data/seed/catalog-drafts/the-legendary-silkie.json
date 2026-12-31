@@ -1,0 +1,12 @@
+{
+    "name": "The Legendary Silkie",
+    "brand": "Silkie",
+    "distillery": "Sliabh Liag",
+    "styles": ["irish"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A blend from Donegal named for the seal people of Irish legend. It is bottled at 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

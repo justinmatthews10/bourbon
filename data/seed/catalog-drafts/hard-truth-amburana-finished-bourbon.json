@@ -1,0 +1,12 @@
+{
+    "name": "Hard Truth Amburana Finished Bourbon",
+    "brand": "Hard Truth",
+    "distillery": "Hard Truth Distilling",
+    "styles": ["bourbon", "single_barrel"],
+    "proof": 113,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Indiana bourbon finished in amburana, a Brazilian wood that tastes like gingerbread. It is bottled at 113 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

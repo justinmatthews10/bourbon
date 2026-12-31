@@ -1,0 +1,16 @@
+{
+    "name": "15 Stars Triple Cask",
+    "brand": "15 Stars",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["straight_bourbon"],
+    "proof": 105,
+    "age": 8,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Bourbon finished in three kinds of cask. The proof differs between releases.",
+    "releases": [
+        { "kind": "batch", "label": "I" },
+        { "kind": "batch", "label": "II", "proof": 103 }
+    ],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

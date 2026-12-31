@@ -1,0 +1,12 @@
+{
+    "name": "Bunnahabhain Stiùireadair",
+    "brand": "Bunnahabhain",
+    "distillery": "Bunnahabhain",
+    "styles": ["scotch_single_malt"],
+    "proof": 92.6,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "The easiest Bunnahabhain to afford. The name is Gaelic for helmsman. It is bottled at 92.6 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

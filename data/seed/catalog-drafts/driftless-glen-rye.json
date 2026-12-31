@@ -1,0 +1,12 @@
+{
+    "name": "Driftless Glen Rye",
+    "brand": "Driftless Glen",
+    "distillery": "Driftless Glen",
+    "styles": ["straight_rye"],
+    "proof": 96,
+    "age": 2,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Rye from Baraboo, Wisconsin. It is 96 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

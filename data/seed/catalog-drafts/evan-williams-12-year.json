@@ -1,0 +1,13 @@
+{
+    "name": "Evan Williams 12 Year",
+    "brand": "Evan Williams",
+    "distillery": "Heaven Hill",
+    "styles": ["straight_bourbon"],
+    "proof": 101,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A red-label Evan Williams made for Japan, also sold at the brand's shop in Louisville. It is bottled at 101 proof.",
+    "aliases": ["Evan Williams Red Label", "Evan Williams 12 Year Red Label"],
+    "sources": ["https://breakingbourbon.com/review/evan-williams-12-year-101-proof"]
+}

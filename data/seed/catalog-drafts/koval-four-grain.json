@@ -1,0 +1,12 @@
+{
+    "name": "Koval Four Grain",
+    "brand": "Koval",
+    "distillery": "Koval",
+    "styles": ["american_whiskey"],
+    "proof": 94,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Chicago whiskey made from oats, malted barley, rye and wheat. It is bottled at 94 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Fiddler Big Green Egg",
+    "brand": "Fiddler",
+    "distillery": "ASW Distillery",
+    "styles": ["bourbon"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A bourbon made with the Atlanta company behind the green ceramic grill. It is bottled at 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

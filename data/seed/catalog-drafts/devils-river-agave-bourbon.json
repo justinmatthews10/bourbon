@@ -1,0 +1,12 @@
+{
+    "name": "Devils River Agave Bourbon",
+    "brand": "Devils River",
+    "distillery": "Devils River Whiskey",
+    "styles": ["bourbon"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A San Antonio bourbon with a touch of agave. It is bottled at 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

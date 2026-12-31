@@ -1,0 +1,12 @@
+{
+    "name": "Straight Edge Bourbon",
+    "brand": "Straight Edge",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["bourbon"],
+    "proof": 84,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A bourbon finished in wine barrels from the winemaker Dave Phinney. It is bottled at 84 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

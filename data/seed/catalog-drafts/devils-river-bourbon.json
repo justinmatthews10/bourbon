@@ -1,0 +1,12 @@
+{
+    "name": "Devils River Bourbon",
+    "brand": "Devils River",
+    "distillery": "Devils River Whiskey",
+    "styles": ["bourbon"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A San Antonio bourbon named for a clear and remote Texas river. It is 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Ardbeg Anamorphic",
+    "brand": "Ardbeg",
+    "distillery": "Ardbeg",
+    "styles": ["scotch_single_malt"],
+    "proof": 96.4,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "An Ardbeg from casks with a scored inside, so the whisky meets more wood. It is bottled at 96.4 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

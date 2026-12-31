@@ -1,0 +1,12 @@
+{
+    "name": "Wild Turkey Jimmy Russell 70th Anniversary",
+    "brand": "Wild Turkey",
+    "distillery": "Wild Turkey",
+    "styles": ["straight_bourbon"],
+    "proof": 101,
+    "age": 8,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Eight-year-old 101 with a label for master distiller Jimmy Russell's seventy years at the distillery. It is bottled at 101 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

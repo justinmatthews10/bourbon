@@ -1,0 +1,12 @@
+{
+    "name": "Kilchoman Port Cask Matured",
+    "brand": "Kilchoman",
+    "distillery": "Kilchoman",
+    "styles": ["scotch_single_malt"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The smoky farm malt aged only in port casks. It is bottled at 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

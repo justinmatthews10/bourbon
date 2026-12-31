@@ -1,0 +1,12 @@
+{
+    "name": "E.H. Taylor 18 Year Marriage",
+    "brand": "E.H. Taylor",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon", "bottled_in_bond"],
+    "proof": 100,
+    "age": 18,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A one-time release that brought together eighteen-year-old bonded bourbons in one bottling. It is 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

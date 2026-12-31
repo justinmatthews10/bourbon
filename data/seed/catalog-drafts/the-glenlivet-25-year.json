@@ -1,0 +1,12 @@
+{
+    "name": "The Glenlivet 25 Year",
+    "brand": "The Glenlivet",
+    "distillery": "The Glenlivet",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": 25,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A twenty-five-year-old finished in sherry and cognac casks. It is bottled at 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

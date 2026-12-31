@@ -1,0 +1,13 @@
+{
+    "name": "Blanton's Special Reserve",
+    "brand": "Blanton's",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon", "single_barrel"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The mildest Blanton's, with a green label, made for shops outside the United States. It is bottled at 80 proof.",
+    "aliases": ["Blanton's Green"],
+    "sources": ["https://thewhiskeywash.com/whiskey-articles/blantons-explained-the-complete-guide-to-all-8-whiskeys/"]
+}

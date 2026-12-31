@@ -1,0 +1,12 @@
+{
+    "name": "The Clover Straight Bourbon",
+    "brand": "The Clover",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["straight_bourbon"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A bourbon that honors the golfer Bobby Jones. It is 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Driftless Glen Bourbon",
+    "brand": "Driftless Glen",
+    "distillery": "Driftless Glen",
+    "styles": ["bourbon"],
+    "proof": 96,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Bourbon from Baraboo, Wisconsin, in the hilly part of the state the glaciers missed. It is bottled at 96 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

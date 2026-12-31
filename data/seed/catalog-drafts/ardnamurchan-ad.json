@@ -1,0 +1,13 @@
+{
+    "name": "Ardnamurchan AD/",
+    "brand": "Ardnamurchan",
+    "distillery": "Ardnamurchan",
+    "styles": ["scotch_single_malt"],
+    "proof": 93.6,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A young malt from the far west coast that prints its full recipe behind a code on the bottle. It is 93.6 proof.",
+    "aliases": ["Ardnamurchan Single Malt"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

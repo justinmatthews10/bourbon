@@ -1,0 +1,12 @@
+{
+    "name": "Lux Row Small Batch PX Sherry Finish",
+    "brand": "Lux Row",
+    "distillery": "Lux Row",
+    "styles": ["straight_bourbon", "small_batch"],
+    "proof": 112,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Lux Row bourbon finished in sweet Pedro Ximénez sherry casks. It is 112 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

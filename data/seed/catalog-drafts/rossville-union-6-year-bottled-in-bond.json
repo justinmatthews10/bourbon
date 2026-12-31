@@ -1,0 +1,12 @@
+{
+    "name": "Rossville Union 6 Year Bottled in Bond",
+    "brand": "Rossville Union",
+    "distillery": "Ross & Squibb (MGP)",
+    "styles": ["straight_rye", "bottled_in_bond"],
+    "proof": 100,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "The bonded rye in the Rossville Union range. It is bottled at 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Barrell Gray Label Bourbon",
+    "brand": "Barrell Craft Spirits",
+    "distillery": "sourced (several distilleries)",
+    "styles": ["bourbon", "cask_strength"],
+    "proof": 110,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "An older and more expensive line from Barrell, with a plain gray label. It is bottled at 110 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Port Askaig 110 Proof",
+    "brand": "Port Askaig",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["scotch_single_malt"],
+    "proof": 110,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A stronger smoky malt from an unnamed Islay distillery. It is 110 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

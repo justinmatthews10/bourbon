@@ -1,0 +1,12 @@
+{
+    "name": "Doc Holliday 7 Year",
+    "brand": "Doc Holliday",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["bourbon"],
+    "proof": 118,
+    "age": 7,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A strong seven-year-old bourbon named for the gunfighting dentist. It is bottled at 118 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

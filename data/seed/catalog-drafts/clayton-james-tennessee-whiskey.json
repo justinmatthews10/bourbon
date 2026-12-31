@@ -1,0 +1,12 @@
+{
+    "name": "Clayton James Tennessee Whiskey",
+    "brand": "Clayton James",
+    "distillery": "sourced (Tennessee)",
+    "styles": ["tennessee"],
+    "proof": 90,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A four-year-old Tennessee whiskey. It is 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

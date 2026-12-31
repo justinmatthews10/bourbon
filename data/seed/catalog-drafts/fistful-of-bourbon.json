@@ -1,0 +1,12 @@
+{
+    "name": "Fistful of Bourbon",
+    "brand": "Fistful of Bourbon",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["straight_bourbon"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A blend of five straight bourbons with a label out of a spaghetti western. It is bottled at 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

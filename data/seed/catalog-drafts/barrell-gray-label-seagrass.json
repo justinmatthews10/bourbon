@@ -1,0 +1,12 @@
+{
+    "name": "Barrell Gray Label Seagrass",
+    "brand": "Barrell Craft Spirits",
+    "distillery": "sourced (several distilleries)",
+    "styles": ["rye_whiskey", "cask_strength"],
+    "proof": 128,
+    "age": 19,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The gray label version of Seagrass, made with older whiskey. It is bottled at 128 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

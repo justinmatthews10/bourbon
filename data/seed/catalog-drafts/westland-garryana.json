@@ -1,0 +1,13 @@
+{
+    "name": "Westland Garryana",
+    "brand": "Westland",
+    "distillery": "Westland",
+    "styles": ["american_single_malt"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A yearly Seattle single malt that uses barrels made from rare Oregon oak. It is 100 proof.",
+    "releases": [{ "kind": "batch", "label": "Edition 9" }],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

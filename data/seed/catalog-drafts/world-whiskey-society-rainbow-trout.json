@@ -1,0 +1,13 @@
+{
+    "name": "World Whiskey Society Rainbow Trout",
+    "brand": "World Whiskey Society",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["bourbon"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Bourbon in a ceramic bottle shaped and painted like a rainbow trout. It is 80 proof.",
+    "aliases": ["Wild Clay Collective Rainbow Trout"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

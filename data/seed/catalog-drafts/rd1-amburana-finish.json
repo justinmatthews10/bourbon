@@ -1,0 +1,12 @@
+{
+    "name": "RD1 Amburana Finish",
+    "brand": "RD1",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["bourbon"],
+    "proof": 110,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The Lexington bourbon finished with amburana, a Brazilian wood that tastes like gingerbread. It is bottled at 110 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

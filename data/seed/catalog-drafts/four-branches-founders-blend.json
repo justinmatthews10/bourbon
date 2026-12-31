@@ -1,0 +1,12 @@
+{
+    "name": "Four Branches Founder's Blend",
+    "brand": "Four Branches",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon"],
+    "proof": 96,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A bourbon from four veterans, one from each of four branches of the military. It is bottled at 96 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

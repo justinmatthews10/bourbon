@@ -1,0 +1,17 @@
+{
+    "name": "Glengoyne Legacy Series",
+    "brand": "Glengoyne",
+    "distillery": "Glengoyne",
+    "styles": ["scotch_single_malt"],
+    "proof": 96,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A three-part series about people from the distillery's past. It is 96 proof.",
+    "releases": [
+        { "kind": "batch", "label": "Chapter One" },
+        { "kind": "batch", "label": "Chapter Two" },
+        { "kind": "batch", "label": "Chapter Three" }
+    ],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

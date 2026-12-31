@@ -1,0 +1,12 @@
+{
+    "name": "Middle West Wheat Whiskey",
+    "brand": "Middle West",
+    "distillery": "Middle West Spirits",
+    "styles": ["wheat_whiskey"],
+    "proof": 92,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A wheat whiskey from Columbus, Ohio. It is bottled at 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

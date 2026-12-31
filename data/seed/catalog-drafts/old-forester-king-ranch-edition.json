@@ -1,0 +1,21 @@
+{
+    "name": "Old Forester King Ranch Edition",
+    "brand": "Old Forester",
+    "distillery": "Old Forester",
+    "styles": ["straight_bourbon"],
+    "proof": 105,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A bourbon made with the King Ranch in Texas and filtered through mesquite charcoal from the ranch. It is bottled at 105 proof.",
+    "aliases": ["Old Forester King Ranch"],
+    "releases": [
+        { "kind": "year", "label": "2022" },
+        { "kind": "year", "label": "2023" },
+        { "kind": "year", "label": "2025" }
+    ],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/183158",
+        "https://www.oldforester.com/products/old-forester-king-ranch-edition"
+    ]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Jameson Triple Triple",
+    "brand": "Jameson",
+    "distillery": "Midleton",
+    "styles": ["irish"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Jameson aged in three kinds of cask, including chestnut. It is bottled at 80 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178632", "https://data.iowa.gov/catalog/dataset/1029"]
+}

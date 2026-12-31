@@ -1,0 +1,12 @@
+{
+    "name": "Bird Dog Kentucky Straight Bourbon",
+    "brand": "Bird Dog",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon"],
+    "proof": 84,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "The plain bourbon from a brand better known for flavored whiskey. It is bottled at 84 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Penelope Rio",
+    "brand": "Penelope",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_bourbon"],
+    "proof": 98,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Bourbon finished in honey barrels and in amburana, a Brazilian wood that tastes like gingerbread. It is 98 proof.",
+    "aliases": ["Penelope Cooper Series Rio"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

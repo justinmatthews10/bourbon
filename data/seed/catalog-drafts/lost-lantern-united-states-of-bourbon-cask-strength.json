@@ -1,0 +1,12 @@
+{
+    "name": "Lost Lantern United States of Bourbon Cask Strength",
+    "brand": "Lost Lantern",
+    "distillery": "sourced (several distilleries)",
+    "styles": ["bourbon", "cask_strength"],
+    "proof": 123,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The blend of craft bourbons with no water added. It is 123 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

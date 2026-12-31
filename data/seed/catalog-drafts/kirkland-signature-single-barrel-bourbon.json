@@ -1,0 +1,12 @@
+{
+    "name": "Kirkland Signature Single Barrel Bourbon",
+    "brand": "Kirkland Signature",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["straight_bourbon", "single_barrel"],
+    "proof": 120,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Costco's strong single barrel bourbon. It is bottled at 120 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

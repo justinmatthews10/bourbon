@@ -280,7 +280,7 @@ async fn story_7_13_every_real_price_finds_its_whiskey(app: Application) -> lara
     app.command("catalog:prices 2026-12-01")
         .await
         .assert_successful()
-        .assert_output_contains("Loaded 600. Already up to date: 0. Skipped: 0. Not found: 0.");
+        .assert_output_contains("Loaded 1726. Already up to date: 0. Skipped: 0. Not found: 0.");
     let day = date(2026, 12, 1);
     assert_eq!(price_of("Buffalo Trace").await?, price("27.00", day));
     assert_eq!(price_of("Green Spot").await?, price("85.71", day));

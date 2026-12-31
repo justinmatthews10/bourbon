@@ -1,0 +1,12 @@
+{
+    "name": "Yellowstone 6 Year Small Batch",
+    "brand": "Yellowstone",
+    "distillery": "Limestone Branch",
+    "styles": ["straight_bourbon", "small_batch"],
+    "proof": 107,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A stronger, older partner to Yellowstone Select. It is 107 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

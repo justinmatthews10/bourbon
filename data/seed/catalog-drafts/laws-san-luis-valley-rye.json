@@ -1,0 +1,12 @@
+{
+    "name": "Laws San Luis Valley Rye",
+    "brand": "Laws",
+    "distillery": "Laws Whiskey House",
+    "styles": ["straight_rye"],
+    "proof": 95,
+    "age": 3,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Denver rye made from an heirloom grain grown high in the San Luis Valley. It is 95 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

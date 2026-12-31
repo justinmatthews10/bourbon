@@ -1,0 +1,12 @@
+{
+    "name": "The Deveron 12 Year",
+    "brand": "The Deveron",
+    "distillery": "Macduff",
+    "styles": ["scotch_single_malt"],
+    "proof": 80,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A light Highland malt from the coast, made at the Macduff distillery. It is 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Redneck Riviera Whiskey",
+    "brand": "Redneck Riviera",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["american_whiskey"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A cheap blend from John Rich of the country duo Big & Rich. It is bottled at 80 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/188294", "https://data.iowa.gov/catalog/dataset/1029"]
+}

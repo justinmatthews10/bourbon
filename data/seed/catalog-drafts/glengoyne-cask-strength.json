@@ -1,0 +1,12 @@
+{
+    "name": "Glengoyne Cask Strength",
+    "brand": "Glengoyne",
+    "distillery": "Glengoyne",
+    "styles": ["scotch_single_malt", "cask_strength"],
+    "proof": 119,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The unpeated Highland malt with no water added. It is bottled at 119 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

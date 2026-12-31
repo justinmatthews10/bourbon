@@ -1,0 +1,12 @@
+{
+    "name": "Kavalan King Car Conductor",
+    "brand": "Kavalan",
+    "distillery": "Kavalan",
+    "styles": ["world_whisky"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A Taiwanese single malt named for the company that owns the distillery. It is bottled at 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

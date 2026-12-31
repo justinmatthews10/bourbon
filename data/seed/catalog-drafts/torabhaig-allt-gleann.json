@@ -1,0 +1,12 @@
+{
+    "name": "Torabhaig Allt Gleann",
+    "brand": "Torabhaig",
+    "distillery": "Torabhaig",
+    "styles": ["scotch_single_malt"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A smoky malt from the second legal distillery ever on the Isle of Skye. It is bottled at 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

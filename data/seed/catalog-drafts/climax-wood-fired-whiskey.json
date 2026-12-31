@@ -1,0 +1,13 @@
+{
+    "name": "Climax Wood-Fired Whiskey",
+    "brand": "Climax",
+    "distillery": "Belmont Farm",
+    "styles": ["american_whiskey"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A whiskey rested on toasted oak and maple, from Tim Smith of the TV show Moonshiners. It is bottled at 90 proof.",
+    "aliases": ["Tim Smith's Climax Wood Fired"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

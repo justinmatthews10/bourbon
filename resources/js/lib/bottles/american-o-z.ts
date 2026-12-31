@@ -1,6 +1,7 @@
 import {
     amber,
     black,
+    blue,
     brown,
     cream,
     dark,
@@ -8,6 +9,7 @@ import {
     green,
     look,
     navy,
+    orange,
     pale,
     red,
     silver,
@@ -15,11 +17,15 @@ import {
     white,
     wine,
     wood,
+    yellow,
     type Looks,
 } from './look';
 
 /** American whiskeys, Orphan Barrel to Yellowstone. */
 export const americanOToZ: Looks = {
+    'Old Weston': [look('squat', 'cork', wood, 'panel', cream, brown, pale)],
+    'Ole Smoky': [look('apothecary', 'cap', silver, 'panel', cream, black)],
+    'Oregon Spirit': [look('round', 'cork', wood, 'panel', cream, green)],
     'Orphan Barrel': [
         look('square', 'cork', black, 'panel', '#2f4a35', '#e0b968'),
         { 'Orphan Barrel Night Sage 25 Year': { paper: '#3b2f55', ink: '#d9cfe6', whiskey: dark } },
@@ -33,6 +39,7 @@ export const americanOToZ: Looks = {
     ],
     "Parker's Heritage": [look('squat', 'cork', black, 'strip', navy, '#d9b566', dark)],
     Peerless: [look('faceted', 'cork', silver, 'slanted', cream, wine), { 'Peerless Rye': { ink: green } }],
+    'Peg Leg Porker': [look('tall', 'cork', black, 'panel', black, '#ff7a6b')],
     Penelope: [
         look('column', 'cork', wood, 'band', white, gold, pale),
         {
@@ -42,9 +49,22 @@ export const americanOToZ: Looks = {
             'Penelope Rye': { paper: '#3d6a52', ink: cream },
             'Penelope Wheated': { paper: '#e7cf8d', ink: brown },
             'Penelope American Light Whiskey': { paper: '#9fc3d6', ink: navy, whiskey: '#e3b75a' },
+            'Penelope Rosé Cask Finish': { paper: '#efb9b8', ink: wine },
+            'Penelope Architects of Golf': { paper: green, ink: cream },
+            'Penelope Rio': { paper: '#2d7f83', ink: cream },
+            'Penelope Valencia': { paper: orange, ink: cream },
+            'Penelope Riviera': { paper: '#9cc7d8', ink: navy },
+            'Penelope Tokaji': { paper: yellow, ink: brown },
         },
     ],
     Pikesville: [look('square', 'cork', '#26352a', 'panel', '#d6d3a5', '#24402b')],
+    'Pine Bluffs': [look('square', 'cork', black, 'panel', cream, green, pale)],
+    Pinhook: [look('tall', 'wax', orange, 'panel', white, navy)],
+    "Prichard's": [look('round', 'cork', wood, 'panel', cream, brown)],
+    'Pride of Anderson County': [look('tall', 'cork', black, 'panel', cream, wine, dark)],
+    'Punchers Chance': [look('square', 'cork', red, 'panel', black, '#ff7a6b')],
+    'Pursuit United': [look('tapered', 'cork', black, 'panel', cream, navy)],
+    'Quality House': [look('tall', 'cap', red, 'panel', white, red, pale)],
     'Rabbit Hole': [
         look('tapered', 'cork', black, 'slanted', '#24508f', white, pale),
         {
@@ -53,10 +73,15 @@ export const americanOToZ: Looks = {
             'Rabbit Hole Dareringer': { paper: '#7a2346', whiskey: amber },
         },
     ],
+    'Rare Character': [look('tall', 'wax', black, 'panel', black, gold, dark)],
     'Rare Hare': [look('decanter', 'ball', gold, 'printed', white, '#f1d9a0', dark)],
+    RD1: [look('decanter', 'cork', black, 'panel', black, cream)],
     Rebel: [
         look('tall', 'cap', black, 'panel', '#a92427', white),
-        { 'Rebel 10 Year Single Barrel': { shape: 'dumpy', top: 'cork', paper: black, ink: gold, whiskey: dark } },
+        {
+            'Rebel 10 Year Single Barrel': { shape: 'dumpy', top: 'cork', paper: black, ink: gold, whiskey: dark },
+            'Rebel Kyle Busch Edition': { paper: yellow, ink: black },
+        },
     ],
     Redemption: [
         look('apothecary', 'cork', black, 'panel', '#8a3a24', cream, pale),
@@ -66,6 +91,7 @@ export const americanOToZ: Looks = {
             'Redemption Wheated Bourbon': { paper: '#c49a45', ink: black },
         },
     ],
+    'Redneck Riviera': [look('square', 'cap', red, 'panel', white, red)],
     'Redwood Empire': [
         look('squat', 'cork', wood, 'arch', '#d8c9a3', '#5a2a1c'),
         {
@@ -76,12 +102,28 @@ export const americanOToZ: Looks = {
     ],
     Remus: [
         look('square', 'cork', black, 'full', '#23201e', '#d5b36a'),
-        { 'George Remus Straight Bourbon': { paper: '#e9dcbc', ink: black } },
+        {
+            'George Remus Straight Bourbon': { paper: '#e9dcbc', ink: black },
+            'Remus Gatsby Reserve': { topColor: gold, paper: black, ink: gold, whiskey: dark },
+            'Remus Babe Ruth Reserve': { topColor: navy, paper: white, ink: navy },
+            'Remus Lou Gehrig Reserve': { topColor: navy, paper: cream, ink: navy },
+        },
     ],
-    Rittenhouse: [look('tall', 'cap', black, 'panel', '#7a1f1f', '#e8c98a')],
+    Reservoir: [look('dumpy', 'cork', black, 'panel', cream, black, dark)],
+    Resilient: [look('tall', 'cork', black, 'panel', cream, black, dark)],
+    Resurgens: [look('cylinder', 'cork', black, 'panel', cream, wine, pale)],
+    Revelton: [look('round', 'cork', black, 'panel', cream, blue)],
+    "Rieger's": [look('apothecary', 'cork', black, 'panel', cream, black)],
+    Rittenhouse: [
+        look('tall', 'cap', black, 'panel', '#7a1f1f', '#e8c98a'),
+        {
+            'Rittenhouse 10 Year America 250th Edition': { topColor: navy, paper: cream, ink: navy },
+        },
+    ],
     'Rock Hill Farms': [look('decanter', 'ball', '#cfd6da', 'printed', white, '#f0dcb0')],
     'Rossville Union': [look('flask', 'cork', black, 'panel', '#2b2522', tan)],
     "Rowan's Creek": [look('long', 'dip', '#7a2a1c', 'full', '#e6cfa0', '#6b2a1a')],
+    "Ruddell's Mill": [look('tall', 'cork', black, 'panel', cream, brown)],
     "Russell's Reserve": [
         look('dumpy', 'cork', '#4b3a30', 'band', '#ece0c2', red),
         {
@@ -97,8 +139,11 @@ export const americanOToZ: Looks = {
         {
             'Sagamore Spirit Cask Strength Rye': { topColor: black, paper: '#26262a', ink: white, whiskey: dark },
             'Sagamore Spirit Double Oak Rye': { topColor: '#a5642c', paper: '#c98f4f' },
+            'Sagamore Spirit 8 Year America 250th Edition': { topColor: navy, ink: red },
         },
     ],
+    'Sam Houston': [look('flask', 'cork', brown, 'panel', cream, brown)],
+    'Savage & Cooke': [look('tall', 'wax', black, 'panel', cream, black)],
     Sazerac: [
         look('tall', 'cap', '#efe3c3', 'printed', white, '#fbe9bd'),
         {
@@ -138,11 +183,17 @@ export const americanOToZ: Looks = {
         },
     ],
     "Shenk's": [look('long', 'cork', '#d99a34', 'band', '#efe0bb', '#8a4a1c')],
+    Silverbelly: [look('square', 'cork', silver, 'panel', silver, black)],
+    SirDavis: [look('faceted', 'cork', black, 'printed', white, black)],
+    'Slaughter House': [look('tall', 'cork', black, 'panel', cream, red)],
     'Smoke Wagon': [
         look('slim', 'cap', black, 'full', '#24211f', '#e6d3a8'),
         {
             'Smoke Wagon Small Batch': { paper: '#7a2420' },
             'Smoke Wagon Uncut Unfiltered': { paper: '#1f3a5a', whiskey: dark },
+            'Smoke Wagon Halloween Edition': { topColor: orange, ink: orange },
+            'Smoke Wagon Christmas Edition': { topColor: red, ink: '#7fc79a' },
+            'Smoke Wagon America Edition': { topColor: navy, ink: '#ff7a6b' },
         },
     ],
     'Smooth Ambler': [
@@ -152,6 +203,7 @@ export const americanOToZ: Looks = {
             'Smooth Ambler Contradiction': { paper: '#33485a', ink: cream },
         },
     ],
+    'Southern Star': [look('square', 'cork', black, 'panel', white, navy)],
     Stagg: [
         look('dumpy', 'cork', '#8f9296', 'band', '#26211f', white, dark),
         {
@@ -165,18 +217,22 @@ export const americanOToZ: Looks = {
             },
         },
     ],
+    'Star Hill Farm': [look('tapered', 'cork', wood, 'panel', cream, green)],
     Starlight: [look('square', 'cork', wood, 'panel', '#2c3a4f', cream)],
     Stellum: [
         look('column', 'cork', '#26262a', 'band', '#e4ddcf', '#33363d'),
         { 'Stellum Single Barrel Rye': { paper: '#33463d', ink: '#e4ddcf' } },
     ],
+    'St. George': [look('apothecary', 'cork', wood, 'panel', cream, black, pale)],
     'Still Austin': [
         look('cylinder', 'cork', wood, 'full', '#d9663a', cream),
         {
             'Still Austin The Artist': { paper: '#3a7f86' },
             'Still Austin Cask Strength Bourbon': { paper: '#8a2a3a', whiskey: dark },
+            'Still Austin Cask Strength Bourbon Ceramic Edition': { label: 'printed', whiskey: white, ink: navy },
         },
     ],
+    'Straight Edge': [look('tall', 'cork', black, 'panel', white, black)],
     "Stranahan's": [
         look('column', 'cap', '#b9bcc0', 'slanted', '#e3b43c', black),
         {
@@ -184,7 +240,19 @@ export const americanOToZ: Looks = {
             "Stranahan's Sherry Cask": { topColor: '#7a2a35', paper: '#7a2a35', ink: cream, whiskey: '#8d2f1b' },
         },
     ],
+    'Sunny Brook': [look('flask', 'cap', navy, 'panel', cream, navy, pale)],
     'Swear Jar': [look('apothecary', 'cork', black, 'panel', '#d6b25e', black)],
+    'Sweetens Cove': [look('decanter', 'cork', wood, 'panel', white, green, dark)],
+    Tattersall: [look('round', 'cork', black, 'panel', white, black, pale)],
+    'The Clover': [look('square', 'cork', green, 'panel', white, green)],
+    'The Senator': [look('tall', 'cork', black, 'panel', cream, black, pale)],
+    'The Wiseman': [look('square', 'cork', black, 'panel', cream, black)],
+    Tommyrotter: [look('round', 'cork', black, 'panel', cream, black)],
+    "Tom's Town": [look('decanter', 'cork', black, 'panel', black, gold)],
+    'Traverse City Whiskey Co.': [look('round', 'cork', wood, 'panel', cream, black)],
+    "Tumblin' Dice": [look('tall', 'wax', red, 'panel', black, '#ff7a6b', dark)],
+    'Turkey Tom': [look('squat', 'cork', brown, 'printed', white, cream)],
+    'T.W. Samuels': [look('tall', 'cap', red, 'band', cream, black)],
     TX: [
         look('squat', 'cork', '#7a5a3c', 'printed', white, '#fbe6bd'),
         { 'TX Blended Whiskey': { topColor: '#b99a72', whiskey: pale } },
@@ -194,13 +262,19 @@ export const americanOToZ: Looks = {
         {
             'Templeton Rye 6 Year': { paper: '#2b3a44', ink: cream },
             'Templeton Rye 10 Year': { paper: '#26221f', ink: gold, whiskey: dark },
+            'Templeton America 250 Bourbon': { topColor: navy, ink: navy },
         },
     ],
     'Ten High': [look('tall', 'cap', black, 'panel', '#1c1c1e', white)],
     'Thomas S. Moore': [look('column', 'cork', black, 'full', '#241d1f', '#d19a5a', '#9a321b')],
     Tincup: [look('faceted', 'cap', '#c3c6c9', 'panel', '#e8dfc9', '#7a2a1c'), { 'Tincup Rye': { ink: '#2f6a45' } }],
     'Town Branch': [look('squat', 'cork', black, 'printed', white, cream)],
-    Traveller: [look('slim', 'cork', '#e6dcc6', 'band', white, '#7a2a1c')],
+    Traveller: [
+        look('slim', 'cork', '#e6dcc6', 'band', white, '#7a2a1c'),
+        {
+            'Traveller MLB Edition': { paper: white, ink: navy },
+        },
+    ],
     'Uncle Nearest': [
         look('square', 'cork', black, 'arch', '#1d1b1a', '#d9b566'),
         {
@@ -224,6 +298,13 @@ export const americanOToZ: Looks = {
         { 'Very Old Barton 86 Proof': { paper: '#efe2c4', ink: black } },
     ],
     'Virgin Bourbon': [look('tall', 'cap', '#a5642c', 'panel', '#efe0bb', '#8a2a1c')],
+    Watershed: [look('square', 'cork', wood, 'panel', cream, blue)],
+    "Wathen's": [look('flask', 'cork', black, 'panel', cream, black)],
+    'W.B. Saffell': [look('flask', 'cork', black, 'panel', cream, wine, dark)],
+    Westland: [look('column', 'cork', navy, 'panel', navy, cream)],
+    'Wheel Horse': [look('round', 'cork', wood, 'panel', cream, red)],
+    'Whiskey Jypsi': [look('square', 'cork', black, 'panel', black, gold)],
+    'Whiskey Row': [look('tall', 'cork', black, 'panel', cream, black)],
     'W.L. Weller': [
         look('tall', 'cap', gold, 'arch', green, '#ecd9a3'),
         {
@@ -268,6 +349,25 @@ export const americanOToZ: Looks = {
                 ink: silver,
                 whiskey: dark,
             },
+            'WhistlePig Piggybank 10 Year Rye': {
+                shape: 'squat',
+                top: 'cork',
+                topColor: wood,
+                label: 'printed',
+                ink: wine,
+                whiskey: '#e79aa8',
+            },
+            'WhistlePig Piggybank Red White and Blue': {
+                shape: 'squat',
+                top: 'cork',
+                topColor: red,
+                label: 'printed',
+                ink: white,
+                whiskey: blue,
+            },
+            'WhistlePig PiggyBack Rye Formula 1 Edition': { paper: red, ink: white },
+            'WhistlePig PiggyBack Rye Stake F1 Team Edition': { paper: black, ink: '#3fcf5a' },
+            'WhistlePig PiggyBack Bourbon Barstool Sports Edition': { paper: white, ink: black },
         },
     ],
     'Widow Jane': [look('column', 'cork', black, 'full', '#e9dcbd', black)],
@@ -306,6 +406,14 @@ export const americanOToZ: Looks = {
                 ink: '#f3d9a0',
                 whiskey: dark,
             },
+            'Wild Turkey Austin Nichols Archives Gold Foil': { topColor: gold, paper: gold, ink: brown, whiskey: dark },
+            'Wild Turkey Jimmy Russell 70th Anniversary': {
+                topColor: gold,
+                paper: black,
+                ink: '#f3d98b',
+                whiskey: dark,
+            },
+            'Wild Turkey Generations': { shape: 'squat', top: 'cork', topColor: wood, ink: gold, whiskey: dark },
         },
     ],
     'Wilderness Trail': [
@@ -348,13 +456,53 @@ export const americanOToZ: Looks = {
                 topColor: '#4a2c1a',
                 whiskey: dark,
             },
+            'Woodford Reserve Kentucky Derby Edition': {
+                top: 'cork',
+                topColor: '#d8477b',
+                label: 'panel',
+                paper: '#f3c7cf',
+                ink: '#1f5c3d',
+            },
+            'Woodford Reserve Holiday Edition': {
+                topColor: '#7a1f2c',
+                label: 'panel',
+                paper: '#23422d',
+                ink: '#f0dcae',
+            },
+            'Woodford Reserve Baccarat Edition': {
+                shape: 'decanter',
+                top: 'ball',
+                topColor: '#d9dde0',
+                label: 'printed',
+                paper: gold,
+                ink: white,
+            },
+            'Woodford Reserve Double Oaked Rye': { topColor: '#3f5a3c', paper: '#3f5a3c', ink: cream, whiskey: dark },
+            'Woodford Reserve Barrel Strength Rye': { topColor: '#2b3f55', paper: '#1f1c1b', ink: cream },
         },
     ],
     Woodinville: [
         look('square', 'cork', wood, 'panel', '#b98d4c', '#2b1a10'),
         { 'Woodinville Straight Rye': { paper: '#7f8f62' } },
     ],
-    'Wyoming Whiskey': [look('cylinder', 'cork', white, 'panel', white, '#a5342a')],
+    'Woody Creek': [look('cylinder', 'cork', silver, 'panel', white, black)],
+    'World Whiskey Society': [
+        look('flask', 'cork', wood, 'printed', white, brown),
+        {
+            'World Whiskey Society Rainbow Trout': { shape: 'slim', whiskey: '#c98a86', ink: brown },
+            'World Whiskey Society Buttery Brown Trout': { shape: 'slim', whiskey: '#a8803f', ink: white },
+            'World Whiskey Society Deer Head': { shape: 'squat', whiskey: brown, ink: cream },
+        },
+    ],
+    'Wyoming Whiskey': [
+        look('cylinder', 'cork', white, 'panel', white, '#a5342a'),
+        {
+            'Wyoming Whiskey National Parks': { paper: '#5f7f4c', ink: cream },
+            'Wyoming Whiskey Great Smoky Mountains': { paper: '#5a7c93', ink: cream },
+            'Wyoming Whiskey Buffalo Bill Cody': { paper: tan, ink: brown },
+        },
+    ],
+    'Yellow Rose': [look('square', 'cork', yellow, 'panel', cream, black)],
     Yellowstone: [
         look('long', 'cork', '#c9a14a', 'band', '#e9d6a4', brown),
         {
@@ -367,6 +515,7 @@ export const americanOToZ: Looks = {
                 whiskey: dark,
             },
             'Yellowstone American Single Malt': { paper: '#7a8f9a', ink: white, whiskey: pale },
+            'Yellowstone 7 Year America 250th Edition': { topColor: navy, ink: navy },
         },
     ],
 };

@@ -1,0 +1,12 @@
+{
+    "name": "Koval Oat",
+    "brand": "Koval",
+    "distillery": "Koval",
+    "styles": ["american_whiskey"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Chicago whiskey made only from oats. It is bottled at 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

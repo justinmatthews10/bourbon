@@ -1,0 +1,12 @@
+{
+    "name": "Hell-Cat Maggie",
+    "brand": "Hell-Cat Maggie",
+    "distillery": "sourced (Ireland)",
+    "styles": ["irish"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A blend named for a fighter in New York's old Five Points gangs. It is bottled at 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

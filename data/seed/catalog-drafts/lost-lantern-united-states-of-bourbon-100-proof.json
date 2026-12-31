@@ -1,0 +1,12 @@
+{
+    "name": "Lost Lantern United States of Bourbon 100 Proof",
+    "brand": "Lost Lantern",
+    "distillery": "sourced (several distilleries)",
+    "styles": ["bourbon"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A blend of bourbons from small distilleries all over the country. It is bottled at 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

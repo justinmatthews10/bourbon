@@ -1,0 +1,15 @@
+{
+    "name": "Teeling Notre Dame Edition",
+    "brand": "Teeling",
+    "distillery": "Teeling",
+    "styles": ["irish"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Teeling Small Batch with a University of Notre Dame label. It is bottled at 92 proof.",
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://whiskyadvocate.com/Teeling-X-Notre-Dame-Small-Batch-46"
+    ]
+}

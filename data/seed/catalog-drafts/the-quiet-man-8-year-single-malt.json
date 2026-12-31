@@ -1,0 +1,12 @@
+{
+    "name": "The Quiet Man 8 Year Single Malt",
+    "brand": "The Quiet Man",
+    "distillery": "sourced (Ireland)",
+    "styles": ["irish"],
+    "proof": 80,
+    "age": 8,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "The single malt version of the Derry whiskey. It is 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

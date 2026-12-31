@@ -1,0 +1,13 @@
+{
+    "name": "Rittenhouse 10 Year America 250th Edition",
+    "brand": "Rittenhouse",
+    "distillery": "Heaven Hill",
+    "styles": ["straight_rye", "bottled_in_bond"],
+    "proof": 100,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "An older bonded Rittenhouse made for the 250th birthday of the United States. It is bottled at 100 proof.",
+    "releases": [{ "kind": "year", "label": "2026" }],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/185767", "https://data.iowa.gov/catalog/dataset/1029"]
+}

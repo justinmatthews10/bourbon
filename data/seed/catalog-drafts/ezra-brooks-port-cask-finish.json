@@ -1,0 +1,12 @@
+{
+    "name": "Ezra Brooks Port Cask Finish",
+    "brand": "Ezra Brooks",
+    "distillery": "Lux Row",
+    "styles": ["bourbon"],
+    "proof": 99,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "The 99 proof Ezra Brooks finished in port wine casks.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

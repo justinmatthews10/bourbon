@@ -1,0 +1,12 @@
+{
+    "name": "Amrut Kadhambam",
+    "brand": "Amrut",
+    "distillery": "Amrut",
+    "styles": ["world_whisky"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "An Indian single malt finished in rum, sherry and brandy casks. The name means mixture in Tamil. It is 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Barrell Cask Finish Series Amburana",
+    "brand": "Barrell Craft Spirits",
+    "distillery": "sourced (several distilleries)",
+    "styles": ["bourbon", "cask_strength"],
+    "proof": 116,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Cask strength bourbon finished in amburana, a Brazilian wood that tastes like gingerbread. It is bottled at 116 proof.",
+    "aliases": ["Barrell Amburana"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Baker's 13 Year",
+    "brand": "Baker's",
+    "distillery": "Jim Beam",
+    "styles": ["straight_bourbon", "single_barrel"],
+    "proof": 107,
+    "age": 13,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A limited Baker's with almost twice the age of the regular one. It is 107 proof.",
+    "sources": ["https://whiskyadvocate.com/bakers-single-barrel-larceny-barrel-proof-whiskey-whisky/"]
+}

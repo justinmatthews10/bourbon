@@ -1,0 +1,12 @@
+{
+    "name": "Compass Box The Spice Tree",
+    "brand": "Compass Box",
+    "distillery": "Compass Box",
+    "styles": ["scotch_blended"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A malt blend aged in casks with new French oak heads. The first try used loose staves and was banned. It is 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

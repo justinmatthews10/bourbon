@@ -1,0 +1,12 @@
+{
+    "name": "Fox & Oden Straight Bourbon",
+    "brand": "Fox & Oden",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["straight_bourbon"],
+    "proof": 99,
+    "age": 8,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "An older bourbon blend from a Michigan company. It is 99 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

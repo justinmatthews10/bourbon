@@ -1,0 +1,13 @@
+{
+    "name": "Traveller MLB Edition",
+    "brand": "Traveller",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["american_whiskey"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "The regular Traveller blend with a baseball label for the All-Star Game. It is 90 proof.",
+    "aliases": ["Traveller All-Star Game"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

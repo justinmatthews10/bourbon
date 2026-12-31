@@ -1,0 +1,13 @@
+{
+    "name": "Penelope Madagascar",
+    "brand": "Penelope",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_bourbon"],
+    "proof": 99,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Part of the Cooper Series, which gives Penelope bourbon unusual cask finishes. It is 99 proof.",
+    "aliases": ["Penelope Cooper Series Madagascar"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186457", "https://data.iowa.gov/catalog/dataset/1029"]
+}

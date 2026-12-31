@@ -1,0 +1,12 @@
+{
+    "name": "Old Elk Infinity Blend",
+    "brand": "Old Elk",
+    "distillery": "Old Elk Distillery",
+    "styles": ["american_whiskey"],
+    "proof": 115,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A yearly blend that always keeps some of the last one in it. It is bottled at 115 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Filibuster Boondoggler",
+    "brand": "Filibuster",
+    "distillery": "Filibuster Distillery",
+    "styles": ["american_whiskey"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A blend from a Virginia distillery that names its bottles after politics. It is 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

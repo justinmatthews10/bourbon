@@ -1,0 +1,12 @@
+{
+    "name": "Old Elk 10 Year Wheated Bourbon",
+    "brand": "Old Elk",
+    "distillery": "Old Elk Distillery",
+    "styles": ["straight_bourbon", "wheated"],
+    "proof": 105,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A ten-year-old wheated bourbon from Fort Collins, Colorado. It is bottled at 105 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Punchers Chance Bourbon",
+    "brand": "Punchers Chance",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A boxing-themed bourbon with the ring announcer Bruce Buffer behind it. It is 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "RCLR Straight Bourbon",
+    "brand": "Rare Character",
+    "distillery": "sourced (several distilleries)",
+    "styles": ["straight_bourbon"],
+    "proof": 118,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A limited blend from Rare Character. It is 118 proof.",
+    "aliases": ["Rare Character Limited Release Bourbon"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

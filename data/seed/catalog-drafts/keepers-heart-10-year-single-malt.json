@@ -1,0 +1,12 @@
+{
+    "name": "Keeper's Heart 10 Year Single Malt",
+    "brand": "Keeper's Heart",
+    "distillery": "O'Shaughnessy",
+    "styles": ["irish"],
+    "proof": 86,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A ten-year-old Irish single malt from the Minneapolis brand. It is 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Mackmyra Björksav",
+    "brand": "Mackmyra",
+    "distillery": "Mackmyra",
+    "styles": ["world_whisky"],
+    "proof": 92.2,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A Swedish malt finished in casks that held birch sap wine. It is 92.2 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

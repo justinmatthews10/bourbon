@@ -1,0 +1,12 @@
+{
+    "name": "The Irishman The Harvest",
+    "brand": "The Irishman",
+    "distillery": "Walsh Whiskey",
+    "styles": ["irish"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "The everyday blend from the makers of Writers' Tears. It is 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

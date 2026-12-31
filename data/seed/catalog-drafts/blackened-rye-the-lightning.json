@@ -1,0 +1,12 @@
+{
+    "name": "Blackened Rye the Lightning",
+    "brand": "Blackened",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["rye_whiskey"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Metallica's rye, finished in Madeira and rum casks while the band's music plays to the barrels. It is 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

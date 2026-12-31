@@ -1,0 +1,12 @@
+{
+    "name": "Peg Leg Porker 8 Year",
+    "brand": "Peg Leg Porker",
+    "distillery": "sourced (Tennessee)",
+    "styles": ["straight_bourbon"],
+    "proof": 90,
+    "age": 8,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The eight-year-old bourbon from the Nashville barbecue pitmaster. It is bottled at 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

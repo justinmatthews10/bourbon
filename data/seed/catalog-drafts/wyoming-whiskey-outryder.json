@@ -1,0 +1,12 @@
+{
+    "name": "Wyoming Whiskey Outryder",
+    "brand": "Wyoming Whiskey",
+    "distillery": "Wyoming Whiskey",
+    "styles": ["american_whiskey"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A blend of two Wyoming recipes with a lot of rye in them. It is bottled at 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

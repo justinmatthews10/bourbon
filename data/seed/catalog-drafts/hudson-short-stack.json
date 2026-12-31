@@ -1,0 +1,12 @@
+{
+    "name": "Hudson Short Stack",
+    "brand": "Hudson",
+    "distillery": "Tuthilltown Spirits",
+    "styles": ["straight_rye"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "New York rye finished in barrels that held maple syrup. It is 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

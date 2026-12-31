@@ -1,0 +1,12 @@
+{
+    "name": "Old Pepper Single Barrel Rye Barrel Proof",
+    "brand": "James E. Pepper",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["straight_rye", "single_barrel", "cask_strength"],
+    "proof": 108,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Single barrel rye from the brand that revived James Pepper's distillery in Lexington. It is bottled at 108 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

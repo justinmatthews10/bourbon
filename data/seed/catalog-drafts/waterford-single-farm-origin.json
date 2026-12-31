@@ -1,0 +1,17 @@
+{
+    "name": "Waterford Single Farm Origin",
+    "brand": "Waterford",
+    "distillery": "Waterford",
+    "styles": ["irish"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Single malts that each use barley from one named farm. It is bottled at 100 proof.",
+    "releases": [
+        { "kind": "batch", "label": "Dunmore" },
+        { "kind": "batch", "label": "Dunbell" },
+        { "kind": "batch", "label": "Rathclogh" }
+    ],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

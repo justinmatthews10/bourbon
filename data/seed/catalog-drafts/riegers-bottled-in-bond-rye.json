@@ -1,0 +1,12 @@
+{
+    "name": "Rieger's Bottled in Bond Rye",
+    "brand": "Rieger's",
+    "distillery": "J. Rieger & Co.",
+    "styles": ["straight_rye", "bottled_in_bond"],
+    "proof": 100,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The bonded rye from Kansas City. It is bottled at 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

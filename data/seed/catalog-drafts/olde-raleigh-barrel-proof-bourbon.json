@@ -1,0 +1,12 @@
+{
+    "name": "Olde Raleigh Barrel Proof Bourbon",
+    "brand": "Olde Raleigh",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["bourbon", "cask_strength"],
+    "proof": 116,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A strong bourbon finished and bottled near Raleigh, North Carolina. It is bottled at 116 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186292"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Freeland Bourbon",
+    "brand": "Freeland",
+    "distillery": "Freeland Spirits",
+    "styles": ["bourbon"],
+    "proof": 92,
+    "age": 3,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Bourbon from a women-owned distillery in Portland, Oregon, in a teardrop bottle. It is 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Deanston Virgin Oak Cask Strength",
+    "brand": "Deanston",
+    "distillery": "Deanston",
+    "styles": ["scotch_single_malt", "cask_strength"],
+    "proof": 117,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The new oak finished Highland malt with no water added. It is 117 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Fercullen Falls",
+    "brand": "Fercullen",
+    "distillery": "Powerscourt",
+    "styles": ["irish"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A blend from the Powerscourt estate, near Ireland's tallest waterfall. It is bottled at 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

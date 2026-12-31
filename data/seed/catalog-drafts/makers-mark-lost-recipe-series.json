@@ -1,0 +1,12 @@
+{
+    "name": "Maker's Mark Lost Recipe Series",
+    "brand": "Maker's Mark",
+    "distillery": "Maker's Mark",
+    "styles": ["straight_bourbon", "wheated"],
+    "proof": 110.2,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A series built on wood-finish recipes that were tried at Maker's Mark and never bottled. It is 110.2 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/188321"]
+}

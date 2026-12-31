@@ -1,0 +1,12 @@
+{
+    "name": "Hard Truth High Road Rye",
+    "brand": "Hard Truth",
+    "distillery": "Hard Truth Distilling",
+    "styles": ["rye_whiskey"],
+    "proof": 93,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "The lower-priced rye from a sweet mash distillery in Nashville, Indiana. It is bottled at 93 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

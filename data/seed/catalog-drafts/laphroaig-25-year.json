@@ -1,0 +1,12 @@
+{
+    "name": "Laphroaig 25 Year",
+    "brand": "Laphroaig",
+    "distillery": "Laphroaig",
+    "styles": ["scotch_single_malt", "cask_strength"],
+    "proof": 90,
+    "age": 25,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A very old Laphroaig from bourbon and sherry casks. It is bottled at 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

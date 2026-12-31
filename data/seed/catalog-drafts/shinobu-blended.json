@@ -1,0 +1,12 @@
+{
+    "name": "Shinobu Blended",
+    "brand": "Shinobu",
+    "distillery": "Shinobu",
+    "styles": ["japanese"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A blend from Niigata, Japan, with a mizunara oak finish. It is bottled at 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

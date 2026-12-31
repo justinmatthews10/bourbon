@@ -1,0 +1,12 @@
+{
+    "name": "Templeton Rye Oloroso Sherry Cask Finish",
+    "brand": "Templeton",
+    "distillery": "Templeton",
+    "styles": ["straight_rye"],
+    "proof": 92,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Templeton rye finished in oloroso sherry casks. It is bottled at 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}
