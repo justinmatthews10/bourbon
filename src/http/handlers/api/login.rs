@@ -6,6 +6,7 @@ use serde_json::{Value, json};
 
 use crate::api_tokens;
 use crate::http::handlers::session;
+use crate::http::visitor;
 use crate::models::User;
 
 #[laravel::input]
@@ -24,7 +25,7 @@ pub struct Login {
 
 /// The same limits and the same answers as the login page.
 pub async fn store(auth: Auth<User>, form: ValidRequest<Login>) -> laravel::Result<Json<Value>> {
-    let network = form.request().ip_network();
+    let network = visitor::network(form.request());
     let user = session::prove(&auth, &form.email, &form.password, &network).await?;
     let Some(new) = api_tokens::issue(&user).await? else {
         invalid!(email => session::NO_MATCH);

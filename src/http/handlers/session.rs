@@ -6,7 +6,7 @@ use laravel::rate_limit::{self, Limit};
 use laravel::validation::{ValidRequest, invalid};
 
 use super::{google_login, shelf};
-use crate::http::wait;
+use crate::http::{visitor, wait};
 use crate::models::User;
 
 pub const NO_MATCH: &str = "That email and password don't match an account.";
@@ -35,7 +35,7 @@ pub async fn create() -> Page {
 }
 
 pub async fn store(auth: Auth<User>, form: ValidRequest<Login>) -> laravel::Result<Redirect> {
-    let network = form.request().ip_network();
+    let network = visitor::network(form.request());
     let user = prove(&auth, &form.email, &form.password, &network).await?;
     auth.login(&user).remember(form.remember).await?;
 
