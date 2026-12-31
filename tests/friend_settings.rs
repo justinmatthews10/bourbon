@@ -10,9 +10,11 @@ use laravel::testing::TestResponse;
 use laravel::testing::prelude::*;
 use serde_json::{Value, json};
 
-use common::friends::{befriend, share, with_username};
+use common::friends::{befriend, block, share, with_username};
 use common::send;
 
+/// "What friends see", where someone changes all of it (story 8.9).
+const SHARING: &str = "/friends/sharing";
 const TAKEN: &str = "That username is taken. Try another.";
 const RESERVED: &str = "That username can't be used here. Try another.";
 const LENGTH: &str = "Use 3 to 20 characters.";
@@ -28,7 +30,7 @@ async fn save_from(app: &Application, person: &User, page: &str, changes: Value)
 }
 
 async fn save(app: &Application, person: &User, username: &str) -> TestResponse {
-    save_from(app, person, "/profile", json!({ "username": username })).await
+    save_from(app, person, SHARING, json!({ "username": username })).await
 }
 
 async fn username_of(person: &User) -> laravel::Result<Option<String>> {
@@ -112,7 +114,7 @@ async fn story_8_1_username_rules(app: Application) -> laravel::Result<()> {
     ] {
         save(&app, &person, wrong)
             .await
-            .assert_redirect_to("/profile")
+            .assert_redirect_to(SHARING)
             .assert_invalid_messages(&[("username", message)]);
     }
     assert_eq!(username_of(&person).await?.as_deref(), Some("before"));
@@ -194,7 +196,7 @@ async fn story_8_1_two_people_take_it_at_the_same_moment(app: Application) -> la
     let mut refused = 0;
     for (person, response) in [(&one, first), (&other, second)] {
         if username_of(person).await?.is_some() {
-            response.assert_redirect_to("/profile").assert_valid(&[]);
+            response.assert_redirect_to(SHARING).assert_valid(&[]);
         } else {
             response.assert_invalid_messages(&[("username", TAKEN)]);
             refused += 1;
@@ -231,7 +233,7 @@ async fn story_8_1_notes_start_hidden(app: Application) -> laravel::Result<()> {
     let person = User::factory().create().await?;
     assert_eq!(switches_of(&person).await?, (true, true, false));
 
-    app.get("/profile")
+    app.get("/friends/sharing")
         .acting_as(&person)
         .await
         .assert_inertia()
@@ -261,7 +263,7 @@ async fn story_8_1_each_switch_is_saved_on_its_own(app: Application) -> laravel:
         let form = json!({
             "username": "samr", "shares_stash": stash, "shares_wishlist": wishlist, "shares_notes": notes,
         });
-        save_from(&app, &person, "/profile", form).await.assert_valid(&[]);
+        save_from(&app, &person, SHARING, form).await.assert_valid(&[]);
         assert_eq!(switches_of(&person).await?, (stash, wishlist, notes));
     }
     assert_eq!(switches_of(&bystander).await?, (true, true, false));
@@ -275,7 +277,7 @@ async fn sec_8_1_a_missing_switch_stays_as_it_is(app: Application) -> laravel::R
     for stored in [(false, false, false), (true, true, true), (false, true, false)] {
         share(&mut person, stored).await?;
         let form = json!({ "username": "samr" });
-        send(&app, &person, ("PUT", "/friends/settings"), "/profile", form)
+        send(&app, &person, ("PUT", "/friends/settings"), SHARING, form)
             .await
             .assert_valid(&[]);
         assert_eq!(switches_of(&person).await?, stored);
@@ -285,7 +287,7 @@ async fn sec_8_1_a_missing_switch_stays_as_it_is(app: Application) -> laravel::R
     for stored in [Some("samr"), None] {
         update!(person { username: stored }).await?;
         let form = json!({ "keep_username": true, "shares_notes": true });
-        send(&app, &person, ("PUT", "/friends/settings"), "/profile", form)
+        send(&app, &person, ("PUT", "/friends/settings"), SHARING, form)
             .await
             .assert_valid(&[]);
         assert_eq!(username_of(&person).await?.as_deref(), stored);
@@ -296,10 +298,44 @@ async fn sec_8_1_a_missing_switch_stays_as_it_is(app: Application) -> laravel::R
 #[laravel::test]
 async fn story_8_1_saving_goes_back(app: Application) -> laravel::Result<()> {
     let person = User::factory().create().await?;
-    for page in ["/friends", "/profile", "/add/robin_pours"] {
+    for page in ["/friends", SHARING, "/add/robin_pours"] {
         save_from(&app, &person, page, json!({ "username": "samr" }))
             .await
             .assert_redirect_to(page);
     }
+    Ok(())
+}
+
+/// Everything about it is in one place, so the profile page only leads there.
+#[laravel::test]
+async fn story_8_9_one_page_has_all_of_it(app: Application) -> laravel::Result<()> {
+    let mut me = with_username("samr").await?;
+    share(&mut me, (true, false, true)).await?;
+    let id = block(&me, &with_username("dale_h").await?).await?.id;
+    block(&with_username("someone").await?, &me).await?;
+
+    app.get(SHARING)
+        .acting_as(&me)
+        .await
+        .assert_ok()
+        .assert_inertia()
+        .component("Friends/Sharing")
+        .equals(
+            "settings",
+            json!({ "username": "samr", "shares_stash": true, "shares_wishlist": false, "shares_notes": true }),
+        )
+        .equals("blocked", json!([{ "id": id, "username": "dale_h" }]));
+    app.get("/profile")
+        .acting_as(&me)
+        .await
+        .assert_ok()
+        .assert_inertia()
+        .missing("settings");
+    app.get("/friends")
+        .acting_as(&me)
+        .await
+        .assert_ok()
+        .assert_inertia()
+        .missing("blocked");
     Ok(())
 }

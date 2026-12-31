@@ -2,11 +2,9 @@ import { Link, usePage } from '@inertiajs/react';
 
 import { AccountForm } from '@/components/account-form';
 import { Field } from '@/components/field';
-import { FriendSettingsForm } from '@/components/friend-settings';
 import { LegalLinks } from '@/components/legal-links';
 import { Input } from '@/components/ui/input';
 import { AppLayout } from '@/layouts/app-layout';
-import type { FriendSettings } from '@/types/friends';
 
 interface LoginMethods {
     password: boolean;
@@ -80,14 +78,9 @@ function PhoneLogins({ count }: { count: number }) {
 interface ProfileShowProps {
     logs_in_with: LoginMethods;
     phone_logins: number;
-    settings: FriendSettings;
 }
 
-export default function ProfileShow({
-    logs_in_with: loginMethods,
-    phone_logins: phoneLogins,
-    settings,
-}: ProfileShowProps) {
+export default function ProfileShow({ logs_in_with: loginMethods, phone_logins: phoneLogins }: ProfileShowProps) {
     const { user } = usePage().props.auth;
 
     return (
@@ -121,9 +114,21 @@ export default function ProfileShow({
                         </dd>
                     </div>
                 </dl>
-                <div className="mt-10">
-                    <FriendSettingsForm settings={settings} />
-                </div>
+                <section aria-labelledby="friends" className="mt-10">
+                    <h2 id="friends" className="text-lg font-medium">
+                        Friends
+                    </h2>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                        Your username, what friends can see of yours, and who you blocked.
+                    </p>
+                    <Link
+                        href="/friends/sharing"
+                        data-testid="what-friends-see"
+                        className="inline-flex min-h-11 items-center text-primary underline"
+                    >
+                        What friends see
+                    </Link>
+                </section>
                 <Downloads />
                 {phoneLogins > 0 && <PhoneLogins count={phoneLogins} />}
                 <Link

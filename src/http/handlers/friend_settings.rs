@@ -53,7 +53,7 @@ pub struct Choices {
     shares_notes: Option<bool>,
 }
 
-/// Goes back to the page it was saved on: Friends, the profile, or someone's share link.
+/// Goes back to the page it was saved on: Friends, What friends see, or someone's share link.
 pub async fn update(user: Authenticated<User>, Valid(choices): Valid<Choices>) -> laravel::Result<Redirect> {
     let username = if choices.keep_username {
         user.username.clone()

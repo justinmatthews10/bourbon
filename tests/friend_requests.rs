@@ -267,6 +267,12 @@ async fn seen_by_the_asker(app: &Application, me: &User, robin: &User, declines:
             seen.push(format!("again: {}", take_back(app, me, id).await.status()));
         }
         seen.push(shown(app, me, "/friends", "requests").await.to_string());
+        // The list of whom I asked, with the number as above.
+        let sent = shown(app, me, "/friends/find", "sent").await;
+        let listed: Vec<_> = sent.as_array().into_iter().flatten().collect();
+        assert_eq!(listed.first().and_then(|one| one["id"].as_u64()), request, "{turn}");
+        let names: Vec<_> = listed.iter().map(|one| &one["username"]).collect();
+        seen.push(format!("{turn}: asked {names:?}"));
     }
     Ok(seen)
 }
@@ -651,5 +657,106 @@ async fn story_8_2_day_limit_holds_for_any_24_hours(app: Application) -> laravel
     let too_many = "You asked 20 people today, the most there is. You can ask again in 23 hours.";
     ask(&app, &me, "person_21").await.assert_session_has("status", too_many);
     assert_eq!(standing(&app, &me, "person_21").await.0, "none");
+    Ok(())
+}
+
+/// Whom this person asked, as "Waiting for an answer" lists them: the request's number and the username.
+async fn sent(app: &Application, person: &User) -> Vec<(u64, Value)> {
+    let sent = shown(app, person, "/friends/find", "sent").await;
+    let sent = sent.as_array().into_iter().flatten();
+    sent.map(|one| (one["id"].as_u64().unwrap_or_default(), one["username"].clone()))
+        .collect()
+}
+
+#[laravel::test]
+async fn story_8_8_lists_whom_i_asked(app: Application) -> laravel::Result<()> {
+    let me = with_username("samr").await?;
+    assert!(sent(&app, &me).await.is_empty());
+    let first = with_username("first").await?;
+    let mut nameless = with_username("second").await?;
+    let mut expected = Vec::new();
+    for person in [&first, &nameless, &with_username("third").await?] {
+        ask(&app, &me, person.username.as_deref().unwrap_or_default()).await;
+        let id = row(&me, person).await?.map(|row| row.id).unwrap_or_default();
+        expected.insert(0, (id, json!(person.username)));
+    }
+    assert_eq!(sent(&app, &me).await, expected);
+
+    // None of these waits for an answer to me.
+    befriend(&me, &with_username("friend").await?).await?;
+    between(&with_username("asked_me").await?, &me, Waiting).await?;
+    between(&with_username("declined_by_me").await?, &me, Declined).await?;
+    between(&first, &nameless, Waiting).await?;
+    let mut old = between(&me, &with_username("taken_back").await?, Declined).await?;
+    update!(old { taken_back: true }).await?;
+    // Nor does anyone who can't be found, as in search.
+    let blocker = with_username("blocker").await?;
+    between(&me, &blocker, Waiting).await?;
+    block(&blocker, &me).await?;
+    // Still there after they removed their username.
+    update!(nameless {
+        username: None::<String>
+    })
+    .await?;
+    expected[1].1 = Value::Null;
+    assert_eq!(sent(&app, &me).await, expected);
+    assert_eq!(sent(&app, &first).await.len(), 1);
+
+    take_back(&app, &me, expected[0].0)
+        .await
+        .assert_session_has("status", "Your request is taken back. You can ask again.");
+    assert_eq!(sent(&app, &me).await, expected[1..]);
+    Ok(())
+}
+
+/// All the data of a page, without the moment it was made.
+async fn everything_on(app: &Application, person: &User, page: &str) -> Value {
+    let response = app.get(page).acting_as(person).header("x-inertia", "true").await;
+    let mut page_data: Value = serde_json::from_str(&response.text()).unwrap_or_default();
+    let props = page_data["props"].as_object_mut();
+    assert!(props.is_some_and(|props| props.remove("made_at").is_some()), "{page}");
+    page_data["props"].clone()
+}
+
+/// The pages of whoever asked are the same to the letter before and after the answer, also a day later.
+#[laravel::test]
+async fn sec_8_8_declined_looks_like_waiting(app: Application) -> laravel::Result<()> {
+    app.freeze_time();
+    let me = with_username("samr").await?;
+    let mut people = Vec::new();
+    for name in ["pal_one", "pal_two", "pal_three"] {
+        let person = with_username(name).await?;
+        ask(&app, &me, name).await;
+        people.push(person);
+        app.travel(1.hour());
+    }
+    let pages = ["/friends/find", "/friends/find?q=pal", "/add/pal_two", "/friends"];
+    let seen = async || {
+        let mut seen = Vec::new();
+        for page in pages {
+            seen.push(everything_on(&app, &me, page).await);
+        }
+        seen
+    };
+    let waiting = seen().await;
+    assert_eq!(waiting[0]["sent"].as_array().map(Vec::len), Some(3));
+
+    // The one in the middle first, so that an order by time of answer would show.
+    for (person, name) in [(&people[1], "pal_two"), (&people[0], "pal_one")] {
+        app.travel(1.hour());
+        let id = row(&me, person).await?.map(|row| row.id).unwrap_or_default();
+        answer(&app, person, id, "decline").await;
+        assert_eq!(stored(&me, person).await?, Some((me.id, Declined, false)));
+        assert_eq!(seen().await, waiting, "{name} said no");
+    }
+
+    // One field more would be enough to tell.
+    let fields: Vec<_> = waiting[0]["sent"][0]
+        .as_object()
+        .into_iter()
+        .flatten()
+        .map(|(key, _)| key.as_str())
+        .collect();
+    assert_eq!(fields, ["id", "username"]);
     Ok(())
 }

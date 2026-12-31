@@ -5,7 +5,7 @@ use laravel::{crypt, db};
 use serde::{Deserialize, Serialize};
 
 use super::requests::between;
-use super::{Friend, friend, lock};
+use super::{friend, lock};
 use crate::models::{Block, FriendshipState, User};
 
 /// Ends a friendship on both sides, and returns the name of the former friend. A 404 for anyone who isn't one.
@@ -96,24 +96,6 @@ pub async fn unblock(user: &User, id: u64) -> laravel::Result<()> {
         mine().find_or_fail(id).await?.delete().await
     })
     .await
-}
-
-/// A line of the friend list, where a friend can be blocked.
-#[derive(Serialize)]
-pub struct Listed {
-    #[serde(flatten)]
-    friend: Friend,
-    shown: String,
-}
-
-pub fn listed(user: &User, friends: &[Friend]) -> laravel::Result<Vec<Listed>> {
-    let listed = friends.iter().map(|friend| {
-        Ok(Listed {
-            shown: Shown::seal(user, friend.id(), friend.name(), friend.username())?,
-            friend: friend.clone(),
-        })
-    });
-    listed.collect()
 }
 
 /// Someone on the person's own list of blocked people.

@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
 import { another, befriend, holdUp, signUpWithUsername, sql } from './friends-support';
+import { choose, openFriend } from './person-menu';
 import { collectConsoleErrors, expectAccessible, expectNoSidewaysScroll } from './support';
 
 const open = async (page: Page) => {
@@ -19,32 +20,44 @@ test('story 8.3: removing a friend asks first, and ends it on both sides', async
     const me = await signUpWithUsername(page);
     const other = await another(browser);
     befriend(me.email, other.email);
-    await open(page);
-    await open(other.page);
-    await expect(friend(page)).toContainText(other.username);
-    await expectAccessible(page, errors);
+    await openFriend(page);
+    await openFriend(other.page);
+    await expect(page.getByRole('main')).toContainText(`@${other.username}`);
 
-    await press(page, 'Remove Sam Taster');
+    const menu = page.getByRole('button', { name: 'More about Sam Taster' });
+    await menu.press('Enter');
+    const choices = page.getByRole('dialog', { name: 'Sam Taster' });
+    await expect(choices.getByRole('button')).toHaveCount(3);
+    await expectAccessible(page, errors);
+    await page.keyboard.press('Escape');
+    await expect(choices).toBeHidden();
+    await expect(menu).toBeFocused();
+
+    await choose(page, 'Remove friend');
     const question = page.getByRole('alertdialog', { name: 'Remove Sam Taster?' });
     await expect(question).toContainText("Neither of you sees the other's stash, wishlist or news anymore.");
     await expect(question.getByRole('button', { name: 'Cancel' })).toBeFocused();
     await expectAccessible(page, errors);
     await page.keyboard.press('Escape');
     await expect(question).toBeHidden();
-    await expect(page.getByRole('button', { name: 'Remove Sam Taster' })).toBeFocused();
+    await expect(menu).toBeFocused();
+    await open(page);
     await expect(friend(page)).toHaveCount(1);
 
-    await press(page, 'Remove Sam Taster');
+    await openFriend(page);
+    await choose(page, 'Remove friend');
     await confirm(page);
+    await expect(page).toHaveURL('/friends');
     await expect(status(page)).toHaveText('Sam Taster is off your friends list.');
     await expect(status(page)).toBeFocused();
     await expect(friend(page)).toHaveCount(0);
     await expect(page.getByTestId('friends-empty')).toBeVisible();
 
     // Their page is from before. What they try there changes nothing, and shows how it is now.
-    await press(other.page, 'Remove Sam Taster');
+    await choose(other.page, 'Remove friend');
     await confirm(other.page);
-    await expect(status(other.page)).toHaveText('That was removed already, so nothing was changed.');
+    await expect(status(other.page)).toHaveText("That page isn't there for you anymore.");
+    await expect(other.page).toHaveURL('/friends');
     await expect(friend(other.page)).toHaveCount(0);
     await expect(other.page.getByRole('alertdialog')).toHaveCount(0);
     await other.page.context().close();
@@ -55,12 +68,14 @@ test('story 8.3: blocking a friend, and unblocking them from the list', async ({
     const me = await signUpWithUsername(page);
     const other = await another(browser);
     befriend(other.email, me.email);
-    await open(page);
-    await press(page, 'Block Sam Taster');
+    await openFriend(page);
+    await choose(page, 'Block');
     await expect(page.getByRole('alertdialog', { name: 'Block Sam Taster?' })).toContainText("They aren't told.");
     await confirm(page);
+    await expect(page).toHaveURL('/friends');
     await expect(status(page)).toContainText('Sam Taster is blocked.');
     await expect(friend(page)).toHaveCount(0);
+    await page.getByRole('link', { name: 'What friends see' }).click();
     await expect(page.getByTestId('blocked-person')).toContainText(other.username);
     for (const colorScheme of ['light', 'dark'] as const) {
         await page.emulateMedia({ colorScheme });
@@ -71,8 +86,10 @@ test('story 8.3: blocking a friend, and unblocking them from the list', async ({
 
     await other.page.goto(`/add/${me.username}`);
     await expect(other.page.getByTestId('nobody')).toHaveText('Nobody here has that username.');
-    await press(page, `Unblock ${other.username}`);
+    await press(page, `Unblock @${other.username}`);
     await expect(status(page)).toHaveText("Unblocked. You aren't friends again until one of you asks.");
+    await expect(status(page)).toBeFocused();
+    await expect(page).toHaveURL('/friends/sharing');
     await expect(page.getByTestId('blocked')).toHaveCount(0);
     await other.page.reload();
     await expect(other.page.getByTestId('ask')).toBeVisible();
@@ -98,7 +115,7 @@ test('story 8.3: a waiting request gives Friends a dot, also in words, and can b
     await expect(nav.getByTestId('friends-dot')).toBeVisible();
 
     await nav.getByRole('link', { name: /something new/ }).click();
-    await press(page, 'Block Sam Taster');
+    await choose(page, 'Block');
     await expect(page.getByRole('alertdialog')).toContainText('Their request goes away.');
     await page.setViewportSize({ width: 320, height: 640 });
     await expectNoSidewaysScroll(page);
@@ -122,7 +139,7 @@ for (const first of ['block', 'accept'] as const) {
         const tab = await other.page.context().newPage();
         await open(other.page);
         await open(tab);
-        await press(tab, 'Block Sam Taster');
+        await choose(tab, 'Block');
 
         const held = await holdUp(me.email);
         const taps = { block: () => confirm(tab), accept: () => press(other.page, 'Accept Sam Taster') };
@@ -133,12 +150,14 @@ for (const first of ['block', 'accept'] as const) {
         await held.release();
 
         // Not the messages: two tabs of one person that change something at the same moment can swap those.
-        await expect(tab.getByTestId('blocked-person')).toHaveCount(1);
+        await expect(tab.getByRole('alertdialog')).toHaveCount(0);
+        await expect(tab.getByTestId('request')).toHaveCount(0);
         await expect(tab.getByTestId('request-problem')).toBeEmpty();
         await expect(other.page.getByTestId('request')).toHaveCount(0);
         await expect(other.page.getByTestId('request-problem')).toBeEmpty();
         await open(other.page);
         await expect(friend(other.page)).toHaveCount(0);
+        await other.page.goto('/friends/sharing');
         await expect(other.page.getByTestId('blocked-person')).toHaveCount(1);
         await page.reload();
         await expect(page.getByTestId('nobody')).toHaveText('Nobody here has that username.');
