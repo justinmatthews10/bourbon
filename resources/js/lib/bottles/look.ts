@@ -64,8 +64,7 @@ export type Scene =
     | 'cake'
     | 'snowflakes'
     | 'feathers'
-    | 'shop'
-    | 'candles';
+    | 'shop';
 
 export interface BottleLook {
     shape: Shape;

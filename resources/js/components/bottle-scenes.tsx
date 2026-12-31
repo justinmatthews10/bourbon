@@ -615,15 +615,4 @@ export const scenes: Record<Scene, (colors: Colors) => ReactNode> = {
             <path d="M16 14l5-10h48l5 10zM40 22h10v17H40zM24 20h12v11H24zM54 20h12v11H54z" fill={ink} />
         </>
     ),
-    /** On a birthday cake. */
-    candles: ({ ink }) => (
-        <>
-            <path d="M18 26h54v14H18z" fill={ink} opacity="0.300" />
-            <path d="M18 27q5 6 9 0t9 0 9 0 9 0 9 0 9 0" fill="none" stroke={ink} strokeWidth="2" />
-            <path d="M27 26V13M36 26V11M45 26V10M54 26V11M63 26V13" stroke={ink} strokeWidth="3" />
-            {[27, 36, 45, 54, 63].map((x, index) => (
-                <path key={x} d={`M${x} ${[10, 8, 7, 8, 10][index]}q-3-3 0-7 3 4 0 7z`} fill="#f2b33d" />
-            ))}
-        </>
-    ),
 };
