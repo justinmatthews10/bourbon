@@ -91,7 +91,7 @@ async fn story_1_2_filters_combine(app: Application) -> laravel::Result<()> {
             &["Amber Soft", "Birch Loud"],
         ),
         ("distillery=Tin+Shed+%26+Sons&status=open", &[]),
-        ("tab=tasted&style=wheated&rating=5&status=finished", &["Elm Gone"]),
+        ("tab=finished&style=wheated&rating=5&status=finished", &["Elm Gone"]),
         ("tab=wishlist&style=wheated", &[]),
         ("tab=wishlist&style=bottled_in_bond&rating=none", &["Fern Wanted"]),
     ] {
@@ -106,7 +106,8 @@ async fn story_1_2_filters_combine_with_a_search(app: Application) -> laravel::R
     let person = collector().await?;
     for (filters, expected) in [
         ("q=hollow", &["Amber Soft", "Birch Loud", "Elm Gone"][..]),
-        ("q=hollow&state=tasted", &["Elm Gone"]),
+        ("q=hollow&state=finished", &["Birch Loud", "Elm Gone"]),
+        ("q=hollow&state=tasted", &[]),
         ("q=hollow&state=owned&style=wheated", &["Amber Soft"]),
         ("q=hollow&rating=5", &["Elm Gone"]),
         ("q=killed&state=owned", &["Birch Loud"]),

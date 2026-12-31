@@ -62,6 +62,7 @@ Each record: the decision, why, and what it rules out. Date: 2026-12-12.
 - **Undo:** moves back one step and clears that step's date. From Finished, undo returns to Open if `opened_on` is set, otherwise to Sealed.
 - **Several of the same bourbon:** "How many?" when adding creates that many bottle records with the same price, store and date. Each then has its own status. `quantity` is gone.
 - **Shelf state follows the bottles:** a bourbon is **Owned** while at least one bottle is Sealed or Open. When the last one is Finished, the shelf entry moves to **Tasted** automatically, with a notice and an Undo. Adding a new bottle moves it back to Owned. Finished bottles stay in the bourbon page's history.
+- **Finished has its own tab** (story 2.12, approved by the user on 2026-12-31): Owned · Finished · Tasted · Wishlist. It lists every bourbon with a finished bottle, also one that's still Owned or on the wishlist, so a bourbon can be under two tabs. Tasted is then what someone tried without ever finishing a bottle of it. The shelf entry has no fourth state: the tab follows from the bottles (`listing::Tab`). Only the owner has this tab. To friends such a bourbon is still just Tasted (M).
 - **Words:** the app shows **Sealed · Open · Finished**. Collectors also say "killed"; it is a search alias in the shelf filter, not a label, because "Finished" is clearer to casual users.
 - **Still out:** fill level, low-bottle alerts, linking a tasting to a specific bottle.
 

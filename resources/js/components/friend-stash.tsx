@@ -4,9 +4,10 @@ import { StashBrowser, type Stash } from '@/components/stash-browser';
 import { firstName } from '@/lib/friends';
 import { ofFriend, totalsOf, type Asked } from '@/lib/stash';
 import type { FriendProfile } from '@/types/friends';
-import type { ShelfState } from '@/types/shelf';
+import type { StashTab } from '@/types/shelf';
 
-const emptyWords: Record<ShelfState, string> = {
+/** Friends have no Finished tab. */
+const emptyWords: Partial<Record<StashTab, string>> = {
     owned: 'No bottles here yet.',
     tasted: 'No tastings yet.',
     wishlist: 'Their wishlist is empty.',

@@ -313,7 +313,10 @@ async fn story_2_1_each_tab_of_the_stash_lists_its_own(app: Application) -> lara
         .acting_as(&person)
         .await
         .assert_inertia()
-        .equals("totals", json!({ "owned": 0, "tasted": 0, "wishlist": 2 }))
+        .equals(
+            "totals",
+            json!({ "owned": 0, "finished": 0, "tasted": 0, "wishlist": 2 }),
+        )
         .has_count("bourbons.data", 2)
         .equals("bourbons.data.0.name", "Newer")
         .equals("bourbons.data.1.name", "Older");

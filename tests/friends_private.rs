@@ -113,6 +113,8 @@ fn pages(watched: &Watched) -> Vec<String> {
     for asked in [
         "",
         "?tab=tasted",
+        "?tab=finished",
+        "?q=tin&state=finished",
         "?tab=wishlist",
         "?q=zinc",
         "?q=finished",
@@ -221,7 +223,15 @@ async fn sec_friends_the_secrets_are_there_to_find(app: Application) -> laravel:
     let bottle = of_known.order_by(Bottle::id).first_or_fail().await?;
     let edit = format!("/bottles/{}/edit", bottle.id);
     let mut own = String::new();
-    for page in ["/shelf", "/shelf?tab=tasted", "/profile", "/analytics", &known, &edit] {
+    for page in [
+        "/shelf",
+        "/shelf?tab=tasted",
+        "/shelf?tab=finished",
+        "/profile",
+        "/analytics",
+        &known,
+        &edit,
+    ] {
         own += &text_of(&app, &watched.person, page, 200).await;
     }
     // No page shows someone's date of birth, not even their own.

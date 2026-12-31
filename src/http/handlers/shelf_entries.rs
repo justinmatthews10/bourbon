@@ -90,7 +90,13 @@ pub async fn store(
         Chosen::Done if choice.state == Some(ShelfState::Wishlist) => format!("{} is on your wishlist.", product.name),
         Chosen::Done => {
             inertia::flash("rate", product.id)?;
-            format!("{} is marked as tasted.", product.name)
+            match shelf::tab_without_bottles_left(&user, product.id).await? {
+                "Finished" => format!(
+                    "{} is under Finished, because you finished a bottle of it.",
+                    product.name
+                ),
+                _ => format!("{} is marked as tasted.", product.name),
+            }
         }
         Chosen::HasBottles => format!(
             "You have a sealed or open bottle of {}, so it stays Owned. Nothing was changed.",
@@ -177,7 +183,10 @@ pub async fn destroy(
     let status = match outcome {
         TakenOff::Gone if page.shown == Some(ShelfState::Wishlist) => format!("{} is off your wishlist.", product.name),
         TakenOff::Gone => format!("{} is out of your stash.", product.name),
-        TakenOff::NowTasted => format!("{} is off your wishlist, and under Tasted now.", product.name),
+        TakenOff::NowTasted => {
+            let tab = shelf::tab_without_bottles_left(&user, product.id).await?;
+            format!("{} is off your wishlist, and under {tab} now.", product.name)
+        }
         TakenOff::HasHistory => format!(
             "{} still has bottles or tastings. Remove those first, then you can take it out of your stash.",
             product.name

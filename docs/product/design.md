@@ -120,6 +120,8 @@ brand in `resources/js/lib/bottles/` says which, and below it what differs on th
 add its line. The brands' colors are written there, not as tokens, and are the same in light and dark. Only the thin edge around a
 bottle differs, so a black cap shows on a dark slot. Small bottles have bars where a large one has words.
 
+**On the Finished tab** (story 2.12) the same bottles are drawn as clear glass, `--bottle-empty`, the same in light and dark. The words say it too: "Finished May 2026". A person's own photo stays as it is.
+
 **A brand without a line** gets the plain bottle, with its own `--bottle-*` colors in `resources/css/app.css`. The cap and label
 bands show the style. With several styles, the first of these wins: bottled-in-bond, wheated, high-rye (and rye whiskey), cask strength, single
 barrel, small batch, straight, bourbon. The styles are always written out on the bourbon page, so the color is only decoration.
@@ -192,6 +194,8 @@ Built with Tailwind's `sm` / `lg` breakpoints (640 / 1024). The `ux-reviewer` ta
 - Search, no match: "Nothing in your stash matches "blan"." / *Search the catalog*
 - Friends: "No friends here yet." / "When you both say yes, you can look through each other's stash and see what they're looking for." / *Share your link* and *Search for a username*
 - Friends feed: "Nothing new from your friends."
+- Finished: "No finished bottles." / "When you finish a bottle, it moves here."
+- Tasted: "Nothing here yet." / "Whiskeys you've tried without finishing a bottle go here." / *Rate a pour*
 - Tastings: "No tastings yet." / "Rate a pour to start your notes." / *Rate a pour*
 - Stats below the minimum: the story's own line, e.g. "Rate and price 5 bourbons to see whether price matches your taste."
 
@@ -209,7 +213,7 @@ Built with Tailwind's `sm` / `lg` breakpoints (640 / 1024). The `ux-reviewer` ta
 - "Added Weller Special Reserve to your stash." (a panel with *View my stash*, *Add another whiskey* and *Rate a pour*. It has a tick)
 - "“Zinc Heron” is sent for review." (the same kind of panel. It asks "Do you have a bottle of it?", with *Yes, add my bottle* and *Not now*)
 - "Weller Special Reserve opened" (with *Undo*)
-- "Last bottle of Blanton's finished. Moved to Tasted." (with *Undo*)
+- "Last bottle of Blanton's finished. It's under Finished now." (with *Undo*)
 - "Found it. Blanton's moved to your stash." (from the wishlist)
 - Later: "Achievement: Bonded — taste 10 bottled-in-bonds"
 

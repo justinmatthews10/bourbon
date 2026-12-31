@@ -7,7 +7,7 @@ import { FiltersButton, FiltersPanel, StashTabs } from '@/components/stash-filte
 import { firstNamePossessive } from '@/lib/friends';
 import { overlapNames, stashAddress, type Asked, type Chips, type Choices, type Whose } from '@/lib/stash';
 import type { Overlap } from '@/types/friends';
-import type { ShelfState } from '@/types/shelf';
+import type { StashTab } from '@/types/shelf';
 
 const overlaps = Object.keys(overlapNames) as Overlap[];
 
@@ -46,16 +46,16 @@ function CompareChips({ asked, chips }: { asked: Asked; chips: Chips }) {
 
 interface StashControlsProps {
     /** What the page shows. */
-    shown: ShelfState;
+    shown: StashTab;
     q: string;
     /** With what's in the search box by now. */
     wanted: Asked;
     whose: Whose;
     choices: Choices;
     chips?: Chips;
-    totals: Record<ShelfState, number | null>;
+    totals: Record<StashTab, number | null>;
     /** The tabs there are. */
-    states: ShelfState[];
+    tabs: StashTab[];
     onType: (text: string) => void;
     addsStep: boolean;
     /** Whether there's something in the list, or could be with other filters. */
@@ -67,7 +67,7 @@ interface StashControlsProps {
 
 /** Everything above the bottles, in as little room as it takes. */
 export function StashControls(props: StashControlsProps) {
-    const { shown, q, wanted, whose, choices, chips, totals, states, onType, addsStep, canFilter, children, count } =
+    const { shown, q, wanted, whose, choices, chips, totals, tabs, onType, addsStep, canFilter, children, count } =
         props;
     const [open, setOpen] = useState(false);
     const owner = whose.theirs ? firstNamePossessive(whose.name) : 'your';
@@ -75,7 +75,7 @@ export function StashControls(props: StashControlsProps) {
 
     return (
         <>
-            {states.some((state) => totals[state] !== 0) && (
+            {tabs.some((tab) => totals[tab] !== 0) && (
                 <div className="mt-3 flex items-start gap-2">
                     <div className="min-w-0 flex-1">
                         <SearchBox
@@ -90,7 +90,7 @@ export function StashControls(props: StashControlsProps) {
                     {canFilter && <FiltersButton asked={wanted} open={open} onOpen={setOpen} />}
                 </div>
             )}
-            {!q && states.length > 1 && (
+            {!q && tabs.length > 1 && (
                 <StashTabs
                     label={whose.theirs ? `${owner} stash` : 'Your stash'}
                     shown={shown}
@@ -110,7 +110,7 @@ export function StashControls(props: StashControlsProps) {
                         </div>
                     )}
                     {count}
-                    <FiltersPanel asked={wanted} choices={choices} whose={whose} states={states} open={open} />
+                    <FiltersPanel asked={wanted} choices={choices} whose={whose} tabs={tabs} open={open} />
                 </>
             )}
         </>

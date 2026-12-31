@@ -13,6 +13,11 @@ export function localToday() {
 export const tooLate = (day: string) =>
     day > localToday() ? "That date's in the future. Pick today or earlier." : undefined;
 
+const month = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+
+/** `2026-05-20` as "May 2026". */
+export const describeMonth = (day: string) => month.format(new Date(`${day}T00:00:00Z`));
+
 const written = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
 
 /** `2026-05-20` as "May 20, 2026", the same day wherever the person is. */

@@ -80,7 +80,7 @@ Seven jobs users hire the app for (numbers 4 and 5 are reserved for the parked m
   - AC: Given a Sealed bottle, when I mark it Finished (gift, given away), then it is Finished with no `opened_on`.
   - AC: a future date, or `finished_on` before `opened_on`, or `opened_on` before the purchase date, is rejected with a message on the field.
   - AC: Undo moves back one step and clears that step's date.
-  - AC: Given my only remaining unfinished bottle of a bourbon, when I finish it, then the shelf entry becomes Tasted, I see a notice with Undo, and the bottle stays in the bourbon page's history. Adding a new bottle makes it Owned again.
+  - AC: Given my only remaining unfinished bottle of a bourbon, when I finish it, then the shelf entry becomes Tasted, my stash lists it under Finished (2.12), I see a notice with Undo, and the bottle stays in the bourbon page's history. Adding a new bottle makes it Owned again.
   - AC: the shelf shows per bourbon "2 sealed · 1 open"; status is changed in one tap from the shelf on a phone (44px targets).
   - AC (ownership): another user changing or viewing my bottle gets 404.
 - **2.8 Fix a mistake** (`decisions.md` K).
@@ -108,6 +108,15 @@ Seven jobs users hire the app for (numbers 4 and 5 are reserved for the parked m
   - AC: the page says how many are left and which filters are on, with one tap to clear them. With nothing left, that comes before adding a missing whiskey.
   - AC: it's all in the address, so Back, reload and bookmarks keep it. A choice goes back to page 1, and turning the page keeps the choices.
   - AC: no filter or order shows a whiskey that isn't approved to anyone but its sender.
+
+- **2.12 Finished bottles have their own tab** (`decisions.md` I).
+  - AC: my stash has the tabs Owned, Finished, Tasted and Wishlist, each with how many whiskeys it lists. On a phone the numbers are below the names, and all four fit at 320px.
+  - AC: Finished lists every whiskey I finished a bottle of, also when I still have another or want one again. Tasted lists only those without a finished bottle.
+  - AC: each is drawn as empty glass and says when: "Finished May 2026", "2 finished, last in May 2026", and "1 sealed left" if there's more.
+  - AC: "Recently added" is "Recently finished" there: the last one finished comes first.
+  - AC: from there I can add a bottle in one tap, or put it on my wishlist.
+  - AC: finishing the last bottle says "It's under Finished now", with Undo.
+  - AC (privacy): friends have no such tab, number or date, whatever address they type. To them it's Tasted.
 
 **Later**: barcode scan, CSV import. A stopper without its bottle.
 

@@ -12,7 +12,7 @@ import { StashSearchResults } from '@/components/stash-search-results';
 import { StashSort } from '@/components/stash-sort';
 import { StashViewSwitch } from '@/components/stash-view-switch';
 import { Wishlist } from '@/components/wishlist';
-import { shelfStates } from '@/lib/shelf';
+import { stashTabs } from '@/lib/shelf';
 import {
     countFilters,
     MINE,
@@ -29,7 +29,7 @@ import { useStashView, type StashView } from '@/lib/stash-view';
 import { useWanted } from '@/lib/stash-wanted';
 import type { Stoppers } from '@/lib/stoppers';
 import { useWide } from '@/lib/wide';
-import type { ShelfState } from '@/types/shelf';
+import type { StashTab } from '@/types/shelf';
 
 /** What the server sends for anyone's stash. */
 export interface Stash {
@@ -37,7 +37,7 @@ export interface Stash {
     sort: Sort;
     choices: Choices;
     /** `null` for what a friend keeps private. */
-    totals: Record<ShelfState, number | null>;
+    totals: Record<StashTab, number | null>;
     bourbons: { data: StashBourbon[]; total: number; current_page: number; last_page: number };
     stoppers: Stoppers;
     /** Only on a friend's page. */
@@ -62,7 +62,7 @@ export function StashBrowser({ asked, stash, whose = MINE, heading, empty }: Sta
     const { sort, choices, totals, bourbons, stoppers, chips, in_details: elsewhere } = stash;
     const [typed, setTyped] = useState(q);
     const { wanted, sort: nextSort, addsStep } = useWanted(asked, typed);
-    const states = shelfStates.filter((state) => totals[state] !== null);
+    const tabs = stashTabs.filter((tab) => totals[tab] !== null);
     const filtered = countFilters(filters) > 0;
     const found = bourbons.data;
     const [view, setView] = useStashView();
@@ -70,6 +70,7 @@ export function StashBrowser({ asked, stash, whose = MINE, heading, empty }: Sta
     const wide = useWide();
     const browsing = !q && found.length > 0;
     const onWishlist = tab === 'wishlist';
+    const onFinished = tab === 'finished';
     // In a friend's stash they stay, also when a chip leaves nothing in the list.
     const showsDetails = browsing || (!q && !!details.shown);
     const canKeep = showsDetails && !onWishlist && view === 'grid';
@@ -106,7 +107,7 @@ export function StashBrowser({ asked, stash, whose = MINE, heading, empty }: Sta
                     choices={choices}
                     chips={chips}
                     totals={totals}
-                    states={states}
+                    tabs={tabs}
                     onType={setTyped}
                     addsStep={addsStep}
                     canFilter={canFilter}
@@ -123,7 +124,13 @@ export function StashBrowser({ asked, stash, whose = MINE, heading, empty }: Sta
                         whose={whose}
                     />
                 ) : inGrid ? (
-                    <StashGrid bourbons={found} stoppers={stoppers} details={details} whose={whose} />
+                    <StashGrid
+                        bourbons={found}
+                        stoppers={stoppers}
+                        details={details}
+                        onFinished={onFinished}
+                        whose={whose}
+                    />
                 ) : browsing && onWishlist ? (
                     whose.theirs ? (
                         <FriendWishlist bourbons={found} whose={whose} onPreview={details.preview} />
@@ -138,13 +145,14 @@ export function StashBrowser({ asked, stash, whose = MINE, heading, empty }: Sta
                             bourbons={found}
                             stoppers={stoppers}
                             alwaysFinished={filters.status === 'finished'}
+                            onFinished={onFinished}
                             onPreview={details.preview}
                         />
                     )
                 ) : filtered ? (
                     <NoneLeft />
                 ) : (
-                    states.length > 0 && empty
+                    tabs.length > 0 && empty
                 )}
                 <PageLinks
                     label={`Pages of ${whose.theirs ? 'their' : 'your'} stash`}
@@ -157,13 +165,20 @@ export function StashBrowser({ asked, stash, whose = MINE, heading, empty }: Sta
                 />
             </div>
             {showsDetails && wide && (
-                <DockedDetails details={details} stoppers={stoppers} canKeep={canKeep} whose={whose} />
+                <DockedDetails
+                    details={details}
+                    stoppers={stoppers}
+                    canKeep={canKeep}
+                    onFinished={onFinished}
+                    whose={whose}
+                />
             )}
             {canKeep && !wide && details.kept && (
                 <DetailsSheet
                     key={details.kept.id}
                     bourbon={details.kept}
                     stoppers={stoppers}
+                    onFinished={onFinished}
                     whose={whose}
                     onClose={details.close}
                 />

@@ -173,6 +173,16 @@ pub async fn has_history(user: &User, product_id: u64) -> laravel::Result<bool> 
     Ok(has_bottles(user, product_id).await? || has_tastings(user, product_id).await?)
 }
 
+/// Which tab a Tasted bourbon is under on its owner's stash page. See `listing::Tab`.
+pub async fn tab_without_bottles_left(user: &User, product_id: u64) -> laravel::Result<&'static str> {
+    // It's Tasted, so any bottle there is, is finished.
+    Ok(if has_bottles(user, product_id).await? {
+        "Finished"
+    } else {
+        "Tasted"
+    })
+}
+
 async fn has_bottles(user: &User, product_id: u64) -> laravel::Result<bool> {
     let bottles = user.bottles().filter(Bottle::product_id.eq(product_id));
     bottles.exists().await
