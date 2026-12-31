@@ -54,16 +54,20 @@ impl Shown {
 ///
 /// A request of theirs counts as declined. If it went away, they could tell this from a request nobody answered.
 ///
-/// A 404 for everyone else, also for someone who was asked and said no: that would tell.
+/// A 404 for everyone else, also for someone who was asked and said no, because that would tell, and for someone whose
+/// request was declined.
 pub async fn block(user: &User, person_id: u64, shown: Option<&str>) -> laravel::Result<String> {
     let shown = shown.and_then(|sealed| Shown::open(sealed, user, person_id));
     db::transaction_with_attempts(3, async |_| {
         lock::both(user, person_id).await?;
         let person = User::find_or_fail(person_id).await?;
         let row = between(user.id, person_id).await?;
-        let is_known = row
-            .as_ref()
-            .is_some_and(|row| row.state == FriendshipState::Accepted || row.asked_by == person_id);
+        // Not after a no, or an earlier block: that row stays, whatever they're called by now.
+        let is_known = row.as_ref().is_some_and(|row| match row.state {
+            FriendshipState::Accepted => true,
+            FriendshipState::Waiting => row.asked_by == person_id,
+            FriendshipState::Declined => false,
+        });
         // Once it ended, they may go by other names, and those are no longer this person's to know.
         let (name, username) = match &shown {
             _ if is_known => (person.name, person.username),

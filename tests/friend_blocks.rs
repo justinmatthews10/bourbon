@@ -168,7 +168,7 @@ async fn story_8_3_blocked_cannot_find_or_ask(app: Application) -> laravel::Resu
     unblock(&app, &me, id)
         .await
         .assert_redirect_to("/friends/sharing")
-        .assert_session_has("status", "Unblocked. You aren't friends again until one of you asks.");
+        .assert_session_has("status", "Unblocked. That doesn't make you friends again.");
     assert!(blocks().await?.is_empty() && friends(&me).await?.is_empty());
     assert_eq!(shown(&app, &robin, "/add/samr", "person").await["standing"], "none");
     Ok(())
@@ -205,8 +205,9 @@ async fn sec_friends_only_the_two_can_end_it(app: Application) -> laravel::Resul
         (None, (false, false), (false, false)),
         (Some((Waiting, false)), (false, false), (false, true)),
         (Some((Accepted, false)), (true, true), (true, true)),
-        (Some((Declined, false)), (false, false), (false, true)),
-        (Some((Declined, true)), (false, false), (false, true)),
+        // After a no they're only known by what the page showed (`shown`).
+        (Some((Declined, false)), (false, false), (false, false)),
+        (Some((Declined, true)), (false, false), (false, false)),
     ];
     for (state, removing, blocking) in table {
         for (action, (by_asker, by_asked)) in [("remove", removing), ("block", blocking)] {
@@ -435,5 +436,39 @@ async fn sec_friends_a_block_needs_someone_who_was_shown(app: Application) -> la
     let id = robin.id;
     robin.delete().await?;
     send_shown_block(&app, &me, id, &sealed_for_me).await.assert_not_found();
+    Ok(())
+}
+
+/// Their request stays after a block, so without this a second block would look up what they're called now.
+#[laravel::test]
+async fn sec_8_8_blocking_again_tells_no_new_name(app: Application) -> laravel::Result<()> {
+    let me = with_username("samr").await?;
+    let mut asker = create!(User::factory() { name: "Old Name", username: "old_name" }).await?;
+    ask(&app, &asker, "samr").await;
+    let sealed = shown(&app, &me, "/friends", "requests").await[0]["shown"].clone();
+    send_block(&app, &me, asker.id).await.assert_redirect_to("/friends");
+    update!(asker {
+        name: "New Name",
+        username: "new_name"
+    })
+    .await?;
+
+    for unblocked in [false, true] {
+        if unblocked {
+            unblock(&app, &me, Block::query().first_or_fail().await?.id).await;
+        }
+        let refused = send_block(&app, &me, asker.id).await;
+        refused.assert_not_found();
+        assert!(!refused.text().contains("New Name"));
+
+        // An old tab still has the button. It knows them as they were.
+        send_shown_block(&app, &me, asker.id, &sealed).await.assert_session_has(
+            "status",
+            "Old Name is blocked. They can't find you or ask you, and they aren't told.",
+        );
+        let blocked = shown(&app, &me, "/friends/sharing", "blocked").await;
+        assert_eq!(blocked[0]["username"], "old_name");
+        assert_eq!(blocked.as_array().map(Vec::len), Some(1));
+    }
     Ok(())
 }
