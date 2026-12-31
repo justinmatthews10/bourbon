@@ -151,6 +151,13 @@ export interface TogetherWhiskey {
     stars: string | null;
 }
 
+/** Without the number of bottles, which only "They have, you want" says. */
+export interface Favorite {
+    product: Product;
+    /** Their latest. */
+    stars: string;
+}
+
 export interface BothRated {
     product: Product;
     /** The latest of each. */
@@ -168,7 +175,7 @@ export interface TogetherProps {
     /** Furthest apart first, then by name. */
     both_rated: Some<BothRated> | null;
     /** Their latest is 4 stars or more, and it isn't on my shelf. */
-    favorites: Some<TogetherWhiskey> | null;
+    favorites: Some<Favorite> | null;
 }
 
 /** All of them count whiskeys, never bottles. */
