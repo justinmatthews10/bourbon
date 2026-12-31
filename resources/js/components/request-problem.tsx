@@ -2,7 +2,9 @@ import { router } from '@inertiajs/react';
 import { useEffect, useRef, useState } from 'react';
 
 import { useAppName } from '@/lib/app-name';
+import { notice } from '@/lib/notice';
 import { useRoomForBar } from '@/lib/room-for-bar';
+import { cn } from '@/lib/utils';
 
 function describe(status: number) {
     if (status === 429) return 'Too many tries. Wait a minute and try again.';
@@ -44,7 +46,10 @@ export function RequestProblem() {
             ref={bar}
             role="alert"
             data-testid="request-problem"
-            className="sticky top-2 z-20 mb-4 rounded-md border border-destructive bg-panel p-3 text-sm text-destructive empty:sr-only"
+            className={cn(
+                notice,
+                'sticky top-2 z-20 mb-4 border-destructive bg-panel text-destructive shadow-lg empty:sr-only',
+            )}
         >
             {problem}
         </p>

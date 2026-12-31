@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import { AddedPanel } from '@/components/added-panel';
 import { UndoButton } from '@/components/bottle-moves';
 import { Button } from '@/components/ui/button';
+import { notice } from '@/lib/notice';
 import { useRoomForBar } from '@/lib/room-for-bar';
 import { rateAddress } from '@/lib/shelf';
 import { cn } from '@/lib/utils';
@@ -42,8 +43,10 @@ export function StatusMessage() {
         <div
             ref={bar}
             className={cn(
-                'mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-md border p-3',
-                sticks && 'sticky top-2 z-10 border-2 border-primary bg-panel',
+                notice,
+                'mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-primary bg-slot',
+                // A shadow, because it can be on top of anything.
+                sticks && 'sticky top-2 z-10 shadow-lg',
             )}
         >
             <p
@@ -51,7 +54,7 @@ export function StatusMessage() {
                 role="status"
                 tabIndex={-1}
                 data-testid="status"
-                className="min-w-0 text-sm wrap-anywhere outline-none"
+                className="min-w-0 wrap-anywhere outline-none"
             >
                 {status}
             </p>
