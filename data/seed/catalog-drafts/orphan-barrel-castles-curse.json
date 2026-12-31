@@ -1,0 +1,12 @@
+{
+    "name": "Orphan Barrel Castle's Curse",
+    "brand": "Orphan Barrel",
+    "distillery": "sourced (several distilleries)",
+    "styles": ["scotch_single_malt"],
+    "proof": 95,
+    "age": 14,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A Scotch single malt in a series known for lost and forgotten American barrels. It is bottled at 95 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

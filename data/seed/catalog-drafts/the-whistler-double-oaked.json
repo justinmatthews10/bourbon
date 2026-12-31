@@ -1,0 +1,12 @@
+{
+    "name": "The Whistler Double Oaked",
+    "brand": "The Whistler",
+    "distillery": "Boann",
+    "styles": ["irish"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "The cheapest Whistler, aged in two kinds of oak. It is bottled at 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

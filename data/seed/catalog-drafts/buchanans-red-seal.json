@@ -1,0 +1,12 @@
+{
+    "name": "Buchanan's Red Seal",
+    "brand": "Buchanan's",
+    "distillery": "Buchanan's",
+    "styles": ["scotch_blended"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The top of the Buchanan's range, popular as a gift across Latin America. It is bottled at 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

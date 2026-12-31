@@ -1,0 +1,12 @@
+{
+    "name": "Savage & Cooke Rye",
+    "brand": "Savage & Cooke",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["rye_whiskey"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Rye finished in wine barrels on Mare Island, California. It is 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

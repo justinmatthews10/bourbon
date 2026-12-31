@@ -1,0 +1,13 @@
+{
+    "name": "Compass Box Glasgow Blend",
+    "brand": "Compass Box",
+    "distillery": "Compass Box",
+    "styles": ["scotch_blended"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A smoky, sherried blend made in the old Glasgow style. It is 86 proof.",
+    "aliases": ["Great King Street Glasgow Blend"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

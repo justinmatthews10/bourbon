@@ -1,0 +1,12 @@
+{
+    "name": "Mortlach 16 Year",
+    "brand": "Mortlach",
+    "distillery": "Mortlach",
+    "styles": ["scotch_single_malt"],
+    "proof": 86.8,
+    "age": 16,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A meaty Speyside malt aged in sherry casks, known as the Beast of Dufftown. It is 86.8 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

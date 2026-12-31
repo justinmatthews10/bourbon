@@ -1,0 +1,12 @@
+{
+    "name": "Rare Character Single Barrel Bourbon",
+    "brand": "Rare Character",
+    "distillery": "sourced (several distilleries)",
+    "styles": ["bourbon", "single_barrel", "cask_strength"],
+    "proof": 125,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Full strength single barrels chosen by a Kentucky bottler with a big following. It is bottled at 125 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/185858"]
+}

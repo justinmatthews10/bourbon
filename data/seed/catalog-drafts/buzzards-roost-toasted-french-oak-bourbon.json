@@ -1,0 +1,12 @@
+{
+    "name": "Buzzard's Roost Toasted French Oak Bourbon",
+    "brand": "Buzzard's Roost",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["straight_bourbon"],
+    "proof": 105,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Bourbon with a second rest in toasted French oak. It is bottled at 105 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

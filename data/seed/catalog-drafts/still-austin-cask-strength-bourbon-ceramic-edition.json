@@ -1,0 +1,13 @@
+{
+    "name": "Still Austin Cask Strength Bourbon Ceramic Edition",
+    "brand": "Still Austin",
+    "distillery": "Still Austin",
+    "styles": ["straight_bourbon", "cask_strength"],
+    "proof": 116,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The cask strength Texas bourbon in a decorated ceramic bottle. It is 116 proof.",
+    "aliases": ["Still Austin Ceramic"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186378", "https://data.iowa.gov/catalog/dataset/1029"]
+}

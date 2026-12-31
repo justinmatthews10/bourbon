@@ -1,0 +1,12 @@
+{
+    "name": "Dry Fly Straight Triticale",
+    "brand": "Dry Fly",
+    "distillery": "Dry Fly Distilling",
+    "styles": ["american_whiskey"],
+    "proof": 90,
+    "age": 3,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A rare whiskey made from triticale, a cross between wheat and rye. It is bottled at 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

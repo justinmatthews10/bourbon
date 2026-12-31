@@ -1,0 +1,12 @@
+{
+    "name": "Johnnie Walker Blue Label Diwali",
+    "brand": "Johnnie Walker",
+    "distillery": "Johnnie Walker",
+    "styles": ["scotch_blended"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Blue Label in a bottle decorated for Diwali, the Hindu festival of lights. It is bottled at 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

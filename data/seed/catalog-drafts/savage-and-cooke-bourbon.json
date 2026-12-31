@@ -1,0 +1,12 @@
+{
+    "name": "Savage & Cooke Bourbon",
+    "brand": "Savage & Cooke",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["bourbon"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Bourbon finished in wine barrels on Mare Island, by the winemaker Dave Phinney. It is bottled at 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

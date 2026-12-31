@@ -23,6 +23,8 @@ import {
 
 /** American whiskeys, 1792 to Green River. */
 export const americanAToG: Looks = {
+    '10th Mountain': [look('round', 'cork', wood, 'panel', cream, navy)],
+    '15 Stars': [look('tall', 'cork', black, 'panel', navy, gold, dark)],
     '1792': [
         look('squat', 'cork', gold, 'printed', white, cream),
         {
@@ -33,6 +35,21 @@ export const americanAToG: Looks = {
             '1792 Full Proof': { topColor: navy },
         },
     ],
+    '2XO': [look('cylinder', 'cork', black, 'panel', black, gold)],
+    Amador: [look('tall', 'cork', black, 'band', cream, wine)],
+    'America First': [look('tall', 'cork', navy, 'panel', white, navy)],
+    'American Eagle': [
+        look('decanter', 'cork', gold, 'printed', white, cream),
+        {
+            "American Eagle Collector's Edition": {
+                figure: 'eagle',
+                whiskey: '#5a3620',
+                paper: white,
+                ink: white,
+                topColor: navy,
+            },
+        },
+    ],
     'Ancient Age': [look('tall', 'cap', gold, 'panel', cream, red)],
     "Angel's Envy": [
         look('tapered', 'cork', wood, 'printed', white, cream),
@@ -40,8 +57,17 @@ export const americanAToG: Looks = {
             "Angel's Envy Rye": { whiskey: pale },
             "Angel's Envy Cask Strength": { topColor: black, whiskey: dark },
             "Angel's Envy Triple Oak": { topColor: brown },
+            "Angel's Envy America 250th Edition": {
+                topColor: navy,
+                scene: 'flag',
+                label: 'panel',
+                paper: white,
+                ink: navy,
+            },
         },
     ],
+    'A. Smith Bowman': [look('dumpy', 'cork', black, 'panel', cream, black, dark)],
+    'Ava Gardner': [look('tapered', 'cork', black, 'oval', cream, wine)],
     "Baker's": [look('cylinder', 'cork', silver, 'strip', black, white)],
     Balcones: [
         look('dumpy', 'cork', wood, 'panel', '#b53a2a', cream),
@@ -77,6 +103,7 @@ export const americanAToG: Looks = {
             'Basil Hayden 10 Year': { topColor: black, paper: black, ink: gold },
         },
     ],
+    'Bear Fight': [look('squat', 'cork', black, 'panel', black, cream)],
     'Belle Meade': [look('tall', 'cork', black, 'panel', cream, green)],
     'Ben Holladay': [look('square', 'cork', black, 'panel', cream, black)],
     Benchmark: [
@@ -91,26 +118,63 @@ export const americanAToG: Looks = {
     ],
     Bernheim: [
         look('squat', 'cork', black, 'oval', '#b98d4c', brown),
-        { 'Bernheim Barrel Proof': { paper: brown, ink: tan, whiskey: dark } },
+        {
+            'Bernheim Barrel Proof': { paper: brown, ink: tan, whiskey: dark },
+            'Bernheim 20th Anniversary': { topColor: gold },
+        },
     ],
     'Bib & Tucker': [look('apothecary', 'cork', wood, 'printed', white, cream, '#7a3a24')],
-    Blackened: [look('column', 'cork', black, 'full', black, '#d9a05a')],
+    'Big House': [look('tall', 'cap', black, 'panel', cream, black)],
+    'Bird Dog': [look('flask', 'cap', black, 'panel', cream, brown)],
+    'Black Band': [look('square', 'cork', black, 'band', black, white)],
+    Blackened: [
+        look('column', 'cork', black, 'full', black, '#d9a05a'),
+        {
+            'Blackened Rye the Lightning': { paper: '#2c5c8f', ink: white },
+        },
+    ],
+    Blackland: [look('cylinder', 'cork', black, 'panel', black, cream)],
+    'Black Maple Hill': [look('tall', 'wax', black, 'panel', black, cream, dark)],
+    'Black Saddle': [look('square', 'cork', black, 'panel', black, gold, dark)],
     'Blade and Bow': [look('squat', 'foil', black, 'oval', black, gold)],
     "Blanton's": [
         look('round', 'horse', '#c39a5c', 'torn', cream, brown, '#b05420'),
         {
             "Blanton's Gold": { topColor: '#d9a92f', paper: '#7a2a1c', ink: '#e3c06a' },
             "Blanton's Straight from the Barrel": { topColor: '#7f6a4b', whiskey: '#bd6424' },
+            "Blanton's Black": { paper: black, ink: gold },
+            "Blanton's Takara Red": { paper: red, ink: '#f3d98b' },
+            "Blanton's Silver": { paper: silver, ink: black },
+            "Blanton's Special Reserve": { paper: green, ink: cream },
         },
     ],
+    'Blaum Bros': [look('round', 'cork', black, 'panel', cream, black)],
     'Blood Oath': [look('square', 'cork', wood, 'panel', '#3d4a35', tan)],
-    'Blue Run': [look('decanter', 'cork', blue, 'printed', white, '#dfe9f5')],
+    'Blue Note': [look('round', 'cork', navy, 'panel', '#2c5c8f', cream)],
+    'Blue Run': [
+        look('decanter', 'cork', blue, 'printed', white, '#dfe9f5'),
+        {
+            'Blue Run America 250th Edition': { topColor: red, scene: 'flag', label: 'panel', paper: white, ink: navy },
+        },
+    ],
     "Bomberger's": [look('long', 'dip', black, 'band', cream, wine)],
+    'Bond & Lillard': [look('flask', 'cork', black, 'panel', cream, black)],
     "Booker's": [look('long', 'dip', black, 'band', cream, brown)],
+    Boondocks: [look('square', 'cork', black, 'panel', tan, brown)],
+    'Boot Hill': [look('square', 'cork', wood, 'panel', tan, black)],
+    'Boulder Spirits': [look('squat', 'cork', black, 'panel', black, cream)],
     'Bowman Brothers': [look('flask', 'cork', wood, 'panel', cream, wine)],
+    Bradshaw: [look('square', 'cork', black, 'panel', black, gold)],
     Breckenridge: [look('dumpy', 'cork', '#5a5148', 'strip', tan, brown)],
+    'Brook Hill': [look('tall', 'wax', red, 'panel', cream, wine, dark)],
     "Brother's Bond": [look('dumpy', 'cork', wood, 'arch', cream, brown)],
-    'Buffalo Trace': [look('tall', 'foil', '#6b6257', 'torn', tan, '#7a2d1a')],
+    'Brough Brothers': [look('round', 'cork', black, 'panel', white, black)],
+    'Buffalo Trace': [
+        look('tall', 'foil', '#6b6257', 'torn', tan, '#7a2d1a'),
+        {
+            'Buffalo Trace Prohibition Collection': { shape: 'flask', label: 'panel', paper: cream, ink: wine },
+        },
+    ],
     Bulleit: [
         look('flask', 'cap', black, 'strip', '#e08a33', brown, '#c9812b'),
         {
@@ -122,45 +186,126 @@ export const americanAToG: Looks = {
             "Bulleit '87": { paper: '#8f2f25', ink: cream },
         },
     ],
+    'Bull Run': [look('round', 'cork', black, 'panel', cream, black, dark)],
     "Buzzard's Roost": [look('tall', 'cork', black, 'panel', '#2b2b2b', '#d08a3c')],
+    'Cabin Still': [look('tall', 'cap', brown, 'panel', cream, brown)],
     'Calumet Farm': [
         look('tall', 'cork', red, 'panel', cream, red),
-        { 'Calumet Farm 8 Year': { topColor: navy, ink: navy } },
+        {
+            'Calumet Farm 8 Year': { topColor: navy, ink: navy },
+            'Calumet Farm Ceramic Decanter': {
+                shape: 'decanter',
+                label: 'printed',
+                paper: white,
+                ink: red,
+                whiskey: white,
+            },
+            'Calumet Farm 17 Year Decanter': { shape: 'decanter', label: 'printed', ink: cream, whiskey: dark },
+            'Calumet Farm 18 Year Decanter': { shape: 'decanter', label: 'printed', ink: cream, whiskey: dark },
+        },
     ],
+    Calvert: [look('tall', 'cap', red, 'panel', cream, red, pale)],
+    'Casey Jones': [look('squat', 'cork', wood, 'panel', cream, brown)],
+    'Catoctin Creek': [look('tall', 'cork', black, 'panel', cream, wine, pale)],
     'Cedar Ridge': [
         look('dumpy', 'cork', wood, 'panel', cream, red),
-        { 'Cedar Ridge The QuintEssential': { paper: navy, ink: cream } },
+        {
+            'Cedar Ridge The QuintEssential': { paper: navy, ink: cream },
+            'Cedar Ridge Slipknot No. 9': { paper: black, ink: '#ff7a6b', scene: 'nine' },
+            'Cedar Ridge Slipknot No. 9 Reserve': { paper: black, ink: gold, scene: 'nine' },
+            'Cedar Ridge Slipknot No. 9 Red Cask': { paper: red, ink: cream, scene: 'nine' },
+            'Cedar Ridge Slipknot Anniversary Edition': { paper: black, ink: silver, scene: 'nine' },
+        },
     ],
+    'Charles Goodnight': [look('flask', 'cork', brown, 'panel', tan, brown)],
+    'Chattanooga Whiskey': [look('round', 'cork', black, 'panel', cream, black)],
     'Chicken Cock': [
         look('faceted', 'cork', black, 'oval', cream, red),
         { 'Chicken Cock Cotton Club Rye 20 Year': { paper: black, ink: gold } },
     ],
+    'Clayton James': [look('square', 'cork', black, 'panel', black, cream)],
     'Clermont Steep': [look('cylinder', 'cap', '#d3502f', 'arch', white, '#d3502f')],
+    Climax: [look('apothecary', 'cap', black, 'panel', tan, black)],
     "Clyde May's": [
         look('dumpy', 'foil', red, 'full', cream, black),
         { "Clyde May's Alabama Style": { topColor: green, ink: green } },
     ],
+    Coalition: [look('slim', 'cork', black, 'band', white, black, pale)],
+    'Cody Road': [look('round', 'cork', wood, 'panel', cream, brown)],
+    Colkegan: [look('squat', 'cork', black, 'panel', cream, orange, pale)],
+    'Commanders Club': [look('square', 'cork', navy, 'panel', navy, gold)],
     "Cooper's Craft": [
         look('flask', 'cork', wood, 'band', cream, brown),
         { "Cooper's Craft Barrel Reserve": { paper: '#33302c', ink: tan } },
     ],
+    'Copper Craft': [look('round', 'cork', wood, 'panel', cream, '#a4552a')],
+    Copperworks: [look('squat', 'cork', wood, 'panel', white, '#a4552a', pale)],
     'Courage & Conviction': [
         look('long', 'cork', '#8b2430', 'full', cream, '#8b2430', pale),
         { 'Courage & Conviction Bourbon Cask': { topColor: '#c08a2c', ink: '#8a5a14' } },
     ],
     "Dad's Hat": [look('cylinder', 'cork', black, 'panel', cream, black)],
+    'Dark Arts': [
+        look('square', 'cork', black, 'panel', black, silver, dark),
+        {
+            'Dark Arts Toasted Mizunara Finish': { paper: white, ink: black },
+        },
+    ],
     'David Nicholson': [
         look('tall', 'foil', cream, 'panel', cream, wine),
         { 'David Nicholson Reserve': { topColor: black, paper: black, ink: gold } },
     ],
     'Daviess County': [look('flask', 'foil', black, 'panel', white, navy)],
+    Deadwood: [look('tall', 'cap', black, 'panel', tan, black)],
+    'Devils River': [look('tall', 'cork', black, 'panel', black, '#ff7a6b')],
+    Dexter: [look('round', 'cork', wood, 'oval', cream, brown)],
+    'Doc Holliday': [
+        look('square', 'cork', black, 'panel', cream, black, dark),
+        {
+            'Doc Holliday Ceramic 6 Year': { label: 'printed', whiskey: white, ink: black },
+        },
+    ],
+    'Driftless Glen': [look('round', 'cork', black, 'panel', cream, green)],
     'Dry Fly': [look('square', 'cork', wood, 'printed', white, white, '#d29436')],
+    'Duck Club': [look('tall', 'cork', green, 'panel', cream, green)],
+    'Ducks Unlimited': [
+        look('square', 'cork', brown, 'panel', green, cream),
+        {
+            'Ducks Unlimited Ceramic Edition': {
+                label: 'printed',
+                whiskey: '#a79f93',
+                ink: cream,
+                figure: 'duck',
+                paper: '#d3ccbf',
+                topColor: '#1f4a33',
+            },
+        },
+    ],
+    Duke: [look('square', 'cork', brown, 'panel', tan, brown)],
+    'E.G. Booz': [
+        look('square', 'cork', wood, 'printed', white, cream),
+        {
+            'E.G. Booz Bourbon': {
+                figure: 'cabin',
+                whiskey: '#b4601f',
+                paper: '#f2c987',
+                ink: '#3a1a08',
+                topColor: wood,
+            },
+            'E.G. Booz Rye': { figure: 'cabin', whiskey: '#6f7a35', paper: '#dfe3a8', ink: '#1f260a', topColor: wood },
+        },
+    ],
     'E.H. Taylor': [
         look('long', 'foil', '#e4d9b9', 'full', yellow, '#5a2c14'),
         {
             'E.H. Taylor Single Barrel': { topColor: brown, paper: '#e8d9a8', whiskey: dark },
             'E.H. Taylor Straight Rye': { topColor: cream, paper: '#dfcf9a', ink: '#8a2a1c' },
             'E.H. Taylor Barrel Proof': { topColor: silver, paper: '#dcc65a', ink: '#2f5a35' },
+            'E.H. Taylor Amaranth Grain of the Gods': { scene: 'grain', ink: '#7a1f3a' },
+            'E.H. Taylor Cured Oak': { scene: 'leaf', ink: '#3f5a2a' },
+            'E.H. Taylor Old Fashioned Sour Mash': { scene: 'tub' },
+            'E.H. Taylor Seasoned Wood': { scene: 'log', ink: '#6b3a14' },
+            'E.H. Taylor Warehouse C Tornado Surviving': { scene: 'tornado', ink: '#23384f' },
         },
     ],
     'Eagle Rare': [
@@ -176,9 +321,25 @@ export const americanAToG: Looks = {
             },
             'Double Eagle Very Rare': {
                 shape: 'decanter',
-                top: 'ball',
+                top: 'eagle',
                 topColor: '#cfd6da',
                 ink: silver,
+                whiskey: dark,
+            },
+            'Eagle Rare 25 Year': {
+                shape: 'decanter',
+                top: 'ball',
+                topColor: silver,
+                label: 'printed',
+                ink: cream,
+                whiskey: dark,
+            },
+            'Eagle Rare 30 Year': {
+                shape: 'decanter',
+                top: 'ball',
+                topColor: gold,
+                label: 'printed',
+                ink: gold,
                 whiskey: dark,
             },
         },
@@ -201,9 +362,32 @@ export const americanAToG: Looks = {
             },
             'Elijah Craig 15 Year Single Barrel': { label: 'panel', paper: '#5b2a20', ink: tan },
             'Elijah Craig 18 Year Single Barrel': { label: 'panel', paper: '#2b3340', ink: tan },
+            'Elijah Craig Ryder Cup Edition': {
+                topColor: navy,
+                paper: navy,
+                ink: white,
+                scene: 'golf',
+                label: 'panel',
+            },
+            'Elijah Craig PGA Championship Edition': {
+                topColor: navy,
+                paper: white,
+                ink: navy,
+                scene: 'golf',
+                label: 'panel',
+            },
+            'Elijah Craig America 250th Edition': {
+                topColor: navy,
+                paper: white,
+                ink: navy,
+                scene: 'flag',
+                label: 'panel',
+            },
         },
     ],
     'Elmer T. Lee': [look('square', 'foil', black, 'printed', white, '#f1dcae')],
+    Elvis: [look('tall', 'cork', black, 'panel', black, gold)],
+    'End of Days': [look('squat', 'cork', black, 'panel', black, cream, dark)],
     'Evan Williams': [
         look('square', 'cap', black, 'panel', black, white),
         {
@@ -211,6 +395,7 @@ export const americanAToG: Looks = {
             'Evan Williams Bottled-in-Bond': { topColor: white, paper: white, ink: black },
             'Evan Williams 1783': { topColor: '#7a2a1c', paper: cream, ink: brown },
             'Evan Williams Single Barrel': { shape: 'long', top: 'dip', paper: cream, ink: brown },
+            'Evan Williams Single Barrel 250th Edition': { topColor: navy, paper: white, ink: navy, scene: 'flag' },
         },
     ],
     'Ezra Brooks': [
@@ -221,8 +406,24 @@ export const americanAToG: Looks = {
             'Old Ezra 7 Year Barrel Strength': { shape: 'square', paper: '#7b2a20', ink: tan, whiskey: dark },
         },
     ],
+    'Far North': [look('slim', 'cork', wood, 'panel', white, navy, pale)],
     FEW: [look('column', 'cork', black, 'full', '#e5d3a5', black), { 'FEW Rye': { paper: '#b9c4b6' } }],
+    Fiddler: [look('cylinder', 'cork', black, 'panel', cream, black)],
+    'Field of Dreams': [
+        look('square', 'cork', green, 'panel', cream, green),
+        {
+            'Field of Dreams Small Batch Bourbon': { scene: 'cornfield' },
+            'Field of Dreams Player Series': { scene: 'baseball', paper: white, ink: navy },
+            'Field of Dreams All Star': { scene: 'cornfield', topColor: navy, ink: navy },
+        },
+    ],
     'Fighting Cock': [look('tall', 'cap', red, 'panel', '#d9412b', yellow)],
+    Filibuster: [look('tall', 'cork', black, 'panel', white, wine)],
+    'Fistful of Bourbon': [look('tall', 'cap', red, 'panel', cream, red)],
+    "Fleischmann's": [look('tall', 'cap', red, 'panel', yellow, red, pale)],
+    Forbidden: [look('decanter', 'cork', gold, 'panel', white, wine)],
+    Fortuna: [look('tall', 'wax', wine, 'panel', cream, wine, dark)],
+    'Four Branches': [look('square', 'cork', navy, 'panel', navy, cream)],
     'Four Roses': [
         look('tall', 'cap', '#c9a76a', 'panel', '#f0dcae', wine),
         {
@@ -257,8 +458,17 @@ export const americanAToG: Looks = {
                 label: 'printed',
                 ink: '#f1d9ae',
             },
+            'Four Roses Limited Edition Small Batch Al Young': {
+                scene: 'rose',
+                shape: 'dumpy',
+                top: 'cork',
+                topColor: brown,
+            },
         },
     ],
+    'Fox & Oden': [look('tapered', 'cork', black, 'panel', cream, black)],
+    'Frank August': [look('faceted', 'cork', black, 'strip', black, white)],
+    Freeland: [look('decanter', 'cork', wood, 'printed', white, cream)],
     'Frey Ranch': [
         look('cylinder', 'cork', wood, 'band', yellow, black),
         { 'Frey Ranch Straight Rye': { paper: '#5f8a5a', ink: white } },
@@ -270,6 +480,7 @@ export const americanAToG: Looks = {
             'Garrison Brothers Balmorhea': { topColor: '#2f6f86', paper: '#2f6f86', ink: cream },
         },
     ],
+    "Gentleman's Cut": [look('square', 'cork', black, 'panel', black, cream)],
     'George Dickel': [
         look('tall', 'cap', cream, 'panel', cream, wine, pale),
         {
@@ -280,12 +491,15 @@ export const americanAToG: Looks = {
             'George Dickel 17 Year Reserve': { topColor: brown, paper: brown, ink: gold, whiskey: dark },
         },
     ],
+    'Georgia Moon': [look('apothecary', 'cap', silver, 'band', cream, red, '#ece9df')],
+    'Grand Teton': [look('round', 'cork', black, 'panel', cream, navy)],
     'Green River': [
         look('flask', 'cork', black, 'arch', '#1f6a4a', cream),
         {
             'Green River Rye': { paper: '#7c2f2a' },
             'Green River Wheated': { paper: '#c08a35', ink: black },
             'Green River Full Proof': { paper: black, ink: '#6fbf95' },
+            'Green River Army 250th Edition': { topColor: black, paper: '#4b5a34', ink: '#f3d98b', scene: 'shield' },
         },
     ],
 };

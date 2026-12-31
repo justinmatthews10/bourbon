@@ -1,0 +1,12 @@
+{
+    "name": "Savage & Cooke American Whiskey Cask Strength",
+    "brand": "Savage & Cooke",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["american_whiskey", "cask_strength"],
+    "proof": 113,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A strong American whiskey finished in wine barrels. It is 113 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

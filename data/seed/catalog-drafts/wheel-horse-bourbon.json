@@ -1,0 +1,12 @@
+{
+    "name": "Wheel Horse Bourbon",
+    "brand": "Wheel Horse",
+    "distillery": "Green River Distilling",
+    "styles": ["straight_bourbon"],
+    "proof": 101,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A good-value Kentucky bourbon made with a sour mash in Owensboro. It is 101 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

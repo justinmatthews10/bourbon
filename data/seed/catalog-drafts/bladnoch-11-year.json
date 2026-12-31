@@ -1,0 +1,12 @@
+{
+    "name": "Bladnoch 11 Year",
+    "brand": "Bladnoch",
+    "distillery": "Bladnoch",
+    "styles": ["scotch_single_malt"],
+    "proof": 93.4,
+    "age": 11,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A Lowland malt aged in bourbon and red wine casks. It is bottled at 93.4 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

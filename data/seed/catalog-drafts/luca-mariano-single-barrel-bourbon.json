@@ -1,0 +1,12 @@
+{
+    "name": "Luca Mariano Single Barrel Bourbon",
+    "brand": "Luca Mariano",
+    "distillery": "Luca Mariano Distillery",
+    "styles": ["straight_bourbon", "single_barrel"],
+    "proof": 103,
+    "age": 7,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The older single barrel bourbon from the Danville brand. It is 103 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

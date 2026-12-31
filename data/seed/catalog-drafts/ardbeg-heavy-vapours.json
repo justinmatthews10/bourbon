@@ -1,0 +1,12 @@
+{
+    "name": "Ardbeg Heavy Vapours",
+    "brand": "Ardbeg",
+    "distillery": "Ardbeg",
+    "styles": ["scotch_single_malt"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The 2023 Ardbeg Day bottle, made without the part of the still that normally cleans up the vapor. It is bottled at 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

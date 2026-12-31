@@ -1,0 +1,12 @@
+{
+    "name": "Rampur Double Cask",
+    "brand": "Rampur",
+    "distillery": "Rampur",
+    "styles": ["world_whisky"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A single malt from the foothills of the Himalayas, aged in bourbon and sherry casks. It is 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Hard Truth French Oak Harvest Rye",
+    "brand": "Hard Truth",
+    "distillery": "Hard Truth Distilling",
+    "styles": ["rye_whiskey"],
+    "proof": 106,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Indiana rye finished in French oak. It is bottled at 106 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

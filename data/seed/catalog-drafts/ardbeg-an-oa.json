@@ -1,0 +1,12 @@
+{
+    "name": "Ardbeg An Oa",
+    "brand": "Ardbeg",
+    "distillery": "Ardbeg",
+    "styles": ["scotch_single_malt"],
+    "proof": 93.2,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A rounder Ardbeg that brings several kinds of cask together in one big oak vat. It is 93.2 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Heaven Hill 90th Anniversary",
+    "brand": "Heaven Hill",
+    "distillery": "Heaven Hill",
+    "styles": ["straight_bourbon"],
+    "proof": 107,
+    "age": 9,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A bourbon released for the distillery's ninetieth birthday. It is bottled at 107 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

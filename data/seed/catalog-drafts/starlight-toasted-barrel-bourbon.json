@@ -1,0 +1,12 @@
+{
+    "name": "Starlight Toasted Barrel Bourbon",
+    "brand": "Starlight",
+    "distillery": "Starlight Distillery",
+    "styles": ["bourbon"],
+    "proof": 106,
+    "age": 5,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Indiana bourbon with a second rest in a toasted barrel. It is 106 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

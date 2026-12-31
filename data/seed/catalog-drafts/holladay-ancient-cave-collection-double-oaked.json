@@ -1,0 +1,12 @@
+{
+    "name": "Holladay Ancient Cave Collection Double Oaked",
+    "brand": "Holladay",
+    "distillery": "Holladay Distillery",
+    "styles": ["straight_bourbon"],
+    "proof": 114,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Missouri bourbon with a second barrel, named for the old lagering cave under the distillery. It is bottled at 114 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

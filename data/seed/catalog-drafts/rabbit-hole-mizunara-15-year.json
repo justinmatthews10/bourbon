@@ -1,0 +1,12 @@
+{
+    "name": "Rabbit Hole Mizunara 15 Year",
+    "brand": "Rabbit Hole",
+    "distillery": "Rabbit Hole",
+    "styles": ["bourbon", "cask_strength"],
+    "proof": 104,
+    "age": 15,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A fifteen-year-old bourbon finished in Japanese mizunara oak, part of the Founder's Collection. It is bottled at 104 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

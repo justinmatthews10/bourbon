@@ -1,0 +1,12 @@
+{
+    "name": "Buzzard's Roost Cigar Rye",
+    "brand": "Buzzard's Roost",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["straight_rye"],
+    "proof": 105,
+    "age": 3,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A rye finished to go with a cigar. It is 105 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

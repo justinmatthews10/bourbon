@@ -1,0 +1,12 @@
+{
+    "name": "Watershed Ohio Straight Bourbon",
+    "brand": "Watershed",
+    "distillery": "Watershed Distillery",
+    "styles": ["straight_bourbon"],
+    "proof": 118,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A strong bourbon from Columbus, Ohio. It is bottled at 118 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Old Elk Cognac Cask Finish",
+    "brand": "Old Elk",
+    "distillery": "Old Elk Distillery",
+    "styles": ["straight_bourbon"],
+    "proof": 109,
+    "age": 5,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Bourbon finished in cognac casks. It is bottled at 109 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Springbank 10 Year",
+    "brand": "Springbank",
+    "distillery": "Springbank",
+    "styles": ["scotch_single_malt"],
+    "proof": 92,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A lightly smoky Campbeltown malt from a family distillery that does every step by hand. Demand is far higher than supply. It is 92 proof.",
+    "sources": ["https://www.springbank.scot/wp-content/uploads/sites/2/2026/07/The-Washback-Bar-Menu-June-2026.pdf"]
+}

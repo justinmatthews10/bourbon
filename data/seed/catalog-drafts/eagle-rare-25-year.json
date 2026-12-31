@@ -1,0 +1,13 @@
+{
+    "name": "Eagle Rare 25 Year",
+    "brand": "Eagle Rare",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon"],
+    "proof": 101,
+    "age": 25,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A very old Eagle Rare finished its aging in Buffalo Trace's Warehouse P, which was built to slow bourbon down. It is 101 proof.",
+    "aliases": ["Eagle Rare 25"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/176395"]
+}

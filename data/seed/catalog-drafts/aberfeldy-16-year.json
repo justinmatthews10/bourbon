@@ -1,0 +1,12 @@
+{
+    "name": "Aberfeldy 16 Year",
+    "brand": "Aberfeldy",
+    "distillery": "Aberfeldy",
+    "styles": ["scotch_single_malt"],
+    "proof": 80,
+    "age": 16,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The main malt behind Dewar's, with sixteen years on the label. It is bottled at 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

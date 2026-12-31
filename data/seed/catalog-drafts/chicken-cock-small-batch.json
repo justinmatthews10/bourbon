@@ -1,0 +1,12 @@
+{
+    "name": "Chicken Cock Small Batch",
+    "brand": "Chicken Cock",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon", "small_batch"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A stronger Chicken Cock in the same round, ribbed bottle. It is bottled at 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

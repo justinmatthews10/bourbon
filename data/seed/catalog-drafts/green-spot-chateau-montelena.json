@@ -1,0 +1,12 @@
+{
+    "name": "Green Spot Château Montelena",
+    "brand": "Spot Whiskeys",
+    "distillery": "Midleton",
+    "styles": ["irish"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Green Spot finished in zinfandel casks from Napa Valley. It is 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

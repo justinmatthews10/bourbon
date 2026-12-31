@@ -1,0 +1,12 @@
+{
+    "name": "Leadslingers Bourbon",
+    "brand": "Leadslingers",
+    "distillery": "Scissortail Distillery",
+    "styles": ["bourbon"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A veteran-owned bourbon from Moore, Oklahoma. It is bottled at 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Tincup Bourbon",
+    "brand": "Tincup",
+    "distillery": "sourced (MGP)",
+    "styles": ["bourbon"],
+    "proof": 80,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "The bourbon in the Tincup range. The cap doubles as a small cup. It is bottled at 80 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/172790", "https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,19 @@
+{
+    "name": "Russell's Reserve Single Rickhouse",
+    "brand": "Russell's Reserve",
+    "distillery": "Wild Turkey",
+    "styles": ["straight_bourbon", "cask_strength"],
+    "proof": 120.8,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A yearly bourbon that comes from one Wild Turkey warehouse at a time. The proof differs between releases.",
+    "aliases": ["Russell's Reserve Single Rickhouse Camp Nelson"],
+    "releases": [
+        { "kind": "year", "label": "2022 Camp Nelson C" },
+        { "kind": "year", "label": "2023 Camp Nelson F" },
+        { "kind": "year", "label": "2024 Camp Nelson B", "proof": 120.2 },
+        { "kind": "year", "label": "2025 Camp Nelson E" }
+    ],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/182699"]
+}

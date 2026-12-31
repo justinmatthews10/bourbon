@@ -1,0 +1,12 @@
+{
+    "name": "Redbreast Small Batch Cask Strength",
+    "brand": "Redbreast",
+    "distillery": "Midleton",
+    "styles": ["irish", "cask_strength"],
+    "proof": 117,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A small batch Redbreast made for the American market. It is bottled at 117 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

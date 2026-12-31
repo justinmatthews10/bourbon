@@ -1,0 +1,12 @@
+{
+    "name": "Lost Republic Straight Rye",
+    "brand": "Lost Republic",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["straight_rye"],
+    "proof": 90,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A California bottler's rye, named for the few weeks California was its own republic. It is 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

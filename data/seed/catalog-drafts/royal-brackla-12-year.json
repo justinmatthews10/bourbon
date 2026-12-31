@@ -1,0 +1,12 @@
+{
+    "name": "Royal Brackla 12 Year",
+    "brand": "Royal Brackla",
+    "distillery": "Royal Brackla",
+    "styles": ["scotch_single_malt"],
+    "proof": 80,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A sherried Highland malt from the first distillery given a royal warrant. It is 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

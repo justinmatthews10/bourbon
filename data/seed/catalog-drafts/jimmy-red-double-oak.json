@@ -1,0 +1,12 @@
+{
+    "name": "Jimmy Red Double Oak",
+    "brand": "Jimmy Red",
+    "distillery": "High Wire Distilling",
+    "styles": ["bourbon"],
+    "proof": 107,
+    "age": 5,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The red corn bourbon from Charleston with a second barrel. It is 107 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/185381"]
+}

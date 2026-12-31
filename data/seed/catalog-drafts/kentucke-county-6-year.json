@@ -1,0 +1,12 @@
+{
+    "name": "Kentucke County 6 Year",
+    "brand": "Kentucke County",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["bourbon"],
+    "proof": 90,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A six-year-old bourbon with an old spelling of Kentucky. It is 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

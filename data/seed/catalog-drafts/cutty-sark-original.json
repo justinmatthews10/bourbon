@@ -1,0 +1,13 @@
+{
+    "name": "Cutty Sark Original",
+    "brand": "Cutty Sark",
+    "distillery": "Cutty Sark",
+    "styles": ["scotch_blended"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A pale, light blend with a clipper ship on its yellow label. It is 80 proof.",
+    "aliases": ["Cutty Sark"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/152927", "https://data.iowa.gov/catalog/dataset/1029"]
+}

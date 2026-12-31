@@ -1,0 +1,12 @@
+{
+    "name": "Ardnahoe Cask Strength",
+    "brand": "Ardnahoe",
+    "distillery": "Ardnahoe",
+    "styles": ["scotch_single_malt", "cask_strength"],
+    "proof": 122,
+    "age": 5,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The five-year-old Islay malt with no water added. It is bottled at 122 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

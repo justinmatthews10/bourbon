@@ -1,0 +1,12 @@
+{
+    "name": "Dalwhinnie Distillers Edition",
+    "brand": "Dalwhinnie",
+    "distillery": "Dalwhinnie",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The Highland malt finished in oloroso sherry casks. It is 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

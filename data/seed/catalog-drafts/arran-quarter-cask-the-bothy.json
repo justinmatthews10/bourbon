@@ -1,0 +1,12 @@
+{
+    "name": "Arran Quarter Cask The Bothy",
+    "brand": "Arran",
+    "distillery": "Lochranza",
+    "styles": ["scotch_single_malt", "cask_strength"],
+    "proof": 106,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A strong Arran finished in small casks. It is bottled at 106 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

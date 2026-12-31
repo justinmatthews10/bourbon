@@ -1,0 +1,12 @@
+{
+    "name": "Hard Truth Dark Roast Rye",
+    "brand": "Hard Truth",
+    "distillery": "Hard Truth Distilling",
+    "styles": ["rye_whiskey", "bottled_in_bond"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A bonded rye made with dark roasted malt, as in a stout beer. It is 100 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186571", "https://data.iowa.gov/catalog/dataset/1029"]
+}

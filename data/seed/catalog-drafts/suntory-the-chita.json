@@ -1,0 +1,13 @@
+{
+    "name": "Suntory The Chita",
+    "brand": "Suntory",
+    "distillery": "Suntory",
+    "styles": ["japanese"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A light Japanese grain whisky from the Chita distillery near Nagoya. It is bottled at 86 proof.",
+    "aliases": ["Chita", "Suntory Chita"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/187101"]
+}

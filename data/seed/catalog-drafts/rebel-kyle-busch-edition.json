@@ -1,0 +1,12 @@
+{
+    "name": "Rebel Kyle Busch Edition",
+    "brand": "Rebel",
+    "distillery": "Lux Row",
+    "styles": ["straight_bourbon", "wheated", "single_barrel"],
+    "proof": 108,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A single barrel Rebel with a label for the race car driver Kyle Busch. It is 108 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

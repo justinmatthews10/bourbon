@@ -1,0 +1,16 @@
+{
+    "name": "The Macallan A Night on Earth",
+    "brand": "The Macallan",
+    "distillery": "The Macallan",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A yearly gift bottle about how the world celebrates New Year, in a layered paper box by a new artist. It is 86 proof.",
+    "releases": [
+        { "kind": "batch", "label": "First Light" },
+        { "kind": "batch", "label": "The Finale New Orleans" }
+    ],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/182158", "https://data.iowa.gov/catalog/dataset/1029"]
+}

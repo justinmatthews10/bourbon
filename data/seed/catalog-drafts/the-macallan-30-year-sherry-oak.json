@@ -1,0 +1,12 @@
+{
+    "name": "The Macallan 30 Year Sherry Oak",
+    "brand": "The Macallan",
+    "distillery": "The Macallan",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": 30,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Thirty years in sherry-seasoned oak from Spain. It is bottled at 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

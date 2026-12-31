@@ -1,0 +1,12 @@
+{
+    "name": "Penderyn Sherrywood",
+    "brand": "Penderyn",
+    "distillery": "Penderyn",
+    "styles": ["world_whisky"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A Welsh single malt aged in bourbon and sherry casks. It is bottled at 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

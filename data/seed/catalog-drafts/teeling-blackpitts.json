@@ -1,0 +1,12 @@
+{
+    "name": "Teeling Blackpitts",
+    "brand": "Teeling",
+    "distillery": "Teeling",
+    "styles": ["irish"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A smoky single malt named for the neighborhood behind the Dublin distillery. It is 92 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/176487", "https://data.iowa.gov/catalog/dataset/1029"]
+}

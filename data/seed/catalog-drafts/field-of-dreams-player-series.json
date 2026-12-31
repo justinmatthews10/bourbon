@@ -1,0 +1,12 @@
+{
+    "name": "Field of Dreams Player Series",
+    "brand": "Field of Dreams",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["bourbon"],
+    "proof": 108,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A stronger bourbon with a baseball player on the label. It is 108 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

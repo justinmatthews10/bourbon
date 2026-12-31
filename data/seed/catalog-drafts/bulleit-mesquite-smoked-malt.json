@@ -1,0 +1,12 @@
+{
+    "name": "Bulleit Mesquite Smoked Malt",
+    "brand": "Bulleit",
+    "distillery": "Bulleit",
+    "styles": ["bourbon"],
+    "proof": 93,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Bulleit made with malt that was smoked over mesquite wood. It is bottled at 93 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/182081", "https://data.iowa.gov/catalog/dataset/1029"]
+}

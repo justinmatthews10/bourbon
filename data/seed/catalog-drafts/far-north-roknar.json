@@ -1,0 +1,13 @@
+{
+    "name": "Far North Roknar",
+    "brand": "Far North",
+    "distillery": "Far North Spirits",
+    "styles": ["rye_whiskey"],
+    "proof": 94,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Minnesota rye grown and distilled on a family farm near the Canadian border. It is bottled at 94 proof.",
+    "aliases": ["Roknar Rye"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

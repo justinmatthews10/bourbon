@@ -1,0 +1,13 @@
+{
+    "name": "Laws Four Grain Bourbon",
+    "brand": "Laws",
+    "distillery": "Laws Whiskey House",
+    "styles": ["straight_bourbon"],
+    "proof": 95,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Denver bourbon made with corn, wheat, rye and barley from Colorado farms. It is bottled at 95 proof.",
+    "aliases": ["A.D. Laws Four Grain"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

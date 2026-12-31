@@ -1,0 +1,12 @@
+{
+    "name": "2XO Innkeeper's Blend",
+    "brand": "2XO",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon"],
+    "proof": 104,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The first small batch from 2XO, named for the inn Dixon Dedman's family ran. It is 104 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

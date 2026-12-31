@@ -1,0 +1,12 @@
+{
+    "name": "WhistlePig RoadStock",
+    "brand": "WhistlePig",
+    "distillery": "WhistlePig",
+    "styles": ["rye_whiskey"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Rye that was driven across the country and back in a truck while it finished aging. It is bottled at 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Yellowstone Toasted Stave Finish",
+    "brand": "Yellowstone",
+    "distillery": "Limestone Branch",
+    "styles": ["straight_bourbon"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Yellowstone bourbon finished with toasted staves. It is 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

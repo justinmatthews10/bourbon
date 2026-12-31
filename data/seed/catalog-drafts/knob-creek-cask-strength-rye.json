@@ -1,0 +1,12 @@
+{
+    "name": "Knob Creek Cask Strength Rye",
+    "brand": "Knob Creek",
+    "distillery": "Jim Beam",
+    "styles": ["straight_rye", "cask_strength"],
+    "proof": 127,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Knob Creek rye at the strength it comes out of the barrel. It is 127 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

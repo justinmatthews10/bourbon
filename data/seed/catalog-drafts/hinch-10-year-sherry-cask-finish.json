@@ -1,0 +1,12 @@
+{
+    "name": "Hinch 10 Year Sherry Cask Finish",
+    "brand": "Hinch",
+    "distillery": "Hinch",
+    "styles": ["irish"],
+    "proof": 86,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A ten-year-old finished in sherry casks, from a distillery south of Belfast. It is bottled at 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

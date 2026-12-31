@@ -1,0 +1,12 @@
+{
+    "name": "Buchanan's Master",
+    "brand": "Buchanan's",
+    "distillery": "Buchanan's",
+    "styles": ["scotch_blended"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A blend that sits between the twelve and the eighteen. It is bottled at 80 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/179357"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Woody Creek Straight Rye",
+    "brand": "Woody Creek",
+    "distillery": "Woody Creek Distillers",
+    "styles": ["straight_rye"],
+    "proof": 90,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Colorado rye from near Aspen. It is bottled at 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

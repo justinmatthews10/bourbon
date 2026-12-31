@@ -1,0 +1,12 @@
+{
+    "name": "T.W. Samuels",
+    "brand": "T.W. Samuels",
+    "distillery": "Heaven Hill",
+    "styles": ["american_whiskey"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A cheap blend that carries the name of the family that later started Maker's Mark. It is 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Journeyman Field Rye",
+    "brand": "Journeyman",
+    "distillery": "Journeyman Distillery",
+    "styles": ["rye_whiskey"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Organic rye from Three Oaks, Michigan. It is 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

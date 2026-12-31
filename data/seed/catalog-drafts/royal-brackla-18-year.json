@@ -1,0 +1,12 @@
+{
+    "name": "Royal Brackla 18 Year",
+    "brand": "Royal Brackla",
+    "distillery": "Royal Brackla",
+    "styles": ["scotch_single_malt"],
+    "proof": 92,
+    "age": 18,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "An older sherried malt from the first distillery given a royal warrant. It is 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

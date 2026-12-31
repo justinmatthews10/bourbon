@@ -1,0 +1,12 @@
+{
+    "name": "The Whistler P.X. I Love You",
+    "brand": "The Whistler",
+    "distillery": "Boann",
+    "styles": ["irish"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "An Irish single malt finished in Pedro Ximénez sherry casks, with a joke about a movie title. It is bottled at 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

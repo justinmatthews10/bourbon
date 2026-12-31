@@ -1,6 +1,7 @@
 import {
     amber,
     black,
+    blue,
     brown,
     cream,
     dark,
@@ -8,10 +9,12 @@ import {
     green,
     look,
     navy,
+    orange,
     pale,
     red,
     silver,
     tan,
+    teal,
     white,
     wine,
     wood,
@@ -21,6 +24,8 @@ import {
 
 /** American whiskeys, Heaven Hill to Old Tub. */
 export const americanHToO: Looks = {
+    "Hardin's Creek": [look('column', 'cork', black, 'panel', cream, black, dark)],
+    'Hard Truth': [look('round', 'cork', black, 'panel', cream, black)],
     'Heaven Hill': [
         look('tall', 'foil', navy, 'panel', white, navy),
         {
@@ -41,13 +46,17 @@ export const americanHToO: Looks = {
                 paper: '#2d4a66',
                 ink: white,
             },
+            'Heaven Hill Phoenix': { topColor: orange, paper: black, ink: orange, whiskey: dark },
+            'Heaven Hill 90th Anniversary': { topColor: gold, paper: black, ink: gold, whiskey: dark },
         },
     ],
     "Heaven's Door": [look('flask', 'cork', black, 'printed', white, '#1d1512')],
+    Hemingway: [look('decanter', 'cork', wood, 'panel', cream, navy, pale)],
     'Henry McKenna': [
         look('tall', 'cap', '#e7ddc5', 'panel', cream, green),
         { 'Henry McKenna 10 Year Bottled-in-Bond': { topColor: '#7fa27f', paper: '#efe8d6', ink: '#234a35' } },
     ],
+    "High N' Wicked": [look('square', 'cork', black, 'panel', cream, red)],
     'High West': [
         look('cylinder', 'cork', wood, 'panel', cream, black, pale),
         {
@@ -58,13 +67,17 @@ export const americanHToO: Looks = {
             'High West Bourbon': { paper: '#d7b27c', ink: black, whiskey: amber },
         },
     ],
+    Hillrock: [look('decanter', 'cork', wood, 'printed', white, cream)],
     Hirsch: [look('column', 'cork', black, 'full', '#e9e2d3', '#c0562a')],
     "Hochstadter's": [look('long', 'cap', green, 'panel', '#d8c27c', green)],
     Holladay: [look('square', 'cork', '#7a2a1c', 'panel', cream, '#7a2a1c')],
     'Hooten Young': [look('squat', 'cork', black, 'strip', black, silver)],
     'Horse Soldier': [
         look('decanter', 'cork', black, 'printed', white, '#f0e0bd'),
-        { 'Horse Soldier Barrel Strength': { whiskey: dark } },
+        {
+            'Horse Soldier Barrel Strength': { whiskey: dark },
+            'Horse Soldier America Liberty': { topColor: navy, ink: navy, scene: 'flag', label: 'panel', paper: white },
+        },
     ],
     Hudson: [
         look('dumpy', 'cork', black, 'full', white, black),
@@ -72,6 +85,10 @@ export const americanHToO: Looks = {
     ],
     'I.W. Harper': [look('square', 'ball', '#c7a66a', 'oval', '#2d2a26', gold)],
     'Isaac Bowman': [look('flask', 'cork', wood, 'panel', '#6d1f33', cream, '#8d2f1b')],
+    "Jacob's Pardon": [look('flask', 'cork', black, 'panel', cream, brown, dark)],
+    "Jeppson's": [look('tall', 'cap', yellow, 'panel', yellow, red)],
+    'Jimmy Red': [look('round', 'wax', red, 'panel', cream, red, dark)],
+    Journeyman: [look('square', 'cork', wood, 'panel', cream, black)],
     'J.T.S. Brown': [look('tall', 'cap', '#c9a14a', 'panel', yellow, red)],
     "Jack Daniel's": [
         look('square', 'cap', black, 'panel', black, white, '#a8541d'),
@@ -108,6 +125,13 @@ export const americanHToO: Looks = {
             "Jack Daniel's 10 Year": { shape: 'tapered', ink: '#e6c98a' },
             "Jack Daniel's 12 Year": { shape: 'tapered', ink: '#d9b25c', whiskey: dark },
             "Jack Daniel's 14 Year": { shape: 'tapered', ink: '#c9cbd0', whiskey: dark },
+            "Jack Daniel's McLaren Edition": { paper: orange, ink: black, scene: 'stripes' },
+            "Jack Daniel's McLaren Prestige": { paper: black, ink: orange, scene: 'checkers' },
+            "Jack Daniel's Sinatra Select": { topColor: orange, ink: orange, whiskey: dark },
+            "Jack Daniel's Red Dog Saloon": { paper: cream, ink: red },
+            "Jack Daniel's Legacy Edition": { topColor: green, paper: green, ink: cream },
+            "Jack Daniel's Eric Church Edition": { paper: black, ink: silver },
+            "Jack Daniel's No. 27 Gold": { topColor: gold, paper: gold, ink: black, whiskey: pale, scene: 'leaf' },
         },
     ],
     'James E. Pepper': [
@@ -130,6 +154,12 @@ export const americanHToO: Looks = {
             'Jim Beam Double Oak': { topColor: '#7a4a2a', paper: '#5a2f1c', ink: tan },
             'Jim Beam Rye': { topColor: green, paper: '#2f6a43', ink: cream },
             'Jim Beam Single Barrel': { topColor: brown, paper: '#e4d1a5', ink: brown },
+            'Jim Beam Pin Bottle': { shape: 'pin', top: 'cap', topColor: red, label: 'oval', paper: white, ink: red },
+            "Jim Beam Freedom's Finest": { topColor: navy, paper: white, ink: navy, scene: 'flag' },
+            'Jim Beam Repeal Batch': { topColor: black, paper: cream, ink: black, scene: 'tub' },
+            'Jim Beam Winter Reserve': { topColor: '#2c5c8f', paper: '#dfe8ee', ink: navy, scene: 'winter' },
+            'Jim Beam Chicago Cubs Edition': { topColor: blue, paper: blue, ink: white, scene: 'baseball' },
+            'Jim Beam U.S. Soccer Edition': { topColor: navy, paper: white, ink: navy },
         },
     ],
     'John J. Bowman': [look('flask', 'cork', wood, 'strip', '#2f5a3c', cream, dark)],
@@ -138,15 +168,28 @@ export const americanHToO: Looks = {
         look('faceted', 'cork', silver, 'panel', '#3a3a3c', white),
         { 'Joseph Magnus Cigar Blend': { paper: '#5a2a1c', ink: tan } },
     ],
+    'Kentucke County': [look('tall', 'cork', black, 'panel', cream, brown, dark)],
+    'Kentucky Gentleman': [look('tall', 'cap', black, 'band', cream, navy)],
     'Kentucky Owl': [
         look('tall', 'cork', wood, 'arch', '#e3cf9f', brown),
-        { 'Kentucky Owl Rye': { paper: '#a9b28f', ink: black } },
+        {
+            'Kentucky Owl Rye': { paper: '#a9b28f', ink: black },
+            "Kentucky Owl St. Patrick's Edition": { topColor: green, paper: green, ink: cream },
+            'Kentucky Owl Takumi Edition': { topColor: red, paper: white, ink: red },
+        },
     ],
+    'Kentucky Tavern': [look('tall', 'cap', red, 'band', cream, red)],
     Kessler: [look('tall', 'cap', '#b62a2c', 'panel', white, red, pale)],
     'King of Kentucky': [look('cylinder', 'dip', black, 'panel', cream, wine, dark)],
     'Kings County': [
         look('flask', 'cap', black, 'strip', cream, black),
         { 'Kings County Peated Bourbon': { paper: '#c9cbbd' } },
+    ],
+    'Kirkland Signature': [
+        look('square', 'cork', black, 'panel', cream, black),
+        {
+            'Kirkland Signature Bottled-in-Bond Bourbon': { paper: green, ink: cream },
+        },
     ],
     'Knob Creek': [
         look('square', 'dip', black, 'band', '#ead9b4', black),
@@ -159,13 +202,27 @@ export const americanHToO: Looks = {
             'Knob Creek Single Barrel Reserve': { topColor: '#5a2a1c', paper: '#d8b679', ink: '#5a2a1c' },
         },
     ],
+    Koval: [look('cylinder', 'cork', silver, 'full', white, black, pale)],
     Larceny: [
         look('dumpy', 'cork', black, 'strip', '#c8a35a', black),
         { 'Larceny Barrel Proof': { paper: black, ink: '#d9b566', whiskey: dark } },
     ],
+    Laws: [look('square', 'cork', black, 'panel', cream, black)],
+    Leadslingers: [look('tall', 'cork', black, 'panel', black, cream)],
     Legent: [look('cylinder', 'cork', '#a5643a', 'printed', white, '#1d1512')],
+    'Liberty Legacies': [look('square', 'cork', navy, 'panel', navy, cream)],
+    Limousin: [look('tall', 'cork', navy, 'panel', cream, navy, pale)],
     'Little Book': [look('long', 'dip', black, 'band', cream, black, dark)],
     'Lock Stock & Barrel': [look('column', 'cork', black, 'full', cream, black, dark)],
+    'Lone Whisker': [look('tall', 'cork', black, 'panel', cream, black, dark)],
+    'Lost Lantern': [
+        look('round', 'cork', black, 'panel', cream, teal),
+        {
+            'Lost Lantern United States of Bourbon 1776 Edition': { scene: 'flag', label: 'full', ink: navy },
+        },
+    ],
+    'Lost Republic': [look('square', 'cork', wood, 'panel', cream, wine)],
+    'Luca Mariano': [look('square', 'cork', black, 'panel', black, gold)],
     'Lux Row': [look('flask', 'cork', brown, 'panel', '#3a2a20', gold)],
     "Maker's Mark": [
         look('square', 'wax', '#c0181f', 'strip', cream, black, '#9c4316'),
@@ -176,10 +233,31 @@ export const americanHToO: Looks = {
             "Maker's Mark Cellar Aged": { paper: '#d9c6a5', ink: '#6a1a1a', whiskey: '#7d2b10' },
             "Maker's Mark Private Selection": { paper: '#cdb58a', whiskey: dark },
             "Maker's Mark Wood Finishing Series": { paper: '#c9a878', ink: '#6a1a1a', whiskey: dark },
+            "Maker's Mark Keeneland Greats of the Gate": {
+                topColor: orange,
+                paper: white,
+                ink: green,
+                scene: 'racehorse',
+                label: 'full',
+            },
+            "Maker's Mark America 250th Edition": {
+                topColor: navy,
+                paper: white,
+                ink: red,
+                scene: 'flag',
+                label: 'full',
+            },
+            "Maker's Mark Holiday Label": { topColor: green, paper: cream, ink: red, scene: 'holly', label: 'full' },
+            "Maker's Mark Cask Strength Military Edition": { topColor: '#4b5a34', paper: tan, ink: '#2f3a22' },
         },
     ],
+    'Mary Dowling': [look('tapered', 'cork', wine, 'panel', cream, wine)],
+    "Masterson's": [look('tall', 'cork', black, 'panel', black, cream, pale)],
     "McCarthy's": [look('long', 'cork', green, 'panel', cream, green, pale)],
+    McCormick: [look('tall', 'cap', black, 'panel', cream, black, pale)],
     'Mellow Corn': [look('tall', 'cap', '#6f9a4a', 'panel', '#f0d24c', red, '#e0ab2f')],
+    "Member's Mark": [look('square', 'cork', navy, 'panel', navy, white)],
+    MGP: [look('cylinder', 'cork', black, 'panel', black, cream, dark)],
     "Michter's": [
         look('apothecary', 'cork', '#4b2a1c', 'oval', '#e9d6a4', brown),
         {
@@ -195,7 +273,11 @@ export const americanHToO: Looks = {
             "Michter's 20 Year Bourbon": { top: 'dip', topColor: black, paper: '#8f9296', ink: black, whiskey: dark },
         },
     ],
+    'Middle West': [look('cylinder', 'cork', black, 'panel', cream, navy)],
+    'Minden Mill': [look('column', 'cork', wood, 'panel', cream, brown)],
     'Minor Case': [look('square', 'cork', brown, 'panel', '#d6c08c', brown)],
+    'Murray Hill Club': [look('tall', 'cork', black, 'oval', cream, black, dark)],
+    'Nearest Green': [look('square', 'cork', black, 'panel', black, gold)],
     'Nelson Brothers': [
         look('column', 'cork', black, 'band', cream, navy),
         { 'Nelson Brothers Reserve Bourbon': { paper: navy, ink: cream } },
@@ -210,6 +292,13 @@ export const americanHToO: Looks = {
         },
     ],
     "Noah's Mill": [look('long', 'dip', '#4a1f17', 'full', '#d9b98c', brown)],
+    'Noble Oak': [look('round', 'cork', wood, 'panel', cream, green)],
+    Nulu: [look('tall', 'wax', red, 'panel', white, black, dark)],
+    'Oak & Eden': [look('slim', 'cork', black, 'strip', black, white)],
+    'O.F.C.': [look('decanter', 'cork', gold, 'printed', white, cream, dark)],
+    'O.H. Ingram': [look('flask', 'cork', black, 'panel', cream, navy)],
+    'Old Carter': [look('tall', 'wax', black, 'panel', cream, black, dark)],
+    'Old Cassidy': [look('tall', 'cap', black, 'panel', cream, brown)],
     'Old Charter': [look('square', 'cap', black, 'panel', black, '#d9b566')],
     'Old Crow': [look('tall', 'cap', '#c2a35a', 'panel', white, black, '#c27a28')],
     'Old Elk': [
@@ -220,6 +309,7 @@ export const americanHToO: Looks = {
             'Old Elk 10 Year Wheat Whiskey': { paper: '#33302c', ink: '#d9b45c', whiskey: dark },
         },
     ],
+    'Olde Raleigh': [look('square', 'cork', black, 'panel', cream, black, dark)],
     'Old Fitzgerald': [
         look('cylinder', 'cork', silver, 'band', '#2f6a4a', cream),
         {
@@ -262,6 +352,17 @@ export const americanHToO: Looks = {
                 ink: white,
                 whiskey: '#b04c1b',
             },
+            'Old Forester King Ranch Edition': { top: 'cork', topColor: brown, paper: '#7a4a2a', ink: cream },
+            'Old Forester Tribute Series 12 Year': {
+                shape: 'decanter',
+                top: 'cork',
+                topColor: gold,
+                label: 'printed',
+                paper: white,
+                ink: cream,
+                whiskey: dark,
+            },
+            'Old Forester The 117 Series': { paper: tan, ink: black },
         },
     ],
     'Old Grand-Dad': [
@@ -271,11 +372,16 @@ export const americanHToO: Looks = {
             'Old Grand-Dad Bonded': { topColor: '#c9a14a', paper: '#efd9a0' },
         },
     ],
+    'Old Hickory': [look('square', 'cork', black, 'panel', black, white)],
+    'Old Hillside': [look('square', 'cork', black, 'panel', cream, green)],
+    'Old Louisville Whiskey Co.': [look('tall', 'wax', black, 'panel', cream, black, dark)],
+    'Old Medley': [look('round', 'cork', black, 'panel', cream, brown, dark)],
     'Old Overholt': [
         look('squat', 'cap', '#3a5a42', 'panel', '#e6d3a0', brown),
         { 'Old Overholt Bonded': { topColor: '#7a2a1c', ink: '#7a2a1c' } },
     ],
     'Old Potrero': [look('apothecary', 'cork', '#a5442f', 'panel', cream, red)],
     'Old Rip Van Winkle': [look('tall', 'foil', black, 'full', '#e6cd8c', '#8a2a1c')],
+    'Old Soul': [look('square', 'cork', black, 'panel', black, cream)],
     'Old Tub': [look('square', 'cap', wood, 'panel', '#e9d3a0', red)],
 };

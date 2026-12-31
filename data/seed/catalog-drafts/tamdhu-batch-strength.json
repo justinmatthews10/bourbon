@@ -1,0 +1,12 @@
+{
+    "name": "Tamdhu Batch Strength",
+    "brand": "Tamdhu",
+    "distillery": "Tamdhu",
+    "styles": ["scotch_single_malt", "cask_strength"],
+    "proof": 115,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The sherried Speyside malt with no water added. It is bottled at 115 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

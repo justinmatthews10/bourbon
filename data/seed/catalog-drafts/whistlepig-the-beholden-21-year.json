@@ -1,0 +1,13 @@
+{
+    "name": "WhistlePig The Béhôlden 21 Year",
+    "brand": "WhistlePig",
+    "distillery": "WhistlePig",
+    "styles": ["american_whiskey"],
+    "proof": 92,
+    "age": 21,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A twenty-one-year-old North American single malt finished in rye barrels. It is 92 proof.",
+    "aliases": ["WhistlePig The Beholden"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

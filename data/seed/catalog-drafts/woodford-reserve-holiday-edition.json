@@ -1,0 +1,22 @@
+{
+    "name": "Woodford Reserve Holiday Edition",
+    "brand": "Woodford Reserve",
+    "distillery": "Woodford Reserve",
+    "styles": ["straight_bourbon"],
+    "proof": 90.4,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A one-liter gift bottle with new winter artwork every year. The bourbon inside is the regular Woodford Reserve. It is bottled at 90.4 proof.",
+    "aliases": ["Woodford Reserve Holiday", "Woodford Holiday"],
+    "releases": [
+        { "kind": "year", "label": "2026" },
+        { "kind": "year", "label": "2025 Markarian" },
+        { "kind": "year", "label": "2024" }
+    ],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://kybourbon.com/industry-news/woodford-reserve-elevates-holiday-season-with-bottle-designed-by-fashion-brand-markarian/",
+        "https://www.bevnet.com/pr/2024/10/24/woodford-reserve-announces-2024-holiday-bottle"
+    ]
+}

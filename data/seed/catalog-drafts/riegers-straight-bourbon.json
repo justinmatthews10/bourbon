@@ -1,0 +1,12 @@
+{
+    "name": "Rieger's Straight Bourbon",
+    "brand": "Rieger's",
+    "distillery": "J. Rieger & Co.",
+    "styles": ["straight_bourbon"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "Bourbon from a Kansas City name that started in 1887. It is bottled at 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

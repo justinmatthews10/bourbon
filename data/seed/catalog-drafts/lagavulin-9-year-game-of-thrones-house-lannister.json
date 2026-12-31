@@ -1,0 +1,13 @@
+{
+    "name": "Lagavulin 9 Year Game of Thrones House Lannister",
+    "brand": "Lagavulin",
+    "distillery": "Lagavulin",
+    "styles": ["scotch_single_malt"],
+    "proof": 92,
+    "age": 9,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "One of the Game of Thrones single malts from 2018, each matched with a house from the show. It is bottled at 92 proof.",
+    "aliases": ["Game of Thrones House Lannister"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

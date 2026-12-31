@@ -1,0 +1,14 @@
+{
+    "name": "Elijah Craig Ryder Cup Edition",
+    "brand": "Elijah Craig",
+    "distillery": "Heaven Hill",
+    "styles": ["straight_bourbon", "small_batch"],
+    "proof": 94,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A golf edition for the Ryder Cup. The 2025 bourbon was finished with toasted applewood and sugar maple staves and carries a gold seal with the cup's logo. It is 94 proof.",
+    "aliases": ["Elijah Craig Ryder Cup"],
+    "releases": [{ "kind": "year", "label": "2025" }],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029", "https://elijahcraig.com/2025-ryder-cup-limited-edition"]
+}

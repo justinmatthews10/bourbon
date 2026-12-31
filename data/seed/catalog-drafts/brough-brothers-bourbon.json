@@ -1,0 +1,12 @@
+{
+    "name": "Brough Brothers Bourbon",
+    "brand": "Brough Brothers",
+    "distillery": "Brough Brothers Distillery",
+    "styles": ["bourbon"],
+    "proof": 82,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A light bourbon from Kentucky's first Black-owned distillery, in Louisville's West End. It is bottled at 82 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

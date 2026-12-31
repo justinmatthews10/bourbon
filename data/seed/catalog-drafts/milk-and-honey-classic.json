@@ -1,0 +1,13 @@
+{
+    "name": "Milk & Honey Classic",
+    "brand": "Milk & Honey",
+    "distillery": "Milk & Honey",
+    "styles": ["world_whisky"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Tel Aviv single malt that ages quickly in the Israeli heat. It is 92 proof.",
+    "aliases": ["M&H Classic"],
+    "sources": ["https://distiller.com/spirits/milk-honey-classic-single-malt"]
+}

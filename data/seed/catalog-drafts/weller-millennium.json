@@ -1,0 +1,13 @@
+{
+    "name": "Weller Millennium",
+    "brand": "W.L. Weller",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["american_whiskey"],
+    "proof": 99,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A mix of very old wheated bourbon and wheat whiskey put away around the turn of the century. It is bottled at 99 proof.",
+    "aliases": ["W.L. Weller Millennium"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178249"]
+}

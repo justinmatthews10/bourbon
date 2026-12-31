@@ -1,0 +1,12 @@
+{
+    "name": "Jack Daniel's Coy Hill Rye",
+    "brand": "Jack Daniel's",
+    "distillery": "Jack Daniel's",
+    "styles": ["straight_rye", "single_barrel", "cask_strength"],
+    "proof": 135,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Barrel proof rye aged on Coy Hill, the hottest high ground on the distillery's land.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

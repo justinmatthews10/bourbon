@@ -1,0 +1,12 @@
+{
+    "name": "Ardbeg Anthology",
+    "brand": "Ardbeg",
+    "distillery": "Ardbeg",
+    "styles": ["scotch_single_malt"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A series of older Ardbegs with unusual casks, each named for a mythical beast. It is 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

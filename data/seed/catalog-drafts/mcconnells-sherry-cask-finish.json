@@ -1,0 +1,12 @@
+{
+    "name": "McConnell's Sherry Cask Finish",
+    "brand": "McConnell's",
+    "distillery": "McConnell's",
+    "styles": ["irish"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "The Belfast blend finished in oloroso sherry casks. It is bottled at 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

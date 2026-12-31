@@ -1,0 +1,12 @@
+{
+    "name": "Boulder Spirits Straight Bourbon",
+    "brand": "Boulder Spirits",
+    "distillery": "Boulder Spirits",
+    "styles": ["straight_bourbon", "cask_strength"],
+    "proof": 139,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A Colorado bourbon with lots of malted barley, at a very high proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

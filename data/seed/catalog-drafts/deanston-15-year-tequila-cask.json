@@ -1,0 +1,12 @@
+{
+    "name": "Deanston 15 Year Tequila Cask",
+    "brand": "Deanston",
+    "distillery": "Deanston",
+    "styles": ["scotch_single_malt"],
+    "proof": 105,
+    "age": 15,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A Highland malt finished in tequila casks. It is bottled at 105 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Redwood Empire Devil's Tower",
+    "brand": "Redwood Empire",
+    "distillery": "Redwood Empire",
+    "styles": ["bourbon", "high_rye"],
+    "proof": 99,
+    "age": 5,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A high-rye California bourbon named after a redwood tree. It is 99 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

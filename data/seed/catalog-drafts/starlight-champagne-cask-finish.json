@@ -1,0 +1,12 @@
+{
+    "name": "Starlight Champagne Cask Finish",
+    "brand": "Starlight",
+    "distillery": "Starlight Distillery",
+    "styles": ["bourbon"],
+    "proof": 110,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Indiana bourbon finished in casks that held Champagne. It is 110 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

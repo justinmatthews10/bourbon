@@ -1,0 +1,12 @@
+{
+    "name": "Glengoyne 12 Year",
+    "brand": "Glengoyne",
+    "distillery": "Glengoyne",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "An unpeated malt from a distillery on the line between the Highlands and the Lowlands. It is 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

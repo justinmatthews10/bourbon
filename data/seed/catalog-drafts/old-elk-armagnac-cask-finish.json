@@ -1,0 +1,12 @@
+{
+    "name": "Old Elk Armagnac Cask Finish",
+    "brand": "Old Elk",
+    "distillery": "Old Elk Distillery",
+    "styles": ["straight_bourbon"],
+    "proof": 108,
+    "age": 5,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Bourbon finished in casks that held Armagnac, a French brandy. It is 108 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

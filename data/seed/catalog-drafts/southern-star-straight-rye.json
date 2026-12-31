@@ -1,0 +1,12 @@
+{
+    "name": "Southern Star Straight Rye",
+    "brand": "Southern Star",
+    "distillery": "Southern Distilling Company",
+    "styles": ["straight_rye"],
+    "proof": 100,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Rye from Statesville, North Carolina. It is 100 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/167583"]
+}

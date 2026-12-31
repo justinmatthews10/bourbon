@@ -1,0 +1,12 @@
+{
+    "name": "Barrell Triple Rum Cask Whiskey",
+    "brand": "Barrell Craft Spirits",
+    "distillery": "sourced (several distilleries)",
+    "styles": ["american_whiskey", "cask_strength"],
+    "proof": 142,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "An older whiskey finished in three kinds of rum cask. It is 142 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

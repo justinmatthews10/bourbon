@@ -1,0 +1,13 @@
+{
+    "name": "Cedar Ridge Slipknot No. 9 Red Cask",
+    "brand": "Cedar Ridge",
+    "distillery": "Cedar Ridge",
+    "styles": ["american_whiskey"],
+    "proof": 96,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Slipknot's Iowa whiskey finished in red wine casks. It is bottled at 96 proof.",
+    "aliases": ["Slipknot Red Cask"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

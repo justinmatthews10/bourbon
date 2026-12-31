@@ -1,0 +1,12 @@
+{
+    "name": "Horse Soldier Small Batch",
+    "brand": "Horse Soldier",
+    "distillery": "sourced (Ohio)",
+    "styles": ["straight_bourbon", "small_batch"],
+    "proof": 95,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Bourbon from Special Forces veterans. The bottle molds were made with steel from the World Trade Center. It is bottled at 95 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/185951", "https://data.iowa.gov/catalog/dataset/1029"]
+}

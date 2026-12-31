@@ -1,0 +1,17 @@
+{
+    "name": "Silverbelly Bourbon",
+    "brand": "Silverbelly",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon"],
+    "proof": 91,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "The bourbon of the country singer Alan Jackson. Each batch is named after one of his number one songs, in order. It is 91 proof.",
+    "releases": [
+        { "kind": "batch", "label": "1 Here in the Real World" },
+        { "kind": "batch", "label": "2 Wanted" },
+        { "kind": "batch", "label": "3 Chasin' That Neon Rainbow" }
+    ],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Scapa 21 Year",
+    "brand": "Scapa",
+    "distillery": "Scapa",
+    "styles": ["scotch_single_malt"],
+    "proof": 106,
+    "age": 21,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The oldest regular Scapa. It is bottled at 106 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

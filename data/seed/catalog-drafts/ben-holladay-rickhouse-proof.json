@@ -1,0 +1,12 @@
+{
+    "name": "Ben Holladay Rickhouse Proof",
+    "brand": "Ben Holladay",
+    "distillery": "Holladay Distillery",
+    "styles": ["straight_bourbon", "cask_strength"],
+    "proof": 120,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The Missouri bourbon at full strength, with a map of the warehouse floors on the label. It is bottled at 120 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

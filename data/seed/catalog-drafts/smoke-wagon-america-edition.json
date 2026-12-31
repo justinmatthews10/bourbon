@@ -1,0 +1,13 @@
+{
+    "name": "Smoke Wagon America Edition",
+    "brand": "Smoke Wagon",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_bourbon"],
+    "proof": 92.5,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "The regular Smoke Wagon in a red, white and blue bottle. It is bottled at 92.5 proof.",
+    "aliases": ["Smoke Wagon America"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Michter's US*1 Barrel Strength Sour Mash",
+    "brand": "Michter's",
+    "distillery": "Michter's",
+    "styles": ["american_whiskey", "cask_strength"],
+    "proof": 110,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The sour mash whiskey without added water. It is 110 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

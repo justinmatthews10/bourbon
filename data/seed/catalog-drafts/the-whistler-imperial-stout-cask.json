@@ -1,0 +1,12 @@
+{
+    "name": "The Whistler Imperial Stout Cask",
+    "brand": "The Whistler",
+    "distillery": "Boann",
+    "styles": ["irish"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "An Irish blend finished in stout beer barrels. It is 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

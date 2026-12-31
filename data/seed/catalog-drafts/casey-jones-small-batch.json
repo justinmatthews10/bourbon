@@ -1,0 +1,12 @@
+{
+    "name": "Casey Jones Small Batch",
+    "brand": "Casey Jones",
+    "distillery": "Casey Jones Distillery",
+    "styles": ["bourbon", "small_batch"],
+    "proof": 90,
+    "age": 2,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Kentucky bourbon from a family distillery named for a grandfather who built moonshine stills. It is bottled at 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

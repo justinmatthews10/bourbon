@@ -1,0 +1,12 @@
+{
+    "name": "Balvenie 12 Year American Oak",
+    "brand": "Balvenie",
+    "distillery": "Balvenie",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A lighter, vanilla-leaning Balvenie aged in American oak. It is 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

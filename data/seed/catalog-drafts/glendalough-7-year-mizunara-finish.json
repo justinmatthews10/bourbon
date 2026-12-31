@@ -1,0 +1,12 @@
+{
+    "name": "Glendalough 7 Year Mizunara Finish",
+    "brand": "Glendalough",
+    "distillery": "Glendalough",
+    "styles": ["irish"],
+    "proof": 92,
+    "age": 7,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "An Irish single malt finished in Japanese mizunara oak. It is 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

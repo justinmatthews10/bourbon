@@ -1,0 +1,12 @@
+{
+    "name": "The Macallan 12 Year Sherry Oak 110 Proof",
+    "brand": "The Macallan",
+    "distillery": "The Macallan",
+    "styles": ["scotch_single_malt"],
+    "proof": 110,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The twelve-year-old Sherry Oak at a much higher strength. It is bottled at 110 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/182604", "https://data.iowa.gov/catalog/dataset/1029"]
+}

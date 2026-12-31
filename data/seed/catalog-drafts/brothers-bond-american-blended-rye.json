@@ -1,0 +1,12 @@
+{
+    "name": "Brother's Bond American Blended Rye",
+    "brand": "Brother's Bond",
+    "distillery": "sourced (MGP)",
+    "styles": ["rye_whiskey"],
+    "proof": 95,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A rye blend from the actors Ian Somerhalder and Paul Wesley. It is bottled at 95 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

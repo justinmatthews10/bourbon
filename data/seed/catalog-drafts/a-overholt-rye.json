@@ -1,0 +1,13 @@
+{
+    "name": "A. Overholt Rye",
+    "brand": "Old Overholt",
+    "distillery": "Jim Beam",
+    "styles": ["straight_rye"],
+    "proof": 95,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A rye made in the old Pennsylvania style, using only rye and malted barley. It is 95 proof.",
+    "aliases": ["A. Overholt Monongahela Mash"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

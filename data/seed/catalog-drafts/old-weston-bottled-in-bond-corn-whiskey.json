@@ -1,0 +1,12 @@
+{
+    "name": "Old Weston Bottled in Bond Corn Whiskey",
+    "brand": "Old Weston",
+    "distillery": "Holladay",
+    "styles": ["american_whiskey", "bottled_in_bond"],
+    "proof": 100,
+    "age": 7,
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A bonded corn whiskey, much older than most of its kind. It is 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

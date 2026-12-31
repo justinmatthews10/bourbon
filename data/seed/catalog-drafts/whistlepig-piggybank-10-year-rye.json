@@ -1,0 +1,13 @@
+{
+    "name": "WhistlePig Piggybank 10 Year Rye",
+    "brand": "WhistlePig",
+    "distillery": "WhistlePig",
+    "styles": ["straight_rye"],
+    "proof": 110,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Rye in a ceramic piggy bank with a slot for coins on its back. It is bottled at 110 proof.",
+    "aliases": ["WhistlePig Piggy Bank"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

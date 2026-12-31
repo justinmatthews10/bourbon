@@ -1,0 +1,12 @@
+{
+    "name": "The Clover Tennessee Straight Bourbon 10 Year",
+    "brand": "The Clover",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["straight_bourbon"],
+    "proof": 90,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A golf-themed bourbon that honors Bobby Jones, who carried a four-leaf clover charm. It is 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

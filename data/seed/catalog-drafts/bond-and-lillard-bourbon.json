@@ -1,0 +1,12 @@
+{
+    "name": "Bond & Lillard Bourbon",
+    "brand": "Bond & Lillard",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A revival of a Kentucky brand that won a grand prize at the 1904 World's Fair. It is 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

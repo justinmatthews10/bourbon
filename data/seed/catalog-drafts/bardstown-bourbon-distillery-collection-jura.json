@@ -1,0 +1,13 @@
+{
+    "name": "Bardstown Bourbon Distillery Collection Jura",
+    "brand": "Bardstown Bourbon Company",
+    "distillery": "Bardstown Bourbon Company",
+    "styles": ["bourbon"],
+    "proof": 104,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Bourbon finished in casks from the Jura distillery in Scotland. It is 104 proof.",
+    "aliases": ["Bardstown Lochs of Jura"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

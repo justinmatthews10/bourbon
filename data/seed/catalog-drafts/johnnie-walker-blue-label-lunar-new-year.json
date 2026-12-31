@@ -1,0 +1,26 @@
+{
+    "name": "Johnnie Walker Blue Label Lunar New Year",
+    "brand": "Johnnie Walker",
+    "distillery": "Johnnie Walker",
+    "styles": ["scotch_blended"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Blue Label in a bottle painted for each Chinese zodiac year, by a new artist each time. The American bottles are stronger than regular Blue Label. It is 92 proof.",
+    "aliases": [
+        "Johnnie Walker Blue Zodiac",
+        "Johnnie Walker Blue Year of the Horse",
+        "Johnnie Walker Blue Year of the Dragon"
+    ],
+    "releases": [
+        { "kind": "year", "label": "2027 Goat" },
+        { "kind": "year", "label": "2026 Horse" },
+        { "kind": "year", "label": "2025 Snake" },
+        { "kind": "year", "label": "2024 Dragon" },
+        { "kind": "year", "label": "2023 Rabbit" },
+        { "kind": "year", "label": "2022 Tiger" },
+        { "kind": "year", "label": "2021 Ox" }
+    ],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/182574", "https://data.iowa.gov/catalog/dataset/1029"]
+}

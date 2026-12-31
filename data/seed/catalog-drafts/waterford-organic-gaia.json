@@ -1,0 +1,12 @@
+{
+    "name": "Waterford Organic Gaia",
+    "brand": "Waterford",
+    "distillery": "Waterford",
+    "styles": ["irish"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The first Irish whiskey made from certified organic barley. It is 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

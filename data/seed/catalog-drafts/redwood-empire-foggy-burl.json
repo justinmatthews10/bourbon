@@ -1,0 +1,12 @@
+{
+    "name": "Redwood Empire Foggy Burl",
+    "brand": "Redwood Empire",
+    "distillery": "Redwood Empire",
+    "styles": ["american_single_malt"],
+    "proof": 94,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A single malt made on the coast north of San Francisco. It is bottled at 94 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

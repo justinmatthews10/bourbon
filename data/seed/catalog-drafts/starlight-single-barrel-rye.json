@@ -1,0 +1,12 @@
+{
+    "name": "Starlight Single Barrel Rye",
+    "brand": "Starlight",
+    "distillery": "Starlight Distillery",
+    "styles": ["straight_rye", "single_barrel"],
+    "proof": 110,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Rye from the Huber family farm in southern Indiana. It is 110 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

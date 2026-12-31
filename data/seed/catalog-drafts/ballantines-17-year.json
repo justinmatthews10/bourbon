@@ -1,0 +1,12 @@
+{
+    "name": "Ballantine's 17 Year",
+    "brand": "Ballantine's",
+    "distillery": "Ballantine's",
+    "styles": ["scotch_blended"],
+    "proof": 80,
+    "age": 17,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The seventeen-year-old version of one of the world's best-selling blends. It is 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

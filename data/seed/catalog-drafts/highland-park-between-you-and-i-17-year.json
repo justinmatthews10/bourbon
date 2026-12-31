@@ -1,0 +1,12 @@
+{
+    "name": "Highland Park Between You and I 17 Year",
+    "brand": "Highland Park",
+    "distillery": "Highland Park",
+    "styles": ["scotch_single_malt"],
+    "proof": 95,
+    "age": 17,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A limited seventeen-year-old from Orkney. It is 95 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Starlight Hungarian Oak Double Oaked Bourbon",
+    "brand": "Starlight",
+    "distillery": "Starlight Distillery",
+    "styles": ["bourbon"],
+    "proof": 110,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Indiana bourbon with a second rest in new Hungarian oak. It is 110 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

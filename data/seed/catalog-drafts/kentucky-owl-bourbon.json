@@ -1,0 +1,13 @@
+{
+    "name": "Kentucky Owl Bourbon",
+    "brand": "Kentucky Owl",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon", "cask_strength"],
+    "proof": 120.2,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Small, expensive batches of older Kentucky bourbon that made the revived brand famous. It is 120.2 proof.",
+    "releases": [{ "kind": "batch", "label": "10" }],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/185657"]
+}

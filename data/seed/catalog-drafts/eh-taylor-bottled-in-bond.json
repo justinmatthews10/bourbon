@@ -1,0 +1,13 @@
+{
+    "name": "E.H. Taylor Bottled in Bond",
+    "brand": "E.H. Taylor",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon", "bottled_in_bond"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The Taylor bourbon that joined the Buffalo Trace Antique Collection. It is bonded, like the regular Taylor bottles, but older and far harder to find. It is bottled at 100 proof.",
+    "aliases": ["Colonel E.H. Taylor Bottled in Bond", "E.H. Taylor BTAC"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/177987"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Ardnahoe Bholsa",
+    "brand": "Ardnahoe",
+    "distillery": "Ardnahoe",
+    "styles": ["scotch_single_malt"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The sherry cask malt from the newest distillery on Islay. It is bottled at 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

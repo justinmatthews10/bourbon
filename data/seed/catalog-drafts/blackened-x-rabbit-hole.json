@@ -1,0 +1,12 @@
+{
+    "name": "Blackened x Rabbit Hole",
+    "brand": "Blackened",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["american_whiskey"],
+    "proof": 107,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A bottle Metallica's whiskey brand made with the Rabbit Hole distillery in Louisville. It is bottled at 107 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

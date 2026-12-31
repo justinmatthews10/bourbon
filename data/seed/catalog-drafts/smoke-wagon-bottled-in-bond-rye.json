@@ -1,0 +1,12 @@
+{
+    "name": "Smoke Wagon Bottled in Bond Rye",
+    "brand": "Smoke Wagon",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_rye", "bottled_in_bond"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A bonded rye with a revolver on the bottle. It is 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

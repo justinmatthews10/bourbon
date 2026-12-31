@@ -1,0 +1,12 @@
+{
+    "name": "Angel's Envy Single Barrel Madeira Cask Finish",
+    "brand": "Angel's Envy",
+    "distillery": "Louisville Distilling Company",
+    "styles": ["straight_bourbon", "single_barrel"],
+    "proof": 110,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Single barrel bourbon finished in Madeira wine casks. It is bottled at 110 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/183993", "https://data.iowa.gov/catalog/dataset/1029"]
+}

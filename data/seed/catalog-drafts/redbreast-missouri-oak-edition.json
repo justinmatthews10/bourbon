@@ -1,0 +1,12 @@
+{
+    "name": "Redbreast Missouri Oak Edition",
+    "brand": "Redbreast",
+    "distillery": "Midleton",
+    "styles": ["irish"],
+    "proof": 101,
+    "age": 15,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Redbreast finished in new oak from the Ozark forests of Missouri. It is 101 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

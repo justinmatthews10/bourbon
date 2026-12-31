@@ -1,0 +1,12 @@
+{
+    "name": "Ardbeg Scorch",
+    "brand": "Ardbeg",
+    "distillery": "Ardbeg",
+    "styles": ["scotch_single_malt"],
+    "proof": 103.4,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The 2021 Ardbeg Day bottle, aged in heavily charred casks and wrapped in a dragon story. It is bottled at 103.4 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

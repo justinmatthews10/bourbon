@@ -1,0 +1,12 @@
+{
+    "name": "Charles Goodnight Texas Straight Bourbon",
+    "brand": "Charles Goodnight",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["straight_bourbon"],
+    "proof": 115,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A strong Texas bourbon named for the rancher who drove cattle across the state. It is 115 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

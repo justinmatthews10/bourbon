@@ -1,0 +1,13 @@
+{
+    "name": "First West Small Batch",
+    "brand": "15 Stars",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["straight_bourbon", "small_batch"],
+    "proof": 102,
+    "age": 5,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The easier-to-afford line from 15 Stars. It is bottled at 102 proof.",
+    "aliases": ["First West by 15 Stars"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

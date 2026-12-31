@@ -1,0 +1,12 @@
+{
+    "name": "RD1 French Oak Finish",
+    "brand": "RD1",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["bourbon"],
+    "proof": 101,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The Lexington bourbon finished with French oak. It is bottled at 101 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

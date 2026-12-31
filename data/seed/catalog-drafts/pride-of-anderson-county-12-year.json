@@ -1,0 +1,12 @@
+{
+    "name": "Pride of Anderson County 12 Year",
+    "brand": "Pride of Anderson County",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["bourbon", "cask_strength"],
+    "proof": 125,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "An old Kentucky name brought back by the Rare Character team. It is bottled at 125 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/185848", "https://data.iowa.gov/catalog/dataset/1029"]
+}

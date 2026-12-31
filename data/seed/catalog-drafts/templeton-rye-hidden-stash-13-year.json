@@ -1,0 +1,12 @@
+{
+    "name": "Templeton Rye Hidden Stash 13 Year",
+    "brand": "Templeton",
+    "distillery": "Templeton",
+    "styles": ["straight_rye"],
+    "proof": 108,
+    "age": 13,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A thirteen-year-old rye whose name nods to Al Capone's supposed love for Templeton rye. It is bottled at 108 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

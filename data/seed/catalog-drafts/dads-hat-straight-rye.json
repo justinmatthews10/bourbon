@@ -1,0 +1,12 @@
+{
+    "name": "Dad's Hat Straight Rye",
+    "brand": "Dad's Hat",
+    "distillery": "Mountain Laurel Spirits",
+    "styles": ["straight_rye"],
+    "proof": 95,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "An older Pennsylvania rye from near Philadelphia. It is 95 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

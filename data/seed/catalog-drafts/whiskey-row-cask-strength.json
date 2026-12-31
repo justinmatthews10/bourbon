@@ -1,0 +1,12 @@
+{
+    "name": "Whiskey Row Cask Strength",
+    "brand": "Whiskey Row",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon", "cask_strength"],
+    "proof": 112,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The strongest Whiskey Row bourbon. It is bottled at 112 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/184791"]
+}

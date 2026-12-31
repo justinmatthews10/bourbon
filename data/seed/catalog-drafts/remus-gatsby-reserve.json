@@ -1,0 +1,17 @@
+{
+    "name": "Remus Gatsby Reserve",
+    "brand": "Remus",
+    "distillery": "Ross & Squibb (MGP)",
+    "styles": ["straight_bourbon", "cask_strength"],
+    "proof": 102.8,
+    "age": 15,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A fifteen-year-old bourbon in an Art Deco bottle, named for the book that George Remus is said to have inspired. The proof differs between releases.",
+    "releases": [
+        { "kind": "year", "label": "2025" },
+        { "kind": "year", "label": "2024", "proof": 104.9 },
+        { "kind": "year", "label": "2023", "proof": 98 }
+    ],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/180491", "https://data.iowa.gov/catalog/dataset/1029"]
+}

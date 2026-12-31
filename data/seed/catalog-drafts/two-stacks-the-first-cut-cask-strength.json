@@ -1,0 +1,12 @@
+{
+    "name": "Two Stacks The First Cut Cask Strength",
+    "brand": "Two Stacks",
+    "distillery": "Two Stacks",
+    "styles": ["irish", "cask_strength"],
+    "proof": 130,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The Newry blend with no water added. It is 130 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

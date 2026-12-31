@@ -1,0 +1,12 @@
+{
+    "name": "Breckenridge High Proof Blend",
+    "brand": "Breckenridge",
+    "distillery": "Breckenridge Distillery",
+    "styles": ["bourbon"],
+    "proof": 105,
+    "age": 3,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A stronger version of the Colorado mountain bourbon. It is bottled at 105 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

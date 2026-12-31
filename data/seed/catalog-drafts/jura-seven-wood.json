@@ -1,0 +1,12 @@
+{
+    "name": "Jura Seven Wood",
+    "brand": "Jura",
+    "distillery": "Isle of Jura",
+    "styles": ["scotch_single_malt"],
+    "proof": 84,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The island malt aged in seven kinds of oak. It is bottled at 84 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

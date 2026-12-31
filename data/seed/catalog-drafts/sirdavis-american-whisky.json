@@ -1,0 +1,16 @@
+{
+    "name": "SirDavis American Whisky",
+    "brand": "SirDavis",
+    "distillery": "sourced (MGP)",
+    "styles": ["rye_whiskey"],
+    "proof": 88,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Beyoncé's whisky, a rye finished in sherry casks and named for her moonshining great-grandfather. It is 88 proof.",
+    "aliases": ["SirDavis Rye"],
+    "sources": [
+        "https://www.lvmh.com/en/news-lvmh/moet-hennessy-and-beyonce-knowles-carter-launch-groundbreaking-new-whisky--sirdavis",
+        "https://www.wine.com/product/sirdavis-american-whisky-by-beyonce/2265755"
+    ]
+}

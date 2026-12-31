@@ -1,0 +1,14 @@
+{
+    "name": "Pinhook Orange Wax Bourbon",
+    "brand": "Pinhook",
+    "distillery": "Castle & Key",
+    "styles": ["straight_bourbon"],
+    "proof": 100,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A yearly Kentucky bourbon whose recipe is adjusted each vintage, like wine. The orange wax marks the main bourbon. It is bottled at 100 proof.",
+    "aliases": ["Pinhook Straight Bourbon", "Pinhook Flagship Bourbon"],
+    "releases": [{ "kind": "year", "label": "2026" }],
+    "sources": ["https://www.skurnik.com/sku/straight-bourbon-whiskey-2026-orange-wax-pinhook/"]
+}

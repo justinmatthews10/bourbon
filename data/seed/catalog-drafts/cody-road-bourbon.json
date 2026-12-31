@@ -1,0 +1,12 @@
+{
+    "name": "Cody Road Bourbon",
+    "brand": "Cody Road",
+    "distillery": "Mississippi River Distilling Company",
+    "styles": ["bourbon", "wheated"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Wheated bourbon from LeClaire, Iowa, named for the road past Buffalo Bill Cody's birthplace. It is bottled at 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

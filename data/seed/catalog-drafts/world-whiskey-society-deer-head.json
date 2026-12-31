@@ -1,0 +1,12 @@
+{
+    "name": "World Whiskey Society Deer Head",
+    "brand": "World Whiskey Society",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["bourbon"],
+    "proof": 96,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Bourbon in a bottle shaped like a deer's head, made for the National Deer Association. It is 96 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "WhistlePig PiggyBack Rye Formula 1 Edition",
+    "brand": "WhistlePig",
+    "distillery": "WhistlePig",
+    "styles": ["straight_rye"],
+    "proof": 96,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "PiggyBack rye with a Formula 1 racing label. It is 96 proof.",
+    "aliases": ["WhistlePig F1"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "McCarthy's 6 Year PX Sherry Cask",
+    "brand": "McCarthy's",
+    "distillery": "Clear Creek",
+    "styles": ["american_single_malt"],
+    "proof": 112,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The six-year-old peated Oregon malt finished in Pedro Ximénez sherry casks. It is 112 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

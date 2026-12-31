@@ -1,0 +1,12 @@
+{
+    "name": "Barrell Rye",
+    "brand": "Barrell Craft Spirits",
+    "distillery": "sourced (several distilleries)",
+    "styles": ["rye_whiskey", "cask_strength"],
+    "proof": 121,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A cask strength blend of ryes from more than one distillery. It is 121 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Filibuster Straight Bourbon",
+    "brand": "Filibuster",
+    "distillery": "Filibuster Distillery",
+    "styles": ["straight_bourbon"],
+    "proof": 90,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Straight bourbon from a Virginia distillery with a politics theme. It is 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

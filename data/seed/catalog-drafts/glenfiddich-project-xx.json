@@ -1,0 +1,12 @@
+{
+    "name": "Glenfiddich Project XX",
+    "brand": "Glenfiddich",
+    "distillery": "Glenfiddich",
+    "styles": ["scotch_single_malt"],
+    "proof": 94,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A blend of casks picked by twenty different whisky experts. It is 94 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Buzzard's Roost Char #1 Straight Bourbon",
+    "brand": "Buzzard's Roost",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["straight_bourbon"],
+    "proof": 105,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Bourbon finished in a toasted barrel with only the lightest char. It is 105 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

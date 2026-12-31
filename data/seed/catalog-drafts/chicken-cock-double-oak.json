@@ -1,0 +1,12 @@
+{
+    "name": "Chicken Cock Double Oak",
+    "brand": "Chicken Cock",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["american_whiskey"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "An older Kentucky whiskey with a second rest in another barrel. It is 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

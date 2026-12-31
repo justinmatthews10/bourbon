@@ -1,0 +1,12 @@
+{
+    "name": "Kirkland Signature Speyside 20 Year",
+    "brand": "Kirkland Signature",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["scotch_single_malt"],
+    "proof": 92,
+    "age": 20,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Costco's twenty-year-old Scotch from an unnamed Speyside distillery. It is bottled at 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

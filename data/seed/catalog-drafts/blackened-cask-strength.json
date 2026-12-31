@@ -1,0 +1,16 @@
+{
+    "name": "Blackened Cask Strength",
+    "brand": "Blackened",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["american_whiskey", "cask_strength"],
+    "proof": 123,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Metallica's whiskey without the added water, sold in numbered volumes. The proof differs between releases.",
+    "releases": [
+        { "kind": "batch", "label": "Volume 1" },
+        { "kind": "batch", "label": "Volume 4", "proof": 121 }
+    ],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Templeton Rye Hidden Stash 15 Year",
+    "brand": "Templeton",
+    "distillery": "Templeton",
+    "styles": ["straight_rye"],
+    "proof": 111,
+    "age": 15,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A fifteen-year-old rye, the oldest from the Iowa brand. It is bottled at 111 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/185405", "https://data.iowa.gov/catalog/dataset/1029"]
+}

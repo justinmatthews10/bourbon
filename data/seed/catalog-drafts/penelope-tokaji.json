@@ -1,0 +1,13 @@
+{
+    "name": "Penelope Tokaji",
+    "brand": "Penelope",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_bourbon"],
+    "proof": 104,
+    "age": 9,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Nine-year-old bourbon finished in casks of Tokaji, a sweet Hungarian wine. It is bottled at 104 proof.",
+    "aliases": ["Penelope Cooper Series Tokaji"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

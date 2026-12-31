@@ -1,0 +1,12 @@
+{
+    "name": "Ben Holladay 10 Year",
+    "brand": "Ben Holladay",
+    "distillery": "Holladay Distillery",
+    "styles": ["straight_bourbon"],
+    "proof": 111,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The oldest bourbon so far from the restarted distillery in Weston, Missouri. It is 111 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/187169", "https://data.iowa.gov/catalog/dataset/1029"]
+}

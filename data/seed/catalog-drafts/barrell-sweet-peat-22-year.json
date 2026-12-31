@@ -1,0 +1,12 @@
+{
+    "name": "Barrell Sweet Peat 22 Year",
+    "brand": "Barrell Craft Spirits",
+    "distillery": "sourced (several distilleries)",
+    "styles": ["american_whiskey", "cask_strength"],
+    "proof": 142.34,
+    "age": 22,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A twenty-two-year-old whiskey with smoke from peated casks. It is 142.34 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186504", "https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Gentleman's Cut Bourbon",
+    "brand": "Gentleman's Cut",
+    "distillery": "Boone County Distilling",
+    "styles": ["straight_bourbon"],
+    "proof": 90,
+    "age": 5,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The Kentucky bourbon from the basketball star Stephen Curry. It is 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

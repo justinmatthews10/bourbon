@@ -1,0 +1,12 @@
+{
+    "name": "Bulleit Single Barrel",
+    "brand": "Bulleit",
+    "distillery": "Bulleit",
+    "styles": ["straight_bourbon", "high_rye", "single_barrel"],
+    "proof": 104,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Bulleit's high-rye bourbon from one barrel at a time. It is 104 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186436", "https://data.iowa.gov/catalog/dataset/1029"]
+}

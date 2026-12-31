@@ -1,0 +1,12 @@
+{
+    "name": "Ruddell's Mill Rye",
+    "brand": "Ruddell's Mill",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_rye"],
+    "proof": 94,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Kentucky rye named for an old grain mill in Bourbon County. It is 94 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

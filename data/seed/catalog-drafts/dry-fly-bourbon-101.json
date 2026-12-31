@@ -1,0 +1,12 @@
+{
+    "name": "Dry Fly Bourbon 101",
+    "brand": "Dry Fly",
+    "distillery": "Dry Fly Distilling",
+    "styles": ["straight_bourbon"],
+    "proof": 101,
+    "age": 3,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Bourbon from Spokane, Washington, made from local grain. It is 101 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

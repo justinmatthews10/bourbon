@@ -1,0 +1,12 @@
+{
+    "name": "Lost Republic Straight Bourbon",
+    "brand": "Lost Republic",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["straight_bourbon"],
+    "proof": 91,
+    "age": 3,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A California bottler's bourbon, named for the few weeks California was its own republic. It is bottled at 91 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

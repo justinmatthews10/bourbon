@@ -1,0 +1,12 @@
+{
+    "name": "The Irishman 12 Year",
+    "brand": "The Irishman",
+    "distillery": "Walsh Whiskey",
+    "styles": ["irish"],
+    "proof": 86,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A twelve-year-old single malt aged in bourbon barrels. It is bottled at 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

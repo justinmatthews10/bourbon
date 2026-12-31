@@ -1,0 +1,12 @@
+{
+    "name": "Glenfiddich 31 Year Grand Château",
+    "brand": "Glenfiddich",
+    "distillery": "Glenfiddich",
+    "styles": ["scotch_single_malt"],
+    "proof": 95,
+    "age": 31,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A Glenfiddich finished for years in red Bordeaux wine casks. It is bottled at 95 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

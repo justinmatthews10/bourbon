@@ -1,0 +1,12 @@
+{
+    "name": "Fleischmann's Preferred",
+    "brand": "Fleischmann's",
+    "distillery": "Barton 1792 Distillery",
+    "styles": ["american_whiskey"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A bottom-shelf American blend. It is 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

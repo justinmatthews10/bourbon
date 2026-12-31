@@ -1,0 +1,12 @@
+{
+    "name": "Michter's 25 Year Bourbon",
+    "brand": "Michter's",
+    "distillery": "Michter's",
+    "styles": ["straight_bourbon", "single_barrel"],
+    "proof": 116.2,
+    "age": 25,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The oldest and one of the rarest bourbons Michter's sells. It is bottled at 116.2 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/185749", "https://data.iowa.gov/catalog/dataset/1029"]
+}

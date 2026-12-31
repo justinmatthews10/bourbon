@@ -65,6 +65,11 @@ jobs:
                       psql -h 127.0.0.1 -U bourbon -d bourbon -c "CREATE DATABASE $db"
                   done
 
+            # Ubuntu keeps names such as Asia/Calcutta, which browsers still send, in a package of their own.
+            - name: Add the older time zone names
+              if: matrix.part == 'checks'
+              run: sudo apt-get update -qq && sudo apt-get install -yqq tzdata-legacy
+
             - name: Start the photo storage stand-in
               run: |
                   docker compose up -d --wait s3

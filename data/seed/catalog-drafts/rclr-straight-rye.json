@@ -1,0 +1,13 @@
+{
+    "name": "RCLR Straight Rye",
+    "brand": "Rare Character",
+    "distillery": "sourced (several distilleries)",
+    "styles": ["straight_rye"],
+    "proof": 118,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A limited rye blend from Rare Character. It is 118 proof.",
+    "aliases": ["Rare Character Limited Release Rye"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/185862", "https://data.iowa.gov/catalog/dataset/1029"]
+}

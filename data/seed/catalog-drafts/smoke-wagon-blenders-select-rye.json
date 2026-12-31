@@ -1,0 +1,12 @@
+{
+    "name": "Smoke Wagon Blender's Select Rye",
+    "brand": "Smoke Wagon",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_rye"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Rye barrels picked by the owner, who blends the brand himself. It is bottled at 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

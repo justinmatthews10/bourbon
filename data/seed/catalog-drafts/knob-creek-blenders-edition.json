@@ -1,0 +1,12 @@
+{
+    "name": "Knob Creek Blender's Edition",
+    "brand": "Knob Creek",
+    "distillery": "Jim Beam",
+    "styles": ["straight_bourbon"],
+    "proof": 106,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Knob Creek put together by the distillery's blenders from barrels with different characters. It is 106 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

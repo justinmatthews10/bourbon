@@ -1,0 +1,12 @@
+{
+    "name": "2 Gingers",
+    "brand": "2 Gingers",
+    "distillery": "Cooley",
+    "styles": ["irish"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A mild blend made by an Irish pub owner in Minnesota for a drink with ginger ale. It is 80 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/179234", "https://data.iowa.gov/catalog/dataset/1029"]
+}

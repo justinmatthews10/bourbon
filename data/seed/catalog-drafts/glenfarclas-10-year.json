@@ -1,0 +1,12 @@
+{
+    "name": "Glenfarclas 10 Year",
+    "brand": "Glenfarclas",
+    "distillery": "Glenfarclas",
+    "styles": ["scotch_single_malt"],
+    "proof": 80,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "The lightest of the sherried malts from a distillery the Grant family has owned since 1865. It is bottled at 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

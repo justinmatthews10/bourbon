@@ -1,0 +1,12 @@
+{
+    "name": "Driftless Glen Single Malt",
+    "brand": "Driftless Glen",
+    "distillery": "Driftless Glen",
+    "styles": ["american_single_malt"],
+    "proof": 100,
+    "age": 5,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A single malt from Baraboo, Wisconsin. It is 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

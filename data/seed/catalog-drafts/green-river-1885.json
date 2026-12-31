@@ -1,0 +1,12 @@
+{
+    "name": "Green River 1885",
+    "brand": "Green River",
+    "distillery": "Green River Distilling",
+    "styles": ["bourbon"],
+    "proof": 85,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A low-priced bourbon named for the year the distillery in Owensboro opened. It is 85 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

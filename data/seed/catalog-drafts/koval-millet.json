@@ -1,0 +1,12 @@
+{
+    "name": "Koval Millet",
+    "brand": "Koval",
+    "distillery": "Koval",
+    "styles": ["american_whiskey"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A rare whiskey made only from millet. It is bottled at 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

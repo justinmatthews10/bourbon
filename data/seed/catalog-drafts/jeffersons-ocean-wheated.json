@@ -1,0 +1,12 @@
+{
+    "name": "Jefferson's Ocean Wheated",
+    "brand": "Jefferson's",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["bourbon", "wheated"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A wheated bourbon that spent months at sea, sloshing in barrels on a ship. It is 90 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178652", "https://data.iowa.gov/catalog/dataset/1029"]
+}

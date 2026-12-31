@@ -1,0 +1,12 @@
+{
+    "name": "Luca Mariano Old Americana Bourbon",
+    "brand": "Luca Mariano",
+    "distillery": "Luca Mariano Distillery",
+    "styles": ["straight_bourbon", "small_batch"],
+    "proof": 89,
+    "age": 5,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Kentucky bourbon from Danville, inspired by the founder's Italian grandfather. It is bottled at 89 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

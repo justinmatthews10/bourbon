@@ -1,0 +1,12 @@
+{
+    "name": "Dexter Three Wood Bourbon",
+    "brand": "Dexter",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["bourbon"],
+    "proof": 101,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Bourbon aged in three kinds of wood. It is 101 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Oregon Spirit Bottled in Bond Bourbon",
+    "brand": "Oregon Spirit",
+    "distillery": "Oregon Spirit Distillers",
+    "styles": ["straight_bourbon", "bottled_in_bond"],
+    "proof": 100,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The bonded bourbon from Bend, Oregon. It is bottled at 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

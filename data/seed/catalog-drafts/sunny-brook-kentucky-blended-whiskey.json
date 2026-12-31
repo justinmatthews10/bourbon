@@ -1,0 +1,12 @@
+{
+    "name": "Sunny Brook Kentucky Blended Whiskey",
+    "brand": "Sunny Brook",
+    "distillery": "Jim Beam",
+    "styles": ["american_whiskey"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A very cheap blend with a famous old Kentucky name. It is 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

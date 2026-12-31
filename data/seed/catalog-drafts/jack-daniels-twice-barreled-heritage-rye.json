@@ -1,0 +1,12 @@
+{
+    "name": "Jack Daniel's Twice Barreled Heritage Rye",
+    "brand": "Jack Daniel's",
+    "distillery": "Jack Daniel's",
+    "styles": ["straight_rye"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Rye with a second rest in a toasted Heritage barrel. It is bottled at 100 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178240", "https://data.iowa.gov/catalog/dataset/1029"]
+}

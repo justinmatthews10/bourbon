@@ -1,0 +1,12 @@
+{
+    "name": "Fiddler Georgia Heartwood",
+    "brand": "Fiddler",
+    "distillery": "ASW Distillery",
+    "styles": ["bourbon"],
+    "proof": 116,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Bourbon finished with staves cut from Georgia white oak. It is 116 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

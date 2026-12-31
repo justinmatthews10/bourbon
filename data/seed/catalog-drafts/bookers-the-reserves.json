@@ -1,0 +1,16 @@
+{
+    "name": "Booker's The Reserves",
+    "brand": "Booker's",
+    "distillery": "Jim Beam",
+    "styles": ["straight_bourbon", "cask_strength"],
+    "proof": 125.1,
+    "age": 8,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A yearly bottle that shows off older Booker's barrels picked from the best spots in the warehouse. The proof differs between releases.",
+    "releases": [
+        { "kind": "year", "label": "2025", "proof": 123.3 },
+        { "kind": "year", "label": "2026" }
+    ],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/181732"]
+}

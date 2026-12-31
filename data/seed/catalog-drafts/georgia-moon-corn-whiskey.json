@@ -1,0 +1,13 @@
+{
+    "name": "Georgia Moon Corn Whiskey",
+    "brand": "Georgia Moon",
+    "distillery": "Heaven Hill",
+    "styles": ["american_whiskey"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A young, clear corn whiskey sold in a glass jar. It is 100 proof.",
+    "aliases": ["Georgia Moon"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/175445"]
+}

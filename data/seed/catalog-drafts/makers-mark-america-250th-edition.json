@@ -1,0 +1,13 @@
+{
+    "name": "Maker's Mark America 250th Edition",
+    "brand": "Maker's Mark",
+    "distillery": "Maker's Mark",
+    "styles": ["straight_bourbon", "wheated"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "Regular Maker's Mark with a label and wax for the 250th birthday of the United States. It is 90 proof.",
+    "releases": [{ "kind": "year", "label": "2026" }],
+    "sources": ["https://whiskyadvocate.com/americas-250-anniversary-commemorative-whiskeys"]
+}

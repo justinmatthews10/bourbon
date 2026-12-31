@@ -1,0 +1,13 @@
+{
+    "name": "Glenfiddich 12 Year Sherry Cask",
+    "brand": "Glenfiddich",
+    "distillery": "Glenfiddich",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The well-known twelve-year-old finished in Amontillado sherry casks. It is 86 proof.",
+    "aliases": ["Glenfiddich Amontillado"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/175863", "https://data.iowa.gov/catalog/dataset/1029"]
+}

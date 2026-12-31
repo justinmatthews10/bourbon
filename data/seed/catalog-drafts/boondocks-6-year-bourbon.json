@@ -1,0 +1,12 @@
+{
+    "name": "Boondocks 6 Year Bourbon",
+    "brand": "Boondocks",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["straight_bourbon"],
+    "proof": 86,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "The bourbon in the Boondocks range. It is 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

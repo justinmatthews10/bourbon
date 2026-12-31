@@ -1,0 +1,12 @@
+{
+    "name": "First West Cigar Blend",
+    "brand": "15 Stars",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["straight_bourbon"],
+    "proof": 106,
+    "age": 11,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "An older First West made to drink with a cigar. It is 106 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

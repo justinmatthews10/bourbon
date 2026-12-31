@@ -1,0 +1,13 @@
+{
+    "name": "Jack Daniel's No. 27 Gold",
+    "brand": "Jack Daniel's",
+    "distillery": "Jack Daniel's",
+    "styles": ["tennessee"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A lighter Jack Daniel's that was charcoal mellowed twice and finished in maple barrels. It is 80 proof.",
+    "aliases": ["Jack Daniel's Gold No. 27"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

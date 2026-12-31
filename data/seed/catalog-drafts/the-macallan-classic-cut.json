@@ -1,0 +1,13 @@
+{
+    "name": "The Macallan Classic Cut",
+    "brand": "The Macallan",
+    "distillery": "The Macallan",
+    "styles": ["scotch_single_malt"],
+    "proof": 101,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A stronger sherry cask Macallan that comes out once a year. It is bottled at 101 proof.",
+    "releases": [{ "kind": "year", "label": "2025" }],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/185354", "https://data.iowa.gov/catalog/dataset/1029"]
+}

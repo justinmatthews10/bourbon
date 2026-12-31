@@ -1,0 +1,12 @@
+{
+    "name": "Old Elk Wheat N' Rye",
+    "brand": "Old Elk",
+    "distillery": "Old Elk Distillery",
+    "styles": ["american_whiskey"],
+    "proof": 108,
+    "age": 7,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Wheat whiskey and rye whiskey blended together. It is 108 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

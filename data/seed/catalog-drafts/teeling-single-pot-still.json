@@ -1,0 +1,12 @@
+{
+    "name": "Teeling Single Pot Still",
+    "brand": "Teeling",
+    "distillery": "Teeling",
+    "styles": ["irish"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The first whiskey distilled in Dublin in almost fifty years. It is bottled at 92 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/176486", "https://data.iowa.gov/catalog/dataset/1029"]
+}

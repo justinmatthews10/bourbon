@@ -1,0 +1,12 @@
+{
+    "name": "Calumet Farm 16 Year",
+    "brand": "Calumet Farm",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon"],
+    "proof": 106,
+    "age": 16,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A sixteen-year-old bourbon with the farm's racehorse look. It is 106 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

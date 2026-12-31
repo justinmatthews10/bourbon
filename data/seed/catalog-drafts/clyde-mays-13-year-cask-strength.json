@@ -1,0 +1,12 @@
+{
+    "name": "Clyde May's 13 Year Cask Strength",
+    "brand": "Clyde May's",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["american_whiskey", "cask_strength"],
+    "proof": 113,
+    "age": 13,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The oldest whiskey sold under the name of an Alabama moonshiner. It is bottled at 113 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

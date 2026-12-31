@@ -1,0 +1,12 @@
+{
+    "name": "Stellum Black Bourbon",
+    "brand": "Stellum",
+    "distillery": "sourced (several distilleries)",
+    "styles": ["straight_bourbon", "cask_strength"],
+    "proof": 109,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A Stellum blend with older barrels mixed in, sold in a black-label bottle. It is 109 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Kirkland Signature Small Batch Bourbon",
+    "brand": "Kirkland Signature",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["straight_bourbon", "small_batch"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "Costco's small batch bourbon, made for the store by a Kentucky distillery. It is bottled at 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

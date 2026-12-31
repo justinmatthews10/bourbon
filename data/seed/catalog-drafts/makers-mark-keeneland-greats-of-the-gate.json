@@ -1,0 +1,22 @@
+{
+    "name": "Maker's Mark Keeneland Greats of the Gate",
+    "brand": "Maker's Mark",
+    "distillery": "Maker's Mark",
+    "styles": ["straight_bourbon", "wheated"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A ten-year series of dipped bottles for the Keeneland racetrack, each honoring a great racehorse. It started with Man o' War in 2024, and the 2025 bottle for Lexington has orange wax. It is 90 proof.",
+    "aliases": ["Maker's Mark Keeneland", "Maker's Mark Greats of the Gate"],
+    "releases": [
+        { "kind": "year", "label": "2024 Man o' War" },
+        { "kind": "year", "label": "2025 Lexington" },
+        { "kind": "year", "label": "2026 Northern Dancer" }
+    ],
+    "sources": [
+        "https://www.americanhorsepubs.org/newsgroup/keeneland-and-makers-mark-announce-new-series/",
+        "https://www.suntoryglobalspirits.com/news/keenelandr-and-makers-markr-introduce-latest-commemorative-greats-gate-bottle-series",
+        "https://www.thoroughbreddailynews.com/keeneland-makers-mark-partner-for-greats-of-the-gate-bottle-series/"
+    ]
+}

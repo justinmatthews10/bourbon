@@ -1,0 +1,12 @@
+{
+    "name": "Mary Dowling Winter Wheat",
+    "brand": "Mary Dowling",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon", "wheated"],
+    "proof": 91,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A wheated bourbon named for a Kentucky distillery owner who moved her stills to Mexico during Prohibition. It is 91 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

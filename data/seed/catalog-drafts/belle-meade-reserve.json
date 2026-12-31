@@ -1,0 +1,12 @@
+{
+    "name": "Belle Meade Reserve",
+    "brand": "Belle Meade",
+    "distillery": "Nelson's Green Brier",
+    "styles": ["bourbon"],
+    "proof": 108,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The stronger Belle Meade, blended from older barrels. It is 108 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Blaum Bros Straight Bourbon",
+    "brand": "Blaum Bros",
+    "distillery": "Blaum Bros. Distilling",
+    "styles": ["straight_bourbon"],
+    "proof": 100,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Bourbon from two brothers in Galena, Illinois. It is bottled at 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

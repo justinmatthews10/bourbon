@@ -1,0 +1,12 @@
+{
+    "name": "Michter's US*1 Toasted Barrel Finish Sour Mash",
+    "brand": "Michter's",
+    "distillery": "Michter's",
+    "styles": ["american_whiskey"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The sour mash whiskey with a second rest in a toasted barrel. It is 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

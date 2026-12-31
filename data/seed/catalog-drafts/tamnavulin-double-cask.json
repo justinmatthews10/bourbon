@@ -1,0 +1,12 @@
+{
+    "name": "Tamnavulin Double Cask",
+    "brand": "Tamnavulin",
+    "distillery": "Tamnavulin",
+    "styles": ["scotch_single_malt"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A low-priced Speyside malt that spends its last months in sherry casks. It is bottled at 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

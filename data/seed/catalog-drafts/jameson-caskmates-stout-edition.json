@@ -1,0 +1,12 @@
+{
+    "name": "Jameson Caskmates Stout Edition",
+    "brand": "Jameson",
+    "distillery": "Midleton",
+    "styles": ["irish"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Jameson finished in barrels that held Irish stout. It is 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

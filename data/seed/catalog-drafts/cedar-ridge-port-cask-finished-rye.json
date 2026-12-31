@@ -1,0 +1,12 @@
+{
+    "name": "Cedar Ridge Port Cask Finished Rye",
+    "brand": "Cedar Ridge",
+    "distillery": "Cedar Ridge",
+    "styles": ["straight_rye"],
+    "proof": 94,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Iowa rye finished in port wine casks. It is 94 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

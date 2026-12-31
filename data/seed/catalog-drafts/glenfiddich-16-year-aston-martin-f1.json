@@ -1,0 +1,17 @@
+{
+    "name": "Glenfiddich 16 Year Aston Martin F1",
+    "brand": "Glenfiddich",
+    "distillery": "Glenfiddich",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": 16,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A racing green bottle made with the Aston Martin Formula 1 team. It is 86 proof.",
+    "aliases": ["Glenfiddich Aston Martin"],
+    "releases": [
+        { "kind": "year", "label": "2025" },
+        { "kind": "year", "label": "2026" }
+    ],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/181866", "https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Field of Dreams All Star",
+    "brand": "Field of Dreams",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["american_whiskey"],
+    "proof": 108,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The top bottle in the baseball movie range. It is bottled at 108 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

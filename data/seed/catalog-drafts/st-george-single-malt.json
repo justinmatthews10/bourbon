@@ -1,0 +1,12 @@
+{
+    "name": "St. George Single Malt",
+    "brand": "St. George",
+    "distillery": "St. George Spirits",
+    "styles": ["american_single_malt"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A yearly single malt from Alameda, California, first released in 2000. It is bottled at 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

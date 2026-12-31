@@ -1,0 +1,16 @@
+{
+    "name": "Blue Run Reflection",
+    "brand": "Blue Run",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon"],
+    "proof": 95,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A lighter Blue Run bourbon with the brand's butterfly on the bottle. The proof differs between releases.",
+    "releases": [
+        { "kind": "batch", "label": "Reflection I" },
+        { "kind": "batch", "label": "Reflection II", "proof": 100 }
+    ],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

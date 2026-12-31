@@ -1,0 +1,12 @@
+{
+    "name": "Bastille 1789",
+    "brand": "Bastille",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["world_whisky"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A French blend with a name from the revolution. It is 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

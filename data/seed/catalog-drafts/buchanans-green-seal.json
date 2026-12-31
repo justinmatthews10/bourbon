@@ -1,0 +1,12 @@
+{
+    "name": "Buchanan's Green Seal",
+    "brand": "Buchanan's",
+    "distillery": "Buchanan's",
+    "styles": ["scotch_blended"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A blended malt in the Buchanan's range. It is 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

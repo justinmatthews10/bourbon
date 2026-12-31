@@ -1,0 +1,12 @@
+{
+    "name": "Redwood Empire Emerald Giant Cask Strength",
+    "brand": "Redwood Empire",
+    "distillery": "Redwood Empire",
+    "styles": ["rye_whiskey", "cask_strength"],
+    "proof": 116,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The regular rye with no water added. It is 116 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

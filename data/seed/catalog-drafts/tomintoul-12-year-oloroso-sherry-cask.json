@@ -1,0 +1,12 @@
+{
+    "name": "Tomintoul 12 Year Oloroso Sherry Cask",
+    "brand": "Tomintoul",
+    "distillery": "Tomintoul",
+    "styles": ["scotch_single_malt"],
+    "proof": 80,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A gentle Speyside malt finished in oloroso sherry casks. It is bottled at 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

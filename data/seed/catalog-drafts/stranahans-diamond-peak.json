@@ -1,0 +1,12 @@
+{
+    "name": "Stranahan's Diamond Peak",
+    "brand": "Stranahan's",
+    "distillery": "Stranahan's",
+    "styles": ["american_single_malt"],
+    "proof": 94,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Denver single malt picked from the distillery's better barrels. It is bottled at 94 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

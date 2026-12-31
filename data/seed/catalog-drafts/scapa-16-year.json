@@ -1,0 +1,12 @@
+{
+    "name": "Scapa 16 Year",
+    "brand": "Scapa",
+    "distillery": "Scapa",
+    "styles": ["scotch_single_malt"],
+    "proof": 96,
+    "age": 16,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The sixteen-year-old unpeated Orkney malt. It is 96 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

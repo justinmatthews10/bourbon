@@ -1,0 +1,12 @@
+{
+    "name": "Paul John PX",
+    "brand": "Paul John",
+    "distillery": "Paul John",
+    "styles": ["world_whisky"],
+    "proof": 96,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A Goa single malt finished in Pedro Ximénez sherry casks. It is 96 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

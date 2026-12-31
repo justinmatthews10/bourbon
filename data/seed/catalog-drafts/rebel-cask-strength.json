@@ -1,0 +1,12 @@
+{
+    "name": "Rebel Cask Strength",
+    "brand": "Rebel",
+    "distillery": "Lux Row",
+    "styles": ["straight_bourbon", "wheated", "single_barrel", "cask_strength"],
+    "proof": 120,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Wheated Rebel from single barrels without added water. It is bottled at 120 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

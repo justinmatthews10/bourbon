@@ -1,0 +1,13 @@
+{
+    "name": "Bardstown Bourbon Collaborative Series Goose Island",
+    "brand": "Bardstown Bourbon Company",
+    "distillery": "Bardstown Bourbon Company",
+    "styles": ["bourbon"],
+    "proof": 100,
+    "age": 9,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Bourbon finished in barrels that held Goose Island's Bourbon County stout. It is bottled at 100 proof.",
+    "aliases": ["Bardstown Goose Island"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Noble Oak Rye",
+    "brand": "Noble Oak",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["rye_whiskey"],
+    "proof": 96,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A rye finished with port-seasoned oak. It is 96 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Aberlour 14 Year",
+    "brand": "Aberlour",
+    "distillery": "Aberlour",
+    "styles": ["scotch_single_malt"],
+    "proof": 96,
+    "age": 14,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A stronger Aberlour between the twelve and the sixteen. It is bottled at 96 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186624"]
+}

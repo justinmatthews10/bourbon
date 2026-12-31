@@ -1,0 +1,12 @@
+{
+    "name": "Old Medley 12 Year",
+    "brand": "Old Medley",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon"],
+    "proof": 86.8,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A twelve-year-old bourbon from one of Kentucky's oldest distilling families. It is bottled at 86.8 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

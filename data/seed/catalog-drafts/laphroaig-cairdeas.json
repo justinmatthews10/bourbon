@@ -1,0 +1,12 @@
+{
+    "name": "Laphroaig Càirdeas",
+    "brand": "Laphroaig",
+    "distillery": "Laphroaig",
+    "styles": ["scotch_single_malt", "cask_strength"],
+    "proof": 118,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A yearly bottle for the Friends of Laphroaig. The name is Gaelic for friendship. It is bottled at 118 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

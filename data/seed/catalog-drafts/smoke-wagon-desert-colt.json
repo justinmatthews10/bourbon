@@ -1,0 +1,12 @@
+{
+    "name": "Smoke Wagon Desert Colt",
+    "brand": "Smoke Wagon",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_bourbon"],
+    "proof": 116.52,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A strong and fairly cheap bourbon from the Las Vegas bottler. It is 116.52 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/189509", "https://data.iowa.gov/catalog/dataset/1029"]
+}

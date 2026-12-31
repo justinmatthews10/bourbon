@@ -1,0 +1,12 @@
+{
+    "name": "Redemption 10 Year High Rye Barrel Proof",
+    "brand": "Redemption",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_bourbon", "high_rye", "cask_strength"],
+    "proof": 113.4,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Ten-year-old high-rye bourbon with no water added. It is bottled at 113.4 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186089", "https://data.iowa.gov/catalog/dataset/1029"]
+}

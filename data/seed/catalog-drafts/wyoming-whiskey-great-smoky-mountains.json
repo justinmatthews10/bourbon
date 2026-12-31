@@ -1,0 +1,13 @@
+{
+    "name": "Wyoming Whiskey Great Smoky Mountains",
+    "brand": "Wyoming Whiskey",
+    "distillery": "Wyoming Whiskey",
+    "styles": ["straight_bourbon"],
+    "proof": 99,
+    "age": 5,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A national park label for the Great Smoky Mountains. It is bottled at 99 proof.",
+    "aliases": ["Wyoming Whiskey Great Smoky Mountains Edition"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/185352"]
+}

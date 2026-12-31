@@ -1,0 +1,13 @@
+{
+    "name": "Penelope Riviera",
+    "brand": "Penelope",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_bourbon"],
+    "proof": 94,
+    "age": 8,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A Cooper Series bourbon that takes its name from the coast of southern France. It is bottled at 94 proof.",
+    "aliases": ["Penelope Cooper Series Riviera"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

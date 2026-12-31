@@ -1,0 +1,12 @@
+{
+    "name": "W.B. Saffell",
+    "brand": "W.B. Saffell",
+    "distillery": "Wild Turkey",
+    "styles": ["straight_bourbon", "small_batch"],
+    "proof": 107,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Campari small batch in a short, fat bottle, named for an old Lawrenceburg distiller. It is 107 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

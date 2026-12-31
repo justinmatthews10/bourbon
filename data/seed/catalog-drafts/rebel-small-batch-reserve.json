@@ -1,0 +1,12 @@
+{
+    "name": "Rebel Small Batch Reserve",
+    "brand": "Rebel",
+    "distillery": "Lux Row",
+    "styles": ["straight_bourbon", "wheated", "small_batch"],
+    "proof": 110,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A stronger small batch of the wheated Rebel. It is bottled at 110 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

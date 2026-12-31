@@ -1,0 +1,12 @@
+{
+    "name": "Bib & Tucker 8 Year Bottled in Bond",
+    "brand": "Bib & Tucker",
+    "distillery": "sourced (Tennessee)",
+    "styles": ["straight_bourbon", "bottled_in_bond"],
+    "proof": 100,
+    "age": 8,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A bonded Bib & Tucker with eight years on the label. It is bottled at 100 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186800", "https://data.iowa.gov/catalog/dataset/1029"]
+}

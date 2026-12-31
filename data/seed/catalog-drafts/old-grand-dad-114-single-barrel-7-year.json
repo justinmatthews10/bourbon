@@ -1,0 +1,12 @@
+{
+    "name": "Old Grand-Dad 114 Single Barrel 7 Year",
+    "brand": "Old Grand-Dad",
+    "distillery": "Jim Beam",
+    "styles": ["straight_bourbon", "high_rye", "single_barrel"],
+    "proof": 114,
+    "age": 7,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "The strong Old Grand-Dad 114 from one barrel at a time. It is 114 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Glen Scotia 18 Year",
+    "brand": "Glen Scotia",
+    "distillery": "Glen Scotia",
+    "styles": ["scotch_single_malt"],
+    "proof": 92,
+    "age": 18,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "An eighteen-year-old Campbeltown malt. It is 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

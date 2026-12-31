@@ -1,0 +1,12 @@
+{
+    "name": "Highland Park 15 Year",
+    "brand": "Highland Park",
+    "distillery": "Highland Park",
+    "styles": ["scotch_single_malt"],
+    "proof": 88,
+    "age": 15,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "An Orkney malt with light heather smoke. It is bottled at 88 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/182606", "https://data.iowa.gov/catalog/dataset/1029"]
+}

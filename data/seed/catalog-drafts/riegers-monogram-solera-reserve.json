@@ -1,0 +1,12 @@
+{
+    "name": "Rieger's Monogram Solera Reserve",
+    "brand": "Rieger's",
+    "distillery": "J. Rieger & Co.",
+    "styles": ["american_whiskey"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A yearly holiday whiskey blended through big old sherry casks. It is 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

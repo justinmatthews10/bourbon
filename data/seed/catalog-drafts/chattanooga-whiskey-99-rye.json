@@ -1,0 +1,12 @@
+{
+    "name": "Chattanooga Whiskey 99 Rye",
+    "brand": "Chattanooga Whiskey",
+    "distillery": "Chattanooga Whiskey",
+    "styles": ["straight_rye"],
+    "proof": 99,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A high-malt rye from downtown Chattanooga. It is 99 proof.",
+    "sources": ["https://breakingbourbon.com/review/chattanooga-whiskey-99-rye"]
+}

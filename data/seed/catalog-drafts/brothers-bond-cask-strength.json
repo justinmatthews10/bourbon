@@ -1,0 +1,12 @@
+{
+    "name": "Brother's Bond Cask Strength",
+    "brand": "Brother's Bond",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_bourbon", "cask_strength"],
+    "proof": 135,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A full-strength bourbon from the actors Ian Somerhalder and Paul Wesley. It is bottled at 135 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

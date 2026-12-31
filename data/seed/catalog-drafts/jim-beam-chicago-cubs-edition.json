@@ -1,0 +1,13 @@
+{
+    "name": "Jim Beam Chicago Cubs Edition",
+    "brand": "Jim Beam",
+    "distillery": "Jim Beam",
+    "styles": ["straight_bourbon"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "White Label bourbon with a Chicago Cubs label. It is bottled at 80 proof.",
+    "aliases": ["Jim Beam Cubs"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

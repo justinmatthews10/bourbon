@@ -1,0 +1,12 @@
+{
+    "name": "Old Elk Cigar Cut Island Blend",
+    "brand": "Old Elk",
+    "distillery": "Old Elk Distillery",
+    "styles": ["straight_bourbon", "cask_strength"],
+    "proof": 110,
+    "age": 8,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The Cigar Cut idea with a tropical twist from rum casks. It is bottled at 110 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

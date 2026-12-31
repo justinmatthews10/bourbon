@@ -1,0 +1,12 @@
+{
+    "name": "Hillrock Single Malt OPX Finish",
+    "brand": "Hillrock",
+    "distillery": "Hillrock Estate",
+    "styles": ["american_single_malt"],
+    "proof": 96,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "New York single malt with a sherry cask finish. It is bottled at 96 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

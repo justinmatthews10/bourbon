@@ -1,0 +1,12 @@
+{
+    "name": "Cabin Still",
+    "brand": "Cabin Still",
+    "distillery": "Heaven Hill",
+    "styles": ["straight_bourbon"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "An old bargain bourbon that once came from the Stitzel-Weller Distillery. It is 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

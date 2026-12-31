@@ -1,0 +1,12 @@
+{
+    "name": "Keeper's Heart Irish + Bourbon",
+    "brand": "Keeper's Heart",
+    "distillery": "O'Shaughnessy",
+    "styles": ["irish"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Irish whiskey and American bourbon blended in Minneapolis. It is 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

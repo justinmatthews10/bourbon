@@ -1,0 +1,16 @@
+{
+    "name": "Midleton Dair Ghaelach",
+    "brand": "Midleton",
+    "distillery": "Midleton",
+    "styles": ["irish", "cask_strength"],
+    "proof": 111.2,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A pot still whiskey finished in Irish oak, with each release naming the wood its trees came from. It is 111.2 proof.",
+    "releases": [{ "kind": "batch", "label": "Kylebeg Wood Tree 1" }],
+    "sources": [
+        "https://thewhiskeywash.com/irish-whiskey/irish-distillers-debuts-newest-midleton-very-rare-dair-ghaelach/",
+        "https://www.thewhiskyexchange.com/p/66528/midleton-very-rare-an-dair-ghaelach-kylebeg-wood-tree-1"
+    ]
+}

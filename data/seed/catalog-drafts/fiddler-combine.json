@@ -1,0 +1,13 @@
+{
+    "name": "Fiddler Combine",
+    "brand": "Fiddler",
+    "distillery": "ASW Distillery",
+    "styles": ["bourbon"],
+    "proof": 112,
+    "age": 8,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A John Deere bottle from the Atlanta distillery ASW. It is bottled at 112 proof.",
+    "aliases": ["Fiddler John Deere Bourbon"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/182974", "https://data.iowa.gov/catalog/dataset/1029"]
+}

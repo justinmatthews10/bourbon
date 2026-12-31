@@ -1,0 +1,12 @@
+{
+    "name": "Whiskey Row Bourbon",
+    "brand": "Whiskey Row",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon"],
+    "proof": 88,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A softer bourbon named for the old bourbon street in Louisville. It is bottled at 88 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/184788"]
+}

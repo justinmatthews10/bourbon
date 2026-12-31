@@ -1,0 +1,12 @@
+{
+    "name": "Cedar Ridge Double Barrel Bourbon",
+    "brand": "Cedar Ridge",
+    "distillery": "Cedar Ridge",
+    "styles": ["bourbon"],
+    "proof": 105,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Iowa bourbon with a second rest in a new barrel. It is 105 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

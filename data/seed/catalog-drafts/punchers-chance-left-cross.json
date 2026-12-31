@@ -1,0 +1,12 @@
+{
+    "name": "Punchers Chance Left Cross",
+    "brand": "Punchers Chance",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["bourbon"],
+    "proof": 114,
+    "age": 14,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A fourteen-year-old bourbon finished in Jamaican rum casks. It is 114 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

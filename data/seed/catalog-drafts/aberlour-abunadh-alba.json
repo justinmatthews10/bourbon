@@ -1,0 +1,12 @@
+{
+    "name": "Aberlour A'bunadh Alba",
+    "brand": "Aberlour",
+    "distillery": "Aberlour",
+    "styles": ["scotch_single_malt", "cask_strength"],
+    "proof": 120,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The bourbon cask partner to the sherried A'bunadh, also at cask strength. It is bottled at 120 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

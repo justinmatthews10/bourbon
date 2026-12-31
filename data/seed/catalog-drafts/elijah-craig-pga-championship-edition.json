@@ -1,0 +1,13 @@
+{
+    "name": "Elijah Craig PGA Championship Edition",
+    "brand": "Elijah Craig",
+    "distillery": "Heaven Hill",
+    "styles": ["straight_bourbon", "small_batch"],
+    "proof": 108,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A stronger small batch with a golf label, made for the 2026 PGA Championship. It is 108 proof.",
+    "releases": [{ "kind": "year", "label": "2026" }],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

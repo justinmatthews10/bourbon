@@ -1,0 +1,15 @@
+{
+    "name": "Clonakilty Galley Head",
+    "brand": "Clonakilty",
+    "distillery": "Clonakilty",
+    "styles": ["irish"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "An affordable single malt named for a lighthouse on the coast of County Cork. It is 80 proof.",
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://thewhiskeywash.com/irish-whiskey/clonakilty-launches-galley-head-single-malt-irish-whiskey/"
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Glenmorangie Lasanta 15 Year",
+    "brand": "Glenmorangie",
+    "distillery": "Glenmorangie",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": 15,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The sherry cask Glenmorangie, now with fifteen years on the label. It is bottled at 86 proof.",
+    "aliases": ["Glenmorangie Lasanta"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/168691", "https://data.iowa.gov/catalog/dataset/1029"]
+}

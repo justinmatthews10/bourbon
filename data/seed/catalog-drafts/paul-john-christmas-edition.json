@@ -1,0 +1,18 @@
+{
+    "name": "Paul John Christmas Edition",
+    "brand": "Paul John",
+    "distillery": "Paul John",
+    "styles": ["world_whisky"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A yearly holiday single malt from Goa with a new label each December. It is bottled at 92 proof.",
+    "releases": [
+        { "kind": "year", "label": "2021" },
+        { "kind": "year", "label": "2022" },
+        { "kind": "year", "label": "2023" },
+        { "kind": "year", "label": "2024" }
+    ],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

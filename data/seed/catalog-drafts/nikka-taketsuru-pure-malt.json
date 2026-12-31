@@ -1,0 +1,13 @@
+{
+    "name": "Nikka Taketsuru Pure Malt",
+    "brand": "Nikka",
+    "distillery": "Nikka",
+    "styles": ["japanese"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A malt blend named for Masataka Taketsuru, who learned whisky in Scotland and founded Nikka. It is bottled at 86 proof.",
+    "aliases": ["Nikka Pure Malt"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186148", "https://data.iowa.gov/catalog/dataset/1029"]
+}

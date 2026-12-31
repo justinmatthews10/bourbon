@@ -1,0 +1,12 @@
+{
+    "name": "The Glenlivet 12 Year Jamaica Edition",
+    "brand": "The Glenlivet",
+    "distillery": "The Glenlivet",
+    "styles": ["scotch_single_malt"],
+    "proof": 80,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The twelve-year-old with a travel-themed label and a rum cask finish. It is 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

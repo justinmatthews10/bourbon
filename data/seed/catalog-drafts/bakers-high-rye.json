@@ -1,0 +1,12 @@
+{
+    "name": "Baker's High Rye",
+    "brand": "Baker's",
+    "distillery": "Jim Beam",
+    "styles": ["straight_bourbon", "high_rye", "single_barrel"],
+    "proof": 107,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A version of Baker's made with more rye than the regular recipe. It is 107 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

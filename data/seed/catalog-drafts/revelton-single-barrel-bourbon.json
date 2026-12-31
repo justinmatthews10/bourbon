@@ -1,0 +1,12 @@
+{
+    "name": "Revelton Single Barrel Bourbon",
+    "brand": "Revelton",
+    "distillery": "Revelton Distilling",
+    "styles": ["bourbon", "single_barrel"],
+    "proof": 92,
+    "age": 3,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Bourbon from a family distillery in Osceola, Iowa. It is 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

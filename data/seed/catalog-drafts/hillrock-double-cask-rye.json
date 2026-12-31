@@ -1,0 +1,12 @@
+{
+    "name": "Hillrock Double Cask Rye",
+    "brand": "Hillrock",
+    "distillery": "Hillrock Estate",
+    "styles": ["rye_whiskey"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Rye from a New York farm that grows its own grain. It is 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

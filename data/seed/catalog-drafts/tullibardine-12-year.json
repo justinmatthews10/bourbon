@@ -1,0 +1,12 @@
+{
+    "name": "Tullibardine 12 Year",
+    "brand": "Tullibardine",
+    "distillery": "Tullibardine",
+    "styles": ["scotch_single_malt"],
+    "proof": 80,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Highland malt aged in bourbon barrels. It is 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

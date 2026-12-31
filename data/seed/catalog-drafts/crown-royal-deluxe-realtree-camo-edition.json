@@ -1,0 +1,13 @@
+{
+    "name": "Crown Royal Deluxe Realtree Camo Edition",
+    "brand": "Crown Royal",
+    "distillery": "Crown Royal",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Regular Crown Royal with a camouflage bag in place of the purple one. It is bottled at 80 proof.",
+    "aliases": ["Crown Royal Camo", "Crown Royal Realtree"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

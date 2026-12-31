@@ -1,0 +1,12 @@
+{
+    "name": "Blackland Prairie Gold Bourbon",
+    "brand": "Blackland",
+    "distillery": "Blackland Distillery",
+    "styles": ["bourbon"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A Fort Worth bourbon named for the dark prairie soil of Texas. It is bottled at 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

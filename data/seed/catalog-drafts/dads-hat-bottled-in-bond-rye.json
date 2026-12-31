@@ -1,0 +1,12 @@
+{
+    "name": "Dad's Hat Bottled in Bond Rye",
+    "brand": "Dad's Hat",
+    "distillery": "Mountain Laurel Spirits",
+    "styles": ["straight_rye", "bottled_in_bond"],
+    "proof": 100,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The bonded Pennsylvania rye from near Philadelphia. It is 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

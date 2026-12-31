@@ -1,0 +1,12 @@
+{
+    "name": "First West Rye",
+    "brand": "15 Stars",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["straight_rye"],
+    "proof": 105,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The rye in the First West line. It is 105 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Tommyrotter Straight Bourbon",
+    "brand": "Tommyrotter",
+    "distillery": "Tommyrotter Distillery",
+    "styles": ["straight_bourbon"],
+    "proof": 95,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Bourbon bottled by a small distillery in Buffalo, New York. It is 95 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

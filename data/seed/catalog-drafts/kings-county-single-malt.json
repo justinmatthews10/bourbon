@@ -1,0 +1,12 @@
+{
+    "name": "Kings County Single Malt",
+    "brand": "Kings County",
+    "distillery": "Kings County Distillery",
+    "styles": ["american_single_malt"],
+    "proof": 94,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A lightly smoky malt whiskey made in Brooklyn. It is bottled at 94 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

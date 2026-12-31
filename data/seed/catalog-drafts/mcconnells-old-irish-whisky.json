@@ -1,0 +1,12 @@
+{
+    "name": "McConnell's Old Irish Whisky",
+    "brand": "McConnell's",
+    "distillery": "McConnell's",
+    "styles": ["irish"],
+    "proof": 84,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Belfast blend brought back after most of a century, now made in an old jail. It is bottled at 84 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

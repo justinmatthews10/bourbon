@@ -1,0 +1,12 @@
+{
+    "name": "Slaughter House American Whiskey",
+    "brand": "Slaughter House",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["american_whiskey"],
+    "proof": 88,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A whiskey finished in wine barrels from the winemaker Dave Phinney. It is 88 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

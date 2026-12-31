@@ -1,0 +1,12 @@
+{
+    "name": "Laws San Luis Valley Rye Bottled in Bond",
+    "brand": "Laws",
+    "distillery": "Laws Whiskey House",
+    "styles": ["straight_rye", "bottled_in_bond"],
+    "proof": 100,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The bonded version of the heirloom Colorado rye. It is 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

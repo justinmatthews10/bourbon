@@ -1,0 +1,12 @@
+{
+    "name": "Penelope Toasted Rye",
+    "brand": "Penelope",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_rye"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Penelope rye with a second rest in a toasted barrel. It is 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

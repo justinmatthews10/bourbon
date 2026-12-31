@@ -1,0 +1,12 @@
+{
+    "name": "Wilderness Trail Settlers Select Rye",
+    "brand": "Wilderness Trail",
+    "distillery": "Wilderness Trail",
+    "styles": ["straight_rye", "single_barrel"],
+    "proof": 108,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Single barrel rye made with a sweet mash and a low barrel strength. It is 108 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

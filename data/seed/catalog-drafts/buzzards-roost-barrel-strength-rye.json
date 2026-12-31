@@ -1,0 +1,12 @@
+{
+    "name": "Buzzard's Roost Barrel Strength Rye",
+    "brand": "Buzzard's Roost",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["straight_rye", "cask_strength"],
+    "proof": 114,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Rye given a second rest in a custom barrel and bottled at full strength. It is bottled at 114 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

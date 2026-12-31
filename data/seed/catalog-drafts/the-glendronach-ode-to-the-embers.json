@@ -1,0 +1,12 @@
+{
+    "name": "The GlenDronach Ode to the Embers",
+    "brand": "The GlenDronach",
+    "distillery": "The GlenDronach",
+    "styles": ["scotch_single_malt"],
+    "proof": 97,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A rare smoky GlenDronach. It is bottled at 97 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

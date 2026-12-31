@@ -1,0 +1,12 @@
+{
+    "name": "Johnnie Walker 200th Anniversary Celebratory Blend",
+    "brand": "Johnnie Walker",
+    "distillery": "Johnnie Walker",
+    "styles": ["scotch_blended"],
+    "proof": 102,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Made for the brand's two hundredth birthday in 2020, with a label showing the first shop. It is 102 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

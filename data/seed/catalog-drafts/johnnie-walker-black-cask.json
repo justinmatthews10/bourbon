@@ -1,0 +1,12 @@
+{
+    "name": "Johnnie Walker Black Cask",
+    "brand": "Johnnie Walker",
+    "distillery": "Johnnie Walker",
+    "styles": ["scotch_blended"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Johnnie Walker aimed at bourbon drinkers, finished in bourbon barrels. It is 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

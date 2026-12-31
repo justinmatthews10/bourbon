@@ -1,0 +1,13 @@
+{
+    "name": "Suntory Toki 100th Anniversary",
+    "brand": "Suntory",
+    "distillery": "Suntory",
+    "styles": ["japanese"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Toki with a label for one hundred years of Suntory whisky. It is 86 proof.",
+    "aliases": ["Toki 100th Anniversary"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

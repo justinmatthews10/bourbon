@@ -1,0 +1,12 @@
+{
+    "name": "Redemption Rum Cask Finish Rye",
+    "brand": "Redemption",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_rye"],
+    "proof": 94,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Rye finished in rum casks. It is 94 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

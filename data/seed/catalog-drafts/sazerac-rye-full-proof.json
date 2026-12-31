@@ -1,0 +1,12 @@
+{
+    "name": "Sazerac Rye Full Proof",
+    "brand": "Sazerac",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_rye"],
+    "proof": 125,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "The strongest regular Sazerac rye, bottled at the proof it went into the barrel.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186789"]
+}

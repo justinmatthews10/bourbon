@@ -1,0 +1,12 @@
+{
+    "name": "Jameson Blender's Dog",
+    "brand": "Jameson",
+    "distillery": "Midleton",
+    "styles": ["irish"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Part of a series about the people at the distillery. The dog is the blender's sampling tool. It is 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

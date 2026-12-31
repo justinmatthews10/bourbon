@@ -1,0 +1,12 @@
+{
+    "name": "Tamdhu 18 Year",
+    "brand": "Tamdhu",
+    "distillery": "Tamdhu",
+    "styles": ["scotch_single_malt"],
+    "proof": 93.6,
+    "age": 18,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "An older Speyside malt aged only in sherry casks. It is bottled at 93.6 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

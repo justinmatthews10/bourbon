@@ -1,0 +1,13 @@
+{
+    "name": "Whiskey Jypsi Tribute",
+    "brand": "Whiskey Jypsi",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["american_whiskey"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "The easier-to-find whiskey from the country singer Eric Church. It is bottled at 86 proof.",
+    "aliases": ["Jypsi Tribute"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/176382", "https://data.iowa.gov/catalog/dataset/1029"]
+}

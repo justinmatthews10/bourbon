@@ -1,0 +1,12 @@
+{
+    "name": "Barrell Whiskey Decade 2",
+    "brand": "Barrell Craft Spirits",
+    "distillery": "sourced (several distilleries)",
+    "styles": ["american_whiskey", "cask_strength"],
+    "proof": 141.3,
+    "age": 20,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The second Decade whiskey, twenty years old and very strong. It is bottled at 141.3 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/179816", "https://data.iowa.gov/catalog/dataset/1029"]
+}

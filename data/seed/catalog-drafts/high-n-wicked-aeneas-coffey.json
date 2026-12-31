@@ -1,0 +1,12 @@
+{
+    "name": "High N' Wicked Aeneas Coffey",
+    "brand": "High N' Wicked",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["irish"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "An Irish whiskey named for the man who patented the column still. It is 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

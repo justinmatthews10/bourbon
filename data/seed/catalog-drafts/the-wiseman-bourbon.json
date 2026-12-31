@@ -1,0 +1,12 @@
+{
+    "name": "The Wiseman Bourbon",
+    "brand": "The Wiseman",
+    "distillery": "Kentucky Artisan Distillery",
+    "styles": ["straight_bourbon"],
+    "proof": 90.8,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "The lower-priced bourbon from the people behind Kentucky Owl. It is 90.8 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

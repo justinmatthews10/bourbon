@@ -1,0 +1,12 @@
+{
+    "name": "Redemption The Ancients 18 Year",
+    "brand": "Redemption",
+    "distillery": "sourced (MGP)",
+    "styles": ["bourbon", "cask_strength"],
+    "proof": 103,
+    "age": 18,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The oldest bourbon sold under the Redemption name. It is bottled at 103 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

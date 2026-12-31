@@ -1,0 +1,12 @@
+{
+    "name": "Hooten Young 15 Year Barrel Proof",
+    "brand": "Hooten Young",
+    "distillery": "sourced (MGP)",
+    "styles": ["american_whiskey", "cask_strength"],
+    "proof": 125,
+    "age": 15,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A strong fifteen-year-old whiskey from a brand started by two army veterans. It is 125 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

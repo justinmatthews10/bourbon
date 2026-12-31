@@ -1,0 +1,12 @@
+{
+    "name": "Maker's Mark Cask Strength Military Edition",
+    "brand": "Maker's Mark",
+    "distillery": "Maker's Mark",
+    "styles": ["straight_bourbon", "wheated", "cask_strength"],
+    "proof": 113,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Cask strength Maker's Mark with a label that honors the armed forces. It is bottled at 113 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

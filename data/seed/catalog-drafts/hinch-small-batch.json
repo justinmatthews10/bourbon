@@ -1,0 +1,12 @@
+{
+    "name": "Hinch Small Batch",
+    "brand": "Hinch",
+    "distillery": "Hinch",
+    "styles": ["irish"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A blend from a distillery south of Belfast. It is 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

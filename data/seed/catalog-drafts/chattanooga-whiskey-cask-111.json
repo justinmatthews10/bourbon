@@ -1,0 +1,12 @@
+{
+    "name": "Chattanooga Whiskey Cask 111",
+    "brand": "Chattanooga Whiskey",
+    "distillery": "Chattanooga Whiskey",
+    "styles": ["straight_bourbon"],
+    "proof": 111,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "The stronger, unfiltered version of Chattanooga's high-malt bourbon. It is 111 proof.",
+    "sources": ["https://distiller.com/spirits/chattanooga-whiskey-cask-111"]
+}

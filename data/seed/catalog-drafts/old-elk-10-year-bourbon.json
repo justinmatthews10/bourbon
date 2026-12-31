@@ -1,0 +1,12 @@
+{
+    "name": "Old Elk 10 Year Bourbon",
+    "brand": "Old Elk",
+    "distillery": "Old Elk Distillery",
+    "styles": ["straight_bourbon"],
+    "proof": 105,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A ten-year-old bourbon with lots of malted barley in the recipe. It is 105 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

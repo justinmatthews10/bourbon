@@ -1,0 +1,12 @@
+{
+    "name": "Cody Road Single Barrel",
+    "brand": "Cody Road",
+    "distillery": "Mississippi River Distilling Company",
+    "styles": ["bourbon", "wheated", "single_barrel"],
+    "proof": 105,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "The Iowa bourbon at a stronger proof from one barrel at a time.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

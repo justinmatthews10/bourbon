@@ -1,0 +1,17 @@
+{
+    "name": "Star Hill Farm Whisky",
+    "brand": "Star Hill Farm",
+    "distillery": "Maker's Mark",
+    "styles": ["wheat_whiskey"],
+    "proof": 114.7,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The first whiskey from Maker's Mark that isn't bourbon. It is made mostly from wheat. It is bottled at 114.7 proof.",
+    "aliases": ["Star Hill Farm", "Maker's Mark Star Hill Farm Whisky"],
+    "releases": [{ "kind": "year", "label": "2025" }],
+    "sources": [
+        "https://breakingbourbon.com/review/star-hill-farm-whisky-2025",
+        "https://www.suntoryglobalspirits.com/news/introducing-star-hill-farm-whisky-makers-mark-distillery"
+    ]
+}

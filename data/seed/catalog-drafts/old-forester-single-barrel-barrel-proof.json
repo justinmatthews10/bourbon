@@ -1,0 +1,13 @@
+{
+    "name": "Old Forester Single Barrel Barrel Proof",
+    "brand": "Old Forester",
+    "distillery": "Old Forester",
+    "styles": ["straight_bourbon", "single_barrel", "cask_strength"],
+    "proof": 120,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Old Forester from one barrel at a time with no water added. It is 120 proof.",
+    "aliases": ["Old Forester Barrel Strength"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178244"]
+}
