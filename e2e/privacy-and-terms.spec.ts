@@ -88,7 +88,7 @@ test('story_8_1_privacy_page_says_what_friends_see', async ({ page }) => {
     const part = (title: string) =>
         page.locator('section').filter({ has: page.getByRole('heading', { level: 2, name: title, exact: true }) });
 
-    await expect(page.getByRole('article')).toContainText('Last updated December 30, 2026');
+    await expect(page.getByRole('article')).toContainText('Last updated December 31, 2026');
     for (const text of [
         'a username if you pick one',
         'requests you sent or got, also declined ones',
@@ -101,6 +101,7 @@ test('story_8_1_privacy_page_says_what_friends_see', async ({ page }) => {
     for (const text of [
         'Always: your name and username',
         'Your stash, unless you turn it off',
+        'stats made from those',
         'only if you turn them on',
     ])
         await expect(friends).toContainText(text);
@@ -116,6 +117,7 @@ test('story_8_1_privacy_page_says_what_friends_see', async ({ page }) => {
         'birth',
     ])
         await expect(never).toContainText(text);
+    await expect(friends).toContainText('You choose what friends see on the page “What friends see”');
     await expect(friends).toContainText("We don't tell people that you declined, removed or blocked them.");
     await expect(part('Who can see it')).toContainText('Nobody else who uses Bourbon Rack can see your stash');
     await expect(part('How long we keep it')).toContainText('We keep a request you declined');

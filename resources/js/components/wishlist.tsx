@@ -3,20 +3,18 @@ import { useId } from 'react';
 
 import { Rarity, rarityColor } from '@/components/rarity';
 import { StashActions } from '@/components/stash-actions';
-import { YourSide } from '@/components/stash-list';
 import { StashPicture } from '@/components/stash-picture';
 import { describeStars } from '@/components/stars';
-import { MINE, type StashBourbon, type Whose } from '@/lib/stash';
+import type { StashBourbon } from '@/lib/stash';
 import { cn } from '@/lib/utils';
 
 interface WishlistProps {
     bourbons: StashBourbon[];
-    whose?: Whose;
     onPreview: (id: number) => void;
 }
 
 /** What the person is looking for, as a list of things to find. */
-export function Wishlist({ bourbons, whose = MINE, onPreview }: WishlistProps) {
+export function Wishlist({ bourbons, onPreview }: WishlistProps) {
     const heading = useId();
 
     return (
@@ -55,13 +53,12 @@ export function Wishlist({ bourbons, whose = MINE, onPreview }: WishlistProps) {
                                 </p>
                                 {bourbon.my_rating && (
                                     <p data-testid="my-rating" className="text-sm">
-                                        {whose.theirs ? 'Their' : 'Your'} rating: {describeStars(bourbon.my_rating)}
+                                        Your rating: {describeStars(bourbon.my_rating)}
                                     </p>
                                 )}
-                                <YourSide bourbon={bourbon} />
                             </div>
                         </div>
-                        {!whose.theirs && <StashActions bourbon={bourbon} />}
+                        <StashActions bourbon={bourbon} />
                     </li>
                 ))}
             </ul>

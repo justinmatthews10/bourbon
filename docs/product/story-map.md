@@ -260,7 +260,7 @@ Friends only: nobody sees anything of mine until we both agreed (rules in `decis
   - AC: Friends is a place in the navigation, between Catalog and For you. It has the feed, waiting requests, my friends, search and Share.
   - AC: it has a dot, also read out by a screen reader, when a request waits or there is feed news since I last opened it.
   - AC: removing a friend asks first and ends access on both sides. They aren't told. Either of us can ask again.
-  - AC: blocking also removes the friendship and any request. The blocked person can't find me or ask me. I can unblock them from a list, which doesn't make us friends again.
+  - AC: blocking also ends the friendship and any request. A request of theirs counts as declined, so to them it looks unanswered, and I never see it again, also not after unblocking. The blocked person can't find me or ask me. I can unblock them from a list, which doesn't make us friends again.
   - AC: deleting an account deletes its friendships, requests, blocks and username.
 - **8.4 Look at a friend's profile and stash**
   - AC: the page shows their name and username, how many whiskeys they own and have tasted, and up to 5 flavors they use most on tastings of 4 stars and up.
@@ -278,6 +278,36 @@ Friends only: nobody sees anything of mine until we both agreed (rules in `decis
 - **8.6 Friends on a whiskey's page**
   - AC: below my own bottles and tastings, I see which friends own, tasted or want this whiskey, with their latest stars, and their notes if they share those.
   - AC: without any, nothing extra shows. The page asks the database the same number of questions for 1 friend as for 30.
+
+- **The friends redesign (2026-12-31, Phase 10).** Stories 8.7 to 8.13 replace the pages of 8.1 to 8.5. What friends may see stays the same. Where the two differ, these win. For all: phone (390px, nothing cut off at 320px) and computer, light and dark, keyboard and screen reader.
+- **8.7 Friends page** (`/friends`)
+  - AC: each friend is a card that opens their page: name, how many whiskeys they own, the 4 newest they own with my marks and "+N", and one hint: "2 you want", or else "3 new to you", or else nothing.
+  - AC: at 390 by 844 with a request waiting and a full feed, the first friend's card is visible without scrolling.
+  - AC: someone who shares only a wishlist says "Shares a wishlist only" and shows bottles from it. Someone who shares nothing is just a name.
+  - AC: waiting requests are on top, with Accept and Decline, and Block in a menu. A few lines of news are below, with "See all". Without friends, the page says what it's for and how to start.
+  - AC: the page asks the database the same number of questions for 1 friend as for 30.
+- **8.8 Add a friend** (`/friends/find`)
+  - AC: search and my share link have their own page.
+  - AC: "Waiting for an answer" lists whom I asked, each with Take back. Someone who declined or blocked me is in the list like anyone who hasn't answered: same words, same place, same data. The list keeps the username they had when I asked, so a new one stays unknown to me.
+- **8.9 What friends see** (`/friends/sharing`, `/friends/preview`)
+  - AC: the switches, my username, whom I blocked and what is never shown are on one page. The profile page links to it. The stash switch says that it's also about the Stats tab.
+  - AC: without a username, Friends still asks for one first, and a share link still works as in 8.1 and 8.2.
+  - AC: the preview shows my own page as a friend sees it by the switches of now, says so on top, and changes nothing.
+- **8.10 A friend's stash** (`/friends/{friend}`)
+  - AC: the top is small: back, name, "@username · 14 owned · 4 tasted", a menu with Remove and Block that both ask first, and the tabs Stash, Stats and "You and Robin". The first bottle starts at most 30px lower than on my own stash at 390px.
+  - AC: a bottle on my wishlist has a bookmark and one I own a tick, also in words.
+  - AC: "You want", "New to you" and "Both own" narrow the list. Each shows how many it leaves with the tab, search and other filters of now, and stays in the address. One that can't apply isn't there. They replace "In common".
+  - AC: the details show their bottles, stars, flavors and, if shared, their note, then what I have of it, with "Add to your wishlist" when it isn't on my shelf. That stays on their page, in the same place. The list shows both ratings.
+- **8.11 You and a friend** (`/friends/{friend}/together`)
+  - AC: what they have and I want; what I have in a sealed or open bottle and they want; what we both rated, furthest apart first and then by name; and their favorites (latest rating 4 stars and up) that aren't on my shelf, each with a tap to my wishlist.
+  - AC: a list that needs something they keep private isn't there, and one line says what they keep private. A long list says how many more there are. The friend is told nothing.
+- **8.12 A friend's stats** (`/friends/{friend}/stats`)
+  - AC: flavors, styles, rarity and distilleries, counting whiskeys they own or tasted. No prices, no numbers of bottles, no dates. Worked out by hand first in `../tech/friend-stats-expected.md`.
+  - AC: with the stash private the tab is gone, and the address says that they keep it private.
+- **8.13 News** (`/friends/news`)
+  - AC: each line has the drawn bottle, the stars and my mark, and links of 44px.
+  - AC: whiskeys one friend added on one day are one line that opens. Added, found and rated for the same whiskey, friend and day are one line.
+  - AC: undoing or removing something takes it out of its line, and the last one takes the line away. "Found" still needs a shared wishlist. Opening Friends or its news clears the dot.
 
 **Later**: a "Cheers" button, a public profile, "opened a bottle" in the feed (needs a stored time), hiding one whiskey, different switches per friend.
 

@@ -1,5 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
+import { another, sql } from './friends-support';
+import { putOnShelf } from './friend-shelves';
 import { collectConsoleErrors, expectAccessible, expectNoSidewaysScroll, logIn } from './support';
 
 /** The number in the page address of a seeded bourbon. */
@@ -26,22 +28,32 @@ test("story A.1: a release that's on someone's shelf can't be removed", async ({
     await expectAccessible(page, errors);
 });
 
-test('story A.1: the merge page says how many people have the bourbon', async ({ page }) => {
+test('story A.1: the merge page says how many people have the bourbon', async ({ page, browser }) => {
     const errors = collectConsoleErrors(page);
     await page.setViewportSize({ width: 320, height: 700 });
+    // Two bourbons of its own, so no other test can put them on a shelf.
+    const [wantedName, nobodysName] = ['Wanted', 'Nobody’s'].map((name) => `${name} ${crypto.randomUUID()}`);
+    const [wanted, nobodys] = [wantedName, nobodysName].map((name) =>
+        sql(
+            `insert into products (name, brand, distillery_name, styles, proof, availability, status, created_at, updated_at)
+            values (:'name', 'Zz Shelf Test', 'Zz Shelf Test', '["bourbon"]', 90, 'wide', 'approved', now(), now())
+            returning id`,
+            { name },
+        ),
+    );
+    const someone = await another(browser);
+    putOnShelf(someone.email, { [wantedName]: { state: 'owned' } });
+    await someone.page.context().close();
     await logIn(page, 'admin@example.test');
-    const wanted = await idOf(page, 'Marble Goose Last Winter');
-    // No other test puts this one on a shelf.
-    const nobodys = await idOf(page, 'Hollow Drum');
 
     await page.goto(`/admin/catalog/${wanted}/merge/${nobodys}`);
     await expect(page.getByTestId('merge-people')).toHaveText(
-        'One person has Marble Goose Last Winter on their shelf. It becomes Hollow Drum there, and their bottles and ratings move along.',
+        `One person has ${wantedName} on their shelf. It becomes ${nobodysName} there, and their bottles and ratings move along.`,
     );
-    await expect(page.getByRole('main')).not.toContainText('Demo User');
+    await expect(page.getByRole('main')).not.toContainText(someone.name);
     await expectNoSidewaysScroll(page);
     await expectAccessible(page, errors);
 
     await page.goto(`/admin/catalog/${nobodys}/merge/${wanted}`);
-    await expect(page.getByTestId('merge-people')).toHaveText('Nobody has Hollow Drum on their shelf.');
+    await expect(page.getByTestId('merge-people')).toHaveText(`Nobody has ${nobodysName} on their shelf.`);
 });

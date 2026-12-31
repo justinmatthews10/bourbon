@@ -10,6 +10,12 @@ test('friends: from a share link, as someone new, to seeing each other’s stash
     await addBottles(inviter.page, 2);
     await rate(inviter.page, 4.5);
     await inviter.page.goto('/friends');
+    // No share menu, and a clipboard that says no, so the page shows the link itself.
+    await inviter.page.evaluate(() => {
+        delete (Navigator.prototype as { share?: unknown }).share;
+        Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true });
+    });
+    await inviter.page.getByTestId('share').click();
     const link = (await inviter.page.getByTestId('share-link').innerText()).trim();
     expect(link).toMatch(new RegExp(`/add/${inviter.username}$`));
 
@@ -37,8 +43,10 @@ test('friends: from a share link, as someone new, to seeing each other’s stash
     await expect(inviter.page.getByTestId('status')).toHaveText('You and Alex Newcomer are friends now.');
 
     await page.goto('/friends');
-    await expect(page.getByRole('main')).toContainText('Sleepy Anvil Bonded');
-    await page.getByTestId('friend').getByRole('link', { name: 'Sam Taster' }).click();
+    const card = page.getByTestId('friend');
+    await expect(card.getByRole('img', { name: 'Sleepy Anvil Bonded', exact: true })).toBeVisible();
+    await expect(card).toContainText('1 owned · 1 new to you');
+    await card.getByRole('link', { name: 'Sam Taster' }).click();
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Sam Taster');
     await expect(page.getByTestId('shelf-row')).toContainText('Sleepy Anvil Bonded');
     await expect(page.getByTestId('shelf-row')).toContainText('2 sealed');

@@ -166,7 +166,14 @@ pub async fn ask(user: &User, username: &str) -> laravel::Result<Asked> {
                 .await?;
                 Ok(Asked::Friends(person.name))
             }
-            (Standing::Requested, _) => Ok(Asked::Requested(person.username.unwrap_or_default())),
+            (Standing::Requested, Some(mut row)) => {
+                // They typed this name, so they know it.
+                update!(row {
+                    asked_username: person.username.clone()
+                })
+                .await?;
+                Ok(Asked::Requested(person.username.unwrap_or_default()))
+            }
             (_, before) => {
                 if let Some(wait) = count_new_request(&me).await? {
                     return Ok(Asked::TooMany(wait));
@@ -216,6 +223,7 @@ async fn request(me: &User, person: &User, before: Option<Friendship>) -> larave
         high_user_id: high,
         asked_by: me.id,
         state: state,
+        asked_username: person.username.clone(),
     })
     .await?;
     Ok(())
@@ -332,6 +340,34 @@ pub async fn waiting_for(user: &User) -> laravel::Result<Vec<Waiting>> {
         }))
     });
     waiting.collect()
+}
+
+/// Someone the person asked, who hasn't said yes. Says nothing that would tell whether they said no: no state, and no
+/// time, because the row's own changes with an answer.
+#[derive(Debug, Serialize)]
+pub struct Sent {
+    /// The request's, for taking it back.
+    id: u64,
+    /// As it was when they were asked. A new one would lead someone who was declined to them again.
+    username: String,
+}
+
+/// Newest first, by when they were asked. An answer, a block or a new username changes nothing here. Requests from
+/// before the username was kept aren't in it.
+pub async fn sent_by(user: &User) -> laravel::Result<Vec<Sent>> {
+    let rows = Friendship::query()
+        .filter(Friendship::involves(user.id) & Friendship::asked_by.eq(user.id))
+        .filter(Friendship::state.ne(FriendshipState::Accepted) & Friendship::taken_back.eq(false))
+        .order_by(Friendship::id.desc())
+        .get()
+        .await?;
+    let sent = rows.into_iter().filter_map(|row| {
+        Some(Sent {
+            id: row.id,
+            username: row.asked_username?,
+        })
+    });
+    Ok(sent.collect())
 }
 
 fn waits_for(user: &User) -> Condition {

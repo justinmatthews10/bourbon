@@ -52,7 +52,8 @@ pub async fn of(user: &User) -> laravel::Result<Rarities> {
     })
 }
 
-fn place(availability: Availability) -> usize {
+/// Where it stands in the chart, Common first.
+pub fn place(availability: Availability) -> usize {
     match availability {
         Availability::Everyday => 0,
         Availability::Wide => 1,

@@ -3,31 +3,18 @@ import { Link } from '@inertiajs/react';
 import { StashActions } from '@/components/stash-actions';
 import { StashPicture } from '@/components/stash-picture';
 import { describeStars } from '@/components/stars';
-import { describeBottles, stateNames } from '@/lib/shelf';
+import { describeBottles } from '@/lib/shelf';
 import { countStoppers, type Stoppers } from '@/lib/stoppers';
-import { MINE, type StashBourbon, type Whose } from '@/lib/stash';
-
-/** In a friend's stash, what the person looking has of the same whiskey. Nothing when it isn't on their shelf. */
-export function YourSide({ bourbon: { mine } }: { bourbon: StashBourbon }) {
-    if (!mine) return null;
-
-    return (
-        <p data-testid="your-side" className="text-sm">
-            You: {mine.state === 'wishlist' ? 'on your wishlist' : stateNames[mine.state].toLowerCase()}
-            {mine.rating && ` · Your rating: ${describeStars(mine.rating)}`}
-        </p>
-    );
-}
+import type { StashBourbon } from '@/lib/stash';
 
 interface RowProps {
-    whose: Whose;
     bourbon: StashBourbon;
     stoppers: Stoppers;
     alwaysFinished: boolean;
     onPreview: (id: number) => void;
 }
 
-function Row({ bourbon, stoppers, whose, alwaysFinished, onPreview }: RowProps) {
+function Row({ bourbon, stoppers, alwaysFinished, onPreview }: RowProps) {
     const { id, name, brand, my_rating: rating } = bourbon;
     const stopperCount = bourbon.has_stopper_letter && countStoppers(stoppers);
     const bottles = describeBottles(bourbon, alwaysFinished);
@@ -57,13 +44,12 @@ function Row({ bourbon, stoppers, whose, alwaysFinished, onPreview }: RowProps) 
                     )}
                     {rating && (
                         <p data-testid="my-rating" className="text-sm">
-                            {whose.theirs ? 'Their' : 'Your'} rating: {describeStars(rating)}
+                            Your rating: {describeStars(rating)}
                         </p>
                     )}
-                    <YourSide bourbon={bourbon} />
                 </div>
             </div>
-            {!whose.theirs && <StashActions bourbon={bourbon} />}
+            <StashActions bourbon={bourbon} />
         </li>
     );
 }
@@ -71,14 +57,13 @@ function Row({ bourbon, stoppers, whose, alwaysFinished, onPreview }: RowProps) 
 interface StashListProps {
     bourbons: StashBourbon[];
     stoppers: Stoppers;
-    whose?: Whose;
     /** The person is looking for finished bottles, so count those too. */
     alwaysFinished?: boolean;
     onPreview: (id: number) => void;
 }
 
-/** One tab as a list, with one-tap changes in the person's own. */
-export function StashList({ bourbons, stoppers, whose = MINE, alwaysFinished = false, onPreview }: StashListProps) {
+/** One tab of the person's own as a list, with one-tap changes. */
+export function StashList({ bourbons, stoppers, alwaysFinished = false, onPreview }: StashListProps) {
     return (
         <ul data-testid="shelf" className="mt-4 rounded-lg border-2 bg-panel">
             {bourbons.map((bourbon) => (
@@ -86,7 +71,6 @@ export function StashList({ bourbons, stoppers, whose = MINE, alwaysFinished = f
                     key={bourbon.id}
                     bourbon={bourbon}
                     stoppers={stoppers}
-                    whose={whose}
                     alwaysFinished={alwaysFinished}
                     onPreview={onPreview}
                 />

@@ -70,8 +70,8 @@ app (SEC-2): one always stayed, and both went once the lock was taken out.
 - [ ] Until email is set up on staging, a password reset writes its working link to staging's private log. Set up email before real people use staging.
 
 ## Phase 7
-- [ ] **List the requests someone sent on Friends,** with Take back. Now they have to search for the person again. One that was declined must look the same as one that waits. (UX-6, a small extra)
-- [ ] Links in the news are 20px high instead of 44px. The accessibility standard allows that inside a sentence. (UX-4)
+- [x] (Phase 10, story 8.8) **List the requests someone sent on Friends,** with Take back. Now they have to search for the person again. One that was declined must look the same as one that waits. (UX-6, a small extra)
+- [x] (Phase 10, story 8.13) Links in the news are 20px high instead of 44px. The accessibility standard allows that inside a sentence. (UX-4)
 - [ ] When removing a bottle or tasting fails without a connection, the keyboard loses its place in the question. Remove and Block of friends have the fix: `aria-disabled` in `ChangeButton`. (UX-9)
 - [ ] On Back, a former friend's page can show for a moment, until the server answers. Without a connection it stays.
 - [ ] A new page with something of a friend's has to be added to `showsFriends` in `resources/js/lib/refresh-on-back.ts`, or Back shows it as it was. (STD-13)
@@ -98,6 +98,17 @@ app (SEC-2): one always stayed, and both went once the lock was taken out.
 - [ ] The day of a price an admin sets is the server's (UTC), so in the evening in the US it's tomorrow's. (BUG-3)
 - [ ] `amount_as_typed` is in `src/stash/new_bottles.rs`, and the admin's catalog page uses it too. Move it somewhere shared. (STD-3)
 - [ ] The page of a bottle doesn't show the store price that an own value would replace. (UX-4)
+
+## Phase 10 (the friends redesign)
+- [ ] `StashBrowser` is 135 lines and holds the layout of one's own stash and a friend's. This replaces STD-12 of Phase 7. (STD-1)
+- [ ] `tests/friend_stash.rs` and `tests/friends_feed.rs` are far over 400 lines, and the test files copy each other's setup for friends and shelves. (STD-2, STD-3)
+- [ ] The rule for "bought in" is in `src/friends/stats.rs` and in `src/analytics/distilleries.rs`. (STD-4)
+- [ ] "Keeps their stash private" and stars with their number are written out on each page of a friend. (STD-6, STD-7)
+- [ ] On "What friends see", saving a new username or unblocking someone drops a switch that was changed and not saved, without asking. So does opening the preview for someone without a username, with what they typed. (UX-7)
+- [ ] Whoever asked someone and later finds that person's new username in search sees that they asked them before. It was like this before Phase 10, and it doesn't tell what the answer was. (SEC-4, QA-7) The user decides: does search treat a new name as not asked yet?
+- [ ] "Today" and "Yesterday" in the news go by the server's day (UTC), so in the evening in the US they can be a day ahead.
+- [ ] After a tap on "Add to your wishlist" on the page of someone who isn't a friend anymore, nothing says that the whiskey was saved. (BUG-2, QA-6)
+- [ ] Lighthouse isn't installed, although `harness.md` lists it. Install it, or take it out of the checks of the UX reviewer.
 
 ## For later phases
 Deleting an account happens in one place: `src/actions/accounts.rs`. Anything new that belongs to a person is deleted there.

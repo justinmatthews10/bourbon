@@ -1,6 +1,8 @@
 import { styleNames } from '@/lib/bourbon';
 import { stateNames, statusNames } from '@/lib/shelf';
 import type { Mashbill, Product, Style } from '@/types';
+import { firstName } from '@/lib/friends';
+import type { FriendNote, FriendProfile, Mark, Overlap } from '@/types/friends';
 import type { BottleStatus, ShelfLine, ShelfState } from '@/types/shelf';
 
 /** A bourbon on the stash page. */
@@ -14,7 +16,10 @@ export interface StashBourbon extends Product, ShelfLine {
     /** `null` means undisclosed. */
     mashbill: Mashbill | null;
     /** Only in a friend's stash: what the person looking has of it. `null` when it isn't on their shelf. */
-    mine?: { state: ShelfState; rating: string | null } | null;
+    mine?: { state: ShelfState; rating: string | null; mark: Mark | null } | null;
+    /** Only in a friend's stash: what they said with their latest rating. */
+    flavors?: string[];
+    note?: FriendNote | null;
 }
 
 /** Whose stash a page shows. A friend's has other words and no buttons that change it. */
@@ -22,9 +27,25 @@ export interface Whose {
     theirs: boolean;
     /** `false` when a friend keeps their stash private: then nothing says anything about ratings or bottles. */
     showsStash: boolean;
+    /** The friend's first name. Empty in one's own. */
+    name: string;
+    /** One's own, the way friends see it: nothing to compare, to change or to leave the page by. */
+    preview: boolean;
 }
 
-export const MINE: Whose = { theirs: false, showsStash: true };
+export const MINE: Whose = { theirs: false, showsStash: true, name: '', preview: false };
+
+export const ofFriend = ({ friend, shares }: FriendProfile, preview = false): Whose => ({
+    theirs: true,
+    showsStash: shares.stash,
+    name: firstName(friend.name),
+    preview,
+});
+
+export const overlapNames: Record<Overlap, string> = { want: 'You want', new: 'New to you', both: 'Both own' };
+
+/** How many whiskeys each leaves. `null` for one that can't apply to what's listed. */
+export type Chips = Record<Overlap, number | null>;
 
 /** `null` means any. */
 export interface Filters {
@@ -35,8 +56,8 @@ export interface Filters {
     distillery: string | null;
     /** At least this many stars, `1` to `5`, or `none` for not rated. */
     rating: string | null;
-    /** Only in a friend's stash: what both have had. */
-    common?: boolean | null;
+    /** Only in a friend's stash. */
+    compare?: Overlap | null;
 }
 
 /** What's on the person's shelf, so what's worth filtering by. */
@@ -68,13 +89,20 @@ export interface Asked {
     filters: Filters;
 }
 
+/** What a friend shares, as the numbers on the tabs. */
+export const totalsOf = ({ counts, wished }: FriendProfile): Record<ShelfState, number | null> => ({
+    owned: counts?.owned ?? null,
+    tasted: counts?.tasted ?? null,
+    wishlist: wished,
+});
+
 export const NO_FILTERS: Filters = {
     state: null,
     status: null,
     style: null,
     distillery: null,
     rating: null,
-    common: null,
+    compare: null,
 };
 
 export const countFilters = (filters: Filters) => Object.values(filters).filter(Boolean).length;
@@ -113,14 +141,14 @@ export function describeRatingChoice(rating: string) {
 }
 
 /** "Open bottles, Wheated". */
-export function describeFilters({ state, status, style, distillery, rating, common }: Filters) {
+export function describeFilters({ state, status, style, distillery, rating, compare }: Filters) {
     return [
         state && stateNames[state],
         status && `${statusNames[status]} bottles`,
         style && styleNames[style],
         distillery,
         rating && describeRatingChoice(rating),
-        common && 'In common',
+        compare && overlapNames[compare],
     ]
         .filter(Boolean)
         .join(', ');

@@ -33,9 +33,10 @@ The genre influences are classic fantasy MMOs: item rarity tiers, tooltip line o
 | Add bottle flow (2.1–2.3, 2.5) | Light | A form; only the confirmation toast is themed |
 | Bottle status: open / finish / undo (2.7) | Light | Fast taps; the word is the status |
 | Rate and review (3.1, 3.2) | Light | Writing notes needs calm, not chrome |
-| Friends: feed, requests, list, search (8.2, 8.3, 8.5) | Light | News and answers have to be quick to read |
-| A friend's stash (8.4) | As your own stash | The same grid, list and search, without buttons that change it |
-| Username and what friends see (8.1) | Plain | Principle 6: privacy |
+| Friends: cards, requests, search, news (8.7, 8.8, 8.13) | Light | News and answers have to be quick to read. Bottles are drawn as slots, as in the stash |
+| A friend's stash (8.10) | As your own stash | The same grid, list and search, without buttons that change it |
+| A friend's stats, and "You and Robin" (8.11, 8.12) | Light | Lists and charts, as on the Stats page |
+| Username and what friends see (8.1, 8.9) | Plain | Principle 6: privacy |
 | Stats page (7.x) | Light | Gold-trimmed header; charts follow the dataviz rules, and rarity colors are never used for chart series. Its two lists show whiskeys as the stash list does |
 | Sign up, log in, age gate, reset (0.1–0.4) | Plain | Principle 6 |
 | Profile, export, delete account (0.3, 6.1) | Plain | Principle 6 |
@@ -125,6 +126,8 @@ barrel, small batch, straight, bourbon. The styles are always written out on the
 
 **Blanton's stoppers** (story 2.9): in the details, eight riders stand on their letters. Found is solid gold on a solid base, missing is a dashed outline, so color is never the only sign. A full set stands on a drawn stave, `--stave`, the same in light and dark. The rider is "horse-human" from Material Design Icons (Apache License 2.0), never a copy of the real stoppers.
 
+**Marks on a friend's bottle** (story 8.10): a bookmark on gold means it's on my wishlist, a tick on gray that I own it. The words are always near: a legend below a grid, the words themselves in a list, and in the slot's name for a screen reader (`bottle-mark.tsx`).
+
 **Rarity display rule:** always the word plus 1–5 gem pips (◆), with the color on top as flavor. Rarity colors are never used as chart series; charts use `--primary` plus `--chart-context`.
 
 ---
@@ -145,6 +148,7 @@ Desktop-only extras, all optional, since every action also works by click and to
 - Hover previews follow WCAG 2.2 SC 1.4.13: they appear on focus too, stay while hovered, and close with Esc.
 - Keyboard: arrow keys move between slots, Enter opens a bottle, Esc closes it.
 - The Stats page shows its lists and charts two per row.
+- A friend's stats (8.12) are four lists of bars with every number beside its bar, in text. So they need no table or summary line, unlike the charts on the Stats page.
 
 Built with Tailwind's `sm` / `lg` breakpoints (640 / 1024). The `ux-reviewer` takes screenshots at 375px and 1280px (already in its brief).
 
@@ -177,6 +181,7 @@ Built with Tailwind's `sm` / `lg` breakpoints (640 / 1024). The `ux-reviewer` ta
 | Sealed, Open, Finished | Killed, Emptied (killed is a search alias only) |
 | Friends; "Add", "Requested", "Accept", "Decline" | Party, Guild, Followers |
 | "Sam found Blanton's" (off the wishlist) | Loot, Drop |
+| "You want", "New to you", "Both own" | In common, Match, Trade |
 | Achievement (later) | Badge, Trophy |
 
 **Never use:** Blizzard or WoW names, places, factions or terms (Azeroth, Horde, Alliance, soulbound, "binds when picked up", hearthstone, "/roll", gold as a currency); anything about how much or how fast you drink (chug, streak, kill count, "drink up"); "please", "successfully", "simply".
@@ -185,7 +190,7 @@ Built with Tailwind's `sm` / `lg` breakpoints (640 / 1024). The `ux-reviewer` ta
 - Stash: "Your stash is empty." / "Add the first bottle you own." / button *Add bottle*
 - Wishlist: "Your wishlist is empty." / "Add a bourbon you're looking for and it'll wait here." / *Add to wishlist*
 - Search, no match: "Nothing in your shelf matches "blan"." / *Search the catalog*
-- Friends: "No friends here yet." / "Search for a username, or share yours." / *Share*
+- Friends: "No friends here yet." / "When you both say yes, you can look through each other's stash and see what they're looking for." / *Share your link* and *Search for a username*
 - Friends feed: "Nothing new from your friends."
 - Tastings: "No tastings yet." / "Rate a pour to start your notes." / *Rate a pour*
 - Stats below the minimum: the story's own line, e.g. "Rate and price 5 bourbons to see whether price matches your taste."

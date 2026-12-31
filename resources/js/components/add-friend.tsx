@@ -1,34 +1,8 @@
-import { Link, router } from '@inertiajs/react';
-import { useEffect, useState, type ComponentProps } from 'react';
+import { router } from '@inertiajs/react';
+import { useState, type ComponentProps } from 'react';
 
-import { SearchBox } from '@/components/search-box';
 import { Button } from '@/components/ui/button';
 import type { FoundPerson } from '@/types/friends';
-
-const findAddress = (q: string) => `/friends/find${q && `?${new URLSearchParams({ q })}`}`;
-
-/**
- * Search by username (story 8.2). `/friends/find` has it too, with what was searched for. The Friends page only leads
- * there: a page that changes while someone types would lose their letters.
- */
-export function AddFriend({ q, onType }: { q?: string; onType?: (text: string) => void }) {
-    // They came here to type.
-    useEffect(() => {
-        if (q === '') document.getElementById('q')?.focus();
-    }, [q]);
-
-    if (q !== undefined) return <SearchBox label="Search by username" q={q} address={findAddress} onType={onType} />;
-
-    return (
-        <section id="add-a-friend" className="scroll-mt-4 rounded-lg border-2 bg-panel p-4">
-            <h2 className="text-lg font-medium">Add a friend</h2>
-            <p className="mt-1 mb-3">You need the first 3 letters of their username.</p>
-            <Button asChild size="touch">
-                <Link href={findAddress('')}>Search for a username</Link>
-            </Button>
-        </section>
-    );
-}
 
 type ChangeButtonProps = Omit<ComponentProps<typeof Button>, 'className' | 'disabled' | 'onClick' | 'type'> & {
     address: string;

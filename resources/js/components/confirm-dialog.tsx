@@ -1,8 +1,8 @@
-import { usePage } from '@inertiajs/react';
-import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
 
 import { RequestProblem } from '@/components/request-problem';
 import { Button } from '@/components/ui/button';
+import { useAnswerDialog } from '@/lib/answer-dialog';
 
 interface Answering {
     /** Closes it without doing anything. */
@@ -37,31 +37,7 @@ export function ConfirmDialog({
     'data-testid': testId,
 }: ConfirmDialogProps) {
     const id = useId();
-    const [open, setOpen] = useState(false);
-    const dialog = useRef<HTMLDialogElement>(null);
-    const opener = useRef<HTMLButtonElement>(null);
-    const sending = useRef(false);
-    const answered = useRef(false);
-    const { props } = usePage();
-
-    // The browser's own dialog: it keeps focus inside and closes on Esc.
-    useEffect(() => {
-        if (open) dialog.current?.showModal();
-    }, [open]);
-
-    // Its answer came back, not something else the page asked for. A layout effect, so the dialog is out of the way when the page's message takes focus.
-    useLayoutEffect(() => {
-        if (!sending.current) return;
-        answered.current = !!dialog.current?.open;
-        dialog.current?.close();
-    }, [props]);
-
-    function closed() {
-        setOpen(false);
-        // Safari doesn't do this by itself, because it doesn't focus a button that's clicked.
-        if (!answered.current) opener.current?.focus();
-        answered.current = false;
-    }
+    const { dialog, opener, open, show, close, closed, onSending } = useAnswerDialog();
 
     return (
         <>
@@ -75,7 +51,7 @@ export function ConfirmDialog({
                 data-testid={testId}
                 onClick={() => {
                     onOpen?.();
-                    setOpen(true);
+                    show();
                 }}
             >
                 {label}
@@ -100,8 +76,8 @@ export function ConfirmDialog({
                         {/* The page behind can't be read while this is open, so a failed try is explained here too. */}
                         <RequestProblem />
                         {answers({
-                            cancel: () => dialog.current?.close(),
-                            onSending: (now) => (sending.current = now),
+                            cancel: close,
+                            onSending,
                         })}
                     </>
                 )}

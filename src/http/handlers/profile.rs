@@ -3,7 +3,6 @@ use laravel::model::update;
 use laravel::prelude::*;
 use serde_json::json;
 
-use super::friend_settings;
 use crate::api_tokens;
 use crate::models::User;
 use crate::rules::SingleLine;
@@ -31,10 +30,7 @@ pub async fn show(user: Authenticated<User>) -> laravel::Result<Page> {
 
     let phone_logins = api_tokens::count(&user).await?;
 
-    Ok(inertia::render(
-        "Profile/Show",
-        props! { logs_in_with, phone_logins, settings => friend_settings::of(&user) },
-    ))
+    Ok(inertia::render("Profile/Show", props! { logs_in_with, phone_logins }))
 }
 
 pub async fn update(user: Authenticated<User>, Valid(form): Valid<Profile>) -> laravel::Result<Redirect> {

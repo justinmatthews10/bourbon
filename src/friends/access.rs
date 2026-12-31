@@ -1,6 +1,7 @@
 //! Who is whose friend. Asked again for every page, so being removed or blocked, or a switch that's turned off, counts
 //! from the next request on.
 
+use laravel::auth::Authenticated;
 use laravel::db::{self, Builder, Raw};
 use serde::Serialize;
 
@@ -67,6 +68,11 @@ impl Friend {
 pub async fn friend(viewer: &User, id: u64) -> laravel::Result<Friend> {
     let friend = friends_of(viewer).find_or_fail(id).await?;
     Ok(Friend::new(friend))
+}
+
+/// The person themselves, the way their friends get them. For their own preview, so it takes nobody else.
+pub fn as_friends_see(me: &Authenticated<User>) -> Friend {
+    Friend::new((**me).clone())
 }
 
 /// All of the person's friends, by name.
