@@ -1,9 +1,9 @@
 import { styleNames } from '@/lib/bourbon';
-import { stateNames, statusNames } from '@/lib/shelf';
+import { statusNames, tabNames } from '@/lib/shelf';
 import type { Mashbill, Product, Style } from '@/types';
 import { firstName } from '@/lib/friends';
 import type { FriendNote, FriendProfile, Mark, Overlap } from '@/types/friends';
-import type { BottleStatus, ShelfLine, ShelfState } from '@/types/shelf';
+import type { BottleStatus, ShelfLine, ShelfState, StashTab } from '@/types/shelf';
 
 /** A bourbon on the stash page. */
 export interface StashBourbon extends Product, ShelfLine {
@@ -50,7 +50,7 @@ export type Chips = Record<Overlap, number | null>;
 /** `null` means any. */
 export interface Filters {
     /** Only while searching: otherwise it's the tab. */
-    state: ShelfState | null;
+    state: StashTab | null;
     status: BottleStatus | null;
     style: Style | null;
     distillery: string | null;
@@ -84,13 +84,15 @@ export const sortNames: Record<Sort, string> = {
 export interface Asked {
     /** The page's own: `/shelf`, or a friend's. */
     path: string;
-    tab: ShelfState;
+    tab: StashTab;
     q: string;
     filters: Filters;
 }
 
 /** What a friend shares, as the numbers on the tabs. */
-export const totalsOf = ({ counts, wished }: FriendProfile): Record<ShelfState, number | null> => ({
+export const totalsOf = ({ counts, wished }: FriendProfile): Record<StashTab, number | null> => ({
+    // Private, whatever they share.
+    finished: null,
     owned: counts?.owned ?? null,
     tasted: counts?.tasted ?? null,
     wishlist: wished,
@@ -124,7 +126,7 @@ export function askedIn({ pathname, searchParams }: URL): Asked {
 
     return {
         path: pathname.replace(/\/sort$/, ''),
-        tab: (searchParams.get('tab') ?? 'owned') as ShelfState,
+        tab: (searchParams.get('tab') ?? 'owned') as StashTab,
         q: searchParams.get('q') ?? '',
         filters: Object.fromEntries(filters) as Filters,
     };
@@ -143,7 +145,7 @@ export function describeRatingChoice(rating: string) {
 /** "Open bottles, Wheated". */
 export function describeFilters({ state, status, style, distillery, rating, compare }: Filters) {
     return [
-        state && stateNames[state],
+        state && tabNames[state],
         status && `${statusNames[status]} bottles`,
         style && styleNames[style],
         distillery,

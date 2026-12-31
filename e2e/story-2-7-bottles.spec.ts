@@ -38,8 +38,8 @@ test('story 2.7: open, finish and undo with one tap each', async ({ page }) => {
     await expect(undo(page)).toBeInViewport();
 
     await bottle.getByRole('button', { name: /^Finish this/ }).click();
-    await expect(status(page)).toHaveText(`Last bottle of ${NAME} finished. Moved to Tasted.`);
-    await expect(shelfState(page)).toHaveText('Tasted · 1 finished');
+    await expect(status(page)).toHaveText(`Last bottle of ${NAME} finished. It's under Finished now.`);
+    await expect(shelfState(page)).toHaveText('Finished');
     await expect(bottle).toContainText(`Finished ${await today(page)}`);
 
     await undo(page).click();
@@ -113,13 +113,13 @@ test('story 2.7: another tab moved the bottle first', async ({ page, context }) 
     await bottles(other)
         .getByRole('button', { name: /^Finish this/ })
         .click();
-    await expect(shelfState(other)).toHaveText('Tasted · 1 finished');
+    await expect(shelfState(other)).toHaveText('Finished');
 
     await bottles(page)
         .getByRole('button', { name: /^Open this/ })
         .click();
     await expect(status(page)).toContainText('That bottle changed after you opened the page, so nothing was changed.');
-    await expect(shelfState(page)).toHaveText('Tasted · 1 finished');
+    await expect(shelfState(page)).toHaveText('Finished');
 });
 
 test('stories 2.7 and 2.8: accessible in light and dark, and fits the narrowest phone', async ({ page }) => {

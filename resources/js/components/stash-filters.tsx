@@ -2,7 +2,7 @@ import { Link, router } from '@inertiajs/react';
 
 import { FiltersToggle, FilterSelect } from '@/components/filter-controls';
 import { styleNames } from '@/lib/bourbon';
-import { shelfStates, stateNames, statusNames } from '@/lib/shelf';
+import { stashTabs, statusNames, tabNames } from '@/lib/shelf';
 import {
     countFilters,
     describeRatingChoice,
@@ -14,34 +14,39 @@ import {
     type Whose,
 } from '@/lib/stash';
 import { cn } from '@/lib/utils';
-import type { ShelfState } from '@/types/shelf';
+import type { StashTab } from '@/types/shelf';
 
 interface StashTabsProps {
     label: string;
-    shown: ShelfState;
+    shown: StashTab;
     /** With what's in the search box by now. */
     wanted: Asked;
     /** How many are under each. One that a friend keeps private is `null`, and has no tab. */
-    totals: Record<ShelfState, number | null>;
+    totals: Record<StashTab, number | null>;
     className?: string;
 }
 
 export function StashTabs({ label, shown, wanted, totals, className }: StashTabsProps) {
+    const tabs = stashTabs.filter((tab) => totals[tab] !== null);
+    // Four with their numbers beside them don't fit on a phone.
+    const stacked = tabs.length > 3;
+
     return (
         <nav aria-label={label} className={cn('mt-4 flex border-b', className)}>
-            {shelfStates.map(
-                (state) =>
-                    totals[state] !== null && (
-                        <Link
-                            key={state}
-                            href={stashAddress({ ...wanted, tab: state })}
-                            aria-current={state === shown ? 'page' : undefined}
-                            className="flex min-h-11 flex-1 items-center justify-center gap-1 border-b-4 border-transparent px-1 text-sm focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring aria-[current]:border-trim aria-[current]:font-medium sm:flex-none sm:px-4 sm:text-base"
-                        >
-                            {stateNames[state]} <span className="text-muted-foreground">({totals[state]})</span>
-                        </Link>
-                    ),
-            )}
+            {tabs.map((tab) => (
+                <Link
+                    key={tab}
+                    href={stashAddress({ ...wanted, tab })}
+                    aria-current={tab === shown ? 'page' : undefined}
+                    className={cn(
+                        'flex min-h-11 flex-1 items-center justify-center gap-1 border-b-4 border-transparent px-1 text-sm focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring aria-[current]:border-trim aria-[current]:font-medium sm:flex-none sm:px-4 sm:text-base',
+                        stacked && 'max-sm:flex-col max-sm:gap-0 max-sm:px-0',
+                    )}
+                >
+                    {tabNames[tab]}{' '}
+                    <span className={cn('text-muted-foreground', stacked && 'max-sm:text-xs')}>({totals[tab]})</span>
+                </Link>
+            ))}
         </nav>
     );
 }
@@ -82,12 +87,12 @@ interface FiltersPanelProps {
     choices: Choices;
     whose?: Whose;
     /** The tabs there are. */
-    states?: ShelfState[];
+    tabs?: StashTab[];
     open: boolean;
 }
 
 /** A choice counts at once. */
-export function FiltersPanel({ asked, choices, whose = MINE, states = shelfStates, open }: FiltersPanelProps) {
+export function FiltersPanel({ asked, choices, whose = MINE, tabs = stashTabs, open }: FiltersPanelProps) {
     const { filters, q } = asked;
 
     const choose = (name: keyof Filters, choice: string | null) =>
@@ -105,13 +110,13 @@ export function FiltersPanel({ asked, choices, whose = MINE, states = shelfState
             hidden={!open}
             className="mt-3 grid gap-3 rounded-lg border bg-panel p-4 sm:grid-cols-2 [&[hidden]]:hidden"
         >
-            {q && states.length > 1 && (
+            {q && tabs.length > 1 && (
                 <FilterSelect
                     name="state"
                     label={`In ${whose.theirs ? 'their' : 'my'} stash as`}
                     chosen={filters.state}
-                    choices={states}
-                    describe={(state) => stateNames[state as keyof typeof stateNames]}
+                    choices={tabs}
+                    describe={(tab) => tabNames[tab as StashTab]}
                     onChoose={choose}
                 />
             )}

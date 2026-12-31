@@ -32,7 +32,7 @@ Product ──1 Image (stock)      Bottle ──< Photo (user's own)
 - A user can't have the same product twice on the shelf; changing state updates the one entry.
 - Rating a product not on the shelf creates a Tasted entry.
 - Shelves, bottles and tastings are visible only to their owner. From Phase 7, friends see the part listed in `decisions.md` M.
-- A ShelfEntry is Owned while at least one of its bottles is Sealed or Open; finishing the last one moves it to Tasted (`decisions.md` I).
+- A ShelfEntry is Owned while at least one of its bottles is Sealed or Open; finishing the last one moves it to Tasted (`decisions.md` I). Its owner's stash page then lists it under Finished, not under Tasted.
 - Removing the last bottle (added by mistake) puts the entry back where it was before that bottle: off the shelf, Tasted or Wishlist. If a finished bottle remains, it becomes Tasted. If only a rating remains, it's Tasted, unless it was on the wishlist: then it goes back there.
 - Bottle status moves and dates follow the rules in `decisions.md` I.
 - Deleting a user deletes their ShelfEntries, Bottles, Tastings and photos.

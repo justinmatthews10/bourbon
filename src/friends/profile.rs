@@ -4,7 +4,7 @@ use serde::Serialize;
 
 use super::Friend;
 use super::blocks::Shown;
-use crate::models::{ShelfState, User};
+use crate::models::User;
 use crate::stash::listing::Shelf;
 
 #[derive(Debug, Serialize)]
@@ -38,21 +38,17 @@ pub async fn profile(viewer: &User, friend: &Friend) -> laravel::Result<Profile>
         Some(Shown::seal(viewer, friend.id(), friend.name(), friend.username())?)
     };
     let totals = Shelf::of_friend(friend, viewer).totals().await?;
-    let of = |state| {
-        let found = totals.iter().find(|(counted, _)| *counted == state);
-        found.map_or(0, |(_, count)| *count)
-    };
     Ok(Profile {
         friend: friend.clone(),
         shares: Shares {
             stash: friend.shares_stash(),
             wishlist: friend.shares_wishlist(),
         },
-        counts: friend.shares_stash().then(|| Counts {
-            owned: of(ShelfState::Owned),
-            tasted: of(ShelfState::Tasted),
+        counts: friend.shares_stash().then_some(Counts {
+            owned: totals.owned,
+            tasted: totals.tasted,
         }),
-        wished: friend.shares_wishlist().then(|| of(ShelfState::Wishlist)),
+        wished: friend.shares_wishlist().then_some(totals.wishlist),
         shown,
     })
 }

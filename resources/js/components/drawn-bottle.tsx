@@ -363,12 +363,22 @@ interface DrawnBottleProps {
     product: Product;
     look: BottleLook;
     small: boolean;
+    /** Without whiskey in it. */
+    empty?: boolean;
     className?: string;
 }
 
 /** A bottle in the shape of something else, with its name on it. */
-function DrawnFigure({ product, look, figure, small, className }: DrawnBottleProps & { figure: Figure }) {
+function DrawnFigure({
+    product,
+    look,
+    figure,
+    small,
+    empty = false,
+    className,
+}: DrawnBottleProps & { figure: Figure }) {
     const id = useId();
+    const ink = empty ? 'var(--bottle-ink)' : look.ink;
     const { outline, behind, details, stopper, words } = figures[figure];
 
     return (
@@ -393,12 +403,13 @@ function DrawnFigure({ product, look, figure, small, className }: DrawnBottlePro
                 <FigureStopper at={stopper} color={look.topColor} />
                 <path d={outline} strokeWidth={small ? 5 : 2.4} />
             </g>
-            <path d={outline} fill={look.whiskey} />
+            <path d={outline} fill={empty ? 'var(--bottle-empty)' : look.whiskey} />
             <g clipPath={`url(#${id})`}>
-                {details(look)}
+                {/* Clear glass, with only a trace of what's painted on it. */}
+                <g opacity={empty ? 0.35 : undefined}>{details(look)}</g>
                 <rect width="120" height="200" fill={`url(#${id}-round)`} />
             </g>
-            {small ? <Bars area={words} ink={look.ink} /> : <Words product={product} area={words} ink={look.ink} />}
+            {small ? <Bars area={words} ink={ink} /> : <Words product={product} area={words} ink={ink} />}
         </svg>
     );
 }
@@ -413,10 +424,12 @@ export function DrawnBottle(props: DrawnBottleProps) {
     return figure ? <DrawnFigure {...props} figure={figure} /> : <DrawnGlass {...props} />;
 }
 
-function DrawnGlass({ product, look, small, className }: DrawnBottleProps) {
+function DrawnGlass({ product, look, small, empty = false, className }: DrawnBottleProps) {
     const id = useId();
     const { glass } = shapes[look.shape];
     const { drawn, words } = withScene(paperOn(look), look);
+    // Pale letters printed on the glass itself would be lost without whiskey behind them.
+    const ink = empty && look.label === 'printed' ? 'var(--bottle-ink)' : look.ink;
     const slant = look.label === 'slanted' ? `rotate(-20 60 ${words.y + words.height / 2})` : undefined;
 
     return (
@@ -438,7 +451,7 @@ function DrawnGlass({ product, look, small, className }: DrawnBottleProps) {
                 <stop offset="0.950" stopOpacity="0.450" />
             </linearGradient>
             <g className="stroke-(--bottle-edge)" strokeWidth={small ? 2.5 : 1.2} strokeLinejoin="round">
-                <path d={glass} fill={look.whiskey} />
+                <path d={glass} fill={empty ? 'var(--bottle-empty)' : look.whiskey} />
             </g>
             <g clipPath={`url(#${id})`}>
                 {drawn}
@@ -450,7 +463,7 @@ function DrawnGlass({ product, look, small, className }: DrawnBottleProps) {
                 <Stopper look={look} />
             </g>
             <g transform={slant}>
-                {small ? <Bars area={words} ink={look.ink} /> : <Words product={product} area={words} ink={look.ink} />}
+                {small ? <Bars area={words} ink={ink} /> : <Words product={product} area={words} ink={ink} />}
             </g>
         </svg>
     );

@@ -54,7 +54,7 @@ test('story 1.2: "killed" finds what I finished', async ({ page }) => {
     await openDemoStash(page);
     await search(page).fill('killed');
     await expect(count(page)).toHaveText('2 whiskeys match "killed", finished bottles included');
-    await expect(results(page).filter({ hasText: 'Tin Rooster' })).toContainText('Tasted · 1 finished');
+    await expect(results(page).filter({ hasText: 'Tin Rooster' })).toContainText('Finished');
     await expect(results(page).filter({ hasText: 'Paper Heron' })).toContainText('Owned · 1 open · 1 finished');
 });
 

@@ -106,7 +106,9 @@ test('stash grid: opening and finishing from the sheet makes way for the message
     // The last one leaves this tab. Undo brings it back, without opening it again.
     await slot(page, 'Ninth Fence').click();
     await sheet(page).getByRole('button', { name: 'Finish: Ninth Fence' }).click();
-    await expect(page.getByTestId('status')).toHaveText('Last bottle of Ninth Fence finished. Moved to Tasted.');
+    await expect(page.getByTestId('status')).toHaveText(
+        "Last bottle of Ninth Fence finished. It's under Finished now.",
+    );
     await expect(page.getByTestId('shelf-empty')).toBeVisible();
     await page.getByTestId('undo').click();
     await expect(slot(page, 'Ninth Fence')).toBeVisible();

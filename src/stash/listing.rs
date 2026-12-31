@@ -2,7 +2,7 @@
 
 use std::collections::HashMap;
 
-use laravel::db::{self, Builder, Condition, Raw, col};
+use laravel::db::{self, Builder, Condition, Raw};
 use laravel::numeric::Decimal;
 use laravel::prelude::*;
 use serde::{Deserialize, Serialize};
@@ -31,18 +31,40 @@ pub enum RatingChoice {
     Five,
 }
 
+/// A tab of the stash page.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Enum)]
+#[serde(rename_all = "snake_case")]
+pub enum Tab {
+    Owned,
+    /// Every bourbon with a finished bottle, also one that's still Owned or on the wishlist. Only on one's own shelf.
+    Finished,
+    /// On one's own shelf without those under Finished. Friends see them here: to them it's just Tasted.
+    Tasted,
+    Wishlist,
+}
+
+impl From<ShelfState> for Tab {
+    fn from(state: ShelfState) -> Self {
+        match state {
+            ShelfState::Owned => Self::Owned,
+            ShelfState::Tasted => Self::Tasted,
+            ShelfState::Wishlist => Self::Wishlist,
+        }
+    }
+}
+
 /// What the page's address asks for. Anything in it that makes no sense is left out.
 #[laravel::query]
 #[derive(Serialize)]
 pub struct Asked {
-    #[default = ShelfState::Owned]
+    #[default = Tab::Owned]
     #[serde(skip_serializing_if = "is_first_tab")]
-    pub tab: ShelfState,
+    pub tab: Tab,
     /// Searches the whole shelf. Empty shows the tab instead.
     #[default]
     #[serde(skip_serializing_if = "String::is_empty")]
     pub q: String,
-    state: Option<ShelfState>,
+    state: Option<Tab>,
     status: Option<BottleStatus>,
     style: Option<Style>,
     distillery: Option<String>,
@@ -53,7 +75,7 @@ pub struct Asked {
 #[derive(Clone, Debug, Serialize)]
 pub struct Filters {
     /// Only while searching. Otherwise it's the tab.
-    state: Option<ShelfState>,
+    state: Option<Tab>,
     /// At least one of its bottles is.
     status: Option<BottleStatus>,
     style: Option<Style>,
@@ -75,7 +97,7 @@ impl Asked {
     }
 
     /// The one that's listed. `None` for a search of all of them.
-    pub fn only_state(&self) -> Option<ShelfState> {
+    pub fn only_tab(&self) -> Option<Tab> {
         if self.q.is_empty() { Some(self.tab) } else { self.state }
     }
 
@@ -92,8 +114,8 @@ impl Asked {
 
 // Serde decides how this is called. See "Phase 4" in docs/tech/followups.md.
 #[allow(clippy::trivially_copy_pass_by_ref, reason = "serde passes a reference")]
-fn is_first_tab(tab: &ShelfState) -> bool {
-    *tab == ShelfState::Owned
+fn is_first_tab(tab: &Tab) -> bool {
+    *tab == Tab::Owned
 }
 
 /// Whose shelf is listed, in which order, and what of it whoever looks may see and ask about.
@@ -150,15 +172,22 @@ impl Shelf {
     /// Leaves out what whoever looks may not ask, so an address typed by hand tells no more than the page. Tidies too.
     pub fn allowed(&self, asked: Asked) -> Asked {
         let mut asked = asked.tidied();
-        if !self.states.contains(&asked.tab) {
-            asked.tab = self.states.first().copied().unwrap_or(ShelfState::Owned);
+        if !self.has_tab(asked.tab) {
+            asked.tab = self.states.first().copied().map_or(Tab::Owned, Tab::from);
         }
-        asked.state = asked.state.filter(|state| self.states.contains(state));
+        asked.state = asked.state.filter(|tab| self.has_tab(*tab));
         asked.status = asked
             .status
             .filter(|status| self.shows_stash && !(self.is_a_friends && *status == BottleStatus::Finished));
         asked.rating = asked.rating.filter(|_| self.shows_stash);
         asked
+    }
+
+    fn has_tab(&self, tab: Tab) -> bool {
+        match tab {
+            Tab::Finished => !self.is_a_friends,
+            _ => self.states.iter().any(|state| Tab::from(*state) == tab),
+        }
     }
 
     pub fn sort(&self) -> ShelfSort {
@@ -172,8 +201,8 @@ impl Shelf {
         let listed = Product::query().scope(|query| self.narrowed(query, &filters));
         if q.is_empty() {
             return listed
-                .filter(self.holds(Some(asked.tab)))
-                .scope(|query| self.sorted(query));
+                .filter(self.lists(Some(asked.tab)))
+                .scope(|query| self.sorted(query, asked.tab));
         }
 
         let found = if !self.is_a_friends && means_finished(q) {
@@ -182,7 +211,7 @@ impl Shelf {
             Product::has_words(q)
         };
         listed
-            .filter(self.holds(filters.state))
+            .filter(self.lists(filters.state))
             .filter(found)
             .scope(|query| Product::best_match_first(query, q))
     }
@@ -198,10 +227,17 @@ impl Shelf {
     }
 
     /// Equal ones go by name, and so do those the order says nothing about, at the end.
-    fn sorted(&self, query: Builder<Product>) -> Builder<Product> {
+    fn sorted(&self, query: Builder<Product>, tab: Tab) -> Builder<Product> {
         let (owner_id, counts_finished) = (self.owner_id, !self.is_a_friends);
         let query = match self.sort {
             ShelfSort::Name => query,
+            // There, what happened last is that a bottle was finished.
+            ShelfSort::RecentlyAdded if tab == Tab::Finished => query.order_by(
+                db::raw!(
+                    "(select max(finished_on) from bottles where user_id = {owner_id} and product_id = products.id)"
+                )
+                .desc(),
+            ),
             // A new bottle of a bourbon that was there already counts too. What the purchase date says doesn't.
             ShelfSort::RecentlyAdded => query.order_by(
                 db::raw!(
@@ -224,6 +260,19 @@ impl Shelf {
         };
         // The search key doesn't mind capitals and apostrophes.
         query.order_by(db::raw!("products.name_key")).order_by(Product::id)
+    }
+
+    /// Whether a bourbon is under this tab. `None` for any tab.
+    fn lists(&self, tab: Option<Tab>) -> Condition {
+        let has_finished = || Condition::from(self.has_bottle(BottleStatus::Finished));
+        match tab {
+            None => self.holds(None),
+            Some(Tab::Owned) => self.holds(Some(ShelfState::Owned)),
+            Some(Tab::Finished) => self.holds(None) & has_finished(),
+            Some(Tab::Tasted) if self.is_a_friends => self.holds(Some(ShelfState::Tasted)),
+            Some(Tab::Tasted) => self.holds(Some(ShelfState::Tasted)) & !has_finished(),
+            Some(Tab::Wishlist) => self.holds(Some(ShelfState::Wishlist)),
+        }
     }
 
     /// Whether a bourbon is on the shelf in this state. `None` for any state.
@@ -301,16 +350,32 @@ impl Shelf {
         stoppers::found(self.owner_id, None, !self.is_a_friends).await.map(Some)
     }
 
-    /// How many are in each state. One without any is left out.
-    pub async fn totals(&self) -> laravel::Result<Vec<(ShelfState, i64)>> {
-        let approved = db::raw!("product_id in (select id from products where status = 'approved')");
-        db::table("shelf_entries")
-            .filter(col("user_id").eq(self.owner_id) & col("state").is_in(&self.states))
-            .when(self.is_a_friends, |query| query.filter(approved))
-            .select(("state", col("*").count()))
-            .group_by(["state"])
-            .get()
-            .await
+    /// How many are under each tab.
+    pub async fn totals(&self) -> laravel::Result<Totals> {
+        if self.states.is_empty() {
+            return Ok(Totals::default());
+        }
+        let (owner_id, states, shows_all) = (self.owner_id, &self.states, !self.is_a_friends);
+        let totals = db::query!(
+            "with listed as (
+                select state, {shows_all}::bool and exists (
+                    select 1 from bottles
+                    where user_id = {owner_id} and product_id = entries.product_id and status = 'finished'
+                ) as has_finished
+                from shelf_entries entries
+                where user_id = {owner_id} and state in ({...states})
+                    and ({shows_all}::bool or product_id in (select id from products where status = 'approved'))
+            )
+            select
+                count(*) filter (where state = 'owned') as owned,
+                count(*) filter (where has_finished) as finished,
+                count(*) filter (where state = 'tasted' and not has_finished) as tasted,
+                count(*) filter (where state = 'wishlist') as wishlist
+            from listed"
+        )
+        .select_one_as::<Totals>()
+        .await?;
+        Ok(totals.unwrap_or_default())
     }
 
     pub async fn choices(&self) -> laravel::Result<Choices> {
@@ -359,6 +424,16 @@ impl Shelf {
 /// Collectors say "killed". Only as the whole search: with more words it's part of a name.
 fn means_finished(q: &str) -> bool {
     ["killed", "finished"].iter().any(|word| q.eq_ignore_ascii_case(word))
+}
+
+/// The numbers on the tabs. A bourbon counts under each tab that lists it.
+#[derive(Debug, Default, Serialize, db::FromRow)]
+pub struct Totals {
+    pub owned: i64,
+    /// Always 0 on a friend's shelf.
+    pub finished: i64,
+    pub tasted: i64,
+    pub wishlist: i64,
 }
 
 /// What the filters offer: only what's somewhere on the person's shelf.

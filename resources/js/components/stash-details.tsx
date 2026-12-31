@@ -12,7 +12,7 @@ import { describeStars, Stars } from '@/components/stars';
 import { StopperSet } from '@/components/stopper-set';
 import { Button } from '@/components/ui/button';
 import { describeAge, describeMashbill, styleNames } from '@/lib/bourbon';
-import { describeShelf } from '@/lib/shelf';
+import { describeFinished, describeShelf } from '@/lib/shelf';
 import { MINE, type StashBourbon, type Whose } from '@/lib/stash';
 import { slotId, type StashDetails } from '@/lib/stash-details';
 import type { Stoppers } from '@/lib/stoppers';
@@ -22,19 +22,20 @@ interface FactsProps {
     bourbon: StashBourbon;
     stoppers: Stoppers;
     withActions: boolean;
+    onFinished: boolean;
     whose: Whose;
     inSheet?: boolean;
     headingId: string;
 }
 
 /** Only what's on the label or in the person's own records, in the order of design.md. */
-function Facts({ bourbon, stoppers, withActions, whose, inSheet = false, headingId }: FactsProps) {
+function Facts({ bourbon, stoppers, withActions, onFinished, whose, inSheet = false, headingId }: FactsProps) {
     const { availability, my_rating: rating } = bourbon;
 
     return (
         <>
             <div className="flex items-start gap-3">
-                <StashPicture bourbon={bourbon} className="h-24 w-18 shrink-0" />
+                <StashPicture bourbon={bourbon} empty={onFinished} className="h-24 w-18 shrink-0" />
                 <div className="min-w-0">
                     <h2
                         id={headingId}
@@ -69,7 +70,7 @@ function Facts({ bourbon, stoppers, withActions, whose, inSheet = false, heading
             ) : (
                 <div className="mt-3 border-t pt-3">
                     <p data-testid="details-shelf" className="font-medium text-tip-gold">
-                        {describeShelf(bourbon.state, bourbon)}
+                        {onFinished ? describeFinished(bourbon) : describeShelf(bourbon.state, bourbon)}
                     </p>
                     <p className="mt-1 flex items-center gap-2">
                         {rating && <Stars stars={Number(rating)} />}
@@ -79,7 +80,7 @@ function Facts({ bourbon, stoppers, withActions, whose, inSheet = false, heading
                         <StopperSet key={bourbon.id} stoppers={stoppers} whose={whose} />
                     )}
                     <div className="mt-3 grid gap-2">
-                        {withActions && <StashActions bourbon={bourbon} />}
+                        {withActions && <StashActions bourbon={bourbon} onFinished={onFinished} />}
                         <Link
                             href={`/catalog/${bourbon.id}`}
                             aria-label={`Bottles, tastings and more: ${bourbon.name}`}
@@ -102,11 +103,12 @@ interface DockedDetailsProps {
     stoppers: Stoppers;
     /** In the grid, where a click keeps one here. */
     canKeep: boolean;
+    onFinished?: boolean;
     whose?: Whose;
 }
 
 /** On a wide screen: always there, beside the stash. Dark in light mode too, so everything on it uses the dark colors. */
-export function DockedDetails({ details, stoppers, canKeep, whose = MINE }: DockedDetailsProps) {
+export function DockedDetails({ details, stoppers, canKeep, onFinished = false, whose = MINE }: DockedDetailsProps) {
     const id = React.useId();
     const { shown, kept } = details;
     // Beside a list, the buttons are in the rows. A friend's rows have none.
@@ -132,6 +134,7 @@ export function DockedDetails({ details, stoppers, canKeep, whose = MINE }: Dock
                             bourbon={shown}
                             stoppers={stoppers}
                             withActions={withActions}
+                            onFinished={onFinished}
                             whose={whose}
                             headingId={id}
                         />
@@ -159,12 +162,13 @@ export const DOCKED_ID = 'docked-details';
 interface DetailsSheetProps {
     bourbon: StashBourbon;
     stoppers: Stoppers;
+    onFinished?: boolean;
     whose?: Whose;
     onClose: () => void;
 }
 
 /** On a phone or tablet: over the page, from the bottom. */
-export function DetailsSheet({ bourbon, stoppers, whose = MINE, onClose }: DetailsSheetProps) {
+export function DetailsSheet({ bourbon, stoppers, onFinished = false, whose = MINE, onClose }: DetailsSheetProps) {
     const id = React.useId();
     const dialog = React.useRef<HTMLDialogElement>(null);
     const answered = React.useRef(false);
@@ -209,7 +213,15 @@ export function DetailsSheet({ bourbon, stoppers, whose = MINE, onClose }: Detai
                 </div>
                 {/* The page behind can't be read while this is open. */}
                 <RequestProblem />
-                <Facts bourbon={bourbon} stoppers={stoppers} withActions whose={whose} inSheet headingId={id} />
+                <Facts
+                    bourbon={bourbon}
+                    stoppers={stoppers}
+                    withActions
+                    onFinished={onFinished}
+                    whose={whose}
+                    inSheet
+                    headingId={id}
+                />
             </div>
         </dialog>
     );

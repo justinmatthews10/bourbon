@@ -253,6 +253,19 @@ async fn story_8_4_finished_shows_as_tasted(app: Application) -> laravel::Result
         bottle_that_is(&friend, &half, status).await?;
     }
 
+    // There's no such tab, and nothing says there could be.
+    let shown = props(&app, &me, &page_of(&friend, "?tab=finished")).await;
+    assert_eq!(
+        (&shown["tab"], &shown["bourbons"]["total"]),
+        (&json!("owned"), &json!(1))
+    );
+    let shown = props(&app, &me, &page_of(&friend, "?q=amber&state=finished")).await;
+    assert_eq!(
+        (&shown["filters"]["state"], &shown["bourbons"]["total"]),
+        (&json!(null), &json!(1))
+    );
+    assert_eq!(shown["profile"]["counts"], json!({ "owned": 1, "tasted": 1 }));
+
     // Asking for finished ones is the same as asking for nothing.
     for asked in ["?tab=tasted", "?tab=tasted&status=finished"] {
         let shown = props(&app, &me, &page_of(&friend, asked)).await;
@@ -268,7 +281,7 @@ async fn story_8_4_finished_shows_as_tasted(app: Application) -> laravel::Result
     assert_eq!(shown["bourbons"]["total"], 1);
     let counts = [&row["sealed"], &row["open"], &row["finished"]];
     assert_eq!(counts, [2, 1, 0]);
-    for hidden in ["next_to_open", "next_to_finish", "my_photo_url"] {
+    for hidden in ["last_finished_on", "next_to_open", "next_to_finish", "my_photo_url"] {
         assert_eq!(row[hidden], json!(null), "{hidden}");
     }
     Ok(())

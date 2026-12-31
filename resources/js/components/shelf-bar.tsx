@@ -11,7 +11,14 @@ interface Bourbon {
     name: string;
 }
 
-function TakeOff({ product, state, hasHistory }: { product: Bourbon; state: ShelfState; hasHistory: boolean }) {
+interface TakeOffProps {
+    product: Bourbon;
+    state: ShelfState;
+    hasHistory: boolean;
+    hasFinished: boolean;
+}
+
+function TakeOff({ product, state, hasHistory, hasFinished }: TakeOffProps) {
     const wanted = state === 'wishlist';
     if (hasHistory && !wanted) return null;
 
@@ -25,7 +32,9 @@ function TakeOff({ product, state, hasHistory }: { product: Bourbon; state: Shel
             data-testid="take-off"
         >
             {hasHistory
-                ? 'It moves to Tasted, because you have bottles or tastings of it.'
+                ? hasFinished
+                    ? "It stays under Finished, because you've finished a bottle of it."
+                    : 'It moves to Tasted, because you have tastings of it.'
                 : 'You can add it again later.'}
         </ConfirmRemove>
     );
@@ -63,7 +72,9 @@ export function ShelfBar({ product, mine, onRate }: ShelfBarProps) {
                 {state !== 'owned' && state !== 'tasted' && (
                     <ChooseState product={product} shown={state} state="tasted" />
                 )}
-                {state && <TakeOff product={product} state={state} hasHistory={hasHistory} />}
+                {state && (
+                    <TakeOff product={product} state={state} hasHistory={hasHistory} hasFinished={mine.finished > 0} />
+                )}
             </div>
         </section>
     );

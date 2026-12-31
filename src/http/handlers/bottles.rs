@@ -209,7 +209,10 @@ pub async fn destroy(
     let name = Product::find_or_fail(removed.product_id).await?.name;
     let status = match removed.state {
         Some(ShelfState::Owned) => "The bottle is removed.".to_owned(),
-        Some(ShelfState::Tasted) => format!("The bottle is removed. {name} is under Tasted."),
+        Some(ShelfState::Tasted) => {
+            let tab = shelf::tab_without_bottles_left(&user, removed.product_id).await?;
+            format!("The bottle is removed. {name} is under {tab}.")
+        }
         Some(ShelfState::Wishlist) => format!("The bottle is removed. {name} is on your wishlist."),
         None => format!("The bottle is removed, and {name} is out of your stash."),
     };
