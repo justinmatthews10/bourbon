@@ -202,7 +202,7 @@ function Facts({ product }: { product: ProductDetails }) {
                 {product.photo_credit ? (
                     <Credit photo={product.photo_credit} />
                 ) : (
-                    <p className="lg:mt-2">Our drawing, not the real bottle.</p>
+                    <p className="lg:mt-2">Our drawing, not the brand's.</p>
                 )}
             </div>
         </div>

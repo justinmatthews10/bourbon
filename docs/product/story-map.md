@@ -90,6 +90,11 @@ Seven jobs users hire the app for (numbers 4 and 5 are reserved for the parked m
   - AC: finishing a bottle keeps its letter, and removing the bottle takes it away. The export has it.
   - AC: in a friend's stash, only the letters of sealed and open bottles count.
 
+- **2.10 A bottle that looks like the real one**: each whiskey's drawing has its own shape, stopper, label and colors (`design.md`, "The drawn bottle").
+  - AC: every whiskey in the catalog's drafts has a look, the same in the grid, the lists, the search and its own page. Bottles that differ within a brand differ here too.
+  - AC: a brand nobody has drawn, such as one I just added, keeps the plain bottle in its style's color.
+  - AC: the name is in our own lettering, with no logo or label art, and the page says it's our drawing.
+
 **Later**: barcode scan, CSV import. A stopper without its bottle.
 
 ---

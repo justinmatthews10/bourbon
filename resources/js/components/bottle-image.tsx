@@ -1,5 +1,7 @@
 import { useState } from 'react';
 
+import { DrawnBottle } from '@/components/drawn-bottle';
+import { lookFor } from '@/lib/bottles/looks';
 import { cn } from '@/lib/utils';
 import type { Product, Style } from '@/types';
 
@@ -35,7 +37,7 @@ function labelLines(name: string) {
     return lines.map(shorten);
 }
 
-/** Our own drawing, never a copy of a real label. Hidden from screen readers: the name and style are beside it. */
+/** For a brand we haven't drawn. Hidden from screen readers: the name and style are beside it. */
 function BottleIllustration({ product, small, className }: { product: Product; small: boolean; className?: string }) {
     const band = bands.find(([style]) => product.styles.includes(style))?.[1] ?? 'fill-(--bottle-bourbon)';
     const lines = labelLines(product.name);
@@ -79,6 +81,9 @@ export function BottleImage({
     const [brokenUrl, setBrokenUrl] = useState<string | null>(null);
 
     if (!product.photo_url || product.photo_url === brokenUrl) {
+        const look = lookFor(product);
+        if (look) return <DrawnBottle product={product} look={look} small={small} className={className} />;
+
         return <BottleIllustration product={product} small={small} className={className} />;
     }
 
