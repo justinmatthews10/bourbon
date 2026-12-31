@@ -1,7 +1,7 @@
 # Phase 10 report: the friends redesign
 
-Built and reviewed on `phase/10` on 2026-12-31, on top of `develop` at 6df8028. Not merged into `develop` yet: that waits for the user. Neither
-staging nor the live site has it.
+Built and reviewed on `phase/10`, on top of `develop` at 6df8028, and approved by the user for `develop`, all on 2026-12-31. Staging and the
+live site don't have it yet.
 
 ## Stories
 | Story | What it adds | How it was built |
