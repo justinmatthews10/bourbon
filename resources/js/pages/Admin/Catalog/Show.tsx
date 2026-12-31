@@ -85,7 +85,7 @@ export default function CatalogShow({
     duplicates,
 }: CatalogShowProps) {
     return (
-        <AppLayout title={entry.name} tabBarAtEnd>
+        <AppLayout title={entry.name}>
             <div className="max-w-2xl">
                 <Link href="/admin/catalog" className={linkStyle}>
                     Back to the list

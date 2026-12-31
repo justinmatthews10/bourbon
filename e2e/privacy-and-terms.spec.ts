@@ -88,11 +88,12 @@ test('story_8_1_privacy_page_says_what_friends_see', async ({ page }) => {
     const part = (title: string) =>
         page.locator('section').filter({ has: page.getByRole('heading', { level: 2, name: title, exact: true }) });
 
-    await expect(page.getByRole('article')).toContainText('Last updated December 28, 2026');
+    await expect(page.getByRole('article')).toContainText('Last updated December 30, 2026');
     for (const text of [
         'a username if you pick one',
         'requests you sent or got, also declined ones',
         'who you blocked',
+        'your own value if you add one',
     ])
         await expect(part('What we keep')).toContainText(text);
 
@@ -106,6 +107,7 @@ test('story_8_1_privacy_page_says_what_friends_see', async ({ page }) => {
     const never = friends.getByRole('listitem').filter({ hasText: 'Never:' });
     for (const text of [
         'prices',
+        'your own value for a bottle',
         'stores',
         'bought, opened or finished',
         'finished bottles',

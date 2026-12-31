@@ -74,7 +74,7 @@ test('stats: two charts beside each other on a wide screen, one on a smaller one
     await expectNoSidewaysScroll(page);
 });
 
-// decisions.md J: only what someone paid, never what a bottle would bring.
+// decisions.md J: what someone paid and what a store asks, never what a bottle would bring. "Own value" is theirs to say.
 test('story_7_page_words: nothing on the page is about what a bottle would sell for', async ({ page }) => {
     const words = async () => {
         const main = page.getByRole('main');
@@ -84,7 +84,7 @@ test('story_7_page_words: nothing on the page is about what a bottle would sell 
 
         return `${await main.innerText()} ${names}`.toLowerCase();
     };
-    const forbidden = /worth|market|resale|\bvalue\b/;
+    const forbidden = /worth|market|resale|(?<!\bown )\bvalues?\b/;
 
     await openDemoStats(page);
     for (const summary of await page.getByText('Show as table').all()) await summary.click();

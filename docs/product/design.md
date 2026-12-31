@@ -173,6 +173,7 @@ Built with Tailwind's `sm` / `lg` breakpoints (640 / 1024). The `ux-reviewer` ta
 | Wishlist; "Add to wishlist"; "Found it" | Hunt log, Quest log, Quests |
 | Rarity: Common, Uncommon, Rare, Epic, Legendary | (shown only with pips) |
 | Your stats | Character sheet, Level, XP |
+| "Paid" for what someone typed, "store price" for our estimate, always with "About"; "your own value" | Worth, market, resale; "value" alone |
 | Sealed, Open, Finished | Killed, Emptied (killed is a search alias only) |
 | Friends; "Add", "Requested", "Accept", "Decline" | Party, Guild, Followers |
 | "Sam found Blanton's" (off the wishlist) | Loot, Drop |
@@ -199,8 +200,8 @@ Built with Tailwind's `sm` / `lg` breakpoints (640 / 1024). The `ux-reviewer` ta
 - "That username is taken. Try another."
 - "Nobody here has that username."
 
-**Toasts**
-- "Added to your stash"
+**Toasts** (a colored bar at the side and no outline, so none looks like a search box: `lib/notice.ts`)
+- "Added Weller Special Reserve to your stash." (a panel with *View my stash*, *Add another whiskey* and *Rate a pour*. It has a tick)
 - "Weller Special Reserve opened" (with *Undo*)
 - "Last bottle of Blanton's finished. Moved to Tasted." (with *Undo*)
 - "Found it. Blanton's moved to your stash." (from the wishlist)

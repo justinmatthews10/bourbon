@@ -5,10 +5,12 @@ import { BottleFields } from '@/components/bottle-fields';
 import { BottlePhotoControl } from '@/components/bottle-photo-control';
 import { ClearOnSubmit } from '@/components/clear-on-submit';
 import { ConfirmRemove } from '@/components/confirm-remove';
+import { Field } from '@/components/field';
 import { FocusFirstError } from '@/components/focus-first-error';
 import { StopperPicker } from '@/components/stopper-picker';
 import { TodayField } from '@/components/today-field';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { WholeFormError } from '@/components/whole-form-error';
 import { AppLayout } from '@/layouts/app-layout';
 import { useFilledFrom } from '@/lib/filled-from';
@@ -22,7 +24,8 @@ interface EditProps {
     releases: Release[];
     /** Letters of the person's other bottles. `null` when this whiskey's stopper has none. */
     stoppers: StopperLetter[] | null;
-    bottle: BottleDetails & { release_id: number | null; version: string };
+    /** Without an `own_value`, the store price counts. */
+    bottle: BottleDetails & { release_id: number | null; own_value: string | null; version: string };
 }
 
 export default function BottlesEdit({ product, releases, stoppers, bottle }: EditProps) {
@@ -30,7 +33,7 @@ export default function BottlesEdit({ product, releases, stoppers, bottle }: Edi
     const version = useFilledFrom(bottle.version);
 
     return (
-        <AppLayout title="Change this bottle" tabBarAtEnd>
+        <AppLayout title="Change this bottle">
             <div className="mx-auto max-w-[480px]">
                 <Link
                     href={`/catalog/${product.id}`}
@@ -66,6 +69,21 @@ export default function BottlesEdit({ product, releases, stoppers, bottle }: Edi
                                 />
                             )}
                             <BottleFields releases={releases} errors={errors} values={bottle} />
+                            <Field
+                                name="own_value"
+                                label="Your own value (optional), in dollars"
+                                hint="Your stats count it instead of the store price. Only you can see it."
+                                error={errors.own_value}
+                            >
+                                {(control) => (
+                                    <Input
+                                        {...control}
+                                        inputMode="decimal"
+                                        autoComplete="off"
+                                        defaultValue={bottle.own_value ?? ''}
+                                    />
+                                )}
+                            </Field>
                             {status !== 'sealed' && (
                                 <TodayField
                                     name="opened_on"
@@ -104,8 +122,8 @@ export default function BottlesEdit({ product, releases, stoppers, bottle }: Edi
                         title="Remove this bottle?"
                         data-testid="remove-bottle"
                     >
-                        Its price, store{bottle.photo ? ', dates and photo' : ' and dates'} are deleted. This can't be
-                        undone.
+                        Its price, your own value, store{bottle.photo ? ', dates and photo' : ' and dates'} are deleted.
+                        This can't be undone.
                     </ConfirmRemove>
                 </section>
             </div>

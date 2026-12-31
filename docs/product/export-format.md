@@ -33,7 +33,8 @@ meaning of one raises it.
                     "size_ml": 750,
                     "opened_on": "2026-11-20",
                     "finished_on": null,
-                    "stopper_letter": null
+                    "stopper_letter": null,
+                    "own_value": 65.0
                 }
             ],
             "ratings": [
@@ -57,6 +58,8 @@ meaning of one raises it.
 - `status`: `sealed`, `open`, `finished`. `release.kind`: `batch`, `year`, `pick`.
 - `stopper_letter`: the letter on a Blanton's stopper, `B`, `L`, `A`, `N`, `T`, `O`, `N:` or `S`. `N:` is the second N, which
   has a colon on the stopper too.
+- `own_value`: what the person says the bottle counts for in their stats, in place of its store price. `null` means they
+  didn't say. Store prices themselves are the app's estimates, so they aren't in the file.
 - `rarity`: `common`, `uncommon`, `rare`, `epic`, `legendary`.
 - `release.proof` is `null` when nobody entered one for the release. Then the bourbon's own applies.
 - Bourbons are by name, bottles by when they were added, ratings from oldest to newest.

@@ -1,5 +1,6 @@
 {
     "today": "2026-06-15",
+    "store_prices_on": "2026-06-01",
     "products": [
         {
             "key": "A",
@@ -7,6 +8,7 @@
             "distillery": "Quill Hollow",
             "availability": "wide",
             "proof": "90",
+            "store_price": "45",
             "styles": ["bourbon", "small_batch"]
         },
         {
@@ -15,6 +17,7 @@
             "distillery": "Quill Hollow",
             "availability": "limited",
             "proof": "100",
+            "store_price": "62",
             "styles": ["bourbon", "bottled_in_bond", "wheated"]
         },
         {
@@ -23,6 +26,7 @@
             "distillery": "Quill Hollow",
             "availability": "everyday",
             "proof": "107",
+            "store_price": "80",
             "styles": ["bourbon", "wheated"],
             "releases": [{ "label": "Batch 2", "proof": "121.3", "availability": "allocated" }]
         },
@@ -32,6 +36,7 @@
             "distillery": "Tern Rock",
             "availability": "limited",
             "proof": "115",
+            "store_price": "75",
             "styles": ["bourbon", "single_barrel"]
         },
         {
@@ -48,6 +53,7 @@
             "distillery": "sourced (Kentucky)",
             "availability": "everyday",
             "proof": "86",
+            "store_price": "30",
             "styles": ["straight_rye"]
         },
         { "key": "G", "name": "Gravel Moon", "distillery": "sourced (MGP)", "proof": "99.5", "styles": [] },
@@ -57,6 +63,7 @@
             "distillery": "Lowmoor",
             "availability": "wide",
             "proof": "80",
+            "store_price": "50",
             "styles": ["irish"]
         },
         {
@@ -65,6 +72,7 @@
             "distillery": "Cinder Vale",
             "availability": "limited",
             "proof": "130",
+            "store_price": "120",
             "styles": ["bourbon", "cask_strength"]
         }
     ],
@@ -73,11 +81,19 @@
         { "n": 2, "product": "A", "status": "open", "price": "30", "bought": "2026-03-05", "opened": "2026-03-20" },
         { "n": 3, "product": "B", "status": "sealed", "price": "60", "bought": "2025-11-20" },
         { "n": 4, "product": "B", "status": "open", "price": "50", "bought": "2026-01-10", "opened": "2026-02-01" },
-        { "n": 5, "product": "C", "release": "Batch 2", "status": "sealed", "price": "90", "bought": "2026-03-12" },
+        {
+            "n": 5,
+            "product": "C",
+            "release": "Batch 2",
+            "status": "sealed",
+            "price": "90",
+            "own_value": "150",
+            "bought": "2026-03-12"
+        },
         { "n": 6, "product": "C", "status": "open", "price": "70", "size_ml": 1000, "opened": "2025-12-24" },
         { "n": 7, "product": "D", "status": "sealed", "bought": "2026-02-14" },
         { "n": 8, "product": "E", "status": "open", "opened": "2026-04-10" },
-        { "n": 9, "product": "E", "status": "sealed", "price": "0", "bought": "2025-12-24" },
+        { "n": 9, "product": "E", "status": "sealed", "price": "0", "own_value": "90", "bought": "2025-12-24" },
         {
             "n": 10,
             "product": "F",

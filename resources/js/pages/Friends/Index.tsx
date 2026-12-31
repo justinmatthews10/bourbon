@@ -27,7 +27,7 @@ function Below({ canAdd }: { canAdd: boolean }) {
 
 export default function FriendsIndex({ settings, share_url: url, requests, blocked, friends, feed }: FriendsProps) {
     return (
-        <AppLayout title="Friends" tabBarAtEnd>
+        <AppLayout title="Friends">
             <div className="mx-auto grid max-w-[720px] gap-4">
                 <h1 className="font-display text-2xl font-medium">Friends</h1>
                 {friends.length > 0 && <Below canAdd={settings.username !== null} />}

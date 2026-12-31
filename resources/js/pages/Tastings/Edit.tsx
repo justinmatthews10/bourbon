@@ -19,7 +19,7 @@ export default function TastingsEdit({ product, releases, tasting, flavor_tags: 
     const version = useFilledFrom(tasting.version);
 
     return (
-        <AppLayout title="Change a tasting" tabBarAtEnd>
+        <AppLayout title="Change a tasting">
             <div className="mx-auto max-w-[720px]">
                 <h1 className="text-2xl font-medium">Change a tasting</h1>
                 <p className="mt-1 mb-6 wrap-anywhere text-muted-foreground">{product.name}</p>

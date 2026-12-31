@@ -4,6 +4,7 @@ pub mod kept_product;
 pub mod label_rules;
 pub mod merge;
 pub mod photo_license;
+pub mod price_list;
 pub mod review;
 pub mod search_text;
 pub mod suggest;

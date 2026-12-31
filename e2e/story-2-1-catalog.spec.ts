@@ -197,15 +197,62 @@ test('story 2.1: the catalog is accessible in light and dark, and fits the narro
     await expectNoSidewaysScroll(page);
 });
 
-test('story 2.1: the tab bar stays in view on the catalog but never floats over a form', async ({ page }) => {
+test('story 2.1: the tab bar stays at the bottom of the screen on every page', async ({ page }) => {
     await logInAsDemo(page);
     await page.setViewportSize({ width: 375, height: 400 });
-
     await page.goto('/catalog');
-    await expect(page.getByTestId('tab-bar')).toBeInViewport();
-    await page.goto('/profile/delete');
-    await expect(page.getByTestId('delete-form')).toBeVisible();
-    await expect(page.getByTestId('tab-bar')).not.toBeInViewport();
+    await openBourbon(page, COMPLETE);
+    const bourbon = new URL(page.url()).pathname;
+
+    for (const path of [
+        '/shelf',
+        '/catalog',
+        bourbon,
+        `${bourbon}/shelf/create`,
+        '/friends',
+        '/analytics',
+        '/recommendations',
+        '/profile',
+        '/profile/delete',
+        '/suggestions/create',
+    ]) {
+        await page.goto(path);
+        for (const top of [0, 150, 100_000]) {
+            await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), top);
+            const bar = (await page.getByTestId('tab-bar').boundingBox())!;
+            expect(Math.round(bar.y + bar.height), `${path} at ${top}`).toBe(400);
+        }
+    }
+});
+
+test('story 2.1: the tab bar makes way for the on-screen keyboard, and comes back', async ({ page }) => {
+    // Test browsers have no on-screen keyboard, so this does what one does: it leaves less of the page visible.
+    await page.addInitScript(() => {
+        const viewport = window.visualViewport!;
+        let keyboard = 0;
+        Object.defineProperty(viewport, 'height', { get: () => window.innerHeight - keyboard });
+        window.addEventListener('test-keyboard', (event) => {
+            keyboard = (event as CustomEvent<number>).detail;
+            viewport.dispatchEvent(new Event('resize'));
+        });
+    });
+    const keyboard = (height: number) =>
+        page.evaluate((detail) => window.dispatchEvent(new CustomEvent('test-keyboard', { detail })), height);
+    await logInAsDemo(page);
+    await page.setViewportSize({ width: 375, height: 667 });
+    await page.goto('/suggestions/create');
+    const tabs = page.getByTestId('tab-bar');
+
+    await page.getByLabel('Brand').focus();
+    await expect(tabs).toBeVisible();
+    await keyboard(300);
+    await expect(tabs).toBeHidden();
+    // Android can put the keyboard away while the field keeps focus.
+    await keyboard(0);
+    await expect(tabs).toBeVisible();
+    // Safari's own toolbar takes some room too.
+    await keyboard(90);
+    await expect(tabs).toBeVisible();
 });
 
 test('story 2.1: the tab bar is for small screens and never covers a page', async ({ page }) => {

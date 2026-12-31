@@ -4,7 +4,6 @@ import { flushSync } from 'react-dom';
 
 import { useBottleMoves } from '@/components/bottle-moves';
 import { BottlePhoto } from '@/components/bottle-photo';
-import { openButtonId, STATUS_ID } from '@/components/status-message';
 import { TodayField } from '@/components/today-field';
 import { Button } from '@/components/ui/button';
 import { describeDay, localToday } from '@/lib/dates';
@@ -90,9 +89,7 @@ function Actions({ bottle }: { bottle: Bottle }) {
     const pickDay = () => setDay((picked) => picked ?? localToday());
     const { move, undo, processing, error, clearError } = useBottleMoves(id, status, pickDay);
     const dayButton = useRef<HTMLButtonElement>(null);
-    const { flash, props } = usePage();
-    const justAdded = flash.added === id;
-    const { photos } = props;
+    const { photos } = usePage().props;
 
     // For screen readers, which hear the buttons without the lines above them.
     const which = [statusNames[status].toLowerCase(), 'bottle', bottle.release].filter(Boolean).join(' ');
@@ -114,9 +111,7 @@ function Actions({ bottle }: { bottle: Bottle }) {
                 {status === 'sealed' && (
                     <Button
                         {...button}
-                        id={openButtonId(id)}
                         aria-label={`Open this ${which}`}
-                        aria-describedby={justAdded ? STATUS_ID : undefined}
                         onClick={(event) => move(event.currentTarget, 'open', day)}
                     >
                         Open

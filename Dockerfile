@@ -34,7 +34,7 @@ WORKDIR /app
 COPY --from=server /usr/local/bin/bourbon /app/bourbon
 COPY --from=assets /app/public ./public
 COPY resources ./resources
-# For catalog:import and catalog:approve.
+# For catalog:import, catalog:approve and catalog:prices.
 COPY data/seed ./data/seed
 RUN mkdir -p storage/framework storage/logs && chown -R app:app storage
 USER app

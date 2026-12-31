@@ -1,6 +1,6 @@
 # Analytics: the numbers worked out by hand
 
-From the fixture shelf `tests/fixtures/analytics_shelf/shelf.json`, with today frozen at **June 15, 2026**, written before any code (2026-12-28; 7.8 to 7.12 on 2026-12-30).
+From the fixture shelf `tests/fixtures/analytics_shelf/shelf.json`, with today frozen at **June 15, 2026**, written before any code (2026-12-28; 7.8 to 7.13 on 2026-12-30).
 If the app shows something else, the app is wrong, or this page is: work it out again by hand, and never copy the app's answer here.
 Bottles are named by their `n`, tastings as t1 to t11.
 
@@ -17,6 +17,22 @@ Bottles are named by their `n`, tastings as t1 to t11.
 | 15 | 20 x 44.36 / 375 | 2.3659 |
 
   Average: 10.2028 / 4 = 2.5507, shown as **$2.55**. Not counted: **1** open bottle (8).
+
+## 7.13 At store prices
+Written on 2026-12-30, before the code. Store prices for 750 ml: A 45, B 62, C 80, D 75, E none, F 30, G none, H 50, I 120. Own values: bottle 5 = 150, bottle 9 = 90.
+
+| Bottles | Counts for |
+|---|---|
+| 1, 2 (A) | 45 + 45 |
+| 3, 4 (B) | 62 + 62 |
+| 5 (C) | its own 150 |
+| 6 (C, 1000 ml) | 80 x 1000 / 750 = 106.67 |
+| 7 (D) | 75 |
+| 8 (E) | not counted |
+| 9 (E) | its own 90 |
+| 15 (G) | not counted |
+
+Sum: 635.67, shown as **About $640**. Not counted: **2** (8 and 15). Own values: **2** (5 and 9). Paid stays $360.
 
 ## 7.3 Rating vs price paid
 Average price over all bottles with a price, Finished included. Average stars over all tastings.

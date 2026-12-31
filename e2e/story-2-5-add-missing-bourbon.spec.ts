@@ -129,5 +129,4 @@ test('story 2.5: the form is accessible in light and dark, and fits the narrowes
     await expectNoSidewaysScroll(page);
     const match = await page.getByTestId('matches').getByRole('link').boundingBox();
     expect(match!.height).toBeGreaterThanOrEqual(44);
-    await expect(page.getByTestId('tab-bar')).not.toBeInViewport();
 });

@@ -1,4 +1,5 @@
 use laravel::inertia::{self, Page, props};
+use laravel::numeric::Decimal;
 use laravel::prelude::*;
 use laravel::time::Timestamp;
 use laravel::time::civil::Date;
@@ -11,7 +12,7 @@ use crate::http::Id;
 use crate::models::{Bottle, BottleStatus, Product, ShelfState, StopperLetter, User};
 use crate::photos::{self, PhotoLink};
 use crate::stash::bottles::{self, Changes};
-use crate::stash::{as_typed, shelf, shelf_lines, stoppers};
+use crate::stash::{amount_as_typed, as_typed, shelf, shelf_lines, stoppers};
 
 const PER_PAGE: u64 = 10;
 
@@ -62,6 +63,8 @@ struct EditedBottle {
     #[serde(flatten)]
     details: BottleDetails,
     release_id: Option<u64>,
+    /// `None` means the store price counts. Only this page shows it, and only to the bottle's owner.
+    own_value: Option<String>,
     version: Timestamp,
 }
 
@@ -137,6 +140,7 @@ pub async fn edit(user: Authenticated<User>, Params(Id(id)): Params<Id>) -> lara
             bottle => EditedBottle {
                 details: BottleDetails::new(&bottle, photo),
                 release_id: bottle.release_id,
+                own_value: bottle.own_value.as_ref().map(ToString::to_string),
                 version: bottle.updated_at,
             },
         },
@@ -146,6 +150,9 @@ pub async fn edit(user: Authenticated<User>, Params(Id(id)): Params<Id>) -> lara
 #[laravel::input]
 #[validate(authenticated)]
 pub struct Rest {
+    /// The same limits as a price.
+    #[validate(decimal(0, 2).message("Enter an amount from 0 to 999,999.99, like 45.50."), between(0, 999_999.99).message("Enter an amount from 0 to 999,999.99, like 45.50."), invalid = "Enter an amount from 0 to 999,999.99, like 45.50.")]
+    own_value: Option<Decimal>,
     #[validate(invalid = "Enter a date.")]
     opened_on: Option<Date>,
     #[validate(invalid = "Enter a date.")]
@@ -158,12 +165,16 @@ pub async fn update(
     Params(Id(id)): Params<Id>,
     mut request: Request,
 ) -> laravel::Result<Redirect> {
-    request.transform_input(as_typed);
+    request.transform_input(|form| {
+        as_typed(form);
+        amount_as_typed(form, "own_value");
+    });
     // The "Add bottle" form's own struct, so its limits and messages hold here too.
     let details = request.validate().await?;
     let rest: Rest = request.validate().await?;
     let changes = Changes {
         details,
+        own_value: rest.own_value,
         opened_on: rest.opened_on,
         finished_on: rest.finished_on,
     };

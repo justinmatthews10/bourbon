@@ -49,5 +49,6 @@ test('story_7_1: without a price it says so in words, never $0', async ({ page }
     await expect(perPour.getByTestId('figure')).toHaveText('No open bottles now');
     await expect(perPour.getByTestId('note')).toHaveCount(0);
     await expect(tiles(page)).not.toContainText('$');
+    // Not even a credit, because no store price is in it.
     await expect(tiles(page).getByRole('link')).toHaveCount(0);
 });

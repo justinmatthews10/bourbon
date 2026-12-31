@@ -26,6 +26,7 @@ bin/setup
 | `cargo run -- migrate:fresh --seed` | Resets your local database to the demo data (logins are in `.env.example`) |
 | `cargo run -- catalog:approve` | Approves the imported bourbons listed in [data/seed/catalog-approved.json](data/seed/catalog-approved.json) |
 | `cargo run -- catalog:import` | Puts the bourbons in [data/seed/catalog-drafts](data/seed/catalog-drafts/README.md) in the review queue |
+| `cargo run -- catalog:prices 2026-12-01` | Loads the store prices in [data/seed/store-prices.csv](data/seed/store-prices.csv), after `catalog:import` and `catalog:approve`. The date is the day they're from |
 | `bin/check --fast` | Quick checks. Also runs before every push |
 | `bin/check` | Everything, including browser tests. "Done" means this passes |
 

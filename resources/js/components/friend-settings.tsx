@@ -98,8 +98,9 @@ export function FriendSettingsForm({ settings }: { settings: FriendSettings }) {
                             </Switch>
                         </fieldset>
                         <p className="text-sm text-muted-foreground">
-                            Friends, and anyone you ask to be one, always see your name. Nobody sees prices, stores,
-                            when you bought, opened or finished a bottle, finished bottles, photos or your email.
+                            Friends, and anyone you ask to be one, always see your name. Nobody sees prices, your own
+                            values for bottles, stores, when you bought, opened or finished a bottle, finished bottles,
+                            photos or your email.
                         </p>
                         <Button type="submit" size="touch" disabled={processing} data-testid="friend-settings-submit">
                             {processing ? 'Saving…' : 'Save'}

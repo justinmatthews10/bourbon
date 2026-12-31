@@ -10,7 +10,7 @@ function describeWaiting(count: number) {
 
 export default function AdminIndex({ waiting }: { waiting: number }) {
     return (
-        <AppLayout title="Admin" tabBarAtEnd>
+        <AppLayout title="Admin">
             <h1 className="text-2xl font-medium">Admin</h1>
             <p data-testid="admin-waiting" className="mt-4">
                 {describeWaiting(waiting)}

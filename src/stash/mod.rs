@@ -16,4 +16,4 @@ pub mod stoppers;
 pub mod tastings;
 
 pub use lines::{ShelfLine, shelf_lines};
-pub use new_bottles::{NewBottles, as_typed};
+pub use new_bottles::{NewBottles, amount_as_typed, as_typed};

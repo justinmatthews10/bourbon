@@ -51,6 +51,7 @@ pub fn bottles(export: &Export) -> String {
         "Opened on",
         "Finished on",
         "Stopper letter",
+        "Your own value",
     ];
     let rows = export.bourbons.iter().flat_map(|bourbon| {
         bourbon.bottles.iter().map(|bottle| {
@@ -64,6 +65,7 @@ pub fn bottles(export: &Export) -> String {
                 text(bottle.opened_on),
                 text(bottle.finished_on),
                 word(bottle.stopper_letter),
+                text(bottle.own_value),
             ]);
             row
         })

@@ -81,7 +81,7 @@ export default function ConfirmMerge({
     const stays = sameName ? 'the one that stays' : kept.name;
 
     return (
-        <AppLayout title={`Merge ${entry.name}`} tabBarAtEnd>
+        <AppLayout title={`Merge ${entry.name}`}>
             <div className="max-w-2xl">
                 <h1 className="mb-4 text-2xl font-medium">Merge these two?</h1>
                 <div className="grid gap-4 sm:grid-cols-2">

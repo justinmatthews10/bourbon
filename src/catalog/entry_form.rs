@@ -33,6 +33,9 @@ pub struct EntryForm {
     pub barley_percent: Option<i16>,
     #[validate(invalid = "Choose one from the list.")]
     pub price_range: Option<PriceRange>,
+    /// For a 750 ml bottle. `None` means not known, so it can't be 0.
+    #[validate(decimal(0, 2).message("Enter an amount from 0.01 to 999,999.99, like 45.50, or leave it empty."), between(0.01, 999_999.99).message("Enter an amount from 0.01 to 999,999.99, like 45.50, or leave it empty."), invalid = "Enter an amount from 0.01 to 999,999.99, like 45.50, or leave it empty.")]
+    pub store_price: Option<Decimal>,
     #[validate(invalid = "Choose one from the list.")]
     pub availability: Option<Availability>,
     #[validate(max_length(1000).message("Use :max characters or fewer."), SingleLine.message("Write one paragraph, with no line breaks."))]

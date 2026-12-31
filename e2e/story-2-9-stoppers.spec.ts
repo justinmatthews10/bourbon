@@ -66,7 +66,7 @@ test('story 2.9: a letter picked with a new bottle starts the set', async ({ pag
     await expectNoSidewaysScroll(page);
     await expectAccessible(page, errors);
     await page.getByTestId('add-submit').click();
-    await expect(page.getByTestId('status')).toHaveText('Added to your stash.');
+    await expect(page.getByTestId('status')).toHaveText(`Added ${NAME} to your stash.`);
     await expect(page.getByText('Stopper second N')).toBeVisible();
 
     await openDetails(page);
@@ -96,7 +96,7 @@ test('story 2.9: the picker works with the arrow keys, and knows a spare', async
     await page.getByLabel('How many?').fill('2');
     await expect(page.getByTestId('stopper-picker')).toBeHidden();
     await page.getByTestId('add-submit').click();
-    await expect(page.getByTestId('status')).toHaveText('Added 2 bottles to your stash.');
+    await expect(page.getByTestId('status')).toHaveText(`Added 2 bottles of ${NAME} to your stash.`);
 });
 
 test('story 2.9: the store lookup, the list and the details agree', async ({ page }) => {
@@ -128,7 +128,7 @@ test('story 2.9: the last letter puts the set on the stave', async ({ page }) =>
     await page.getByRole('radio', { name: 'S, need it', exact: true }).check();
     await expect(picked(page)).toHaveText('New letter. That completes the set.');
     await page.getByTestId('add-submit').click();
-    await expect(page.getByTestId('status')).toHaveText('Added to your stash.');
+    await expect(page.getByTestId('status')).toHaveText(`Added ${NAME} to your stash.`);
 
     await openDetails(page);
     await expect(set(page).getByRole('heading')).toHaveText("Blanton's set complete");

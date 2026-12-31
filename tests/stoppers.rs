@@ -11,7 +11,7 @@ use laravel::time::civil::date;
 use serde_json::{Value, json};
 
 use common::friends::{befriend, share};
-use common::{add_bottles, admin, assert_refused, bourbon, remove, send, submit, version};
+use common::{ADDED, add_bottles, admin, assert_refused, bourbon, remove, send, submit, version};
 
 const ONLY_BLANTONS: &str = "Only a Blanton's stopper has a letter.";
 const ONE_BY_ONE: &str = "Each bottle has its own letter. Add them one by one after you save.";
@@ -136,7 +136,7 @@ async fn story_2_9_the_forms_save_change_and_clear_it(app: Application) -> larav
         json!({ "state": "owned", "stopper_letter": "N:" }),
     )
     .await
-    .assert_session_has("status", "Added to your stash.");
+    .assert_session_has(ADDED, format!("Added {} to your stash.", product.name).as_str());
     let bottle = person.bottles().first_or_fail().await?;
     assert_eq!(bottle.stopper_letter, Some(StopperLetter::SecondN));
     app.get(&page)
@@ -194,6 +194,7 @@ async fn story_2_9_refused_where_there_is_none(app: Application) -> laravel::Res
     let bottle = common::add_one(&person, &other).await?;
     let changes = bottles::Changes {
         details: with(StopperLetter::B),
+        own_value: None,
         opened_on: None,
         finished_on: None,
     };
@@ -284,7 +285,7 @@ async fn story_2_9_the_export_has_the_letter(_app: Application) -> laravel::Resu
     assert_eq!(export["bourbons"][0]["bottles"][0]["stopper_letter"], "N:");
     let csv = app::export::csv::bottles(&app::export::of(&person).await?);
     assert!(
-        csv.contains("Stopper letter\r\n") && csv.trim_end().ends_with(",N:"),
+        csv.contains(",Stopper letter,") && csv.trim_end().ends_with(",N:,"),
         "{csv}"
     );
     Ok(())

@@ -60,3 +60,18 @@ test('story A.1 regression: the same message twice in a row takes focus both tim
         await expect(page.getByTestId('status')).toBeFocused();
     }
 });
+
+test('story A.1 regression: after a refused approval, the field to change is on the screen', async ({ page }) => {
+    const name = `Zstyle Barn ${randomUUID().slice(0, 8)}`;
+    importDrafts([{ name, brand: name }]);
+    await page.setViewportSize({ width: 375, height: 667 });
+    await logIn(page, 'admin@example.test');
+    await openEntry(page, name);
+    // The message is below all the styles, so it doesn't fit on a phone together with the first one.
+    for (const style of ['bourbon', 'rye_whiskey']) await page.locator(`#style-${style}`).check();
+    await page.getByLabel('How hard it is to find').first().selectOption('wide');
+    await page.getByTestId('approve').click();
+    await expect(page.getByTestId('styles-error')).not.toBeEmpty();
+    await expect(page.locator('[aria-invalid=true]').first()).toBeFocused();
+    await expect(page.locator(':focus')).toBeInViewport({ ratio: 1 });
+});

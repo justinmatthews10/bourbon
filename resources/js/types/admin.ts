@@ -32,6 +32,10 @@ export interface Entry extends Summary {
     wheat_percent: number | null;
     barley_percent: number | null;
     price_range: PriceRange | null;
+    /** For a 750 ml bottle, in dollars. `null` means not known. */
+    store_price: string | null;
+    /** The day it's from, as `2026-12-01`. */
+    store_price_on: string | null;
     availability: Availability | null;
     description: string | null;
     aliases: string[];

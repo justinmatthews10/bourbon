@@ -137,12 +137,12 @@ The distillery map (stories 4.1–4.4) and visit checklist (5.1–5.3) are parke
 ## Job 7: Know my collection
 *When I look at my collection, I want to see what I paid, what I drink and what I love, so I buy smarter and enjoy what I have.*
 
-One page, **Analytics**, built only from data the app already has (rules in `decisions.md` J). The parts are in this order: 7.1, 7.8, 7.9, 7.10, 7.7, 7.12, 7.11, 7.3, 7.4, 7.6. Every chart is computed on the server from the current user's rows only, has a one-line text summary and a "Show as table" view, a hover tooltip per mark, and a minimum amount of data below which it shows the empty-state line instead. Single-series charts use one hue; "emphasis" means one accent mark with the rest in gray, also named in text. No pie, donut, radar or dual-axis charts. All dates use a frozen clock in tests.
+One page, **Analytics**, built only from data the app already has (rules in `decisions.md` J). The parts are in this order: 7.1 with 7.13, 7.8, 7.9, 7.10, 7.7, 7.12, 7.11, 7.3, 7.4, 7.6. Every chart is computed on the server from the current user's rows only, has a one-line text summary and a "Show as table" view, a hover tooltip per mark, and a minimum amount of data below which it shows the empty-state line instead. Single-series charts use one hue; "emphasis" means one accent mark with the rest in gray, also named in text. No pie, donut, radar or dual-axis charts. All dates use a frozen clock in tests.
 
 **Applies to every story in this job:**
 - AC: Given the fixed analytics fixture shelf (`tests/fixtures/analytics_shelf`), every figure, bar and point matches the expected values worked out by hand in `docs/tech/analytics-expected.md` **before** the code is written. Any difference fails.
 - AC: a bottle with no price is never counted as $0; it appears in the "not counted: N" note.
-- AC: no text on the page contains "worth", "market" or "resale".
+- AC: no text on the page contains "worth", "market" or "resale", or "value" other than "own value".
 - AC (ownership): user B's analytics never include user A's bottles or tastings, and the page has no route that takes a user id.
 - AC: each chart's table view shows the same numbers as the chart; charts pass axe (WCAG 2.2 AA: 1.1.1 text alternative, 1.4.1 not color alone, 1.4.11 3:1 contrast for marks) in light and dark mode.
 
@@ -216,6 +216,17 @@ One page, **Analytics**, built only from data the app already has (rules in `dec
   - AC: Given a wheated whiskey rated 5, 5 and 5 and another rated 2, then wheated shows 3.5: each whiskey counts once.
   - AC: a rated whiskey without a style is counted in the note.
   - Minimum: 2 such styles. Empty state: "Rate a few more whiskeys to see which styles you like best."
+- **7.13 At store prices**: about what my shelf would cost in a store, beside what I paid.
+  - Question: *what would it cost to buy all this again?*
+  - Query: over my Sealed and Open bottles, `own_value`, or else `products.store_price * size_ml / 750` of an approved whiskey. Rules in `decisions.md` J.
+  - Form: a tile in the summary (7.1), "About $1,240", with where the prices come from under the tiles.
+  - AC: Given the fixture shelf, then it reads "About $640", "Not counted: 2 bottles without a store price." and "Includes your own value for 2 bottles.", and what I paid stays $360.
+  - AC: a total under $100 is to the dollar, any other to $10. Halves go up, and only the sum is rounded.
+  - AC: Given I enter my own value on a bottle's page, then it counts in place of the store price, whatever the bottle's size. It takes 0 to 999,999.99 or nothing, and stays when I open or finish the bottle.
+  - AC (ownership): only I see my own values and this total. Friends, strangers and admins never do.
+  - AC: a whiskey I suggested has no store price until it's approved.
+  - AC: an admin can change a whiskey's store price on its page. Loading a list never overwrites that.
+  - Empty states: with nothing on the shelf, "Nothing on your shelf now". With no price for any bottle, "None of your bottles has a store price yet. You can add your own value to a bottle."
 
 **Later**: compare my flavor profile with my low-rated tastings.
 
