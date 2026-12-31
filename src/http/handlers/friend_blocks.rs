@@ -27,7 +27,7 @@ pub async fn store(user: Authenticated<User>, Valid(form): Valid<Person>) -> lar
 
 pub async fn destroy(user: Authenticated<User>, Params(Id(id)): Params<Id>) -> laravel::Result<Redirect> {
     blocks::unblock(&user, id).await?;
-    let status = "Unblocked. You aren't friends again until one of you asks.";
+    let status = "Unblocked. That doesn't make you friends again.";
     inertia::flash("stays", true)?;
     Ok(redirect!(friend_settings::show).with("status", status))
 }

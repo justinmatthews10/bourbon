@@ -87,7 +87,7 @@ test('story 8.3: blocking a friend, and unblocking them from the list', async ({
     await other.page.goto(`/add/${me.username}`);
     await expect(other.page.getByTestId('nobody')).toHaveText('Nobody here has that username.');
     await press(page, `Unblock @${other.username}`);
-    await expect(status(page)).toHaveText("Unblocked. You aren't friends again until one of you asks.");
+    await expect(status(page)).toHaveText("Unblocked. That doesn't make you friends again.");
     await expect(status(page)).toBeFocused();
     await expect(page).toHaveURL('/friends/sharing');
     await expect(page.getByTestId('blocked')).toHaveCount(0);

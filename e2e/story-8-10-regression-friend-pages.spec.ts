@@ -57,7 +57,11 @@ test('story 8.10 regression: a server error while adding shows in the open detai
     await page.route('**/catalog/*/shelf', (route) => route.fulfill({ status: 500, body: '' }));
     await page.getByTestId('add-to-wishlist').click();
     await expect(page.getByText('Something went wrong on our side.').first()).toBeAttached();
-    await expect(page.getByTestId('details-sheet')).toContainText('Something went wrong on our side.');
+    const sheet = page.getByTestId('details-sheet');
+    await expect(sheet).toContainText('Something went wrong on our side.');
+    // The message isn't on top of it.
+    await sheet.getByRole('button', { name: 'Close', exact: true }).click();
+    await expect(sheet).toHaveCount(0);
 });
 
 test('story 8.3 regression: a server error while removing a friend shows in the question', async ({ page }) => {

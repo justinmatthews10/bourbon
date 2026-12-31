@@ -52,7 +52,8 @@ export function RequestProblem() {
             data-testid="request-problem"
             className={cn(
                 notice,
-                'sticky top-2 z-20 mb-4 border-r-4 border-destructive bg-panel text-destructive shadow-lg empty:sr-only',
+                // Below a button that floats beside it, such as Close.
+                'sticky top-2 z-20 clear-both mb-4 border-r-4 border-destructive bg-panel text-destructive shadow-lg empty:sr-only',
             )}
         >
             {problem}
