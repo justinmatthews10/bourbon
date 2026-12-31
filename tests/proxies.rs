@@ -54,9 +54,13 @@ async fn sec_forged_hosts_refused_in_production() {
         ])
         .create();
 
-    for host in ["bourbon.example", "hosted.example", "candidate---hosted.example"] {
+    for host in ["bourbon.example", "candidate---hosted.example"] {
         app.get("/forgot-password").header("host", host).await.assert_ok();
     }
+    app.get("/forgot-password")
+        .header("host", "hosted.example")
+        .await
+        .assert_redirect_to("https://bourbon.example/forgot-password");
     app.get("/forgot-password")
         .header("host", "evil.example")
         .await
@@ -66,4 +70,87 @@ async fn sec_forged_hosts_refused_in_production() {
         .header("x-forwarded-host", "evil.example")
         .await
         .assert_status(400);
+}
+
+const FRONT_KEY: &str = "a key only the two sides know";
+
+fn app_behind_our_own_address() -> Application {
+    app::testing::configure()
+        .with_envs([
+            ("APP_URL", "https://bourbon.example"),
+            ("TRUST_HOSTING_PROXY", "true"),
+            ("HOSTING_HOST", "hosted.example"),
+            ("FRONT_KEY", FRONT_KEY),
+        ])
+        .create()
+}
+
+/// Behind our own address everyone comes from Cloudflare, so without this one visitor could lock all others out.
+#[laravel::test]
+async fn sec_visitors_behind_our_own_address_have_their_own_limits() {
+    let app = app_behind_our_own_address();
+    let register = async |visitor: &str, key: &str| {
+        app.post("/register")
+            .header("host", "bourbon.example")
+            .header("x-forwarded-for", "198.51.100.200")
+            .header("x-visitor-address", visitor)
+            .header("x-front-key", key)
+            .await
+    };
+    for _ in 0..20 {
+        register("2001:db8:1:2::1", FRONT_KEY).await.assert_redirect();
+    }
+    // The same home network, then another one.
+    register("2001:db8:1:2::ffff", FRONT_KEY).await.assert_status(429);
+    register("2001:db8:1:3::1", FRONT_KEY).await.assert_redirect();
+    register("203.0.113.7", FRONT_KEY).await.assert_redirect();
+}
+
+#[laravel::test]
+async fn sec_a_visitor_cannot_claim_an_address_without_the_key() {
+    let app = app_behind_our_own_address();
+    let register = async |visitor: String| {
+        app.post("/register")
+            .header("host", "hosted.example")
+            .header("x-forwarded-for", "198.51.100.200")
+            .header("x-visitor-address", visitor)
+            .header("x-front-key", "a guess")
+            .await
+    };
+    for number in 0..20 {
+        register(format!("203.0.113.{number}")).await.assert_redirect();
+    }
+    register("203.0.113.99".into()).await.assert_status(429);
+}
+
+#[laravel::test]
+async fn harness_visits_to_the_hosting_address_go_to_our_own() {
+    let app = app_behind_our_own_address();
+    app.get("/login?from=old")
+        .header("host", "hosted.example")
+        .await
+        .assert_redirect_to("https://bourbon.example/login?from=old");
+    for host in ["bourbon.example", "candidate---hosted.example"] {
+        app.get("/login").header("host", host).await.assert_ok();
+    }
+    app.get("/login")
+        .header("host", "hosted.example")
+        .header("x-front-key", FRONT_KEY)
+        .await
+        .assert_ok();
+    app.get("/up").header("host", "hosted.example").await.assert_ok();
+}
+
+#[laravel::test]
+async fn harness_the_hosting_address_stays_when_it_is_the_only_one() {
+    app::testing::configure()
+        .with_envs([
+            ("APP_URL", "https://hosted.example"),
+            ("HOSTING_HOST", "hosted.example"),
+        ])
+        .create()
+        .get("/login")
+        .header("host", "hosted.example")
+        .await
+        .assert_ok();
 }

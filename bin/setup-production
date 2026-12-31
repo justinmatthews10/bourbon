@@ -6,6 +6,7 @@
 #
 #   accounts   a sign-in of its own for each kind of deploy, the backups and the database changes
 #   storage    buckets for backups and photos
+#   address    claims the free addresses at Cloudflare Pages (bourbonrack.pages.dev and one for staging)
 #   logs       keeps password reset links out of Google's request log
 #   retire-deployer   takes the rights of the old deployer, which any branch can sign in as
 #   retire-secrets    deletes the old secrets, which nothing reads any more. Run it last: this can't be undone.
@@ -187,19 +188,41 @@ bucket() {
     fi
 }
 
-photo_bucket() { # name, the only site that may send files there
-    bucket "$1"
-    if has_rule "$1" lifecycle unfinished-uploads; then skip "$1 deletes unfinished uploads"; else
-        change "$1: delete unfinished uploads after a day (never the photos people keep)" \
-            wrangler r2 bucket lifecycle add "$1" unfinished-uploads photo-uploads/ --expire-days 1 --force
+photo_bucket() { # name, the only sites that may send files there
+    local name=$1 sites
+    shift
+    sites=$(printf 'https://%s\n' "$@" | sort -u)
+    bucket "$name"
+    if has_rule "$name" lifecycle unfinished-uploads; then skip "$name deletes unfinished uploads"; else
+        change "$name: delete unfinished uploads after a day (never the photos people keep)" \
+            wrangler r2 bucket lifecycle add "$name" unfinished-uploads photo-uploads/ --expire-days 1 --force
     fi
-    jq -n --arg site "https://$2" '{rules: [{allowed: {origins: [$site], methods: ["PUT"], headers: ["content-type"]}, maxAgeSeconds: 3600}]}' >"$tmp/cors-$1.json"
+    jq -n --arg sites "$sites" '{rules: [{allowed: {origins: ($sites | split("\n")), methods: ["PUT"], headers: ["content-type"]}, maxAgeSeconds: 3600}]}' >"$tmp/cors-$name.json"
     # Always set anew, because the address changes once there is a domain.
-    change "$1: only https://$2 may send files to it" wrangler r2 bucket cors set "$1" --file "$tmp/cors-$1.json" --force
+    change "$name: only $(tr '\n' ' ' <<<"$sites")may send files to it" wrangler r2 bucket cors set "$name" --file "$tmp/cors-$name.json" --force
+}
+
+site_host() { # STAGING|PRODUCTION
+    gh variable list --json name,value --jq ".[] | select(.name == \"SITE_HOST_$1\") | .value" || die "couldn't list GitHub's variables"
+}
+
+address() {
+    local name given
+    [[ -e "$tmp/pages" ]] || wrangler pages project list --json >"$tmp/pages" || die "couldn't list the Pages projects (wrangler login?)"
+    for name in "$address_staging" "$address_production"; do
+        given=$(jq -r --arg name "$name" '.[] | select(."Project Name" == $name) | ."Project Domains"' "$tmp/pages") || die "couldn't read the Pages projects"
+        if [[ -z "$given" ]]; then
+            change "claim the free address $name.pages.dev" \
+                wrangler pages project create "$name" --production-branch main --compatibility-date 2026-12-01
+            (( ! apply )) || cat "$tmp/out"
+        elif [[ ",${given// /}," == *",$name.pages.dev,"* ]]; then skip "$name.pages.dev"; else
+            die "someone else has $name.pages.dev. Cloudflare gave us $given: use that in cloudflare/address/_worker.js"
+        fi
+    done
 }
 
 storage() {
-    local site
+    local site staging
     bucket db-backups
     if has_rule db-backups lock keep-30-days; then skip "db-backups can't be deleted early"; else
         change "db-backups: no key can delete or replace a backup for 30 days (only you, by first removing this rule in Cloudflare)" \
@@ -210,9 +233,11 @@ storage() {
             wrangler r2 bucket lifecycle add db-backups delete-after-31-days "" --expire-days 31 --force
     fi
 
-    site=$(gh variable list --json name,value --jq '.[] | select(.name == "SITE_HOST_PRODUCTION") | .value') || die "couldn't list GitHub's variables"
-    photo_bucket photos-staging "bourbon-staging-$project_number.$region.run.app"
-    photo_bucket photos-production "${site:-bourbon-$project_number.$region.run.app}"
+    site=$(site_host PRODUCTION) || exit 1
+    staging=$(site_host STAGING) || exit 1
+    # The address the hosting gave stays allowed: a page can still be open there when the site moves.
+    photo_bucket photos-staging "bourbon-staging-$project_number.$region.run.app" ${staging:+"$staging"}
+    photo_bucket photos-production "bourbon-$project_number.$region.run.app" ${site:+"$site"}
 }
 
 logs() {
@@ -307,7 +332,7 @@ retire-secrets() {
 }
 
 case "$step" in
-    accounts | storage | logs | retire-deployer | retire-secrets) "$step" ;;
-    *) sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+    accounts | storage | address | logs | retire-deployer | retire-secrets) "$step" ;;
+    *) sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac
 (( apply )) || printf '\nNothing was changed. To do it: bin/setup-production %s --apply\n' "$step"

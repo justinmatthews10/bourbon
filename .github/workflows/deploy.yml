@@ -94,6 +94,7 @@ jobs:
                   MAIL_FROM_ADDRESS: ${{ vars.MAIL_FROM_ADDRESS_STAGING }}
                   OWN_SECRETS: ${{ vars.OWN_SECRETS_STAGING }}
                   PHOTO_BUCKET: ${{ vars.PHOTO_BUCKET_STAGING }}
+                  SITE_HOST: ${{ vars.SITE_HOST_STAGING }}
 
             - name: Mark the image as good on staging
               if: github.ref == 'refs/heads/main'

@@ -216,9 +216,9 @@ async fn sec_friends_every_page_keeps_secrets(app: Application) -> laravel::Resu
 async fn sec_friends_the_secrets_are_there_to_find(app: Application) -> laravel::Result<()> {
     let watched = watched().await?;
     let known = format!("/catalog/{}", watched.known.id);
-    // One with a value of their own. The bottles have no order, and those of the other whiskeys got none.
+    // One with a value of their own: the bottles of the other whiskeys got none.
     let of_known = watched.person.bottles().filter(Bottle::product_id.eq(watched.known.id));
-    let bottle = of_known.first_or_fail().await?;
+    let bottle = of_known.order_by(Bottle::id).first_or_fail().await?;
     let edit = format!("/bottles/{}/edit", bottle.id);
     let mut own = String::new();
     for page in ["/shelf", "/shelf?tab=tasted", "/profile", "/analytics", &known, &edit] {

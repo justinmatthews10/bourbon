@@ -5,6 +5,7 @@ use laravel::{inertia, model};
 
 use crate::config::proxy::Proxy;
 use crate::http::middleware::{HandleInertiaRequests, keep_form_on_failure, security_headers};
+use crate::http::visitor::use_our_address;
 use crate::models::User;
 use crate::{photos, routes};
 
@@ -43,6 +44,7 @@ pub fn configure() -> ApplicationBuilder {
             }
             middleware.append(security_headers);
             middleware.web(|web| {
+                web.prepend(use_our_address);
                 web.append(keep_form_on_failure);
                 web.append(inertia::middleware(HandleInertiaRequests));
             });
