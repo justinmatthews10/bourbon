@@ -1,0 +1,12 @@
+{
+    "name": "Peerless Double Oak Rye",
+    "brand": "Peerless",
+    "distillery": "Kentucky Peerless",
+    "styles": ["straight_rye"],
+    "proof": 102,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Peerless rye with a second rest in new oak. It is bottled at 102 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/184763", "https://data.iowa.gov/catalog/dataset/1029"]
+}

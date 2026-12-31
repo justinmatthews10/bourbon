@@ -1,0 +1,12 @@
+{
+    "name": "Coalition Barrel Proof Rye",
+    "brand": "Coalition",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_rye", "cask_strength"],
+    "proof": 109,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Kentucky rye with no water added. It is 109 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

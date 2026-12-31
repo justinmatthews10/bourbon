@@ -1,0 +1,12 @@
+{
+    "name": "Cedar Ridge Barrel Proof",
+    "brand": "Cedar Ridge",
+    "distillery": "Cedar Ridge",
+    "styles": ["bourbon", "cask_strength"],
+    "proof": 116,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "The Iowa distillery's bourbon at full strength. It is bottled at 116 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

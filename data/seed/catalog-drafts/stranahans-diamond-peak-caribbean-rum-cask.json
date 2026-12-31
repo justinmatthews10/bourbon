@@ -1,0 +1,12 @@
+{
+    "name": "Stranahan's Diamond Peak Caribbean Rum Cask",
+    "brand": "Stranahan's",
+    "distillery": "Stranahan's",
+    "styles": ["american_single_malt"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Diamond Peak finished in rum casks. It is 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

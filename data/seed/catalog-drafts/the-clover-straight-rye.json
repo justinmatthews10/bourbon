@@ -1,0 +1,12 @@
+{
+    "name": "The Clover Straight Rye",
+    "brand": "The Clover",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["straight_rye"],
+    "proof": 91,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A rye that honors the golfer Bobby Jones. It is 91 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Copper Dog",
+    "brand": "Copper Dog",
+    "distillery": "Diageo",
+    "styles": ["scotch_blended"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A malt blend from the pub at the Craigellachie Hotel. A copper dog was a tube workers used to sneak whisky home. It is 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

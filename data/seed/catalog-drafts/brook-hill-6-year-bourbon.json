@@ -1,0 +1,12 @@
+{
+    "name": "Brook Hill 6 Year Bourbon",
+    "brand": "Brook Hill",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon", "single_barrel", "cask_strength"],
+    "proof": 121,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Old single barrels from the Rare Character team, each with its own name and proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

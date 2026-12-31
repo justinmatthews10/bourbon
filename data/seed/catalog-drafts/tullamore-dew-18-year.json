@@ -1,0 +1,12 @@
+{
+    "name": "Tullamore D.E.W. 18 Year",
+    "brand": "Tullamore D.E.W.",
+    "distillery": "Tullamore",
+    "styles": ["irish"],
+    "proof": 82.6,
+    "age": 18,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "An older Irish single malt finished in four kinds of cask. It is bottled at 82.6 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

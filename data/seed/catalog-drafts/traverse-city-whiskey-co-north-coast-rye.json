@@ -1,0 +1,12 @@
+{
+    "name": "Traverse City Whiskey Co. North Coast Rye",
+    "brand": "Traverse City Whiskey Co.",
+    "distillery": "Traverse City Whiskey Co.",
+    "styles": ["straight_rye"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A mix of two ryes from the northern Michigan company. It is 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

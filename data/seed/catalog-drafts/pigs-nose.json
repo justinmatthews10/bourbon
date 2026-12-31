@@ -1,0 +1,12 @@
+{
+    "name": "Pig's Nose",
+    "brand": "Pig's Nose",
+    "distillery": "Whyte & Mackay",
+    "styles": ["scotch_blended"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A blend said to be as soft as a pig's nose. It is bottled at 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029", "https://distiller.com/spirits/pig-s-nose"]
+}

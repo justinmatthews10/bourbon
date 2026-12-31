@@ -1,0 +1,12 @@
+{
+    "name": "Jim Beam Winter Reserve",
+    "brand": "Jim Beam",
+    "distillery": "Jim Beam",
+    "styles": ["bourbon"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A cold-weather Beam sold for the holidays. It is 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

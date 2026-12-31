@@ -1,0 +1,13 @@
+{
+    "name": "Green River Army 250th Edition",
+    "brand": "Green River",
+    "distillery": "Green River Distilling",
+    "styles": ["straight_bourbon"],
+    "proof": 111,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A label for the 250th birthday of the United States Army. It is 111 proof.",
+    "releases": [{ "kind": "year", "label": "2025" }],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

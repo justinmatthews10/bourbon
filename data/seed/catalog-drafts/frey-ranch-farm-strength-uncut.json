@@ -1,0 +1,12 @@
+{
+    "name": "Frey Ranch Farm Strength Uncut",
+    "brand": "Frey Ranch",
+    "distillery": "Frey Ranch",
+    "styles": ["straight_bourbon", "cask_strength"],
+    "proof": 125,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Nevada bourbon at full strength. All of the grain is grown on the family's farm. It is 125 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

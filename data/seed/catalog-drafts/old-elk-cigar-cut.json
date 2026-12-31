@@ -1,0 +1,12 @@
+{
+    "name": "Old Elk Cigar Cut",
+    "brand": "Old Elk",
+    "distillery": "Old Elk Distillery",
+    "styles": ["straight_bourbon", "cask_strength"],
+    "proof": 110,
+    "age": 7,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Bourbon finished in several casks, including sherry, port and cognac, to match a cigar. It is 110 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

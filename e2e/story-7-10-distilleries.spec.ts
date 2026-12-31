@@ -54,7 +54,7 @@ test('story_7_10: nothing but bought in, then a distillery that is not rated', a
     await addBottles(page, 3);
     await page.goto('/analytics');
     await expect(card.getByTestId('summary-line')).toHaveText(
-        'Every bottle on your shelf is bought in or undisclosed.',
+        'Every bottle in your stash is bought in or undisclosed.',
     );
     expect(await markNames(card)).toEqual(['Bought in or undisclosed: 3 bottles, not rated']);
 });

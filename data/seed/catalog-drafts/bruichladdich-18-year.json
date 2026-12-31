@@ -1,0 +1,12 @@
+{
+    "name": "Bruichladdich 18 Year",
+    "brand": "Bruichladdich",
+    "distillery": "Bruichladdich",
+    "styles": ["scotch_single_malt"],
+    "proof": 100,
+    "age": 18,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The unpeated Islay malt with eighteen years on the label. It is 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

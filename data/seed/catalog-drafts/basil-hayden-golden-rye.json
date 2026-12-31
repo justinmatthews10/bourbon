@@ -1,0 +1,12 @@
+{
+    "name": "Basil Hayden Golden Rye",
+    "brand": "Basil Hayden",
+    "distillery": "Jim Beam",
+    "styles": ["rye_whiskey"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A light, easy rye in the usual Basil Hayden style. It is bottled at 80 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/179714", "https://data.iowa.gov/catalog/dataset/1029"]
+}

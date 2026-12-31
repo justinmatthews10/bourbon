@@ -1,0 +1,12 @@
+{
+    "name": "Aberfeldy 18 Year",
+    "brand": "Aberfeldy",
+    "distillery": "Aberfeldy",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": 18,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "An older, honeyed Highland malt with a gold-colored label. It is 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

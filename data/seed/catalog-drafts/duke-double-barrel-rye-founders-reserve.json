@@ -1,0 +1,12 @@
+{
+    "name": "Duke Double Barrel Rye Founder's Reserve",
+    "brand": "Duke",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["rye_whiskey"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The rye in the John Wayne range, rested in two barrels. It is bottled at 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Hirsch The Bivouac",
+    "brand": "Hirsch",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["straight_bourbon"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A stronger Kentucky bourbon that sits next to The Horizon in the Hirsch range. It is bottled at 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

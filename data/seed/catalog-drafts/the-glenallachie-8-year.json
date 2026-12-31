@@ -1,0 +1,12 @@
+{
+    "name": "The GlenAllachie 8 Year",
+    "brand": "The GlenAllachie",
+    "distillery": "GlenAllachie",
+    "styles": ["scotch_single_malt"],
+    "proof": 92,
+    "age": 8,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The youngest of the sherried Speyside malts from the veteran blender Billy Walker. It is bottled at 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

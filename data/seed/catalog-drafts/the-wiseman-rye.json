@@ -1,0 +1,12 @@
+{
+    "name": "The Wiseman Rye",
+    "brand": "The Wiseman",
+    "distillery": "Kentucky Artisan Distillery",
+    "styles": ["straight_rye"],
+    "proof": 100.8,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "The regular rye from the people behind Kentucky Owl. It is bottled at 100.8 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

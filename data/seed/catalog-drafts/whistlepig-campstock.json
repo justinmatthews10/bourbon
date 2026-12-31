@@ -1,0 +1,12 @@
+{
+    "name": "WhistlePig CampStock",
+    "brand": "WhistlePig",
+    "distillery": "WhistlePig",
+    "styles": ["wheat_whiskey"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A wheat whiskey with a campfire theme. It is 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

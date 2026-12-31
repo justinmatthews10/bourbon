@@ -1,0 +1,18 @@
+{
+    "name": "Old Forester Tribute Series 12 Year",
+    "brand": "Old Forester",
+    "distillery": "Old Forester",
+    "styles": ["straight_bourbon"],
+    "proof": 115,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Twelve-year-old Old Forester in a decanter that looks back at the brand's old bottles. It is bottled at 115 proof.",
+    "aliases": ["Old Forester Tribute Decanter"],
+    "releases": [{ "kind": "year", "label": "2026" }],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/181892",
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://whiskyadvocate.com/old-forester-tribute-series-12-year-bourbon"
+    ]
+}

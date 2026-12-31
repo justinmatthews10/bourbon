@@ -1,0 +1,12 @@
+{
+    "name": "Thomas S. Moore Chardonnay Cask Finish",
+    "brand": "Thomas S. Moore",
+    "distillery": "Barton 1792 Distillery",
+    "styles": ["straight_bourbon"],
+    "proof": 97.9,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Kentucky bourbon with a long second aging in chardonnay wine casks. It is bottled at 97.9 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

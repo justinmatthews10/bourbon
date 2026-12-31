@@ -1,0 +1,12 @@
+{
+    "name": "McCarthy's 6 Year",
+    "brand": "McCarthy's",
+    "distillery": "Clear Creek",
+    "styles": ["american_single_malt"],
+    "proof": 100,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "An older version of the first American single malt, made from peated Scottish barley. It is bottled at 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

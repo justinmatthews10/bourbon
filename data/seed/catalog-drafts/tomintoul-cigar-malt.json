@@ -1,0 +1,12 @@
+{
+    "name": "Tomintoul Cigar Malt",
+    "brand": "Tomintoul",
+    "distillery": "Tomintoul",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A sherried, lightly smoky malt meant to be sipped with a cigar. It is 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

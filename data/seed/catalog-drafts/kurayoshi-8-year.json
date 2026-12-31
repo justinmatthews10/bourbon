@@ -1,0 +1,12 @@
+{
+    "name": "Kurayoshi 8 Year",
+    "brand": "Kurayoshi",
+    "distillery": "Matsui",
+    "styles": ["japanese"],
+    "proof": 92,
+    "age": 8,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A malt whisky blended and bottled in Tottori, Japan. It is bottled at 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

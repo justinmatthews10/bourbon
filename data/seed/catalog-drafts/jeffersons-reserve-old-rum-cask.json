@@ -1,0 +1,12 @@
+{
+    "name": "Jefferson's Reserve Old Rum Cask",
+    "brand": "Jefferson's",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["bourbon"],
+    "proof": 90.2,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Bourbon finished in casks that held dark rum from Gosling's in Bermuda. It is bottled at 90.2 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Penelope Barrel Strength 7 Year",
+    "brand": "Penelope",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_bourbon", "cask_strength"],
+    "proof": 115,
+    "age": 7,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The seven-year-old version of Penelope's strongest regular bourbon. It is 115 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/180679", "https://data.iowa.gov/catalog/dataset/1029"]
+}

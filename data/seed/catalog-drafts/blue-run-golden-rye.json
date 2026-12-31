@@ -1,0 +1,12 @@
+{
+    "name": "Blue Run Golden Rye",
+    "brand": "Blue Run",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["rye_whiskey"],
+    "proof": 95,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A Kentucky rye with the brand's large butterfly on the bottle. It is 95 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

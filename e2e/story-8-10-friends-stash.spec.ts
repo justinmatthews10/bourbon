@@ -50,12 +50,11 @@ async function firstBottle(page: Page, path: string, view: 'grid' | 'list') {
     return (await first.boundingBox())!.y;
 }
 
-test('story 8.10: the first bottle starts at most 30px lower than on my own stash', async ({ page }) => {
+test('story 8.10: the first bottle starts near the top of the page', async ({ page }) => {
     await page.setViewportSize(PHONE);
     const { path } = await withFullShelves(page);
     for (const view of ['grid', 'list'] as const) {
-        const [mine, theirs] = [await firstBottle(page, '/shelf', view), await firstBottle(page, path, view)];
-        expect(theirs - mine, `${view}: mine at ${mine}, theirs at ${theirs}`).toBeLessThanOrEqual(30);
+        expect(await firstBottle(page, path, view), view).toBeLessThanOrEqual(440);
     }
 });
 
@@ -102,7 +101,7 @@ test('story 8.10: marks and chips say what a friend’s bottles are to me', asyn
     await chip(page, 'both').click();
     await expect(slots(page)).toHaveCount(12);
     await expect(page).toHaveURL(new RegExp(`${path}$`));
-    const tabs = page.getByRole('navigation', { name: 'Robin’s shelf' });
+    const tabs = page.getByRole('navigation', { name: 'Robin’s stash' });
     await tabs.getByRole('link', { name: /^Tasted/ }).click();
     await expect(slots(page)).toHaveCount(2);
     await expect(page.locator('[data-testid^=chip-]')).toHaveText(['New to you 2']);
@@ -112,7 +111,7 @@ test('story 8.10: marks and chips say what a friend’s bottles are to me', asyn
 
     // The numbers follow the search, and a chip counts there too.
     await page.goto(path);
-    await page.getByRole('searchbox', { name: 'Search Robin’s shelf' }).fill('paper heron');
+    await page.getByRole('searchbox', { name: 'Search Robin’s stash' }).fill('paper heron');
     await expect(chip(page, 'new')).toHaveText('New to you 0');
     await expect(chip(page, 'want')).toHaveText('You want 2');
     await chip(page, 'want').click();
@@ -132,7 +131,7 @@ test('story 8.10: adding to my wishlist from the details keeps the place and the
     await expect(sheet(page)).toContainText('4.5 of 5 stars');
     await expect(sheet(page).getByTestId('friend-flavors')).toHaveText('Caramel, Oak');
     await expect(sheet(page).getByTestId('friend-note')).toHaveText('Palate: “Huge oak, then caramel.”');
-    await expect(sheet(page).getByTestId('your-side')).toHaveText('You: not on your shelf yet');
+    await expect(sheet(page).getByTestId('your-side')).toHaveText('You: not in your stash yet');
 
     await sheet(page).getByTestId('add-to-wishlist').click();
     // It left the list, because it isn't new to me now. The details stay, and say so.

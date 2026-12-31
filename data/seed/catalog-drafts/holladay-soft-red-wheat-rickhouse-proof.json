@@ -1,0 +1,12 @@
+{
+    "name": "Holladay Soft Red Wheat Rickhouse Proof",
+    "brand": "Holladay",
+    "distillery": "Holladay Distillery",
+    "styles": ["straight_bourbon", "wheated", "cask_strength"],
+    "proof": 120,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The wheated Missouri bourbon at full strength. It is 120 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/182732", "https://data.iowa.gov/catalog/dataset/1029"]
+}

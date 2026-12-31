@@ -1,0 +1,12 @@
+{
+    "name": "Basil Hayden Cognac Cask Reserve",
+    "brand": "Basil Hayden",
+    "distillery": "Jim Beam",
+    "styles": ["bourbon"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Basil Hayden bourbon with a finish in cognac casks. It is bottled at 80 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186909", "https://data.iowa.gov/catalog/dataset/1029"]
+}

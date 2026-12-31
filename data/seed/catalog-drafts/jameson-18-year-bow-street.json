@@ -1,0 +1,12 @@
+{
+    "name": "Jameson 18 Year Bow Street",
+    "brand": "Jameson",
+    "distillery": "Midleton",
+    "styles": ["irish", "cask_strength"],
+    "proof": 110,
+    "age": 18,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Eighteen-year-old Jameson that finishes aging in Dublin and is bottled at cask strength. It is bottled at 110 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

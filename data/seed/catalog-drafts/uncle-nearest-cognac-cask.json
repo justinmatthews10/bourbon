@@ -1,0 +1,12 @@
+{
+    "name": "Uncle Nearest Cognac Cask",
+    "brand": "Uncle Nearest",
+    "distillery": "sourced (Tennessee)",
+    "styles": ["tennessee"],
+    "proof": 120.5,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Tennessee whiskey finished in cognac casks. It is 120.5 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/184743"]
+}

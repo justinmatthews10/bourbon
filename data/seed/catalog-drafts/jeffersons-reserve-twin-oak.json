@@ -1,0 +1,12 @@
+{
+    "name": "Jefferson's Reserve Twin Oak",
+    "brand": "Jefferson's",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["bourbon"],
+    "proof": 90.2,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Bourbon with a second rest in a barrel that is both charred and grooved on the inside. It is bottled at 90.2 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178657", "https://data.iowa.gov/catalog/dataset/1029"]
+}

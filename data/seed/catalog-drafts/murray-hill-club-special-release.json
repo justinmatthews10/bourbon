@@ -1,0 +1,13 @@
+{
+    "name": "Murray Hill Club Special Release",
+    "brand": "Murray Hill Club",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["bourbon"],
+    "proof": 111,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A stronger yearly version of the Murray Hill Club blend. It is bottled at 111 proof.",
+    "releases": [{ "kind": "batch", "label": "No. 5" }],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186470", "https://data.iowa.gov/catalog/dataset/1029"]
+}

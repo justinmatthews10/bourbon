@@ -1,0 +1,12 @@
+{
+    "name": "WhistlePig PiggyBack Bourbon Barstool Sports Edition",
+    "brand": "WhistlePig",
+    "distillery": "WhistlePig",
+    "styles": ["straight_bourbon"],
+    "proof": 100,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "PiggyBack bourbon with a Barstool Sports label. It is 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

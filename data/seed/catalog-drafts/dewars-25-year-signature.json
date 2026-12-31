@@ -1,0 +1,12 @@
+{
+    "name": "Dewar's 25 Year Signature",
+    "brand": "Dewar's",
+    "distillery": "John Dewar & Sons",
+    "styles": ["scotch_blended"],
+    "proof": 80,
+    "age": 25,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The top of the Dewar's range. It is 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

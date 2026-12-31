@@ -19,7 +19,7 @@ test('sidebar: on a wide screen every page has it on the left, and it stays whil
         const box = (await sidebar.boundingBox())!;
         expect([box.x, box.y, box.height]).toEqual([0, 0, 600]);
         expect((await page.getByRole('main').boundingBox())!.x).toBeGreaterThanOrEqual(box.width);
-        await expect(page.getByTestId('logout')).toBeInViewport();
+        await expect(page.getByTestId('user-name')).toBeInViewport();
         await expectNoSidewaysScroll(page);
     }
     for (const colorScheme of ['light', 'dark'] as const) {

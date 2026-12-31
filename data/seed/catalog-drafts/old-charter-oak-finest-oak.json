@@ -1,0 +1,13 @@
+{
+    "name": "Old Charter Oak Finest Oak",
+    "brand": "Old Charter",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["bourbon"],
+    "proof": 95,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A later bottle in the Old Charter Oak series, where the wood of the barrel is the only thing that changes. It is bottled at 95 proof.",
+    "aliases": ["Charter Oak Finest Oak"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

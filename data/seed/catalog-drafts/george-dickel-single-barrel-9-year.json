@@ -1,0 +1,12 @@
+{
+    "name": "George Dickel Single Barrel 9 Year",
+    "brand": "George Dickel",
+    "distillery": "Cascade Hollow",
+    "styles": ["bourbon", "single_barrel"],
+    "proof": 103,
+    "age": 9,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Nine-year-old Dickel from one barrel at a time. It is 103 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

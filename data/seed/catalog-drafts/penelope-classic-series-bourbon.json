@@ -1,0 +1,12 @@
+{
+    "name": "Penelope Classic Series Bourbon",
+    "brand": "Penelope",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_bourbon"],
+    "proof": 92,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A lower-priced Kentucky bourbon from a brand that mostly uses Indiana whiskey. It is 92 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/180664", "https://data.iowa.gov/catalog/dataset/1029"]
+}

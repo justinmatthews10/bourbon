@@ -1,0 +1,12 @@
+{
+    "name": "Wyoming Whiskey Buffalo Bill Cody",
+    "brand": "Wyoming Whiskey",
+    "distillery": "Wyoming Whiskey",
+    "styles": ["straight_bourbon"],
+    "proof": 96,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A bourbon named for the showman who founded the town of Cody. It is bottled at 96 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

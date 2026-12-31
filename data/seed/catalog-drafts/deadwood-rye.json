@@ -1,0 +1,12 @@
+{
+    "name": "Deadwood Rye",
+    "brand": "Deadwood",
+    "distillery": "sourced (MGP)",
+    "styles": ["rye_whiskey"],
+    "proof": 83,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A cheap rye with a Wild West label. It is bottled at 83 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

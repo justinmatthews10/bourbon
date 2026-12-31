@@ -1,0 +1,12 @@
+{
+    "name": "Ruddell's Mill Bourbon",
+    "brand": "Ruddell's Mill",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Kentucky bourbon named for an old grain mill in Bourbon County. It is bottled at 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

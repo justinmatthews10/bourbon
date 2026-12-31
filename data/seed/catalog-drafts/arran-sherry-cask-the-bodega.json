@@ -1,0 +1,12 @@
+{
+    "name": "Arran Sherry Cask The Bodega",
+    "brand": "Arran",
+    "distillery": "Lochranza",
+    "styles": ["scotch_single_malt", "cask_strength"],
+    "proof": 111.6,
+    "age": 7,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A strong Arran aged only in sherry casks. It is 111.6 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

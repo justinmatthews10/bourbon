@@ -1,0 +1,12 @@
+{
+    "name": "Knob Creek Bourbon x Rye",
+    "brand": "Knob Creek",
+    "distillery": "Jim Beam",
+    "styles": ["american_whiskey"],
+    "proof": 113,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Knob Creek's bourbon and rye blended in one bottle. It is 113 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

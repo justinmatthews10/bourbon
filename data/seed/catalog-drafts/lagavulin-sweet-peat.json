@@ -1,0 +1,12 @@
+{
+    "name": "Lagavulin Sweet Peat",
+    "brand": "Lagavulin",
+    "distillery": "Lagavulin",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A gentler and cheaper Lagavulin aged in bourbon casks. It is bottled at 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

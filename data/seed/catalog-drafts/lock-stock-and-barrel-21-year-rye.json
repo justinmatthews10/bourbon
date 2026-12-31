@@ -1,0 +1,12 @@
+{
+    "name": "Lock Stock & Barrel 21 Year Rye",
+    "brand": "Lock Stock & Barrel",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["straight_rye", "cask_strength"],
+    "proof": 111,
+    "age": 21,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A twenty-one-year-old rye, among the oldest you can buy. It is 111 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/157439", "https://data.iowa.gov/catalog/dataset/1029"]
+}

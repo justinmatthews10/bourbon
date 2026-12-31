@@ -1,0 +1,12 @@
+{
+    "name": "Chivas Regal 25 Year",
+    "brand": "Chivas Regal",
+    "distillery": "Chivas Brothers",
+    "styles": ["scotch_blended"],
+    "proof": 80,
+    "age": 25,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The oldest Chivas, a nod to the first one sold in New York in 1909. It is 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Keeper's Heart Irish + Bourbon Cask Strength",
+    "brand": "Keeper's Heart",
+    "distillery": "O'Shaughnessy",
+    "styles": ["irish", "cask_strength"],
+    "proof": 118,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "The Irish and bourbon blend with no water added. It is 118 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

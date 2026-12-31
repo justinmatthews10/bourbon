@@ -1,0 +1,12 @@
+{
+    "name": "Leadslingers 10 Year",
+    "brand": "Leadslingers",
+    "distillery": "Scissortail Distillery",
+    "styles": ["bourbon"],
+    "proof": 117,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A ten-year-old bourbon from a veteran-owned brand in Oklahoma. It is 117 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

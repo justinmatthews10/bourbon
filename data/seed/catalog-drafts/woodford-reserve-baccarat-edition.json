@@ -1,0 +1,12 @@
+{
+    "name": "Woodford Reserve Baccarat Edition",
+    "brand": "Woodford Reserve",
+    "distillery": "Woodford Reserve",
+    "styles": ["straight_bourbon"],
+    "proof": 90.4,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Bourbon finished in XO cognac casks and sold in a heavy Baccarat crystal decanter. It is 90.4 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

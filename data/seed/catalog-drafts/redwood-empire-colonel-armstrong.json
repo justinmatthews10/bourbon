@@ -1,0 +1,12 @@
+{
+    "name": "Redwood Empire Colonel Armstrong",
+    "brand": "Redwood Empire",
+    "distillery": "Redwood Empire",
+    "styles": ["bourbon", "wheated"],
+    "proof": 94,
+    "age": 5,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A lower-priced wheated bourbon named after a redwood tree that is about 1,400 years old. It is bottled at 94 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

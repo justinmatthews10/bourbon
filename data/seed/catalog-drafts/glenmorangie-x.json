@@ -1,0 +1,12 @@
+{
+    "name": "Glenmorangie X",
+    "brand": "Glenmorangie",
+    "distillery": "Glenmorangie",
+    "styles": ["scotch_single_malt"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A cheap Glenmorangie made for mixing. It is bottled at 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

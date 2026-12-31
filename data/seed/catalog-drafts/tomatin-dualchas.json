@@ -1,0 +1,12 @@
+{
+    "name": "Tomatin Dualchas",
+    "brand": "Tomatin",
+    "distillery": "Tomatin",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "The cheapest Tomatin, aged in bourbon and new oak casks. It is 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

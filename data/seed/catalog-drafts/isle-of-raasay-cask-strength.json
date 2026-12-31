@@ -1,0 +1,12 @@
+{
+    "name": "Isle of Raasay Cask Strength",
+    "brand": "Isle of Raasay",
+    "distillery": "Isle of Raasay",
+    "styles": ["scotch_single_malt", "cask_strength"],
+    "proof": 123,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The young island malt with no water added. It is bottled at 123 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

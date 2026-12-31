@@ -1,0 +1,12 @@
+{
+    "name": "2XO Rye",
+    "brand": "2XO",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["rye_whiskey"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "The rye in the 2XO range, given extra time with new oak. It is 92 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/173564", "https://data.iowa.gov/catalog/dataset/1029"]
+}

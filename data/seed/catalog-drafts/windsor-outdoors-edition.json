@@ -1,0 +1,13 @@
+{
+    "name": "Windsor Outdoors Edition",
+    "brand": "Windsor",
+    "distillery": "Windsor",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "Regular Windsor with an outdoors label. It is bottled at 80 proof.",
+    "aliases": ["Windsor Outdoors"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

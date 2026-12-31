@@ -1,0 +1,12 @@
+{
+    "name": "A. Smith Bowman Cask Strength",
+    "brand": "A. Smith Bowman",
+    "distillery": "A. Smith Bowman",
+    "styles": ["straight_bourbon", "cask_strength"],
+    "proof": 137.6,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The Virginia distillery's strongest bourbon, bottled straight from the barrel once a year. It is 137.6 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178935"]
+}

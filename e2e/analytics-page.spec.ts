@@ -7,6 +7,7 @@ import {
     expectAccessible,
     expectNoSidewaysScroll,
     logInAsDemo,
+    logOut,
     openBourbon,
     signUpNew,
 } from './support';
@@ -89,7 +90,7 @@ test('story_7_page_words: nothing on the page is about what a bottle would sell 
     await openDemoStats(page);
     for (const summary of await page.getByText('Show as table').all()) await summary.click();
     expect(await words()).not.toMatch(forbidden);
-    await page.getByTestId('logout').click();
+    await logOut(page);
     await expect(page.getByTestId('user-name')).toHaveCount(0);
     await logInAsDemo(page);
     await page.goto('/analytics');

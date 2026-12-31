@@ -1,0 +1,12 @@
+{
+    "name": "Tomintoul 16 Year",
+    "brand": "Tomintoul",
+    "distillery": "Tomintoul",
+    "styles": ["scotch_single_malt"],
+    "proof": 80,
+    "age": 16,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Sold as the gentle dram, from near the highest village in the Highlands. It is bottled at 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

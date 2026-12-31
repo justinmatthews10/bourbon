@@ -1,0 +1,12 @@
+{
+    "name": "Ava Gardner Select Bourbon",
+    "brand": "Ava Gardner",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["bourbon"],
+    "proof": 101,
+    "age": 5,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A bourbon named for the Hollywood star, who grew up in North Carolina. It is bottled at 101 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

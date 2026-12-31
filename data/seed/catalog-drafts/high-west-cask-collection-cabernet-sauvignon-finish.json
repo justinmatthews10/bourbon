@@ -1,0 +1,12 @@
+{
+    "name": "High West Cask Collection Cabernet Sauvignon Finish",
+    "brand": "High West",
+    "distillery": "High West",
+    "styles": ["american_whiskey"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Part of a series that changes the wine cask each time. This one used cabernet sauvignon. It is 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Aberlour 18 Year",
+    "brand": "Aberlour",
+    "distillery": "Aberlour",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": 18,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A rich Speyside malt aged in bourbon and sherry casks. It is bottled at 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

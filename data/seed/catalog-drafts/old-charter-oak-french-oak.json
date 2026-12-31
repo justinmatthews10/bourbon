@@ -1,0 +1,13 @@
+{
+    "name": "Old Charter Oak French Oak",
+    "brand": "Old Charter",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["bourbon"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Part of a series that ages the same bourbon in oak from different parts of the world. This one uses French oak. It is bottled at 92 proof.",
+    "aliases": ["Charter Oak French Oak"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

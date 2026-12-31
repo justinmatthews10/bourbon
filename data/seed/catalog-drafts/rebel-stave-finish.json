@@ -1,0 +1,12 @@
+{
+    "name": "Rebel Stave Finish",
+    "brand": "Rebel",
+    "distillery": "Lux Row",
+    "styles": ["straight_bourbon", "wheated", "single_barrel"],
+    "proof": 110,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Wheated Rebel finished with extra toasted staves inside the barrel. It is 110 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

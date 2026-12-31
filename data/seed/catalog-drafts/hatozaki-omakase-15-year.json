@@ -1,0 +1,12 @@
+{
+    "name": "Hatozaki Omakase 15 Year",
+    "brand": "Hatozaki",
+    "distillery": "Kaikyo",
+    "styles": ["japanese"],
+    "proof": 92,
+    "age": 15,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A fifteen-year-old whisky from the brand run by the Kaikyo distillery. It is bottled at 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

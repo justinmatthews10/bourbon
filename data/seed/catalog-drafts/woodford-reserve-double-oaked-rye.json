@@ -1,0 +1,12 @@
+{
+    "name": "Woodford Reserve Double Oaked Rye",
+    "brand": "Woodford Reserve",
+    "distillery": "Woodford Reserve",
+    "styles": ["straight_rye"],
+    "proof": 90.4,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Woodford Reserve's rye with a second rest in a deeply toasted barrel. It is bottled at 90.4 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/179554", "https://data.iowa.gov/catalog/dataset/1029"]
+}

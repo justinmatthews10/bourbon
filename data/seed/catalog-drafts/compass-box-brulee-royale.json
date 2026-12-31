@@ -1,0 +1,12 @@
+{
+    "name": "Compass Box Brûlée Royale",
+    "brand": "Compass Box",
+    "distillery": "Compass Box",
+    "styles": ["scotch_blended"],
+    "proof": 98,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A limited malt blend named for the burnt sugar dessert. It is bottled at 98 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/171830", "https://data.iowa.gov/catalog/dataset/1029"]
+}

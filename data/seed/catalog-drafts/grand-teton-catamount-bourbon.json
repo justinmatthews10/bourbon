@@ -1,0 +1,12 @@
+{
+    "name": "Grand Teton Catamount Bourbon",
+    "brand": "Grand Teton",
+    "distillery": "Grand Teton Distillery",
+    "styles": ["straight_bourbon"],
+    "proof": 88,
+    "age": 5,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Bourbon from Driggs, Idaho, at the foot of the Teton mountains. It is 88 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

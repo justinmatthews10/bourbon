@@ -1,0 +1,12 @@
+{
+    "name": "Ardbeg BizarreBQ",
+    "brand": "Ardbeg",
+    "distillery": "Ardbeg",
+    "styles": ["scotch_single_malt"],
+    "proof": 101.8,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A heavily charred Ardbeg made with a barbecue chef. It is 101.8 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

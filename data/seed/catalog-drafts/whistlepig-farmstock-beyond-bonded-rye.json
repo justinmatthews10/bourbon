@@ -1,0 +1,12 @@
+{
+    "name": "WhistlePig FarmStock Beyond Bonded Rye",
+    "brand": "WhistlePig",
+    "distillery": "WhistlePig",
+    "styles": ["rye_whiskey", "bottled_in_bond"],
+    "proof": 100,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A bonded rye where the grain, the water and the oak all come from the Vermont farm. It is bottled at 100 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186277", "https://data.iowa.gov/catalog/dataset/1029"]
+}

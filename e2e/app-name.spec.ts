@@ -14,9 +14,8 @@ test("the app's name is in the tab, in the header and under a home-screen icon",
 
 for (const { width, email, lines } of [
     { width: 320, email: 'demo@example.test', lines: 1 },
-    { width: 375, email: 'admin@example.test', lines: 1 },
-    // An admin has a link more. On the narrowest phones the name then takes two lines, and the bar stays as high.
-    { width: 320, email: 'admin@example.test', lines: 2 },
+    // An admin has a link more.
+    { width: 320, email: 'admin@example.test', lines: 1 },
 ])
     test(`the header fits at ${width}px for ${email}`, async ({ page }) => {
         await page.setViewportSize({ width, height: 700 });

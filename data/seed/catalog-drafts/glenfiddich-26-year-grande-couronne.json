@@ -1,0 +1,12 @@
+{
+    "name": "Glenfiddich 26 Year Grande Couronne",
+    "brand": "Glenfiddich",
+    "distillery": "Glenfiddich",
+    "styles": ["scotch_single_malt"],
+    "proof": 87.6,
+    "age": 26,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A Glenfiddich finished in cognac casks, in a gold-crowned bottle. It is 87.6 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

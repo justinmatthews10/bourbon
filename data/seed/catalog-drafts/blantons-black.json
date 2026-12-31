@@ -1,0 +1,13 @@
+{
+    "name": "Blanton's Black",
+    "brand": "Blanton's",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon", "single_barrel"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A black-label Blanton's sold in Japan. It is bottled at 80 proof.",
+    "aliases": ["Blanton's Black Label"],
+    "sources": ["https://thewhiskeywash.com/whiskey-articles/blantons-explained-the-complete-guide-to-all-8-whiskeys/"]
+}

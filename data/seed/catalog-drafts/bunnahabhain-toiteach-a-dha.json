@@ -1,0 +1,12 @@
+{
+    "name": "Bunnahabhain Toiteach A Dhà",
+    "brand": "Bunnahabhain",
+    "distillery": "Bunnahabhain",
+    "styles": ["scotch_single_malt"],
+    "proof": 92.6,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The smoky Bunnahabhain. The name means smoky two. It is 92.6 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Chivas Regal XV",
+    "brand": "Chivas Regal",
+    "distillery": "Chivas Brothers",
+    "styles": ["scotch_blended"],
+    "proof": 80,
+    "age": 15,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A fifteen-year-old blend finished in cognac casks. It is 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

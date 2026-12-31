@@ -1,0 +1,12 @@
+{
+    "name": "Bird Dog 7 Year",
+    "brand": "Bird Dog",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon"],
+    "proof": 88,
+    "age": 7,
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A seven-year-old Kentucky bourbon from a brand better known for flavored whiskey. It is 88 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

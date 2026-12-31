@@ -1,0 +1,12 @@
+{
+    "name": "The Busker Single Malt",
+    "brand": "The Busker",
+    "distillery": "Royal Oak",
+    "styles": ["irish"],
+    "proof": 88.6,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A low-priced Irish single malt in a bright modern bottle. It is 88.6 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

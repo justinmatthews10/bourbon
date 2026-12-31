@@ -1,0 +1,12 @@
+{
+    "name": "Elijah Craig Barrel Proof Rye",
+    "brand": "Elijah Craig",
+    "distillery": "Heaven Hill",
+    "styles": ["straight_rye", "cask_strength"],
+    "proof": 108,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The rye version of Elijah Craig at the strength it comes out of the barrel. It is bottled at 108 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/185773", "https://data.iowa.gov/catalog/dataset/1029"]
+}

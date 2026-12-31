@@ -1,0 +1,12 @@
+{
+    "name": "Tullamore D.E.W. 14 Year",
+    "brand": "Tullamore D.E.W.",
+    "distillery": "Tullamore",
+    "styles": ["irish"],
+    "proof": 82.6,
+    "age": 14,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "An Irish single malt finished in four kinds of cask. It is 82.6 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

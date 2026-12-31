@@ -1,0 +1,12 @@
+{
+    "name": "The Macallan 25 Year Sherry Oak",
+    "brand": "The Macallan",
+    "distillery": "The Macallan",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": 25,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Twenty-five years in sherry-seasoned oak from Spain. It is bottled at 86 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/185360", "https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Glenmorangie Nectar d'Or",
+    "brand": "Glenmorangie",
+    "distillery": "Glenmorangie",
+    "styles": ["scotch_single_malt"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Finished in casks that held sweet French white wine. It is bottled at 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Sheep Dip",
+    "brand": "Sheep Dip",
+    "distillery": "Spencerfield",
+    "styles": ["scotch_blended"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A malt blend named for the code word farmers used to hide their homemade whisky. It is 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

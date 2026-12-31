@@ -1,0 +1,12 @@
+{
+    "name": "The Senator Barrel Proof Rye",
+    "brand": "The Senator",
+    "distillery": "sourced (MGP)",
+    "styles": ["rye_whiskey", "cask_strength"],
+    "proof": 122,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A strong rye with a politician's portrait on the label. It is 122 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Hard Truth Sweet Mash Bourbon",
+    "brand": "Hard Truth",
+    "distillery": "Hard Truth Distilling",
+    "styles": ["bourbon"],
+    "proof": 90,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Indiana bourbon made with a fresh mash every time rather than a sour one. It is bottled at 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

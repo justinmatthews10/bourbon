@@ -1,0 +1,12 @@
+{
+    "name": "Ole Smoky Tennessee Straight Bourbon",
+    "brand": "Ole Smoky",
+    "distillery": "Ole Smoky Distillery",
+    "styles": ["straight_bourbon"],
+    "proof": 92,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "The straight bourbon from the big moonshine company in Gatlinburg, Tennessee. It is 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

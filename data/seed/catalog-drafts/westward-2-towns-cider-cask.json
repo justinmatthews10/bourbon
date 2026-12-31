@@ -1,0 +1,12 @@
+{
+    "name": "Westward 2 Towns Cider Cask",
+    "brand": "Westward",
+    "distillery": "Westward",
+    "styles": ["american_single_malt"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Oregon single malt finished in barrels from the 2 Towns cider house. It is 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

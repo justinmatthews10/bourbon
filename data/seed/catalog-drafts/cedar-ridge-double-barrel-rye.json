@@ -1,0 +1,12 @@
+{
+    "name": "Cedar Ridge Double Barrel Rye",
+    "brand": "Cedar Ridge",
+    "distillery": "Cedar Ridge",
+    "styles": ["straight_rye"],
+    "proof": 105,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Iowa rye with a second rest in a new barrel. It is bottled at 105 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

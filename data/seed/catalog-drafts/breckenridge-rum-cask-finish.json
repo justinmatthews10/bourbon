@@ -1,0 +1,12 @@
+{
+    "name": "Breckenridge Rum Cask Finish",
+    "brand": "Breckenridge",
+    "distillery": "Breckenridge Distillery",
+    "styles": ["bourbon"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The Colorado bourbon finished in rum casks. It is bottled at 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

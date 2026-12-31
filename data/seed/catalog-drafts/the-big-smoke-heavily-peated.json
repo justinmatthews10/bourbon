@@ -1,0 +1,12 @@
+{
+    "name": "The Big Smoke Heavily Peated",
+    "brand": "Big Smoke",
+    "distillery": "Duncan Taylor",
+    "styles": ["scotch_blended"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The smokier, stronger Big Smoke. It is 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Basil Hayden Subtle Smoke",
+    "brand": "Basil Hayden",
+    "distillery": "Jim Beam",
+    "styles": ["bourbon"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Basil Hayden bourbon given a light touch of hickory smoke. It is 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

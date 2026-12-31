@@ -10,7 +10,7 @@ use crate::models::{Product, ShelfState, User};
 use crate::stash::shelf::{self, Chosen, TakenOff};
 use crate::stash::{NewBottles, as_typed, bottles, stoppers};
 
-const CHANGED: &str = "Your shelf changed after you opened that page, so nothing was changed. This is how it is now.";
+const CHANGED: &str = "Your stash changed after you opened that page, so nothing was changed. This is how it is now.";
 
 #[laravel::query]
 pub struct Start {
@@ -176,10 +176,10 @@ pub async fn destroy(
     };
     let status = match outcome {
         TakenOff::Gone if page.shown == Some(ShelfState::Wishlist) => format!("{} is off your wishlist.", product.name),
-        TakenOff::Gone => format!("{} is off your shelf.", product.name),
+        TakenOff::Gone => format!("{} is out of your stash.", product.name),
         TakenOff::NowTasted => format!("{} is off your wishlist, and under Tasted now.", product.name),
         TakenOff::HasHistory => format!(
-            "{} still has bottles or tastings. Remove those first, then you can take it off your shelf.",
+            "{} still has bottles or tastings. Remove those first, then you can take it out of your stash.",
             product.name
         ),
         TakenOff::Changed if was_merged(&product).await? => return nothing_changed(id).await,

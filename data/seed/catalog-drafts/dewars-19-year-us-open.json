@@ -1,0 +1,14 @@
+{
+    "name": "Dewar's 19 Year U.S. Open",
+    "brand": "Dewar's",
+    "distillery": "John Dewar & Sons",
+    "styles": ["scotch_blended"],
+    "proof": 86,
+    "age": 19,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A yearly golf bottle for the U.S. Open, finished in a different cask each time. It is 86 proof.",
+    "aliases": ["Dewar's The Champions Edition"],
+    "releases": [{ "kind": "year", "label": "2025" }],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/171215", "https://data.iowa.gov/catalog/dataset/1029"]
+}

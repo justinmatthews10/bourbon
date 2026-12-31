@@ -1,0 +1,17 @@
+{
+    "name": "Bardstown Bourbon Discovery Series",
+    "brand": "Bardstown Bourbon Company",
+    "distillery": "Bardstown Bourbon Company",
+    "styles": ["american_whiskey"],
+    "proof": 112.8,
+    "age": 7,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Blends that mix Bardstown's own whiskey with older barrels from elsewhere, with every part printed on the label. The proof differs between releases.",
+    "aliases": ["Bardstown Discovery"],
+    "releases": [
+        { "kind": "batch", "label": "No. 10", "proof": 114 },
+        { "kind": "year", "label": "2026" }
+    ],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/185134", "https://data.iowa.gov/catalog/dataset/1029"]
+}

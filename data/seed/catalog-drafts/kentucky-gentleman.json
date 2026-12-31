@@ -1,0 +1,12 @@
+{
+    "name": "Kentucky Gentleman",
+    "brand": "Kentucky Gentleman",
+    "distillery": "Barton 1792 Distillery",
+    "styles": ["american_whiskey"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A bottom-shelf Kentucky whiskey that has been around for decades. It is bottled at 80 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/176434"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Jack Daniel's American Single Malt Oloroso Sherry",
+    "brand": "Jack Daniel's",
+    "distillery": "Jack Daniel's",
+    "styles": ["american_single_malt"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A Jack Daniel's made only from malted barley and finished in oloroso sherry casks. It is bottled at 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

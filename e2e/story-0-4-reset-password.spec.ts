@@ -2,7 +2,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
 
-import { collectConsoleErrors, expectAccessible, newAccount, signUp } from './support';
+import { collectConsoleErrors, expectAccessible, logOut, newAccount, signUp } from './support';
 
 const logs = path.join(import.meta.dirname, '../storage/logs');
 
@@ -24,7 +24,7 @@ test('story 0.4: forget a password, choose a new one and log in with it', async 
     const account = newAccount();
     const newPassword = newAccount().password;
     await signUp(page, account);
-    await page.getByTestId('logout').click();
+    await logOut(page);
     await expect(page.getByTestId('welcome')).toBeVisible();
 
     await page.goto('/login');

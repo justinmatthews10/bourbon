@@ -1,0 +1,12 @@
+{
+    "name": "Calvert Extra",
+    "brand": "Calvert",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["american_whiskey"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A cheap American blend that was a big name in the 1940s. It is bottled at 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

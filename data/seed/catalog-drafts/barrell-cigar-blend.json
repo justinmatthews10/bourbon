@@ -1,0 +1,13 @@
+{
+    "name": "Barrell Cigar Blend",
+    "brand": "Barrell Craft Spirits",
+    "distillery": "sourced (several distilleries)",
+    "styles": ["bourbon", "cask_strength"],
+    "proof": 111.2,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A cask strength blend made to drink with a cigar. It is bottled at 111.2 proof.",
+    "aliases": ["Barrell Bourbon Cigar Blend"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/187576", "https://data.iowa.gov/catalog/dataset/1029"]
+}

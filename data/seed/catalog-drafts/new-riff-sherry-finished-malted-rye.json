@@ -1,0 +1,12 @@
+{
+    "name": "New Riff Sherry Finished Malted Rye",
+    "brand": "New Riff",
+    "distillery": "New Riff Distilling",
+    "styles": ["straight_rye", "cask_strength"],
+    "proof": 117.3,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Rye made only from malted rye grain and finished in sherry casks. It is bottled at 117.3 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/182940", "https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Old Ezra 7 Year Rye",
+    "brand": "Ezra Brooks",
+    "distillery": "Lux Row",
+    "styles": ["straight_rye", "cask_strength"],
+    "proof": 114,
+    "age": 7,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The rye partner to the popular Old Ezra 7 Year bourbon. It is bottled at 114 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Journeyman Featherbone Bourbon",
+    "brand": "Journeyman",
+    "distillery": "Journeyman Distillery",
+    "styles": ["bourbon"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Organic bourbon from an old corset factory in Three Oaks, Michigan. It is bottled at 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

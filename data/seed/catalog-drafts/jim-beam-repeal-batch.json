@@ -1,0 +1,12 @@
+{
+    "name": "Jim Beam Repeal Batch",
+    "brand": "Jim Beam",
+    "distillery": "Jim Beam",
+    "styles": ["straight_bourbon"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "An unfiltered Beam from 2018 with a throwback label for the anniversary of the end of Prohibition. It is bottled at 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

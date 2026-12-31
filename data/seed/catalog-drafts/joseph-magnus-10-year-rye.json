@@ -1,0 +1,12 @@
+{
+    "name": "Joseph Magnus 10 Year Rye",
+    "brand": "Joseph Magnus",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["rye_whiskey"],
+    "proof": 116,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A ten-year-old rye under a brand revived by the original owner's great-grandson. It is 116 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

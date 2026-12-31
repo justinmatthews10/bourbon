@@ -1,0 +1,12 @@
+{
+    "name": "Teacher's Highland Cream",
+    "brand": "Teacher's",
+    "distillery": "Ardmore",
+    "styles": ["scotch_blended"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A cheap blend with more malt and smoke than its rivals. It is 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

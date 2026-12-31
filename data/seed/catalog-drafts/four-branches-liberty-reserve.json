@@ -1,0 +1,13 @@
+{
+    "name": "Four Branches Liberty Reserve",
+    "brand": "Four Branches",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A bottle for the 250th birthday of the United States from a veteran-owned brand. It is bottled at 100 proof.",
+    "releases": [{ "kind": "year", "label": "2026" }],
+    "sources": ["https://whiskyadvocate.com/americas-250-anniversary-commemorative-whiskeys"]
+}

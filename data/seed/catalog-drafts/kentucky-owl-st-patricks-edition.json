@@ -1,0 +1,12 @@
+{
+    "name": "Kentucky Owl St. Patrick's Edition",
+    "brand": "Kentucky Owl",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Kentucky bourbon blended by Louise McGuane, who bottles Irish whiskey for a living. It is bottled at 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

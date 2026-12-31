@@ -1,0 +1,12 @@
+{
+    "name": "McCormick Blended Whiskey",
+    "brand": "McCormick",
+    "distillery": "McCormick Distilling",
+    "styles": ["american_whiskey"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A bottom-shelf blend from Weston, Missouri. It is 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

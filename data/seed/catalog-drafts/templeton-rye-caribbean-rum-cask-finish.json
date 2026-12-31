@@ -1,0 +1,12 @@
+{
+    "name": "Templeton Rye Caribbean Rum Cask Finish",
+    "brand": "Templeton",
+    "distillery": "Templeton",
+    "styles": ["straight_rye"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Templeton rye finished in rum casks. It is bottled at 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

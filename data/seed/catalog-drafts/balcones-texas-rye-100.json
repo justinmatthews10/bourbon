@@ -1,0 +1,12 @@
+{
+    "name": "Balcones Texas Rye 100",
+    "brand": "Balcones",
+    "distillery": "Balcones",
+    "styles": ["rye_whiskey"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A dark Texas rye made with roasted grains. It is 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

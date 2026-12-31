@@ -1,0 +1,13 @@
+{
+    "name": "Bardstown Bourbon Collaborative Series Silver Oak",
+    "brand": "Bardstown Bourbon Company",
+    "distillery": "Bardstown Bourbon Company",
+    "styles": ["bourbon"],
+    "proof": 108,
+    "age": 14,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Bourbon finished in cabernet barrels from the Silver Oak winery. It is 108 proof.",
+    "aliases": ["Bardstown Silver Oak"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

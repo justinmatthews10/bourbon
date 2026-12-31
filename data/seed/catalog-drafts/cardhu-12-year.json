@@ -1,0 +1,12 @@
+{
+    "name": "Cardhu 12 Year",
+    "brand": "Cardhu",
+    "distillery": "Cardhu",
+    "styles": ["scotch_single_malt"],
+    "proof": 80,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A light Speyside malt that is the heart of many Johnnie Walker blends. It is bottled at 80 proof.",
+    "sources": ["https://distiller.com/spirits/cardhu-12-year-old"]
+}

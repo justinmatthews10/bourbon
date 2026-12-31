@@ -1,0 +1,23 @@
+{
+    "name": "Jack Daniel's McLaren Edition",
+    "brand": "Jack Daniel's",
+    "distillery": "Jack Daniel's",
+    "styles": ["tennessee"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A one-liter bottle made with the McLaren Formula 1 team and redesigned each season. The proof differs between releases.",
+    "aliases": ["Jack Daniel's McLaren", "Jack Daniel's Formula 1"],
+    "releases": [
+        { "kind": "year", "label": "2023" },
+        { "kind": "year", "label": "2024" },
+        { "kind": "year", "label": "2025", "proof": 80 },
+        { "kind": "year", "label": "2026" }
+    ],
+    "sources": [
+        "https://data.iowa.gov/catalog/dataset/1029",
+        "https://www.jackdaniels.com/whiskey/jack-daniels-mclaren-2025",
+        "https://www.jackdaniels.com/whiskey/jack-daniels-mclaren-2026"
+    ]
+}

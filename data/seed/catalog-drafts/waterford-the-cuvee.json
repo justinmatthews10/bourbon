@@ -1,0 +1,12 @@
+{
+    "name": "Waterford The Cuvée",
+    "brand": "Waterford",
+    "distillery": "Waterford",
+    "styles": ["irish"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A single malt that blends barley from many separate farms. It is 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

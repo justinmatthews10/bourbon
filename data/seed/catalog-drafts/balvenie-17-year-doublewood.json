@@ -1,0 +1,12 @@
+{
+    "name": "Balvenie 17 Year DoubleWood",
+    "brand": "Balvenie",
+    "distillery": "Balvenie",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": 17,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The older version of the DoubleWood, moved from bourbon to sherry casks. It is bottled at 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Tom's Town Double Oaked Bourbon",
+    "brand": "Tom's Town",
+    "distillery": "Tom's Town Distilling",
+    "styles": ["bourbon"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Kansas City bourbon named for the political boss Tom Pendergast. It is 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

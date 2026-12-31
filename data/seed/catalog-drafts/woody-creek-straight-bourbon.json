@@ -1,0 +1,12 @@
+{
+    "name": "Woody Creek Straight Bourbon",
+    "brand": "Woody Creek",
+    "distillery": "Woody Creek Distillers",
+    "styles": ["straight_bourbon"],
+    "proof": 90,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Colorado bourbon from near Aspen, with the actor William H. Macy as its face. It is bottled at 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

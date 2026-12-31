@@ -1,0 +1,12 @@
+{
+    "name": "Punchers Chance The Undisputed",
+    "brand": "Punchers Chance",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["bourbon"],
+    "proof": 108,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A stronger boxing-themed bourbon. It is 108 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Balvenie 15 Year Sherry Cask",
+    "brand": "Balvenie",
+    "distillery": "Balvenie",
+    "styles": ["scotch_single_malt"],
+    "proof": 95.6,
+    "age": 15,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A single barrel Balvenie aged only in sherry casks. It is bottled at 95.6 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

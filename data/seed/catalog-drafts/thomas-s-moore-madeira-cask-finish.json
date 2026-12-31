@@ -1,0 +1,12 @@
+{
+    "name": "Thomas S. Moore Madeira Cask Finish",
+    "brand": "Thomas S. Moore",
+    "distillery": "Barton 1792 Distillery",
+    "styles": ["straight_bourbon"],
+    "proof": 96,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Kentucky bourbon with a long second aging in Madeira wine casks. It is 96 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

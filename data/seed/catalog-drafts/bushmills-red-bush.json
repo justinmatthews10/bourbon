@@ -1,0 +1,12 @@
+{
+    "name": "Bushmills Red Bush",
+    "brand": "Bushmills",
+    "distillery": "Bushmills",
+    "styles": ["irish"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "An Irish whiskey aged only in bourbon barrels, made with bourbon drinkers in mind. It is 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

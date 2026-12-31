@@ -1,0 +1,12 @@
+{
+    "name": "Redbreast PX Edition",
+    "brand": "Redbreast",
+    "distillery": "Midleton",
+    "styles": ["irish"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Redbreast finished in sweet Pedro Ximénez sherry casks, from the Iberian Series. It is bottled at 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Pōkeno Origin",
+    "brand": "Pōkeno",
+    "distillery": "Pōkeno",
+    "styles": ["world_whisky"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A New Zealand single malt made with local barley and volcanic spring water. It is bottled at 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

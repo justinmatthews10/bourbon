@@ -26,6 +26,10 @@ Seven jobs users hire the app for (numbers 4 and 5 are reserved for the parked m
 - **0.4 Reset password** by email (sent through Resend).
   - AC: the reset link works once and expires within 1 hour.
   - AC: the "check your email" response is the same whether or not the email has an account.
+- **0.5 Light or dark** (the user, 2026-12-31)
+  - AC: the profile page has Same as device, Light and Dark. A tap changes the page at once, with nothing to save.
+  - AC: the choice wins over the device's setting on every page, logged out too, and is still there on the next visit. The other colors never flash first.
+  - AC: it's kept on this device only. Until someone chooses, the device decides, as before.
 
 ---
 
@@ -56,6 +60,7 @@ Seven jobs users hire the app for (numbers 4 and 5 are reserved for the parked m
 - **2.1 Search the catalog and add** as Owned / Tasted / Wishlist.
   - AC: a known bourbon can be found and added as Owned in 3 taps after search.
   - AC: each result shows the stock image, proof and age.
+  - AC: "Add bottle" and "Add to wishlist" on the stash open the catalog with what to do there ("Find your whiskey first, then tap Add."), and that choice is made already in the form.
 - **2.2 Pick a release** (batch, year, store/barrel pick) when the product has them; optional.
   - AC: adding without choosing a release works.
 - **2.3 Owned details**: price, store, purchase date (all optional), and "How many?" (default 1).
@@ -65,6 +70,7 @@ Seven jobs users hire the app for (numbers 4 and 5 are reserved for the parked m
   - AC: moving keeps existing ratings.
 - **2.5 Add a missing bourbon**: name, brand, distillery, proof, age, optional photo.
   - AC: it appears on my shelf immediately, marked "pending review" in the catalog; other users don't see it until approved (they get 404 on its page and it never shows in their search).
+  - AC: right after sending it, the page asks whether I have a bottle of it, and takes me to the form to add one.
 - **2.6 Optional personal photo** of my bottle.
   - AC: shows on my shelf only; others still see the stock image.
   - AC: location data (EXIF/GPS) is stripped before upload, and the stored file has none.
@@ -94,6 +100,14 @@ Seven jobs users hire the app for (numbers 4 and 5 are reserved for the parked m
   - AC: every whiskey in the catalog's drafts has a look, the same in the grid, the lists, the search and its own page. Bottles that differ within a brand differ here too.
   - AC: a brand nobody has drawn, such as one I just added, keeps the plain bottle in its style's color.
   - AC: the name is in our own lettering, with no logo or label art, and the page says it's our drawing.
+
+- **2.11 Sort and filter the catalog**: find a kind of whiskey without knowing its name (`decisions.md` O).
+  - AC: I can filter by type, style, rarity, price range, proof and whether it's in my stash (owned, tasted or on my wishlist). Filters combine with each other and with a search, and each choice counts at once.
+  - AC: I can sort by name (default), rarity (Legendary first), proof (highest first), age (oldest first) and price range (lowest first). Ties go by name, and what isn't known goes last.
+  - AC: a new search starts with the best match. I can then choose another order for it.
+  - AC: the page says how many are left and which filters are on, with one tap to clear them. With nothing left, that comes before adding a missing whiskey.
+  - AC: it's all in the address, so Back, reload and bookmarks keep it. A choice goes back to page 1, and turning the page keeps the choices.
+  - AC: no filter or order shows a whiskey that isn't approved to anyone but its sender.
 
 **Later**: barcode scan, CSV import. A stopper without its bottle.
 
@@ -151,7 +165,7 @@ One page, **Analytics**, built only from data the app already has (rules in `dec
   - Question: *what's on my shelf, and what did it cost?*
   - Query: `count(*) filter (where status = …)`, `sum(price) filter (where status in ('sealed','open'))`, `avg(price / (size_ml / 44.36)) filter (where status = 'open' and price is not null)` from `bottles where user_id = $me`.
   - Form: KPI row of stat tiles (not a chart).
-  - AC: Given 2 Sealed bottles at $40 and $60, 1 Open at $30 and 1 Sealed with no price, when I open Analytics, then "Paid for what's on your shelf" shows $130 and "not counted: 1 bottle".
+  - AC: Given 2 Sealed bottles at $40 and $60, 1 Open at $30 and 1 Sealed with no price, when I open Analytics, then "Paid for what's in your stash" shows $130 and "not counted: 1 bottle".
   - AC: Given an Open 750 ml bottle at $50, then cost per pour shows $2.96.
   - Minimum: 1 bottle. Empty state: "Add a bottle to see your collection summary."
 - **7.2 Spending by month**: removed by the user on 2026-12-30.
@@ -226,7 +240,7 @@ One page, **Analytics**, built only from data the app already has (rules in `dec
   - AC (ownership): only I see my own values and this total. Friends, strangers and admins never do.
   - AC: a whiskey I suggested has no store price until it's approved.
   - AC: an admin can change a whiskey's store price on its page. Loading a list never overwrites that.
-  - Empty states: with nothing on the shelf, "Nothing on your shelf now". With no price for any bottle, "None of your bottles has a store price yet. You can add your own value to a bottle."
+  - Empty states: with nothing on the shelf, "Nothing in your stash now". With no price for any bottle, "None of your bottles has a store price yet. You can add your own value to a bottle."
 
 **Later**: compare my flavor profile with my low-rated tastings.
 
@@ -271,7 +285,7 @@ Friends only: nobody sees anything of mine until we both agreed (rules in `decis
   - AC: with the stash or wishlist switched off, its tabs and counts are gone, and the page says that they keep it private.
 - **8.5 Friends feed**
   - AC: Friends shows what friends did in the last 90 days, newest first: rated a whiskey, added bottles, added to the wishlist. My own things aren't in it.
-  - AC: everything one friend adds on one day (UTC) is one line: "Sam added 24 bottles", which opens to the whiskeys.
+  - AC: everything one friend adds on one day (where I am, by my browser's time zone) is one line: "Sam added 24 bottles", which opens to the whiskeys.
   - AC: a first bottle of something that was on their wishlist reads "Sam found Blanton's", only while their wishlist is shared.
   - AC: news is placed by when it was entered. A tasting from another day also shows its own date.
   - AC: changing something changes its line where it stands. Removing or undoing it removes the line.
@@ -294,7 +308,7 @@ Friends only: nobody sees anything of mine until we both agreed (rules in `decis
   - AC: without a username, Friends still asks for one first, and a share link still works as in 8.1 and 8.2.
   - AC: the preview shows my own page as a friend sees it by the switches of now, says so on top, and changes nothing.
 - **8.10 A friend's stash** (`/friends/{friend}`)
-  - AC: the top is small: back, name, "@username · 14 owned · 4 tasted", a menu with Remove and Block that both ask first, and the tabs Stash, Stats and "You and Robin". The first bottle starts at most 30px lower than on my own stash at 390px.
+  - AC: the top is small: back, name, "@username · 14 owned · 4 tasted", a menu with Remove and Block that both ask first, and the tabs Stash, Stats and "You and Robin". The first bottle starts at most 440px from the top at 390px. (Until 2026-12-31: at most 30px lower than on my own stash, which starts higher since then.)
   - AC: a bottle on my wishlist has a bookmark and one I own a tick, also in words.
   - AC: "You want", "New to you" and "Both own" narrow the list. Each shows how many it leaves with the tab, search and other filters of now, and stays in the address. One that can't apply isn't there. They replace "In common".
   - AC: the details show their bottles, stars, flavors and, if shared, their note, then what I have of it, with "Add to your wishlist" when it isn't on my shelf. That stays on their page, in the same place. The list shows both ratings.

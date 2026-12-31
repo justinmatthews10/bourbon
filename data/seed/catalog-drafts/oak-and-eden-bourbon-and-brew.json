@@ -1,0 +1,12 @@
+{
+    "name": "Oak & Eden Bourbon & Brew",
+    "brand": "Oak & Eden",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["bourbon"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Bourbon with a twisted stick of coffee-soaked oak inside the bottle. It is bottled at 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

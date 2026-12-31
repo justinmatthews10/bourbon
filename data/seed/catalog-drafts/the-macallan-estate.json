@@ -1,0 +1,13 @@
+{
+    "name": "The Macallan Estate",
+    "brand": "The Macallan",
+    "distillery": "The Macallan",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Made in part from barley grown on Macallan's own land. It is bottled at 86 proof.",
+    "aliases": ["Macallan Estate Reserve"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

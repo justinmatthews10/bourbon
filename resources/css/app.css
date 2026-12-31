@@ -11,7 +11,17 @@
 @source not '../../storage';
 @source not '../../target';
 
-@custom-variant dark (&:where(.dark, .dark *));
+/* Dark by choice (.dark on the page), or by the device if nothing was chosen. */
+@custom-variant dark {
+    &:where(.dark, .dark *) {
+        @slot;
+    }
+    @media (prefers-color-scheme: dark) {
+        &:where(:root:not(.light, .dark) *) {
+            @slot;
+        }
+    }
+}
 
 /* Design tokens: docs/product/design.md section 4. Change them there first. */
 :root {
@@ -34,7 +44,7 @@
     --r-uncommon: oklch(0.5 0.14 150);
     --r-rare: oklch(0.42 0.16 260);
     --r-epic: oklch(0.5 0.2 320);
-    --r-legendary: oklch(0.55 0.14 60);
+    --r-legendary: oklch(0.48 0.12 55);
 
     /* The drawn bottle, the same in light and dark but for its edge. The band shows the style, which is always written out too. */
     /* Around the bottle, so a white cap shows on a light slot and a black one on a dark slot. */

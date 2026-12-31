@@ -1,0 +1,12 @@
+{
+    "name": "Ducks Unlimited Ceramic Edition",
+    "brand": "Ducks Unlimited",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["bourbon"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A ceramic bottle made for the duck conservation group. It is bottled at 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

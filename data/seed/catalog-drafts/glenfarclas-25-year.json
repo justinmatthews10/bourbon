@@ -1,0 +1,12 @@
+{
+    "name": "Glenfarclas 25 Year",
+    "brand": "Glenfarclas",
+    "distillery": "Glenfarclas",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": 25,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Twenty-five years in sherry casks at a family-owned Speyside distillery. It is bottled at 86 proof.",
+    "sources": ["https://www.thewhiskyexchange.com/p/2072"]
+}

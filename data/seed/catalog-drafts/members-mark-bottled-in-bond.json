@@ -1,0 +1,12 @@
+{
+    "name": "Member's Mark Bottled in Bond",
+    "brand": "Member's Mark",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["bourbon", "bottled_in_bond"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "The bonded store bourbon at Sam's Club. It is bottled at 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

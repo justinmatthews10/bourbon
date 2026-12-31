@@ -1,0 +1,12 @@
+{
+    "name": "Old Elk Sherry Cask Finish",
+    "brand": "Old Elk",
+    "distillery": "Old Elk Distillery",
+    "styles": ["straight_bourbon"],
+    "proof": 108,
+    "age": 5,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Bourbon finished in sherry casks. It is bottled at 108 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

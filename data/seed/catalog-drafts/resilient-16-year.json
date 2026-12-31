@@ -1,0 +1,12 @@
+{
+    "name": "Resilient 16 Year",
+    "brand": "Resilient",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["bourbon"],
+    "proof": 107,
+    "age": 16,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "An old bourbon at a fair price for its age. It is bottled at 107 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

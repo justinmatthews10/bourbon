@@ -1,0 +1,12 @@
+{
+    "name": "Member's Mark Single Barrel",
+    "brand": "Member's Mark",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["bourbon", "single_barrel"],
+    "proof": 110,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "The strongest of the store bourbons at Sam's Club. It is bottled at 110 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

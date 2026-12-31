@@ -1,0 +1,12 @@
+{
+    "name": "Fox & Oden Double Oaked",
+    "brand": "Fox & Oden",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["straight_bourbon"],
+    "proof": 99,
+    "age": 8,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The Michigan company's bourbon with a second barrel. It is bottled at 99 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

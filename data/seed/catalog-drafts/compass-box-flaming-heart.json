@@ -1,0 +1,13 @@
+{
+    "name": "Compass Box Flaming Heart",
+    "brand": "Compass Box",
+    "distillery": "Compass Box",
+    "styles": ["scotch_blended"],
+    "proof": 97.8,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A smoky limited blend that returns every few years with new artwork. It is bottled at 97.8 proof.",
+    "releases": [{ "kind": "year", "label": "2025" }],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

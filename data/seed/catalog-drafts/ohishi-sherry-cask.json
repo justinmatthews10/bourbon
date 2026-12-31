@@ -1,0 +1,12 @@
+{
+    "name": "Ohishi Sherry Cask",
+    "brand": "Ohishi",
+    "distillery": "Ohishi",
+    "styles": ["japanese"],
+    "proof": 85,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A whisky made from rice on the island of Kyushu and aged in sherry casks. It is 85 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

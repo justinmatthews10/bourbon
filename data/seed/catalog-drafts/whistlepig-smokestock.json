@@ -1,0 +1,12 @@
+{
+    "name": "WhistlePig SmokeStock",
+    "brand": "WhistlePig",
+    "distillery": "WhistlePig",
+    "styles": ["american_whiskey"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A smoky whiskey in the Stock series. It is bottled at 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

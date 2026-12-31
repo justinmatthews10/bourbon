@@ -1,0 +1,12 @@
+{
+    "name": "Bib & Tucker 10 Year",
+    "brand": "Bib & Tucker",
+    "distillery": "sourced (Tennessee)",
+    "styles": ["straight_bourbon"],
+    "proof": 92,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The older Bib & Tucker, in the same embossed bottle shaped like an antique. It is 92 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186090", "https://data.iowa.gov/catalog/dataset/1029"]
+}

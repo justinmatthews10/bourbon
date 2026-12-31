@@ -1,0 +1,12 @@
+{
+    "name": "Ardbeg Fermutation",
+    "brand": "Ardbeg",
+    "distillery": "Ardbeg",
+    "styles": ["scotch_single_malt"],
+    "proof": 98.8,
+    "age": 13,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Made in 2007 when a broken boiler forced the distillery to leave its mash fermenting for three weeks. It is 98.8 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

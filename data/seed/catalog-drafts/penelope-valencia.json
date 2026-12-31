@@ -1,0 +1,13 @@
+{
+    "name": "Penelope Valencia",
+    "brand": "Penelope",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_bourbon"],
+    "proof": 95,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A Cooper Series bourbon finished in Spanish vermouth and orange wine casks. It is 95 proof.",
+    "aliases": ["Penelope Cooper Series Valencia"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

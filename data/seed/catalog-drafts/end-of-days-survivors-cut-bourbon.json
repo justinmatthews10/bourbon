@@ -1,0 +1,12 @@
+{
+    "name": "End of Days Survivor's Cut Bourbon",
+    "brand": "End of Days",
+    "distillery": "End of Days Distillery",
+    "styles": ["bourbon"],
+    "proof": 93,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Bourbon from Wilmington, North Carolina. It is bottled at 93 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

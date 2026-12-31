@@ -1,0 +1,12 @@
+{
+    "name": "Tamdhu Cigar Malt",
+    "brand": "Tamdhu",
+    "distillery": "Tamdhu",
+    "styles": ["scotch_single_malt"],
+    "proof": 107.6,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A strong sherried malt meant to be sipped with a cigar. It is bottled at 107.6 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Kilbeggan Single Pot Still",
+    "brand": "Kilbeggan",
+    "distillery": "Kilbeggan",
+    "styles": ["irish"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A pot still whiskey that adds a little oat to the usual barley. It is 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -24,7 +24,6 @@ Known open items the user accepted, so nothing gets forgotten. Delete a line whe
 - [ ] Saving a form after the session ended goes to the login page without saying why. (UX-7)
 - [ ] A reset form left open while another tab logs in: a typing mistake there can lead to another page without a message. Nothing changes. (BUG-5)
 - [ ] Saving an empty name from an old tab doesn't mention that the account changed. Nothing changes. (BUG-6)
-- [ ] On a 320px phone, the admin header is 30px too wide while "Logging out…" shows. (UX-19)
 - [ ] Saving your name twice in a row gives no second confirmation. (QA-10)
 - [ ] `tests/password_reset.rs` is over the 400-line guide. (STD-15)
 - [ ] The name and email rules are written out in more than one form. (STD-9)
@@ -59,9 +58,9 @@ app (SEC-2): one always stayed, and both went once the lock was taken out.
 - **Watch:** the typed-address test in `e2e/story-0-1-back-other-person.spec.ts` failed once in WebKit (a heading wasn't found) and then passed over 100 repeats. No cause found.
 
 - [ ] On a small phone, the tab bar partly covers a button at some scroll positions. A short scroll shows it, and what has keyboard focus is never covered. (UX-9)
-- [ ] A few functions are over the size guide of about 60 lines: `Actions` in `bottle-row.tsx`, `ConfirmRemove`, `usePhotoUpload`, `StashFilters`, `ShelfIndex` and `BottlesEdit`. (STD-9)
-- [ ] Leaving a half-filled bottle or rating form asks first (`resources/js/lib/ask-before-leaving.ts`): by a link, Back, reloading or closing the tab. Three ways out still don't ask:
-  "Log out", Cancel on a new rating, and Back inside the app in a browser that can't tell where Back came from (mostly ones from before 2026). Try Back and the swipe on a real iPhone.
+- [ ] A few functions are over the size guide of about 60 lines: `Actions` in `bottle-row.tsx`, `ConfirmRemove`, `usePhotoUpload`, `ShelfIndex` and `BottlesEdit`. (STD-9)
+- [ ] Leaving a half-filled bottle or rating form asks first (`resources/js/lib/ask-before-leaving.ts`): by a link, Back, reloading or closing the tab. Two ways out still don't ask:
+  Cancel on a new rating, and Back inside the app in a browser that can't tell where Back came from (mostly ones from before 2026). Try Back and the swipe on a real iPhone.
 - [ ] Each of the 44 files in `tests/` builds its own copy of the app (about 150 MB each), which filled GitHub's disk on 2026-12-27. `check.yml` now
   makes room first. Building them as one test program would save the space and time, here and on GitHub.
 - [ ] **Turn the browser tests back on in GitHub** (`gh variable set BROWSER_TESTS -b on`). Paused by the user on 2026-12-27 because they took over 20
@@ -87,7 +86,6 @@ app (SEC-2): one always stayed, and both went once the lock was taken out.
 - [ ] The proof ranges are typed twice in `src/analytics/proof.rs`, and the minimums of the charts have three different names. (STD-5)
 - [ ] Rarity mix shows the pips below the word, and its table only the word. Elsewhere they're beside it. (stats update, UX-5)
 - [ ] Someone with 3 or more bottles, all without a rarity or style, still reads "Add 3 bottles". The note says why. (stats update, BUG-1)
-- [ ] The stats say both "shelf" and "stash", and so do other pages. Pick one. (stats update, UX-7)
 - [ ] The order of the rarities is in `src/analytics/rarities.rs` and in `resources/js/components/rarity.tsx`. (stats update, STD-5)
 - [ ] `on_shelf` counts bottles in `buy_again.rs` and whiskeys in `not_tried.rs`. (stats update, STD-7)
 - [ ] The names of the tests in `e2e/analytics-page.spec.ts` don't follow the `story_<id>_<slug>` pattern. (stats update, STD-9)
@@ -106,9 +104,15 @@ app (SEC-2): one always stayed, and both went once the lock was taken out.
 - [ ] "Keeps their stash private" and stars with their number are written out on each page of a friend. (STD-6, STD-7)
 - [ ] On "What friends see", saving a new username or unblocking someone drops a switch that was changed and not saved, without asking. So does opening the preview for someone without a username, with what they typed. (UX-7)
 - [ ] Whoever asked someone and later finds that person's new username in search sees that they asked them before. It was like this before Phase 10, and it doesn't tell what the answer was. (SEC-4, QA-7) The user decides: does search treat a new name as not asked yet?
-- [ ] "Today" and "Yesterday" in the news go by the server's day (UTC), so in the evening in the US they can be a day ahead.
 - [ ] After a tap on "Add to your wishlist" on the page of someone who isn't a friend anymore, nothing says that the whiskey was saved. (BUG-2, QA-6)
+- [ ] Someone who came from "Add to wishlist" and opens a whiskey's page, or sends a missing one, is offered "Add bottle" first. "Add to wishlist" is beside it. (small improvements, UX-2)
 - [ ] Lighthouse isn't installed, although `harness.md` lists it. Install it, or take it out of the checks of the UX reviewer.
+
+## Story 2.11 (sorting and filtering the catalog)
+- [ ] After a filter and then a search, Back goes to the list from before the filter: a search takes the place of the step before it, as in the stash. (QA-3)
+- [ ] With the arrow keys in a closed menu, each option passed is a step for Back in Chrome, as in the stash. (UX-3)
+- [ ] After a search that finds nothing, "Show all whiskeys" leaves the keyboard at the top of the page. (UX-2)
+- [ ] `lib/catalog.ts` has a second `useWanted`, simpler than the one in `lib/stash-wanted.ts`, and its own `countFilters`. (STD-4)
 
 ## For later phases
 Deleting an account happens in one place: `src/actions/accounts.rs`. Anything new that belongs to a person is deleted there.

@@ -1,0 +1,12 @@
+{
+    "name": "Penelope Estate Collection 10 Year",
+    "brand": "Penelope",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_bourbon", "single_barrel"],
+    "proof": 107,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Older single barrel bourbon in Penelope's top line. It is 107 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/181222", "https://data.iowa.gov/catalog/dataset/1029"]
+}

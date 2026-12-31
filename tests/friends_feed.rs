@@ -16,6 +16,7 @@ use laravel::prelude::*;
 use laravel::testing::prelude::*;
 use laravel::time::Timestamp;
 use laravel::time::civil::{Date, date};
+use laravel::time::tz::TimeZone;
 use serde_json::{Value, json};
 
 use common::friends::{befriend, share};
@@ -60,7 +61,9 @@ fn several(count: u8) -> NewBottles {
 }
 
 async fn feed_of(me: &User, page: u64) -> laravel::Result<Value> {
-    Ok(serde_json::to_value(feed::page(me, &friends(me).await?, page).await?)?)
+    Ok(serde_json::to_value(
+        feed::page(me, &friends(me).await?, page, &TimeZone::UTC).await?,
+    )?)
 }
 
 /// The lines of a page as short sentences.
@@ -417,7 +420,7 @@ async fn story_8_5_dot_until_opened(app: Application) -> laravel::Result<()> {
         .assert_inertia()
         .equals("friends_news", false);
     assert!(!dot(&app, &me).await);
-    assert!(!feed::any_new(&me).await?);
+    assert!(!feed::any_new(&me, &TimeZone::UTC).await?);
     // My own bottle is news to a friend, who hasn't opened it.
     assert!(dot(&app, &kim).await);
 
@@ -489,7 +492,9 @@ async fn story_8_5_many_friends_take_no_more_queries(app: Application) -> larave
 
 /// What `/friends` gets of it.
 async fn latest(me: &User) -> laravel::Result<Value> {
-    Ok(serde_json::to_value(feed::latest(me, &friends(me).await?).await?)?)
+    Ok(serde_json::to_value(
+        feed::latest(me, &friends(me).await?, &TimeZone::UTC).await?,
+    )?)
 }
 
 #[laravel::test]
@@ -835,5 +840,101 @@ async fn story_8_13_many_friends_take_no_more_queries(app: Application) -> larav
     }
     assert!(counts[0] > 0);
     assert_eq!(counts[0], counts[1]);
+    Ok(())
+}
+
+/// The days of the lines on a page, with what the browser says about where the person is.
+async fn days_in(app: &Application, me: &User, path: &str, lines: &str, zone: Option<&str>) -> Vec<String> {
+    let mut request = app.get(path).acting_as(me);
+    if let Some(zone) = zone {
+        request = request.cookie("time_zone", zone);
+    }
+    let mut days = Vec::new();
+    request
+        .await
+        .assert_ok()
+        .assert_inertia()
+        .satisfies(lines, |lines: Vec<Value>| {
+            days = lines
+                .iter()
+                .map(|line| line["day"].as_str().unwrap_or_default().to_owned())
+                .collect();
+            true
+        });
+    days
+}
+
+#[laravel::test]
+async fn story_8_13_days_begin_where_the_person_is(app: Application) -> laravel::Result<()> {
+    let (me, sam) = me_and_sam(&app).await?;
+    // The evening of the 20th in New York, already the 21st in UTC, and then that night after midnight.
+    for (time, name) in [
+        ("2026-05-20T20:00:00Z", "Zinc Heron"),
+        ("2026-05-21T01:00:00Z", "Lantern Moth"),
+        ("2026-05-21T04:00:00Z", "Tin Crane"),
+    ] {
+        app.travel_to(at(time)?);
+        add_one(&sam, &bourbon(name).await?).await?;
+    }
+
+    for (path, lines) in [("/friends/news", "lines"), ("/friends", "latest")] {
+        for (zone, days) in [
+            (Some("America/New_York"), ["2026-05-21", "2026-05-20"]),
+            (None, ["2026-05-21", "2026-05-20"]),
+            (Some("Mars/Olympus_Mons"), ["2026-05-21", "2026-05-20"]),
+            (Some("Etc/Unknown"), ["2026-05-21", "2026-05-20"]),
+        ] {
+            assert_eq!(days_in(&app, &me, path, lines, zone).await, days, "{path} {zone:?}");
+        }
+        // All of it is one day there.
+        assert_eq!(
+            days_in(&app, &me, path, lines, Some("Asia/Calcutta")).await,
+            ["2026-05-21"]
+        );
+    }
+    let zone = TimeZone::get("America/New_York")?;
+    let feed = serde_json::to_value(feed::page(&me, &friends(&me).await?, 1, &zone).await?)?;
+    let lines: Vec<_> = feed["lines"].as_array().into_iter().flatten().map(sentence).collect();
+    assert_eq!(
+        lines,
+        [
+            "2026-05-21 Sam added Tin Crane",
+            "2026-05-20 Sam added Lantern Moth, Zinc Heron"
+        ]
+    );
+    Ok(())
+}
+
+#[laravel::test]
+async fn story_8_13_days_are_right_across_a_clock_change(app: Application) -> laravel::Result<()> {
+    let (me, sam) = me_and_sam(&app).await?;
+    // Clocks in New York went forward on 8 March: before it a day begins at 5:00 UTC, after it at 4:00.
+    for (time, name) in [
+        ("2026-03-08T04:30:00Z", "Zinc Heron"),
+        ("2026-03-09T04:30:00Z", "Tin Crane"),
+    ] {
+        app.travel_to(at(time)?);
+        add_one(&sam, &bourbon(name).await?).await?;
+    }
+    app.travel_to(at("2026-03-10T12:00:00Z")?);
+    let days = days_in(&app, &me, "/friends/news", "lines", Some("America/New_York")).await;
+    assert_eq!(days, ["2026-03-09", "2026-03-07"]);
+    Ok(())
+}
+
+#[laravel::test]
+async fn story_8_13_the_dot_and_the_news_end_on_the_same_day(app: Application) -> laravel::Result<()> {
+    let (me, sam) = me_and_sam(&app).await?;
+    // In New York that's the evening of 18 February, 90 days before 19 May.
+    app.travel_to(at("2026-02-19T02:00:00Z")?);
+    add_one(&sam, &bourbon("Zinc Heron").await?).await?;
+
+    for (time, shows) in [("2026-05-20T03:59:59Z", true), ("2026-05-20T04:00:00Z", false)] {
+        app.travel_to(at(time)?);
+        let page = app.get("/shelf").acting_as(&me).cookie("time_zone", "America/New_York");
+        page.await.assert_ok().assert_inertia().equals("friends_news", shows);
+        let days = days_in(&app, &me, "/friends/news", "lines", Some("America/New_York")).await;
+        assert_eq!(days.is_empty(), !shows, "{time}");
+    }
     Ok(())
 }

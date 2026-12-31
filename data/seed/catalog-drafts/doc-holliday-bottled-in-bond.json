@@ -1,0 +1,12 @@
+{
+    "name": "Doc Holliday Bottled in Bond",
+    "brand": "Doc Holliday",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["bourbon", "bottled_in_bond"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A bonded bourbon named for the gunfighting dentist. It is 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

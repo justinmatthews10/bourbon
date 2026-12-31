@@ -15,7 +15,7 @@ interface ConfirmMergeProps {
     new_aliases: string[];
     moved_releases: ReleaseLabel[];
     dropped_releases: Release[];
-    /** How many have the entry that goes away on their shelf. */
+    /** How many have the entry that goes away in their stash. */
     people: number;
     /** Why it can't go ahead. Usually empty. */
     problems: string[];
@@ -116,9 +116,9 @@ export default function ConfirmMerge({
                                 items={dropped.map(withFacts)}
                             />
                             <li data-testid="merge-people">
-                                {people === 0 && `Nobody has ${goes} on their shelf.`}
-                                {people === 1 && `One person has ${goes} on their shelf. `}
-                                {people > 1 && `${people} people have ${goes} on their shelf. `}
+                                {people === 0 && `Nobody has ${goes} in their stash.`}
+                                {people === 1 && `One person has ${goes} in their stash. `}
+                                {people > 1 && `${people} people have ${goes} in their stash. `}
                                 {people > 0 && `It becomes ${stays} there, and their bottles and ratings move along.`}
                             </li>
                         </ul>

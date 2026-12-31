@@ -6,8 +6,9 @@ use laravel::storage;
 use serde::Serialize;
 
 use super::{bottles, tastings};
+use crate::catalog::browse::Asked;
+use crate::catalog::kept_product;
 use crate::catalog::photo_license::license_url;
-use crate::catalog::{kept_product, search_text};
 use crate::friends::on_bourbon;
 use crate::models::{
     Availability, Image, ImageKind, PriceRange, Product, ProductAlias, ProductStatus, ReleaseKind, Style, User,
@@ -15,15 +16,6 @@ use crate::models::{
 use crate::stash::shelf_lines;
 
 const PER_PAGE: u64 = 20;
-
-#[laravel::query]
-pub struct Search {
-    #[default]
-    q: String,
-    /// To rate one instead of adding one.
-    #[default]
-    rate: bool,
-}
 
 /// Where a suggestion stands. Only the person who sent it ever sees one that isn't approved.
 #[derive(Serialize)]
@@ -151,16 +143,14 @@ pub async fn photo_urls(products: &[Product]) -> laravel::Result<HashMap<u64, St
     Ok(urls)
 }
 
-pub async fn index(user: Authenticated<User>, Query(search): Query<Search>) -> laravel::Result<Response> {
-    let q = search_text::clean(&search.q);
-    let products = Product::query()
-        .filter(Product::visible_to(&user))
-        .scope(|query| Product::matching(query, &q))
+pub async fn index(user: Authenticated<User>, Query(asked): Query<Asked>) -> laravel::Result<Response> {
+    let asked = asked.tidied();
+    let products = asked
+        .whiskeys(&user)
         .with(Product::image)
         .paginate(PER_PAGE)
         .await?
-        .appends([("q", &q)]);
-    let rate = search.rate;
+        .appends(&asked);
 
     // The list can shrink after a page was bookmarked or left open.
     if products.current_page() > products.last_page() {
@@ -176,7 +166,20 @@ pub async fn index(user: Authenticated<User>, Query(search): Query<Search>) -> l
         ProductSummary::new(&product, photo_url)
     });
 
-    Ok(inertia::render("Catalog/Index", props! { q, rate, products, mine, my_ratings }).into_response())
+    Ok(inertia::render(
+        "Catalog/Index",
+        props! {
+            q => &asked.q,
+            rate => asked.rate,
+            add => asked.add,
+            filters => asked.filters(),
+            sort => asked.sort,
+            products,
+            mine,
+            my_ratings,
+        },
+    )
+    .into_response())
 }
 
 pub async fn show(user: Authenticated<User>, Params(id): Params<i64>, session: Session) -> laravel::Result<Response> {

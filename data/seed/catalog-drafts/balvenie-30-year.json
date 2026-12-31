@@ -1,0 +1,12 @@
+{
+    "name": "Balvenie 30 Year",
+    "brand": "Balvenie",
+    "distillery": "Balvenie",
+    "styles": ["scotch_single_malt"],
+    "proof": 94.6,
+    "age": 30,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Thirty-year-old whisky from one of the last distilleries with its own floor maltings. It is bottled at 94.6 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

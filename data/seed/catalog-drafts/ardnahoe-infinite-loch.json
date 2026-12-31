@@ -1,0 +1,12 @@
+{
+    "name": "Ardnahoe Infinite Loch",
+    "brand": "Ardnahoe",
+    "distillery": "Ardnahoe",
+    "styles": ["scotch_single_malt"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "One of the first bottlings from the newest distillery on Islay, opened by Hunter Laing. It is bottled at 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

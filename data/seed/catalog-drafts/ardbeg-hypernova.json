@@ -1,0 +1,12 @@
+{
+    "name": "Ardbeg Hypernova",
+    "brand": "Ardbeg",
+    "distillery": "Ardbeg",
+    "styles": ["scotch_single_malt"],
+    "proof": 112,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The smokiest Ardbeg released so far. It is bottled at 112 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

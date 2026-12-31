@@ -1,0 +1,12 @@
+{
+    "name": "Old Hickory White Label Bourbon",
+    "brand": "Old Hickory",
+    "distillery": "sourced (Tennessee)",
+    "styles": ["straight_bourbon"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A straight bourbon named for the nickname of President Andrew Jackson. It is 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

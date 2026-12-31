@@ -1,0 +1,12 @@
+{
+    "name": "Arran Barrel Reserve",
+    "brand": "Arran",
+    "distillery": "Lochranza",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "An easy island malt aged only in bourbon barrels. It is 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

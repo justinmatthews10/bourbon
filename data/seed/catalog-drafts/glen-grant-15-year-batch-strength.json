@@ -1,0 +1,12 @@
+{
+    "name": "Glen Grant 15 Year Batch Strength",
+    "brand": "Glen Grant",
+    "distillery": "Glen Grant",
+    "styles": ["scotch_single_malt"],
+    "proof": 100,
+    "age": 15,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A stronger Glen Grant aged in bourbon casks. It is 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

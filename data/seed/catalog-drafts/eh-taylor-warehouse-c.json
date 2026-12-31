@@ -1,0 +1,12 @@
+{
+    "name": "E.H. Taylor Warehouse C",
+    "brand": "E.H. Taylor",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon", "bottled_in_bond"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Bourbon aged in Warehouse C, a brick building that Taylor himself put up in the 1880s. It is bottled at 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

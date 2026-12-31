@@ -1,0 +1,12 @@
+{
+    "name": "Pendleton Vikings Edition",
+    "brand": "Pendleton",
+    "distillery": "sourced (Canada)",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "Regular Pendleton with a Minnesota Vikings label. It is 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

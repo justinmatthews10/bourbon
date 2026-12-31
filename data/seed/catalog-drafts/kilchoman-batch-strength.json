@@ -1,0 +1,12 @@
+{
+    "name": "Kilchoman Batch Strength",
+    "brand": "Kilchoman",
+    "distillery": "Kilchoman",
+    "styles": ["scotch_single_malt", "cask_strength"],
+    "proof": 114,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A stronger mix of bourbon, sherry and red wine casks. It is 114 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

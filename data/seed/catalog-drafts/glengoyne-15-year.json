@@ -1,0 +1,12 @@
+{
+    "name": "Glengoyne 15 Year",
+    "brand": "Glengoyne",
+    "distillery": "Glengoyne",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": 15,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "An unpeated Highland malt made with very slow distilling. It is 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

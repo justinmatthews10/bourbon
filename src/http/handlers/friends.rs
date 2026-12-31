@@ -9,6 +9,7 @@ use super::friend_settings;
 use crate::friends::cards::{self, Hint};
 use crate::friends::compare::Mark;
 use crate::friends::{Friend, feed, friends, requests};
+use crate::http::time_zone;
 use crate::models::User;
 
 /// A friend's whiskey, and what the person looking has of it.
@@ -30,7 +31,7 @@ struct Card {
     hint: Option<Hint>,
 }
 
-pub async fn index(user: Authenticated<User>) -> laravel::Result<Page> {
+pub async fn index(user: Authenticated<User>, request: Request) -> laravel::Result<Page> {
     // Before reading the news: anything that comes in between then still gets its dot.
     feed::seen(&user).await?;
     let friends = friends(&user).await?;
@@ -41,7 +42,7 @@ pub async fn index(user: Authenticated<User>) -> laravel::Result<Page> {
             settings => friend_settings::of(&user),
             share_url => share_url(&user),
             requests => requests::waiting_for(&user).await?,
-            latest => feed::latest(&user, &friends).await?,
+            latest => feed::latest(&user, &friends, &time_zone::of(&request)).await?,
             friends => cards(&user, friends).await?,
         },
     ))

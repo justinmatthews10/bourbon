@@ -1,0 +1,12 @@
+{
+    "name": "Wathen's Single Barrel",
+    "brand": "Wathen's",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon", "single_barrel"],
+    "proof": 94,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A single barrel bourbon from the Medley family, with the barrel's date written on the label. It is bottled at 94 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

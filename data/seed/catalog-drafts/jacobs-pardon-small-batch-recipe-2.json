@@ -1,0 +1,12 @@
+{
+    "name": "Jacob's Pardon Small Batch Recipe #2",
+    "brand": "Jacob's Pardon",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["american_whiskey"],
+    "proof": 109,
+    "age": 8,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "An eight-year-old American whiskey blend. It is bottled at 109 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

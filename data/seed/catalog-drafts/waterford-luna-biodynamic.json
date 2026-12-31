@@ -1,0 +1,12 @@
+{
+    "name": "Waterford Luna Biodynamic",
+    "brand": "Waterford",
+    "distillery": "Waterford",
+    "styles": ["irish"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A single malt from barley farmed by the phases of the moon. It is bottled at 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

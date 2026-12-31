@@ -1,0 +1,12 @@
+{
+    "name": "Field of Dreams Small Batch Bourbon",
+    "brand": "Field of Dreams",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["bourbon", "small_batch"],
+    "proof": 99,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A bourbon for the baseball movie filmed in Dyersville, Iowa. It is 99 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,10 +1,12 @@
+use laravel::cookie::EncryptCookies;
 use laravel::foundation::ApplicationBuilder;
 use laravel::prelude::*;
 use laravel::validation::PasswordRule;
 use laravel::{inertia, model};
 
 use crate::config::proxy::Proxy;
-use crate::http::middleware::{HandleInertiaRequests, keep_form_on_failure, security_headers};
+use crate::http::middleware::{HandleInertiaRequests, THEME, chosen_theme, keep_form_on_failure, security_headers};
+use crate::http::time_zone::TIME_ZONE;
 use crate::http::visitor::use_our_address;
 use crate::models::User;
 use crate::{photos, routes};
@@ -43,6 +45,8 @@ pub fn configure() -> ApplicationBuilder {
                 middleware.trust_hosts([format!("candidate---{hosted}"), hosted, site]);
             }
             middleware.append(security_headers);
+            middleware.append(chosen_theme);
+            middleware.replace(EncryptCookies::except([TIME_ZONE, THEME]));
             middleware.web(|web| {
                 web.prepend(use_our_address);
                 web.append(keep_form_on_failure);

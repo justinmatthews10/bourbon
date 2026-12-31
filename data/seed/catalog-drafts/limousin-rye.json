@@ -1,0 +1,12 @@
+{
+    "name": "Limousin Rye",
+    "brand": "Limousin",
+    "distillery": "Dancing Goat Distillery",
+    "styles": ["rye_whiskey"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Wisconsin rye aged in French Limousin oak. It is 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

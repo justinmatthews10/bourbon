@@ -1,0 +1,12 @@
+{
+    "name": "Daviess County Cabernet Sauvignon Finish",
+    "brand": "Daviess County",
+    "distillery": "Lux Row",
+    "styles": ["straight_bourbon"],
+    "proof": 96,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Daviess County bourbon finished in cabernet sauvignon casks. It is 96 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

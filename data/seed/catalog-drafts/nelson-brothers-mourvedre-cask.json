@@ -1,0 +1,12 @@
+{
+    "name": "Nelson Brothers Mourvèdre Cask",
+    "brand": "Nelson Brothers",
+    "distillery": "Nelson's Green Brier",
+    "styles": ["bourbon"],
+    "proof": 108,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Bourbon finished in casks that held mourvèdre, a dark red wine. It is bottled at 108 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

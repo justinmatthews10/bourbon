@@ -1,0 +1,13 @@
+{
+    "name": "Blanton's Takara Red",
+    "brand": "Blanton's",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon", "single_barrel"],
+    "proof": 93,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A red-label Blanton's sold in Japan by Takara, the company that owned the brand. It is bottled at 93 proof.",
+    "aliases": ["Blanton's Red", "Blanton's Red Label"],
+    "sources": ["https://thewhiskeywash.com/whiskey-articles/blantons-explained-the-complete-guide-to-all-8-whiskeys/"]
+}

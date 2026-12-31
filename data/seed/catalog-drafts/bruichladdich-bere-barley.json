@@ -1,0 +1,12 @@
+{
+    "name": "Bruichladdich Bere Barley",
+    "brand": "Bruichladdich",
+    "distillery": "Bruichladdich",
+    "styles": ["scotch_single_malt"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Made from bere, a very old barley that has almost disappeared. It is bottled at 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

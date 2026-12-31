@@ -1,0 +1,12 @@
+{
+    "name": "Jack Daniel's Single Barrel Rye Barrel Proof",
+    "brand": "Jack Daniel's",
+    "distillery": "Jack Daniel's",
+    "styles": ["straight_rye", "single_barrel", "cask_strength"],
+    "proof": 130,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The single barrel rye with no water added, so each barrel has its own strength. It is 130 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

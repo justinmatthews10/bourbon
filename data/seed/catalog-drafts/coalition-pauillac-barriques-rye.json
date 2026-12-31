@@ -1,0 +1,12 @@
+{
+    "name": "Coalition Pauillac Barriques Rye",
+    "brand": "Coalition",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_rye"],
+    "proof": 93,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Kentucky rye finished in red wine barrels from Pauillac in Bordeaux. It is 93 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

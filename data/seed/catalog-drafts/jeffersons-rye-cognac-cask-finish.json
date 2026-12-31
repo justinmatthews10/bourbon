@@ -1,0 +1,12 @@
+{
+    "name": "Jefferson's Rye Cognac Cask Finish",
+    "brand": "Jefferson's",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["rye_whiskey"],
+    "proof": 94,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Rye finished in cognac casks. It is 94 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178658", "https://data.iowa.gov/catalog/dataset/1029"]
+}

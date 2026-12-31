@@ -1,0 +1,12 @@
+{
+    "name": "Pendleton 1910 Bourbon 10 Year",
+    "brand": "Pendleton",
+    "distillery": "sourced (Canada)",
+    "styles": ["bourbon"],
+    "proof": 90,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A ten-year-old bourbon from a rodeo brand that otherwise sells Canadian whisky. It is 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

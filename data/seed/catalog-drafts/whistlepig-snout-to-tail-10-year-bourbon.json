@@ -1,0 +1,13 @@
+{
+    "name": "WhistlePig Snout to Tail 10 Year Bourbon",
+    "brand": "WhistlePig",
+    "distillery": "WhistlePig",
+    "styles": ["bourbon"],
+    "proof": 88,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A ten-year-old bourbon from a company built on rye. It is bottled at 88 proof.",
+    "aliases": ["WhistlePig 10 Year Bourbon"],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186280", "https://data.iowa.gov/catalog/dataset/1029"]
+}

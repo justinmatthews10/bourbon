@@ -1,0 +1,12 @@
+{
+    "name": "The Big Smoke 46",
+    "brand": "Big Smoke",
+    "distillery": "Duncan Taylor",
+    "styles": ["scotch_blended"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A blend of smoky Islay single malts. It is 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

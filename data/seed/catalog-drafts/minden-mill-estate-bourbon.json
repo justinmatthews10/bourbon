@@ -1,0 +1,12 @@
+{
+    "name": "Minden Mill Estate Bourbon",
+    "brand": "Minden Mill",
+    "distillery": "Minden Mill Distilling",
+    "styles": ["bourbon"],
+    "proof": 94,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Nevada bourbon made from grain grown on the distillery's own land near Lake Tahoe. It is bottled at 94 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

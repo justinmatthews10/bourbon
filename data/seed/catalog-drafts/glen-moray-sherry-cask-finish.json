@@ -1,0 +1,12 @@
+{
+    "name": "Glen Moray Sherry Cask Finish",
+    "brand": "Glen Moray",
+    "distillery": "Glen Moray",
+    "styles": ["scotch_single_malt"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A low-priced Speyside malt finished in sherry casks. It is bottled at 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

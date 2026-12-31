@@ -1,0 +1,12 @@
+{
+    "name": "Barrell French Toast(ed) 12 Year",
+    "brand": "Barrell Craft Spirits",
+    "distillery": "sourced (several distilleries)",
+    "styles": ["bourbon", "cask_strength"],
+    "proof": 107.24,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Twelve-year-old bourbon finished in toasted French oak. The name is a joke about breakfast. It is bottled at 107.24 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186505", "https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Calumet Farm 15 Year",
+    "brand": "Calumet Farm",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon"],
+    "proof": 105,
+    "age": 15,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A fifteen-year-old bourbon with the farm's racehorse look. It is bottled at 105 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

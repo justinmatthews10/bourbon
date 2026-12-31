@@ -1,0 +1,12 @@
+{
+    "name": "Tomintoul 25 Year",
+    "brand": "Tomintoul",
+    "distillery": "Tomintoul",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": 25,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A gentle Speyside malt with twenty-five years on the label. It is bottled at 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

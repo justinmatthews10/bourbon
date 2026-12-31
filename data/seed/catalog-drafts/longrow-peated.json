@@ -1,0 +1,12 @@
+{
+    "name": "Longrow Peated",
+    "brand": "Longrow",
+    "distillery": "Springbank",
+    "styles": ["scotch_single_malt"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The heavily smoky whisky made at Springbank in Campbeltown. It is 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

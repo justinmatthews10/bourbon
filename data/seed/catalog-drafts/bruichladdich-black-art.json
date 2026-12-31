@@ -1,0 +1,13 @@
+{
+    "name": "Bruichladdich Black Art",
+    "brand": "Bruichladdich",
+    "distillery": "Bruichladdich",
+    "styles": ["scotch_single_malt"],
+    "proof": 88.4,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "An old Bruichladdich whose cask recipe only the head distiller knows. It is bottled at 88.4 proof.",
+    "releases": [{ "kind": "batch", "label": "11" }],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

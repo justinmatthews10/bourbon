@@ -1,0 +1,12 @@
+{
+    "name": "E.G. Booz Rye",
+    "brand": "E.G. Booz",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_rye"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Kentucky rye in a bottle shaped like a log cabin, copied from the 1860s. It is 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

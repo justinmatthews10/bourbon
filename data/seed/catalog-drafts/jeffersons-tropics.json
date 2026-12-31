@@ -1,0 +1,13 @@
+{
+    "name": "Jefferson's Tropics",
+    "brand": "Jefferson's",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["bourbon"],
+    "proof": 104,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Bourbon aged for a time in the heat and damp of Singapore. It is bottled at 104 proof.",
+    "aliases": ["Jefferson's Tropics Aged in Humidity"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

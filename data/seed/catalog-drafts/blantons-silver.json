@@ -1,0 +1,13 @@
+{
+    "name": "Blanton's Silver",
+    "brand": "Blanton's",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon", "single_barrel"],
+    "proof": 98,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "An old silver-label Blanton's that is no longer made. It is bottled at 98 proof.",
+    "aliases": ["Blanton's Silver Edition"],
+    "sources": ["https://thewhiskeywash.com/whiskey-articles/blantons-explained-the-complete-guide-to-all-8-whiskeys/"]
+}

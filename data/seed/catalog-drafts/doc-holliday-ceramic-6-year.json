@@ -1,0 +1,12 @@
+{
+    "name": "Doc Holliday Ceramic 6 Year",
+    "brand": "Doc Holliday",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["bourbon"],
+    "proof": 96,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A six-year-old bourbon in a ceramic bottle made to keep. It is 96 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

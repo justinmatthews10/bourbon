@@ -1,0 +1,12 @@
+{
+    "name": "Hard Truth Sweet Mash Wheated Bourbon",
+    "brand": "Hard Truth",
+    "distillery": "Hard Truth Distilling",
+    "styles": ["bourbon", "wheated", "bottled_in_bond"],
+    "proof": 100,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A bonded wheated bourbon from Indiana. It is 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

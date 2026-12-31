@@ -1,0 +1,12 @@
+{
+    "name": "Fox & Oden Straight Rye",
+    "brand": "Fox & Oden",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["straight_rye"],
+    "proof": 90,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The rye from the Michigan company. It is 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

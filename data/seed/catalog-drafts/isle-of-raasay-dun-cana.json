@@ -1,0 +1,12 @@
+{
+    "name": "Isle of Raasay Dùn Cana",
+    "brand": "Isle of Raasay",
+    "distillery": "Isle of Raasay",
+    "styles": ["scotch_single_malt"],
+    "proof": 104,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A stronger, sherried Raasay named for the island's highest hill. It is bottled at 104 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Bulleit Barrel Strength",
+    "brand": "Bulleit",
+    "distillery": "Bulleit",
+    "styles": ["straight_bourbon", "high_rye", "cask_strength"],
+    "proof": 121,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Bulleit's high-rye bourbon with no water added. It is bottled at 121 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

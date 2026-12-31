@@ -1,0 +1,12 @@
+{
+    "name": "Amrut Greedy Angels 10 Year",
+    "brand": "Amrut",
+    "distillery": "Amrut",
+    "styles": ["world_whisky"],
+    "proof": 114,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "One of the oldest Indian whiskies. Most of each barrel evaporates in Bangalore's heat, which is the angels' share in the name. It is bottled at 114 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

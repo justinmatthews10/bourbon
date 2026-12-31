@@ -1,0 +1,12 @@
+{
+    "name": "Jeppson's Single Barrel",
+    "brand": "Jeppson's",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["straight_bourbon", "single_barrel"],
+    "proof": 120,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A strong single barrel from the Chicago company that makes Malört. It is bottled at 120 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

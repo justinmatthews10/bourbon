@@ -1,0 +1,12 @@
+{
+    "name": "Smooth Ambler Founders' Cask Strength",
+    "brand": "Smooth Ambler",
+    "distillery": "Smooth Ambler",
+    "styles": ["american_whiskey", "cask_strength"],
+    "proof": 124,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Whiskey made at the distillery in Maxwelton, West Virginia, with no water added. It is bottled at 124 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

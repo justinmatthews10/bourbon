@@ -1,0 +1,12 @@
+{
+    "name": "Balcones Texas Pot Still Bourbon",
+    "brand": "Balcones",
+    "distillery": "Balcones",
+    "styles": ["bourbon"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "Waco bourbon made with blue corn, wheat and rye. It is 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

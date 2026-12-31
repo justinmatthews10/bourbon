@@ -167,6 +167,7 @@ Every MVP story, the tables it touches, its planned test names (HTTP unless mark
 | 0.2 Age gate | users | `story_0_2_under_21_rejected`, `story_0_2_google_asks_dob` | 2 |
 | 0.3 Delete account | users + all user-owned, photos (R2) | `story_0_3_deletes_everything_incl_r2`, `story_0_3_keeps_approved_submissions` | 2 |
 | 0.4 Reset password | users, cache | `story_0_4_*`, `sec_reset_*`; e2e reset | 2 |
+| 0.5 Light or dark | none (a cookie) | `story_0_5_*`; e2e `story-0-5-light-or-dark` | after 10 |
 | A.0 Promote admin | users | `story_a_0_command_promotes`, `story_a_0_non_admin_403` (lowercase `a`: Rust warns on capitals), `sec_demoted_admin_loses_access_at_once` | 2 |
 | 2.1 Search catalog and add | products, product_aliases, images, shelf_entries, bottles | `story_2_1_add_owned_in_3_taps` (e2e), `story_2_1_results_show_image_proof_age` | 3 (search) / 4 (add to shelf) |
 | 2.2 Pick a release | releases, bottles | `story_2_2_page_lists_batches_years_and_picks`, `story_2_2_add_without_release` | 3 (list on the bourbon page) / 4 (pick one while adding a bottle) |
@@ -182,6 +183,7 @@ Every MVP story, the tables it touches, its planned test names (HTTP unless mark
 | 2.8 Fix a mistake | bottles, shelf_entries | `story_2_8_edit_keeps_date_rules`, `story_2_8_removing_the_last_bottle_restores_the_state`, `story_2_8_other_user_404` | 4 |
 | 2.9 Blanton's letters | bottles | `tests/stoppers.rs`: one set for every Blanton's, the forms, refusals, merges, the export, `sec_2_9_friends_see_only_letters_of_bottles_they_see`; e2e `story-2-9-stoppers.spec.ts` | after 7 |
 | 2.10 A bottle that looks like the real one | none | e2e `story-2-10-bottle-looks.spec.ts`: a known brand, an unknown one, and every recipe against the catalog's drafts | after 7 |
+| 2.11 Sort and filter the catalog | products, shelf_entries | `tests/catalog_browse.rs`: `story_2_11_each_whiskey_is_of_one_kind`, `story_2_11_filters_work_alone_together_and_in_a_search`, `story_2_11_sorts_with_ties_by_name_and_unknowns_last`, `story_2_11_a_search_starts_with_the_best_match`, `story_2_11_a_page_past_the_end_keeps_everything_asked`, `story_2_11_proof_ranges_start_at_their_first_number`, `story_2_11_on_my_shelf_goes_by_my_own_shelf`, `story_2_11_the_page_says_what_was_asked`, unit `story_2_11_every_other_whiskey_is_of_one_kind`, `sec_2_11_no_filter_or_sort_shows_a_hidden_whiskey`; e2e `story-2-11-sort-and-filter-the-catalog.spec.ts` | after 10 |
 | 3.1 Rate | tastings, shelf_entries | `story_3_1_rating_adds_tasted` | 4 |
 | 3.2 Review | tastings, tasting_flavor_tags, flavor_tags | `story_3_2_stars_only_ok` | 4 |
 | 3.3 Multiple tastings | tastings | `story_3_3_latest_on_shelf_average_on_page` | 4 |

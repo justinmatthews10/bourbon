@@ -1,0 +1,12 @@
+{
+    "name": "Tumblin' Dice Single Barrel Barrel Proof",
+    "brand": "Tumblin' Dice",
+    "distillery": "sourced (MGP)",
+    "styles": ["bourbon", "single_barrel", "cask_strength"],
+    "proof": 114,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Stronger single barrels of the dice game bourbon. It is 114 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

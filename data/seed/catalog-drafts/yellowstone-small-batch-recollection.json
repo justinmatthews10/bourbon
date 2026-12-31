@@ -1,0 +1,12 @@
+{
+    "name": "Yellowstone Small Batch Recollection",
+    "brand": "Yellowstone",
+    "distillery": "Limestone Branch",
+    "styles": ["straight_bourbon", "small_batch"],
+    "proof": 110,
+    "age": 8,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "An eight-year-old bourbon with a throwback label. It is 110 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/180459", "https://data.iowa.gov/catalog/dataset/1029"]
+}

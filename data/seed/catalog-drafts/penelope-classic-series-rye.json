@@ -1,0 +1,12 @@
+{
+    "name": "Penelope Classic Series Rye",
+    "brand": "Penelope",
+    "distillery": "sourced (MGP)",
+    "styles": ["straight_rye"],
+    "proof": 92,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "The lower-priced rye in the Classic Series. It is 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

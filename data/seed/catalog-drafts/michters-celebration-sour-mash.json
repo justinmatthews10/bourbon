@@ -1,0 +1,12 @@
+{
+    "name": "Michter's Celebration Sour Mash",
+    "brand": "Michter's",
+    "distillery": "Michter's",
+    "styles": ["american_whiskey"],
+    "proof": 112.8,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A blend of some of the oldest barrels at Michter's, sold every few years in very small numbers. It is 112.8 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/185751"]
+}

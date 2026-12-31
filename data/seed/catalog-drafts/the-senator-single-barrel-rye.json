@@ -1,0 +1,12 @@
+{
+    "name": "The Senator Single Barrel Rye",
+    "brand": "The Senator",
+    "distillery": "sourced (MGP)",
+    "styles": ["rye_whiskey", "single_barrel"],
+    "proof": 100,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A single barrel rye with a politician's portrait on the label. It is 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

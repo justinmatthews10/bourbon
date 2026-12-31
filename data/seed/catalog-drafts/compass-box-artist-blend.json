@@ -1,0 +1,13 @@
+{
+    "name": "Compass Box Artist Blend",
+    "brand": "Compass Box",
+    "distillery": "Compass Box",
+    "styles": ["scotch_blended"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "An easy, affordable blend with a lot of malt in it. It is 86 proof.",
+    "aliases": ["Great King Street Artist's Blend"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Paul John Classic",
+    "brand": "Paul John",
+    "distillery": "Paul John",
+    "styles": ["world_whisky"],
+    "proof": 110,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A strong, unpeated single malt from Goa, India. It is 110 proof.",
+    "aliases": ["Paul John Classic Select Cask"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

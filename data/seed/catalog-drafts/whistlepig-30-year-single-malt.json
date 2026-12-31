@@ -1,0 +1,12 @@
+{
+    "name": "WhistlePig 30 Year Single Malt",
+    "brand": "WhistlePig",
+    "distillery": "WhistlePig",
+    "styles": ["american_whiskey"],
+    "proof": 90,
+    "age": 30,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The oldest whiskey WhistlePig has sold. It is 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

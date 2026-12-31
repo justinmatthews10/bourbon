@@ -1,0 +1,12 @@
+{
+    "name": "Cody Road American Malt",
+    "brand": "Cody Road",
+    "distillery": "Mississippi River Distilling Company",
+    "styles": ["american_single_malt"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A malt whiskey from the river town of LeClaire, Iowa. It is bottled at 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

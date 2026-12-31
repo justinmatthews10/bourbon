@@ -1,0 +1,13 @@
+{
+    "name": "Cedar Ridge Slipknot No. 9 Reserve",
+    "brand": "Cedar Ridge",
+    "distillery": "Cedar Ridge",
+    "styles": ["american_whiskey"],
+    "proof": 99,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The stronger whiskey Cedar Ridge makes with the band Slipknot. It is bottled at 99 proof.",
+    "aliases": ["Slipknot No. 9 Reserve"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

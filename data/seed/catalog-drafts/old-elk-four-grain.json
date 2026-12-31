@@ -1,0 +1,12 @@
+{
+    "name": "Old Elk Four Grain",
+    "brand": "Old Elk",
+    "distillery": "Old Elk Distillery",
+    "styles": ["straight_bourbon"],
+    "proof": 106,
+    "age": 7,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Bourbon made with corn, rye, wheat and malted barley. It is 106 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

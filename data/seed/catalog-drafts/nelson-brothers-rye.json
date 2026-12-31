@@ -1,0 +1,12 @@
+{
+    "name": "Nelson Brothers Rye",
+    "brand": "Nelson Brothers",
+    "distillery": "Nelson's Green Brier",
+    "styles": ["rye_whiskey"],
+    "proof": 92.5,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "The rye from the brothers who brought back their family's Nashville distillery. It is 92.5 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

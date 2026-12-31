@@ -1,0 +1,12 @@
+{
+    "name": "Old Pulteney 15 Year",
+    "brand": "Old Pulteney",
+    "distillery": "Pulteney",
+    "styles": ["scotch_single_malt"],
+    "proof": 92,
+    "age": 15,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A coastal malt from Wick, in the far north, aged in bourbon and sherry casks. It is bottled at 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

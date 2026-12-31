@@ -1,0 +1,12 @@
+{
+    "name": "Whiskey Row Bottled in Bond",
+    "brand": "Whiskey Row",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon", "bottled_in_bond"],
+    "proof": 100,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The bonded bourbon in the Whiskey Row range. It is 100 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/184790"]
+}

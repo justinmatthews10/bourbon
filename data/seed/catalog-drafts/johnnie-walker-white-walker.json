@@ -1,0 +1,13 @@
+{
+    "name": "Johnnie Walker White Walker",
+    "brand": "Johnnie Walker",
+    "distillery": "Johnnie Walker",
+    "styles": ["scotch_blended"],
+    "proof": 83.4,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Game of Thrones bottle whose hidden message shows up when it is frozen. It is bottled at 83.4 proof.",
+    "aliases": ["White Walker by Johnnie Walker", "Game of Thrones White Walker"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "High West The Prisoner's Share",
+    "brand": "High West",
+    "distillery": "High West",
+    "styles": ["american_whiskey"],
+    "proof": 102,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A blend finished in barrels from The Prisoner, a well-known California red wine. It is bottled at 102 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/175772", "https://data.iowa.gov/catalog/dataset/1029"]
+}

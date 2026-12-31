@@ -1,0 +1,12 @@
+{
+    "name": "Tumblin' Dice Bourbon",
+    "brand": "Tumblin' Dice",
+    "distillery": "sourced (MGP)",
+    "styles": ["bourbon"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A high-rye bourbon with a dice game on the label. It is 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

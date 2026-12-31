@@ -1,0 +1,12 @@
+{
+    "name": "High West Bottled in Bond Rye",
+    "brand": "High West",
+    "distillery": "High West",
+    "styles": ["straight_rye", "bottled_in_bond"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The Utah distillery's bonded rye. It is 100 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/187300", "https://data.iowa.gov/catalog/dataset/1029"]
+}

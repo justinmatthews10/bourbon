@@ -1,0 +1,12 @@
+{
+    "name": "Legacy Small Batch",
+    "brand": "Legacy",
+    "distillery": "sourced (Canada)",
+    "styles": ["canadian"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A Canadian blend from the Sazerac company in a tall ridged bottle. It is bottled at 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

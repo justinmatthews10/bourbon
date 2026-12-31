@@ -1,0 +1,12 @@
+{
+    "name": "Nc'nean Cask Strength",
+    "brand": "Nc'nean",
+    "distillery": "Nc'nean",
+    "styles": ["scotch_single_malt", "cask_strength"],
+    "proof": 118,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The organic west coast malt with no water added. It is 118 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Calumet Farm 10 Year",
+    "brand": "Calumet Farm",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["straight_bourbon"],
+    "proof": 100,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A ten-year-old bourbon named for the Kentucky farm that bred many Derby winners. It is 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

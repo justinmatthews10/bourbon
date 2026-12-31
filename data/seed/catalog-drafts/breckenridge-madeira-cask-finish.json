@@ -1,0 +1,12 @@
+{
+    "name": "Breckenridge Madeira Cask Finish",
+    "brand": "Breckenridge",
+    "distillery": "Breckenridge Distillery",
+    "styles": ["bourbon"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The Colorado bourbon finished in Madeira wine casks. It is bottled at 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Talisker Distillers Edition",
+    "brand": "Talisker",
+    "distillery": "Talisker",
+    "styles": ["scotch_single_malt"],
+    "proof": 91.6,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The peppery Isle of Skye malt finished in Amoroso sherry casks. It is bottled at 91.6 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

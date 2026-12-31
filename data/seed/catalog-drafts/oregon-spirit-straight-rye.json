@@ -1,0 +1,12 @@
+{
+    "name": "Oregon Spirit Straight Rye",
+    "brand": "Oregon Spirit",
+    "distillery": "Oregon Spirit Distillers",
+    "styles": ["straight_rye"],
+    "proof": 90,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Rye made from local grain in Bend, Oregon. It is 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

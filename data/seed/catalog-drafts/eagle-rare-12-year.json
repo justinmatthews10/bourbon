@@ -1,0 +1,16 @@
+{
+    "name": "Eagle Rare 12 Year",
+    "brand": "Eagle Rare",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon"],
+    "proof": 95,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "An older and slightly stronger Eagle Rare that joined the regular lineup in 2025. It is bottled at 95 proof.",
+    "aliases": ["Eagle Rare 12"],
+    "sources": [
+        "https://abc2.nc.gov/Pricing/ViewItemDetails/183103",
+        "https://whiskyadvocate.com/buffalo-trace-eagle-rare-12-year-old"
+    ]
+}

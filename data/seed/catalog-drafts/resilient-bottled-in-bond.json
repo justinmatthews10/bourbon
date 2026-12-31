@@ -1,0 +1,12 @@
+{
+    "name": "Resilient Bottled in Bond",
+    "brand": "Resilient",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["bourbon", "bottled_in_bond"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A bonded bourbon from a small brand that sells older barrels. It is bottled at 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Michter's US*1 Toasted Barrel Finish Barrel Strength Rye",
+    "brand": "Michter's",
+    "distillery": "Michter's",
+    "styles": ["rye_whiskey", "cask_strength"],
+    "proof": 108,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Barrel strength rye with a second rest in a toasted barrel. It is bottled at 108 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Shackleton",
+    "brand": "Shackleton",
+    "distillery": "Whyte & Mackay",
+    "styles": ["scotch_blended"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A blend modeled on whisky found frozen under the explorer's hut in Antarctica. It is 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

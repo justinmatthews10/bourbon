@@ -1,0 +1,12 @@
+{
+    "name": "First West Toasted Oak",
+    "brand": "15 Stars",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["straight_bourbon"],
+    "proof": 98,
+    "age": 5,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "First West bourbon with a second rest in toasted oak. It is 98 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

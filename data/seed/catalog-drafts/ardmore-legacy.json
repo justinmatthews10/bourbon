@@ -1,0 +1,12 @@
+{
+    "name": "Ardmore Legacy",
+    "brand": "Ardmore",
+    "distillery": "Ardmore",
+    "styles": ["scotch_single_malt"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A lightly smoky Highland malt that also goes into Teacher's. It is 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

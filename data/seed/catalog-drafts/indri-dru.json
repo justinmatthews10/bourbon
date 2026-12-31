@@ -1,0 +1,12 @@
+{
+    "name": "Indri Dru",
+    "brand": "Indri",
+    "distillery": "Piccadily",
+    "styles": ["world_whisky", "cask_strength"],
+    "proof": 114.4,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The cask strength single malt from northern India, aged in bourbon barrels. It is bottled at 114.4 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

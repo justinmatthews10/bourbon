@@ -1,0 +1,12 @@
+{
+    "name": "Nelson Brothers Cognac Cask",
+    "brand": "Nelson Brothers",
+    "distillery": "Nelson's Green Brier",
+    "styles": ["bourbon"],
+    "proof": 97,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Bourbon finished in cognac casks. It is 97 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

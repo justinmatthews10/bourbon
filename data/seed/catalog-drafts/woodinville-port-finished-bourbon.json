@@ -1,0 +1,12 @@
+{
+    "name": "Woodinville Port Finished Bourbon",
+    "brand": "Woodinville",
+    "distillery": "Woodinville Whiskey",
+    "styles": ["straight_bourbon"],
+    "proof": 90,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Washington State bourbon finished in port wine casks. It is 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

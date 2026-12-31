@@ -1,0 +1,12 @@
+{
+    "name": "West Cork Black Cask",
+    "brand": "West Cork",
+    "distillery": "West Cork Distillers",
+    "styles": ["irish"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "An Irish blend finished in heavily charred barrels. It is bottled at 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

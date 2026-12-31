@@ -1,0 +1,12 @@
+{
+    "name": "Southern Star Double Rye",
+    "brand": "Southern Star",
+    "distillery": "Southern Distilling Company",
+    "styles": ["american_whiskey"],
+    "proof": 88,
+    "age": 2,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A whiskey made with more rye than the rest of the Southern Star range. It is 88 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/167656"]
+}

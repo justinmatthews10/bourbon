@@ -1,0 +1,12 @@
+{
+    "name": "Clontarf 1014",
+    "brand": "Clontarf",
+    "distillery": "sourced (Ireland)",
+    "styles": ["irish"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "A cheap blend named for the battle where Brian Boru beat the Vikings. It is 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

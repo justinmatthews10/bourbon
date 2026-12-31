@@ -1,0 +1,12 @@
+{
+    "name": "Jura 12 Year",
+    "brand": "Jura",
+    "distillery": "Isle of Jura",
+    "styles": ["scotch_single_malt"],
+    "proof": 80,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A mild malt from an island with one road, one pub and about two hundred people. It is bottled at 80 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/183459", "https://data.iowa.gov/catalog/dataset/1029"]
+}

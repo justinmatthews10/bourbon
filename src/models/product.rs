@@ -149,6 +149,24 @@ impl Product {
         Ok(())
     }
 
+    pub fn has_style(style: Style) -> Condition {
+        db::raw!("products.styles @> to_jsonb({style}::text)").into()
+    }
+
+    /// From Legendary to Common, then the ones without a rarity.
+    pub fn rarest_first(query: Builder<Product>) -> Builder<Product> {
+        query.in_order_of(
+            Product::availability,
+            [
+                Availability::Discontinued,
+                Availability::Allocated,
+                Availability::Limited,
+                Availability::Wide,
+                Availability::Everyday,
+            ],
+        )
+    }
+
     /// Every word typed is in the name, brand, distillery or an alias.
     pub fn has_words(text: &str) -> Condition {
         db::all(text.split_whitespace().map(|word| {

@@ -1,0 +1,13 @@
+{
+    "name": "Peg Leg Porker Spirit of America 250",
+    "brand": "Peg Leg Porker",
+    "distillery": "sourced (Tennessee)",
+    "styles": ["straight_bourbon"],
+    "proof": 100,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A bottle for the 250th birthday of the United States. It is bottled at 100 proof.",
+    "releases": [{ "kind": "year", "label": "2026" }],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

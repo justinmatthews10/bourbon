@@ -144,3 +144,34 @@ test('story 8.13: Friends shows the first lines too, and opening it clears the d
     await expect(dot).toHaveCount(0);
     await other.context().close();
 });
+
+test.describe('in New York', () => {
+    test.use({ timezoneId: 'America/New_York' });
+
+    test('story 8.13: a day in the news is a day where the person is', async ({ page, browser }) => {
+        const me = await signUpWithUsername(page);
+        const other = await anotherPhone(browser);
+        const friend = await signUpWithUsername(other);
+        befriend(friend.email, me.email);
+        shelve(friend.email, 'wishlist', ['Paper Heron', 'Salt Owl High Rye']);
+        // One minute before and after midnight there, whatever the time is now.
+        for (const [whiskey, minutes] of [
+            ['Paper Heron', -1],
+            ['Salt Owl High Rye', 1],
+        ] as const) {
+            sql(
+                `update shelf_entries set created_at = (date_trunc('day', now() at time zone 'America/New_York')
+                    + :'minutes'::int * interval '1 minute') at time zone 'America/New_York'
+                where user_id = :'id' and product_id = (select id from products where name = :'whiskey')`,
+                { id: userId(friend.email), minutes: String(minutes), whiskey },
+            );
+        }
+
+        for (const path of ['/friends/news', '/friends']) {
+            await page.goto(path);
+            await expect(line(page, 'Salt Owl High Rye')).toContainText('is looking for · Today');
+            await expect(line(page, 'Paper Heron')).toContainText('is looking for · Yesterday');
+        }
+        await other.context().close();
+    });
+});

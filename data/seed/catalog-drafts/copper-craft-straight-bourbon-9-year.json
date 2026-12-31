@@ -1,0 +1,12 @@
+{
+    "name": "Copper Craft Straight Bourbon 9 Year",
+    "brand": "Copper Craft",
+    "distillery": "Copper Craft Distillery",
+    "styles": ["straight_bourbon"],
+    "proof": 90,
+    "age": 9,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A nine-year-old bourbon from a distillery in Holland, Michigan. It is bottled at 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

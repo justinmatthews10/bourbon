@@ -1,0 +1,12 @@
+{
+    "name": "Ardbeg Arrrdbeg",
+    "brand": "Ardbeg",
+    "distillery": "Ardbeg",
+    "styles": ["scotch_single_malt"],
+    "proof": 103.6,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A 2021 release aged in rye casks. The pirate name says goodbye to a retiring distillery manager. It is 103.6 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

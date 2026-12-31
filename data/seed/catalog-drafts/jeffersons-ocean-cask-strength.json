@@ -1,0 +1,12 @@
+{
+    "name": "Jefferson's Ocean Cask Strength",
+    "brand": "Jefferson's",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["bourbon", "cask_strength"],
+    "proof": 112,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The sea-aged bourbon without added water. It is bottled at 112 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/178650"]
+}

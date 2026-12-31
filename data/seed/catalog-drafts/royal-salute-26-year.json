@@ -1,0 +1,12 @@
+{
+    "name": "Royal Salute 26 Year",
+    "brand": "Royal Salute",
+    "distillery": "Chivas Brothers",
+    "styles": ["scotch_blended"],
+    "proof": 80,
+    "age": 26,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "An older Royal Salute in the brand's ceramic flagon. It is 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

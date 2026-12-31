@@ -1,0 +1,12 @@
+{
+    "name": "Jefferson's Reserve Pritchard Hill Cask",
+    "brand": "Jefferson's",
+    "distillery": "sourced (Kentucky)",
+    "styles": ["bourbon"],
+    "proof": 90.2,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Bourbon finished in cabernet casks from the Chappellet winery on Pritchard Hill. It is bottled at 90.2 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/181425", "https://data.iowa.gov/catalog/dataset/1029"]
+}

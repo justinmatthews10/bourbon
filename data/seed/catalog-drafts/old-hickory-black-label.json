@@ -1,0 +1,12 @@
+{
+    "name": "Old Hickory Black Label",
+    "brand": "Old Hickory",
+    "distillery": "sourced (Tennessee)",
+    "styles": ["american_whiskey"],
+    "proof": 80,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A blend named for the nickname of President Andrew Jackson. It is 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

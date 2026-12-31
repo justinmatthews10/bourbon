@@ -1,0 +1,12 @@
+{
+    "name": "Connemara 12 Year",
+    "brand": "Connemara",
+    "distillery": "Cooley",
+    "styles": ["irish"],
+    "proof": 80,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The older version of Ireland's best-known smoky single malt. It is bottled at 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

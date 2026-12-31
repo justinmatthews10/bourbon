@@ -1,0 +1,12 @@
+{
+    "name": "Buzzard's Roost Barrel Strength Bourbon",
+    "brand": "Buzzard's Roost",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["straight_bourbon", "cask_strength"],
+    "proof": 115,
+    "age": 5,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Bourbon given a second rest in a custom barrel and bottled at full strength. It is 115 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

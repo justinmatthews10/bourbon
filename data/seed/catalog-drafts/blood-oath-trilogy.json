@@ -1,0 +1,16 @@
+{
+    "name": "Blood Oath Trilogy",
+    "brand": "Blood Oath",
+    "distillery": "Lux Row",
+    "styles": ["straight_bourbon"],
+    "proof": 98.6,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A wooden box with three Blood Oath Pacts in one set. It is 98.6 proof.",
+    "releases": [
+        { "kind": "batch", "label": "Third Edition" },
+        { "kind": "batch", "label": "Fourth Edition" }
+    ],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/181889", "https://data.iowa.gov/catalog/dataset/1029"]
+}

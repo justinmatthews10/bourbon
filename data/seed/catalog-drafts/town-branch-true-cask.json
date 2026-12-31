@@ -1,0 +1,12 @@
+{
+    "name": "Town Branch True Cask",
+    "brand": "Town Branch",
+    "distillery": "Lexington Brewing & Distilling",
+    "styles": ["bourbon", "cask_strength"],
+    "proof": 112,
+    "age": 5,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Bourbon from the Lexington brewery and distillery with no water added. It is 112 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

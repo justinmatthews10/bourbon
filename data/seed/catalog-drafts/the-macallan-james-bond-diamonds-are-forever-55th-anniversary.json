@@ -1,0 +1,12 @@
+{
+    "name": "The Macallan James Bond Diamonds Are Forever 55th Anniversary",
+    "brand": "The Macallan",
+    "distillery": "The Macallan",
+    "styles": ["scotch_single_malt"],
+    "proof": 91,
+    "age": 18,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A James Bond bottle for the birthday of the 1971 film. It is bottled at 91 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

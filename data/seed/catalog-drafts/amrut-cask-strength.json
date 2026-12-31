@@ -1,0 +1,12 @@
+{
+    "name": "Amrut Cask Strength",
+    "brand": "Amrut",
+    "distillery": "Amrut",
+    "styles": ["world_whisky", "cask_strength"],
+    "proof": 124,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The Bangalore single malt with no water added. It is 124 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

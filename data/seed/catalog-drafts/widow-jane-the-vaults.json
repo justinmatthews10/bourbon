@@ -1,0 +1,13 @@
+{
+    "name": "Widow Jane The Vaults",
+    "brand": "Widow Jane",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["straight_bourbon"],
+    "proof": 99,
+    "age": 15,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A yearly blend of the oldest barrels, finished in staves of rare oak. It is bottled at 99 proof.",
+    "releases": [{ "kind": "year", "label": "2025" }],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/185781", "https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Still Austin Cask Strength Rye",
+    "brand": "Still Austin",
+    "distillery": "Still Austin",
+    "styles": ["straight_rye", "cask_strength"],
+    "proof": 116,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Texas rye with no water added and the brand's painted portrait on the label. It is bottled at 116 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

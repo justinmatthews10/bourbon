@@ -1,0 +1,12 @@
+{
+    "name": "Southern Star Paragon Cask Strength",
+    "brand": "Southern Star",
+    "distillery": "Southern Distilling Company",
+    "styles": ["straight_bourbon", "wheated", "cask_strength"],
+    "proof": 114,
+    "age": 5,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The wheated North Carolina bourbon with no water added. It is bottled at 114 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/167658"]
+}

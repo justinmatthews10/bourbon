@@ -1,0 +1,12 @@
+{
+    "name": "10th Mountain Bourbon",
+    "brand": "10th Mountain",
+    "distillery": "10th Mountain Whiskey",
+    "styles": ["bourbon"],
+    "proof": 92,
+    "age": 2,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Bourbon from Vail, Colorado, named for the army's ski troops of World War II. It is bottled at 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

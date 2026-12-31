@@ -1,0 +1,12 @@
+{
+    "name": "Green River Wheated Full Proof",
+    "brand": "Green River",
+    "distillery": "Green River Distilling",
+    "styles": ["straight_bourbon", "wheated"],
+    "proof": 109.3,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "The wheated Green River at the strength it went into the barrel. It is bottled at 109.3 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/187305"]
+}

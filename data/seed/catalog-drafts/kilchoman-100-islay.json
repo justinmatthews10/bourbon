@@ -1,0 +1,12 @@
+{
+    "name": "Kilchoman 100% Islay",
+    "brand": "Kilchoman",
+    "distillery": "Kilchoman",
+    "styles": ["scotch_single_malt"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Barley grown, malted, distilled, aged and bottled on one Islay farm. It is bottled at 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

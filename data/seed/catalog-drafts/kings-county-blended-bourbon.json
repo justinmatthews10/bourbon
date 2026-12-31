@@ -1,0 +1,12 @@
+{
+    "name": "Kings County Blended Bourbon",
+    "brand": "Kings County",
+    "distillery": "Kings County Distillery",
+    "styles": ["bourbon"],
+    "proof": 86,
+    "age": 2,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A softer, cheaper bourbon from the Brooklyn distillery. It is bottled at 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

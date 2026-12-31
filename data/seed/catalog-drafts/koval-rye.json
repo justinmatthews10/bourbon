@@ -1,0 +1,12 @@
+{
+    "name": "Koval Rye",
+    "brand": "Koval",
+    "distillery": "Koval",
+    "styles": ["rye_whiskey"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Chicago rye from one barrel at a time. It is bottled at 80 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

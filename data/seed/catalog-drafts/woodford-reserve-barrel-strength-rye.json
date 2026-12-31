@@ -1,0 +1,12 @@
+{
+    "name": "Woodford Reserve Barrel Strength Rye",
+    "brand": "Woodford Reserve",
+    "distillery": "Woodford Reserve",
+    "styles": ["straight_rye", "cask_strength"],
+    "proof": 125,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Woodford Reserve's Kentucky rye without the water that normally softens it. It is bottled at 125 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

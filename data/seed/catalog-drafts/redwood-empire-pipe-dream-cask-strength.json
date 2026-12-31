@@ -1,0 +1,12 @@
+{
+    "name": "Redwood Empire Pipe Dream Cask Strength",
+    "brand": "Redwood Empire",
+    "distillery": "Redwood Empire",
+    "styles": ["bourbon", "cask_strength"],
+    "proof": 116,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The regular bourbon with no water added. It is 116 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

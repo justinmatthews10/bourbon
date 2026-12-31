@@ -1,0 +1,12 @@
+{
+    "name": "Doc Holliday 10 Year",
+    "brand": "Doc Holliday",
+    "distillery": "sourced (undisclosed)",
+    "styles": ["straight_bourbon"],
+    "proof": 96,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A ten-year-old bourbon in a special bottle. It is bottled at 96 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/188132", "https://data.iowa.gov/catalog/dataset/1029"]
+}

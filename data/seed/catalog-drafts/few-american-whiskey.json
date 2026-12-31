@@ -1,0 +1,12 @@
+{
+    "name": "FEW American Whiskey",
+    "brand": "FEW",
+    "distillery": "FEW Spirits",
+    "styles": ["american_whiskey"],
+    "proof": 93,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A blend of FEW's bourbon, rye and single malt from Evanston, Illinois. It is bottled at 93 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

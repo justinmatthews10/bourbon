@@ -1,0 +1,12 @@
+{
+    "name": "Kujira Inari",
+    "brand": "Kujira",
+    "distillery": "sourced (Japan)",
+    "styles": ["japanese"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A light rice whisky from Okinawa. Kujira means whale. It is 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

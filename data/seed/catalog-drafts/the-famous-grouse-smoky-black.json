@@ -1,0 +1,12 @@
+{
+    "name": "The Famous Grouse Smoky Black",
+    "brand": "The Famous Grouse",
+    "distillery": "The Famous Grouse",
+    "styles": ["scotch_blended"],
+    "proof": 80,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$",
+    "description": "The smoky Grouse, once called Black Grouse. It is bottled at 80 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186051", "https://data.iowa.gov/catalog/dataset/1029"]
+}

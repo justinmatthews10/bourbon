@@ -1,0 +1,12 @@
+{
+    "name": "Blue Note Uncut Cask Strength",
+    "brand": "Blue Note",
+    "distillery": "sourced (Tennessee)",
+    "styles": ["straight_bourbon", "cask_strength"],
+    "proof": 120,
+    "age": 5,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Bourbon from a Memphis bottler with no water added. It is 120 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/184994"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Old Elk Sour Mash Reserve",
+    "brand": "Old Elk",
+    "distillery": "Old Elk Distillery",
+    "styles": ["straight_bourbon"],
+    "proof": 105,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Bourbon made with the slow, old-fashioned kind of sour mash. It is bottled at 105 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

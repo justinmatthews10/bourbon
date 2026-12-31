@@ -1,0 +1,12 @@
+{
+    "name": "Jura 18 Year",
+    "brand": "Jura",
+    "distillery": "Isle of Jura",
+    "styles": ["scotch_single_malt"],
+    "proof": 88,
+    "age": 18,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The island malt finished in red Bordeaux wine casks. It is 88 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

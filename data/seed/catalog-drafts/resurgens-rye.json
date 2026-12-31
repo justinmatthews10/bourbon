@@ -1,0 +1,12 @@
+{
+    "name": "Resurgens Rye",
+    "brand": "Resurgens",
+    "distillery": "ASW Distillery",
+    "styles": ["rye_whiskey"],
+    "proof": 100,
+    "age": 5,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "An Atlanta rye made only from malted rye. The name comes from the city's motto. It is bottled at 100 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

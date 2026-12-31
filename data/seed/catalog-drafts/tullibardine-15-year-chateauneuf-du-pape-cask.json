@@ -1,0 +1,12 @@
+{
+    "name": "Tullibardine 15 Year Châteauneuf-du-Pape Cask",
+    "brand": "Tullibardine",
+    "distillery": "Tullibardine",
+    "styles": ["scotch_single_malt"],
+    "proof": 92,
+    "age": 15,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A Highland malt finished in casks from a famous French red wine region. It is bottled at 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

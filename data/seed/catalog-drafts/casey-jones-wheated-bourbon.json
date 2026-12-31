@@ -1,0 +1,12 @@
+{
+    "name": "Casey Jones Wheated Bourbon",
+    "brand": "Casey Jones",
+    "distillery": "Casey Jones Distillery",
+    "styles": ["straight_bourbon", "wheated"],
+    "proof": 90,
+    "age": 3,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "The wheated bourbon from a small distillery in Hopkinsville, Kentucky. It is 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,17 @@
+{
+    "name": "Springbank 12 Year Cask Strength",
+    "brand": "Springbank",
+    "distillery": "Springbank",
+    "styles": ["scotch_single_malt", "cask_strength"],
+    "proof": 113.2,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The Campbeltown malt with no water added. The proof changes with each batch.",
+    "releases": [
+        { "kind": "year", "label": "2026" },
+        { "kind": "year", "label": "2025", "proof": 111 },
+        { "kind": "year", "label": "2021", "proof": 111.8 }
+    ],
+    "sources": ["https://www.springbank.scot/wp-content/uploads/sites/2/2026/07/The-Washback-Bar-Menu-June-2026.pdf"]
+}

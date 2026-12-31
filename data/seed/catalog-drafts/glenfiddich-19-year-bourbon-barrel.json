@@ -1,0 +1,12 @@
+{
+    "name": "Glenfiddich 19 Year Bourbon Barrel",
+    "brand": "Glenfiddich",
+    "distillery": "Glenfiddich",
+    "styles": ["scotch_single_malt"],
+    "proof": 87,
+    "age": 19,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A nineteen-year-old Glenfiddich aged in bourbon barrels. It is 87 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

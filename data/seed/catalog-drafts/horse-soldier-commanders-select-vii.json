@@ -1,0 +1,12 @@
+{
+    "name": "Horse Soldier Commander's Select VII",
+    "brand": "Horse Soldier",
+    "distillery": "sourced (Ohio)",
+    "styles": ["straight_bourbon", "wheated", "cask_strength"],
+    "proof": 120,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The seventh of the brand's older yearly bourbons. It is bottled at 120 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

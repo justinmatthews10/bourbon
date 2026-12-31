@@ -1,0 +1,12 @@
+{
+    "name": "Mortlach 20 Year",
+    "brand": "Mortlach",
+    "distillery": "Mortlach",
+    "styles": ["scotch_single_malt"],
+    "proof": 86.8,
+    "age": 20,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The oldest of the regular Mortlachs, called Cowie's Blue Seal. It is bottled at 86.8 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

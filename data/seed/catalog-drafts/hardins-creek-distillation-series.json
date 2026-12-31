@@ -1,0 +1,17 @@
+{
+    "name": "Hardin's Creek Distillation Series",
+    "brand": "Hardin's Creek",
+    "distillery": "Jim Beam",
+    "styles": ["straight_bourbon"],
+    "proof": 109,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "Three bottlings that compare how the still was run while everything else stayed close to the same. It is bottled at 109 proof.",
+    "releases": [
+        { "kind": "batch", "label": "No. 1" },
+        { "kind": "batch", "label": "No. 2" },
+        { "kind": "batch", "label": "No. 3" }
+    ],
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/186295"]
+}

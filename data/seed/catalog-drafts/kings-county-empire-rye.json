@@ -1,0 +1,12 @@
+{
+    "name": "Kings County Empire Rye",
+    "brand": "Kings County",
+    "distillery": "Kings County Distillery",
+    "styles": ["straight_rye"],
+    "proof": 90,
+    "age": 3,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A Brooklyn rye made under New York's Empire Rye rules, which call for grain from the state. It is 90 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

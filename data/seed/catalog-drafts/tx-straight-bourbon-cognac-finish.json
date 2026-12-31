@@ -1,0 +1,12 @@
+{
+    "name": "TX Straight Bourbon Cognac Finish",
+    "brand": "TX",
+    "distillery": "Firestone & Robertson",
+    "styles": ["straight_bourbon"],
+    "proof": 102,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "Fort Worth bourbon finished in cognac casks, with a stopper covered in boot leather. It is bottled at 102 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

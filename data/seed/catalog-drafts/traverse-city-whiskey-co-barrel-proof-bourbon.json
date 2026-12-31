@@ -1,0 +1,12 @@
+{
+    "name": "Traverse City Whiskey Co. Barrel Proof Bourbon",
+    "brand": "Traverse City Whiskey Co.",
+    "distillery": "Traverse City Whiskey Co.",
+    "styles": ["straight_bourbon", "cask_strength"],
+    "proof": 119,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The Michigan bourbon with no water added. It is bottled at 119 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Bruichladdich The Organic",
+    "brand": "Bruichladdich",
+    "distillery": "Bruichladdich",
+    "styles": ["scotch_single_malt"],
+    "proof": 100,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Made from organic Scottish barley of a single harvest. It is 100 proof.",
+    "releases": [{ "kind": "year", "label": "2010" }],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

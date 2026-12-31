@@ -1,0 +1,12 @@
+{
+    "name": "Fiddler Wheated Bourbon",
+    "brand": "Fiddler",
+    "distillery": "ASW Distillery",
+    "styles": ["bourbon", "wheated"],
+    "proof": 92,
+    "age": 6,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A wheated bourbon from an Atlanta distillery that fiddles with barrels it buys. It is 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

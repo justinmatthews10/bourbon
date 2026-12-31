@@ -1,0 +1,12 @@
+{
+    "name": "Tincup Fourteener",
+    "brand": "Tincup",
+    "distillery": "sourced (MGP)",
+    "styles": ["bourbon"],
+    "proof": 84,
+    "age": 14,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A fourteen-year-old bourbon named for Colorado's 14,000-foot mountains. It is 84 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

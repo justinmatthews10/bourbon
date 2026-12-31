@@ -1,0 +1,12 @@
+{
+    "name": "Glenkinchie Distillers Edition",
+    "brand": "Glenkinchie",
+    "distillery": "Glenkinchie",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "The Lowland malt finished in Amontillado sherry casks. It is bottled at 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

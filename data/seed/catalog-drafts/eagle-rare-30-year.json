@@ -1,0 +1,15 @@
+{
+    "name": "Eagle Rare 30 Year",
+    "brand": "Eagle Rare",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["straight_bourbon"],
+    "proof": 101,
+    "age": 30,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The oldest Eagle Rare so far, released in tiny numbers for collectors. It is 101 proof.",
+    "aliases": ["Eagle Rare 30"],
+    "sources": [
+        "https://www.maxim.com/food-drink/buffalo-trace-is-releasing-an-unprecedented-30-year-old-eagle-rare-bourbon/"
+    ]
+}

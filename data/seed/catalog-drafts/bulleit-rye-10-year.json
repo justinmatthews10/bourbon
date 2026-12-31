@@ -1,0 +1,12 @@
+{
+    "name": "Bulleit Rye 10 Year",
+    "brand": "Bulleit",
+    "distillery": "Bulleit",
+    "styles": ["straight_rye"],
+    "proof": 91,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "The ten-year-old version of Bulleit's very high-rye rye. It is 91 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

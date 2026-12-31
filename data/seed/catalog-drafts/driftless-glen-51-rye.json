@@ -1,0 +1,12 @@
+{
+    "name": "Driftless Glen 51 Rye",
+    "brand": "Driftless Glen",
+    "distillery": "Driftless Glen",
+    "styles": ["rye_whiskey"],
+    "proof": 102,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Wisconsin rye that uses just over half rye in the recipe. It is 102 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

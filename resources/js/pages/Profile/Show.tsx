@@ -1,8 +1,10 @@
-import { Link, usePage } from '@inertiajs/react';
+import { Form, Link, usePage } from '@inertiajs/react';
 
 import { AccountForm } from '@/components/account-form';
 import { Field } from '@/components/field';
 import { LegalLinks } from '@/components/legal-links';
+import { ThemeSwitch } from '@/components/theme-switch';
+import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { AppLayout } from '@/layouts/app-layout';
 
@@ -57,6 +59,18 @@ function Downloads() {
     );
 }
 
+function LogOut() {
+    return (
+        <Form action="/logout" method="post">
+            {({ processing }) => (
+                <Button type="submit" variant="outline" size="touch" disabled={processing} data-testid="logout">
+                    {processing ? 'Logging out…' : 'Log out'}
+                </Button>
+            )}
+        </Form>
+    );
+}
+
 function PhoneLogins({ count }: { count: number }) {
     return (
         <section aria-labelledby="phones" className="mt-10" data-testid="phone-logins">
@@ -86,7 +100,10 @@ export default function ProfileShow({ logs_in_with: loginMethods, phone_logins: 
     return (
         <AppLayout title="Your profile">
             <div className="max-w-sm">
-                <h1 className="mb-5 text-2xl font-medium">Your profile</h1>
+                <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+                    <h1 className="text-2xl font-medium">Your profile</h1>
+                    <LogOut />
+                </div>
                 <AccountForm
                     action="/profile"
                     method="put"
@@ -114,6 +131,7 @@ export default function ProfileShow({ logs_in_with: loginMethods, phone_logins: 
                         </dd>
                     </div>
                 </dl>
+                <ThemeSwitch />
                 <section aria-labelledby="friends" className="mt-10">
                     <h2 id="friends" className="text-lg font-medium">
                         Friends

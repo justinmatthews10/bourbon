@@ -1,0 +1,12 @@
+{
+    "name": "Angel's Envy 10 Year Cask Strength Rye",
+    "brand": "Angel's Envy",
+    "distillery": "Louisville Distilling Company",
+    "styles": ["rye_whiskey", "cask_strength"],
+    "proof": 111.6,
+    "age": 10,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "The rye version of the ten-year-old cask strength release. It is bottled at 111.6 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/181353", "https://data.iowa.gov/catalog/dataset/1029"]
+}

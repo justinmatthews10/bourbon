@@ -1,0 +1,12 @@
+{
+    "name": "Bradshaw Bourbon",
+    "brand": "Bradshaw",
+    "distillery": "Green River Distilling",
+    "styles": ["straight_bourbon"],
+    "proof": 103.8,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A Kentucky bourbon from the football star Terry Bradshaw. The proof matches his career pass completion of 51.9 percent.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

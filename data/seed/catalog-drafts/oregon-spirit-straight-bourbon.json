@@ -1,0 +1,12 @@
+{
+    "name": "Oregon Spirit Straight Bourbon",
+    "brand": "Oregon Spirit",
+    "distillery": "Oregon Spirit Distillers",
+    "styles": ["straight_bourbon"],
+    "proof": 94,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "Bourbon made from local grain in Bend, Oregon. It is bottled at 94 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Benromach 21 Year",
+    "brand": "Benromach",
+    "distillery": "Benromach",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": 21,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A twenty-one-year-old malt from one of the smallest distilleries in Speyside. It is bottled at 86 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

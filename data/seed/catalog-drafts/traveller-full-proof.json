@@ -1,0 +1,12 @@
+{
+    "name": "Traveller Full Proof",
+    "brand": "Traveller",
+    "distillery": "Buffalo Trace Distillery",
+    "styles": ["american_whiskey"],
+    "proof": 121,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A much stronger version of the blended whiskey made with the singer Chris Stapleton. It is 121 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/173998", "https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Method and Madness Single Grain",
+    "brand": "Method and Madness",
+    "distillery": "Midleton",
+    "styles": ["irish"],
+    "proof": 92,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "An Irish grain whiskey finished in new Spanish oak. It is bottled at 92 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

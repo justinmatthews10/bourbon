@@ -1,0 +1,12 @@
+{
+    "name": "Barrell Whiskey Decade",
+    "brand": "Barrell Craft Spirits",
+    "distillery": "sourced (several distilleries)",
+    "styles": ["american_whiskey", "cask_strength"],
+    "proof": 143,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A very strong blend that marks ten years of the company. It is 143 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

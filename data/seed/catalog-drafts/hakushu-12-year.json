@@ -1,0 +1,12 @@
+{
+    "name": "Hakushu 12 Year",
+    "brand": "Hakushu",
+    "distillery": "Hakushu",
+    "styles": ["japanese"],
+    "proof": 86,
+    "age": 12,
+    "mashbill": "undisclosed",
+    "price_range": "$$$$",
+    "description": "A fresh, lightly smoky Japanese malt from a forest distillery in the Southern Alps. It is bottled at 86 proof.",
+    "sources": ["https://www.masterofmalt.com/yamazaki-hakushu/"]
+}

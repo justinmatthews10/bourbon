@@ -16,7 +16,7 @@ test('story_7_1: what is on the shelf and what it cost', async ({ page }) => {
     const errors = collectConsoleErrors(page);
     await openDemoStats(page);
     const paid = tiles(page).getByTestId('paid');
-    await expect(paid.getByRole('term')).toHaveText("Paid for what's on your shelf");
+    await expect(paid.getByRole('term')).toHaveText("Paid for what's in your stash");
     await expect(paid.getByTestId('figure')).toHaveText('$360');
     await expect(paid.getByTestId('note')).toHaveText('Not counted: 2 bottles without a price.');
 

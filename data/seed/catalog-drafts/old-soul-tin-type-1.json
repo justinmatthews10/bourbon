@@ -1,0 +1,12 @@
+{
+    "name": "Old Soul Tin Type #1",
+    "brand": "Old Soul",
+    "distillery": "Cathead Distillery",
+    "styles": ["straight_bourbon", "cask_strength"],
+    "proof": 122,
+    "age": 7,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A strong seven-year-old bourbon from the Mississippi distillery. It is 122 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Longmorn 16 Year",
+    "brand": "Longmorn",
+    "distillery": "Longmorn",
+    "styles": ["scotch_single_malt"],
+    "proof": 96,
+    "age": 16,
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "A rich Speyside malt that blenders prize. It is 96 proof.",
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Oban Bay Reserve Game of Thrones Night's Watch",
+    "brand": "Oban",
+    "distillery": "Oban",
+    "styles": ["scotch_single_malt"],
+    "proof": 86,
+    "age": "NAS",
+    "mashbill": "undisclosed",
+    "price_range": "$$$",
+    "description": "One of the Game of Thrones single malts from 2018, this one for the men on the Wall. It is bottled at 86 proof.",
+    "aliases": ["Game of Thrones The Night's Watch"],
+    "sources": ["https://data.iowa.gov/catalog/dataset/1029"]
+}

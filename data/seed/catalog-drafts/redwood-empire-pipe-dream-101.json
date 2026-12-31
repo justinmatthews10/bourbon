@@ -1,0 +1,12 @@
+{
+    "name": "Redwood Empire Pipe Dream 101",
+    "brand": "Redwood Empire",
+    "distillery": "Redwood Empire",
+    "styles": ["bourbon"],
+    "proof": 101,
+    "age": 4,
+    "mashbill": "undisclosed",
+    "price_range": "$$",
+    "description": "A stronger version of the brand's regular bourbon. It is 101 proof.",
+    "sources": ["https://abc2.nc.gov/Pricing/ViewItemDetails/173147", "https://data.iowa.gov/catalog/dataset/1029"]
+}
