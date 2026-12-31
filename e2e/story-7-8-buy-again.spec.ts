@@ -16,7 +16,7 @@ test('story_7_8: loved whiskeys that are running low, each with its page', async
     await openDemoStats(page);
     const card = part(page, 'buy-again');
     await expect(card.getByTestId('summary-line')).toHaveText(
-        'You have one bottle or none of 2 whiskeys you rate 4 stars or more.',
+        '2 whiskeys you rate 4 stars or more are down to one bottle or none.',
     );
     const rows = card.getByTestId('whiskey');
     await expect(rows.getByRole('link')).toHaveText(['Dusty Compass', 'Hollow Thimble']);
@@ -45,7 +45,7 @@ test('story_7_8: a second bottle takes a whiskey off the list', async ({ page })
     const card = part(page, 'buy-again');
     await expect(card.getByTestId('left')).toHaveText('1 left');
     await expect(card.getByTestId('summary-line')).toHaveText(
-        'You have one bottle or none of 1 whiskey you rate 4 stars or more.',
+        '1 whiskey you rate 4 stars or more is down to one bottle or none.',
     );
 
     await openBourbon(page, 'Tin Rooster');
@@ -65,7 +65,10 @@ test('story_7_8: it says when there are more than fit', async ({ page }) => {
             total: 14,
         };
         body.props.whiskeys = Object.fromEntries(
-            ids.map((id) => [id, { id, name: `${'Unbroken'.repeat(9)} ${id}`, styles: [], availability: null }]),
+            ids.map((id) => [
+                id,
+                { id, name: `${'Unbroken'.repeat(9)} ${id}`, brand: 'Zinc', styles: [], availability: null },
+            ]),
         );
         await route.fulfill({ response, json: body });
     });

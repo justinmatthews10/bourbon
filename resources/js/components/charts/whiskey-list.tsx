@@ -7,7 +7,7 @@ import type { ListedWhiskey } from '@/types/analytics';
 
 /** A whiskey the way the stash shows it, with what this list says about it below. */
 export function WhiskeyRow({ whiskey, children }: { whiskey: ListedWhiskey; children: ReactNode }) {
-    const { id, name, availability } = whiskey;
+    const { id, name, brand, availability } = whiskey;
 
     return (
         <li data-testid="whiskey" className="flex items-center gap-3 border-t py-4">
@@ -19,6 +19,7 @@ export function WhiskeyRow({ whiskey, children }: { whiskey: ListedWhiskey; chil
                 >
                     <span className="min-w-0 wrap-anywhere">{name}</span>
                 </Link>
+                {brand !== name && <p className="text-sm wrap-anywhere text-muted-foreground">{brand}</p>}
                 {availability && (
                     <p className="text-sm">
                         <Rarity availability={availability} />

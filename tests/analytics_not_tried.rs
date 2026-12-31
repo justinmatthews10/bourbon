@@ -5,10 +5,11 @@ mod common;
 use app::models::User;
 use laravel::prelude::*;
 use laravel::time::civil::{Date, date};
-use serde_json::json;
+use serde_json::{Value, json};
 
 use common::analytics::{finished, fixture_person, listed, open, own, rated, shown};
-use common::{bourbon, person_and_bourbon};
+use common::photos::add_photo;
+use common::{add_one, bourbon, person_and_bourbon};
 
 const DAY: Date = date(2026, 3, 7);
 
@@ -86,5 +87,19 @@ async fn sec_7_9_only_my_bottles_and_ratings(app: Application) -> laravel::Resul
     own(&person, &heron, 1).await?;
     let expected = json!({ "whiskeys": [{ "id": heron.id, "is_open": false }], "total": 1, "on_shelf": 1 });
     assert_eq!(shown(&app, &person, "not_tried").await, expected);
+    Ok(())
+}
+
+#[laravel::test]
+async fn sec_7_9_only_my_own_photo(app: Application) -> laravel::Result<()> {
+    let (person, heron) = person_and_bourbon().await?;
+    let other = User::factory().create().await?;
+    add_photo(&other, &add_one(&other, &heron).await?).await?;
+    let bottle = add_one(&person, &heron).await?;
+    let url = async || shown(&app, &person, "whiskeys").await[heron.id.to_string()]["my_photo_url"].clone();
+    assert_eq!(url().await, Value::Null);
+
+    let photo = add_photo(&person, &bottle).await?;
+    assert!(url().await.as_str().unwrap().contains(&photo.name));
     Ok(())
 }

@@ -15,7 +15,7 @@ test('story_7_11: the bottles on the shelf by rarity, in one color', async ({ pa
     await openDemoStats(page);
     const card = part(page, 'rarity-mix');
     await expect(card.getByTestId('summary-line')).toHaveText(
-        'Your most common rarities are Rare and Epic, with 3 bottles each.',
+        'Your largest groups are Rare and Epic, with 3 bottles each.',
     );
     await expect(card.getByTestId('note')).toHaveText('Not counted: 1 bottle of a whiskey without a rarity.');
     expect(await markNames(card)).toEqual([

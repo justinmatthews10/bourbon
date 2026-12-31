@@ -21,7 +21,7 @@ test('story_7_9: what is on the shelf and not rated, open ones first', async ({ 
     await signUpNew(page);
     const card = part(page, 'not-tried');
     const summary = card.getByTestId('summary-line');
-    await openBourbon(page, 'Ninth Fence');
+    await openBourbon(page, 'Ninth Fence Toasted Gate');
     await addBottles(page);
     await page.goto('/analytics');
     await expect(summary).toHaveText("The one whiskey in your stash isn't rated yet.");
@@ -33,7 +33,9 @@ test('story_7_9: what is on the shelf and not rated, open ones first', async ({ 
     await page.goto('/analytics');
     await expect(summary).toHaveText("2 of your 2 whiskeys aren't rated yet.");
     const rows = card.getByTestId('whiskey');
-    await expect(rows.getByRole('link')).toHaveText([/Tin Rooster/, /Ninth Fence/]);
+    await expect(rows.getByRole('link')).toHaveText([/Tin Rooster/, 'Ninth Fence Toasted Gate']);
+    // The brand, as in the stash.
+    await expect(rows.nth(1).getByText('Ninth Fence', { exact: true })).toBeVisible();
     await expect(rows.first().getByTestId('open')).toHaveText('Open');
     await expect(rows.nth(1).getByTestId('open')).toHaveCount(0);
     for (const colorScheme of ['light', 'dark'] as const) {

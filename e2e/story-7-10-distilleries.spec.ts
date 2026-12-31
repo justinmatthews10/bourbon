@@ -23,12 +23,12 @@ test('story_7_10: the bottles on the shelf by distillery', async ({ page, hasTou
     const card = part(page, 'distilleries');
     await expect(card.getByTestId('summary-line')).toHaveText('Your top distillery is Quill Hollow, with 6 bottles.');
     await expect(card.getByTestId('note')).toHaveText(
-        'Bought in or undisclosed: the brand got the whiskey elsewhere, or keeps the maker to itself.',
+        'Not ranked: bought in or undisclosed. The brand got the whiskey elsewhere, or keeps the maker to itself.',
     );
     expect(await markNames(card)).toEqual([
-        'Quill Hollow: 6 bottles, 4.2 stars',
-        'Tern Rock: 3 bottles, 3.5 stars',
-        'Bought in or undisclosed: 1 bottle, 3.3 stars',
+        'Quill Hollow: 6 bottles, your stars: 4.2',
+        'Tern Rock: 3 bottles, your stars: 3.5',
+        'Bought in or undisclosed: 1 bottle, your stars: 3.3',
     ]);
 
     await expectTooltipsByKeyboard(page, card);

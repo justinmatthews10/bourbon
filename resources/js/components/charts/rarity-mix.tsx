@@ -20,7 +20,7 @@ export function RarityMixChart({ rarities: { chart, not_counted: notCounted } }:
     return (
         <ChartCard
             {...card}
-            summary={describeMost(['most common rarity', 'most common rarities', 'rarities'], bars)}
+            summary={describeMost(['largest group', 'largest groups', 'rarities'], bars)}
             note={note}
             table={{ head: ['Rarity', 'Bottles'], rows: bars.map(({ name, bottles }) => [name, String(bottles)]) }}
         >

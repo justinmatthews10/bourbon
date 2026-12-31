@@ -14,7 +14,7 @@ export function DistilleriesChart({ distilleries: { chart } }: { distilleries: D
     const bars = all.map(({ name, bottles, stars }) => ({
         name,
         bottles,
-        rating: stars === null ? 'not rated' : count(Number(stars), 'star'),
+        rating: stars === null ? 'not rated' : `your stars: ${Number(stars)}`,
         stars: stars === null ? 'Not rated' : String(Number(stars)),
     }));
 
@@ -28,7 +28,7 @@ export function DistilleriesChart({ distilleries: { chart } }: { distilleries: D
             }
             note={
                 boughtIn &&
-                'Bought in or undisclosed: the brand got the whiskey elsewhere, or keeps the maker to itself.'
+                'Not ranked: bought in or undisclosed. The brand got the whiskey elsewhere, or keeps the maker to itself.'
             }
             table={{
                 head: ['Distillery', 'Bottles', 'Your stars'],

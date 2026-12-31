@@ -85,6 +85,13 @@ app (SEC-2): one always stayed, and both went once the lock was taken out.
 - [ ] `summary-tiles.tsx` repeats the markup of `Card` in `chart-card.tsx`. (STD-3)
 - [ ] `RankedBars` has an `accent` option nobody uses. (STD-4)
 - [ ] The proof ranges are typed twice in `src/analytics/proof.rs`, and the minimums of the charts have three different names. (STD-5)
+- [ ] Rarity mix shows the pips below the word, and its table only the word. Elsewhere they're beside it. (stats update, UX-5)
+- [ ] Someone with 3 or more bottles, all without a rarity or style, still reads "Add 3 bottles". The note says why. (stats update, BUG-1)
+- [ ] The stats say both "shelf" and "stash", and so do other pages. Pick one. (stats update, UX-7)
+- [ ] The order of the rarities is in `src/analytics/rarities.rs` and in `resources/js/components/rarity.tsx`. (stats update, STD-5)
+- [ ] `on_shelf` counts bottles in `buy_again.rs` and whiskeys in `not_tried.rs`. (stats update, STD-7)
+- [ ] The names of the tests in `e2e/analytics-page.spec.ts` don't follow the `story_<id>_<slug>` pattern. (stats update, STD-9)
+- [ ] `phase-6-plan.md`, `phases/phase-6.md` and `docs/design/prototype.html` still describe the two removed stats, as history. (stats update, STD-1 to 3)
 - [ ] Build the Docker image once before the next deploy: the `Dockerfile` has a new line for the demo shelf, tried only outside Docker.
 
 ## For later phases

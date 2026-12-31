@@ -26,7 +26,7 @@ export function BuyAgainList({
     return (
         <ListCard
             {...card}
-            summary={`You have one bottle or none of ${count(total, 'whiskey')} you rate 4 stars or more.`}
+            summary={`${count(total, 'whiskey')} you rate 4 stars or more ${total === 1 ? 'is' : 'are'} down to one bottle or none.`}
             note={describeRest(lines.length, total)}
         >
             <ul>

@@ -55,7 +55,8 @@ export function BestStylesChart({ styles: { chart, not_counted: notCounted } }: 
 function summarize(bars: Bar[]) {
     const [{ stars, whiskeys }] = bars;
     const names = bars.filter(({ place }) => place === 1).map(({ name }) => name);
-    if (names.length === 1) return `You rate ${names[0]} best: ${count(stars, 'star')}, from ${whiskeys} whiskeys.`;
+    if (names.length === 1)
+        return `You rate ${names[0]} best: ${count(stars, 'star')}, from ${count(whiskeys, 'whiskey')}.`;
     if (names.length > 3) return `${names.length} styles are tied for the best, with ${count(stars, 'star')} each.`;
 
     return `You rate ${inWords.format(names)} best: ${count(stars, 'star')} each.`;
