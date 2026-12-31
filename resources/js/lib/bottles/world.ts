@@ -113,6 +113,7 @@ export const world: Looks = {
             'Yellow Spot': { topColor: '#e0b02c', ink: '#b07f14' },
             'Blue Spot': { topColor: '#24508f', ink: '#24508f' },
             'Red Spot': { topColor: '#b02a2a', ink: '#b02a2a', whiskey: dark },
+            'Gold Spot 13 Year': { scene: 'spot' },
         },
     ],
     Teeling: [
@@ -120,7 +121,7 @@ export const world: Looks = {
         {
             'Teeling Single Malt': { paper: '#26241f', ink: '#d9b566' },
             'Teeling Single Grain': { paper: '#7a2430', ink: '#f0dcb8' },
-            'Teeling Notre Dame Edition': { paper: navy, ink: gold },
+            'Teeling Notre Dame Edition': { paper: navy, ink: gold, scene: 'shield' },
         },
     ],
     'The Busker': [look('square', 'cork', '#26262a', 'band', '#c9562c', white, pale)],
@@ -217,7 +218,7 @@ export const world: Looks = {
             'Crown Royal Noble Collection Barley Edition': { paper: '#c49a45', ink: black },
             'Crown Royal Noble Collection Rye 16 Year': { paper: '#24452f', ink: gold },
             'Crown Royal Noble Collection Winter Wheat': { paper: '#8fb0c4', ink: navy },
-            'Crown Royal Deluxe Realtree Camo Edition': { paper: '#5b6338', ink: cream },
+            'Crown Royal Deluxe Realtree Camo Edition': { paper: '#5b6338', ink: cream, scene: 'camo', label: 'panel' },
         },
     ],
     'Forty Creek': [
@@ -323,13 +324,27 @@ export const world: Looks = {
                 whiskey: '#c4782b',
             },
             'Suntory Toki Black': { topColor: black, paper: black, ink: white },
+            'Suntory Toki 100th Anniversary': { topColor: gold },
         },
     ],
     Tenjaku: [look('square', 'cap', '#1d1d20', 'panel', '#f4efe2', '#7a1f1f', '#e0b04c')],
     Yamato: [
         look('decanter', 'cork', black, 'panel', black, gold),
         {
-            'Yamato Lady Tomoe Edition': { paper: red, ink: '#f3d98b' },
+            'Yamato Lady Tomoe Edition': {
+                paper: '#e3c56a',
+                ink: white,
+                figure: 'samurai',
+                whiskey: '#8c1f2c',
+                topColor: '#efb9c4',
+            },
+            'Yamato Takeda Armor Edition': {
+                figure: 'samurai',
+                whiskey: '#241d1c',
+                paper: '#d2a63c',
+                ink: '#f3d98b',
+                topColor: '#a3211f',
+            },
         },
     ],
     Yamazaki: [look('tall', 'foil', '#4b3a24', 'panel', '#efe6cc', '#26201c', '#d0912f')],
@@ -348,12 +363,20 @@ export const world: Looks = {
         { 'Kavalan Classic Single Malt': { paper: '#7a1f2c' } },
     ],
     Legacy: [look('square', 'cork', black, 'panel', black, gold)],
-    'Lucky Cat': [look('round', 'cork', red, 'panel', white, red, pale)],
+    'Lucky Cat': [
+        look('round', 'cork', red, 'panel', white, red, pale),
+        {
+            'Lucky Cat Maneki-Neko': { figure: 'cat', whiskey: white, paper: '#e6b93f', ink: '#4a2413', topColor: red },
+        },
+    ],
     Mackmyra: [look('slim', 'cork', black, 'panel', white, black, pale)],
     'Milk & Honey': [look('square', 'cork', black, 'panel', white, black, pale)],
     'Paul John': [
         look('dumpy', 'foil', '#e0963c', 'panel', '#efe6d2', '#b5562a', pale),
-        { 'Paul John Nirvana': { topColor: '#24508f', ink: '#24508f' } },
+        {
+            'Paul John Nirvana': { topColor: '#24508f', ink: '#24508f' },
+            'Paul John Christmas Edition': { scene: 'holly', label: 'panel', paper: '#f4ead2', ink: '#8f1d1d' },
+        },
     ],
     Penderyn: [look('column', 'cork', '#26262a', 'strip', '#1d1d20', '#e0b04c', '#e0b04c')],
     Pōkeno: [look('round', 'cork', teal, 'panel', white, teal, pale)],

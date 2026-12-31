@@ -33,13 +33,25 @@ export const americanOToZ: Looks = {
     'Pappy Van Winkle': [
         look('tall', 'foil', '#8a1f1f', 'arch', '#d9bd86', brown),
         {
-            'Pappy Van Winkle 20 Year': { topColor: '#c9a14a' },
-            'Pappy Van Winkle 23 Year': { topColor: '#7d1f24', ink: '#5a1a1a', whiskey: dark },
+            'Pappy Van Winkle 20 Year': { topColor: '#c9a14a', paper: '#f3ead6', scene: 'portrait' },
+            'Pappy Van Winkle 23 Year': {
+                topColor: '#7d1f24',
+                ink: '#e6cf9a',
+                whiskey: dark,
+                paper: '#5a1420',
+                scene: 'portrait',
+            },
+            'Pappy Van Winkle 15 Year': { scene: 'portrait' },
         },
     ],
     "Parker's Heritage": [look('squat', 'cork', black, 'strip', navy, '#d9b566', dark)],
     Peerless: [look('faceted', 'cork', silver, 'slanted', cream, wine), { 'Peerless Rye': { ink: green } }],
-    'Peg Leg Porker': [look('tall', 'cork', black, 'panel', black, '#ff7a6b')],
+    'Peg Leg Porker': [
+        look('tall', 'cork', black, 'panel', black, '#ff7a6b'),
+        {
+            'Peg Leg Porker Spirit of America 250': { scene: 'flag', paper: white, ink: navy },
+        },
+    ],
     Penelope: [
         look('column', 'cork', wood, 'band', white, gold, pale),
         {
@@ -50,7 +62,7 @@ export const americanOToZ: Looks = {
             'Penelope Wheated': { paper: '#e7cf8d', ink: brown },
             'Penelope American Light Whiskey': { paper: '#9fc3d6', ink: navy, whiskey: '#e3b75a' },
             'Penelope Rosé Cask Finish': { paper: '#efb9b8', ink: wine },
-            'Penelope Architects of Golf': { paper: green, ink: cream },
+            'Penelope Architects of Golf': { paper: green, ink: cream, scene: 'golf' },
             'Penelope Rio': { paper: '#2d7f83', ink: cream },
             'Penelope Valencia': { paper: orange, ink: cream },
             'Penelope Riviera': { paper: '#9cc7d8', ink: navy },
@@ -74,13 +86,18 @@ export const americanOToZ: Looks = {
         },
     ],
     'Rare Character': [look('tall', 'wax', black, 'panel', black, gold, dark)],
-    'Rare Hare': [look('decanter', 'ball', gold, 'printed', white, '#f1d9a0', dark)],
+    'Rare Hare': [
+        look('decanter', 'ball', gold, 'printed', white, '#f1d9a0', dark),
+        {
+            'Rare Hare Lucky Bastard 30 Year': { scene: 'hare', label: 'panel', paper: black, ink: '#f3d98b' },
+        },
+    ],
     RD1: [look('decanter', 'cork', black, 'panel', black, cream)],
     Rebel: [
         look('tall', 'cap', black, 'panel', '#a92427', white),
         {
             'Rebel 10 Year Single Barrel': { shape: 'dumpy', top: 'cork', paper: black, ink: gold, whiskey: dark },
-            'Rebel Kyle Busch Edition': { paper: yellow, ink: black },
+            'Rebel Kyle Busch Edition': { paper: yellow, ink: black, scene: 'checkers' },
         },
     ],
     Redemption: [
@@ -105,8 +122,22 @@ export const americanOToZ: Looks = {
         {
             'George Remus Straight Bourbon': { paper: '#e9dcbc', ink: black },
             'Remus Gatsby Reserve': { topColor: gold, paper: black, ink: gold, whiskey: dark },
-            'Remus Babe Ruth Reserve': { topColor: navy, paper: white, ink: navy },
-            'Remus Lou Gehrig Reserve': { topColor: navy, paper: cream, ink: navy },
+            'Remus Babe Ruth Reserve': {
+                topColor: wood,
+                paper: cream,
+                ink: navy,
+                shape: 'square',
+                top: 'ball',
+                scene: 'baseball',
+            },
+            'Remus Lou Gehrig Reserve': {
+                topColor: brown,
+                paper: '#dfe3e8',
+                ink: navy,
+                shape: 'square',
+                top: 'ball',
+                scene: 'baseball',
+            },
         },
     ],
     Reservoir: [look('dumpy', 'cork', black, 'panel', cream, black, dark)],
@@ -117,7 +148,7 @@ export const americanOToZ: Looks = {
     Rittenhouse: [
         look('tall', 'cap', black, 'panel', '#7a1f1f', '#e8c98a'),
         {
-            'Rittenhouse 10 Year America 250th Edition': { topColor: navy, paper: cream, ink: navy },
+            'Rittenhouse 10 Year America 250th Edition': { topColor: navy, paper: cream, ink: navy, scene: 'flag' },
         },
     ],
     'Rock Hill Farms': [look('decanter', 'ball', '#cfd6da', 'printed', white, '#f0dcb0')],
@@ -139,7 +170,7 @@ export const americanOToZ: Looks = {
         {
             'Sagamore Spirit Cask Strength Rye': { topColor: black, paper: '#26262a', ink: white, whiskey: dark },
             'Sagamore Spirit Double Oak Rye': { topColor: '#a5642c', paper: '#c98f4f' },
-            'Sagamore Spirit 8 Year America 250th Edition': { topColor: navy, ink: red },
+            'Sagamore Spirit 8 Year America 250th Edition': { topColor: navy, ink: red, scene: 'flag' },
         },
     ],
     'Sam Houston': [look('flask', 'cork', brown, 'panel', cream, brown)],
@@ -191,9 +222,9 @@ export const americanOToZ: Looks = {
         {
             'Smoke Wagon Small Batch': { paper: '#7a2420' },
             'Smoke Wagon Uncut Unfiltered': { paper: '#1f3a5a', whiskey: dark },
-            'Smoke Wagon Halloween Edition': { topColor: orange, ink: orange },
-            'Smoke Wagon Christmas Edition': { topColor: red, ink: '#7fc79a' },
-            'Smoke Wagon America Edition': { topColor: navy, ink: '#ff7a6b' },
+            'Smoke Wagon Halloween Edition': { topColor: orange, ink: orange, scene: 'pumpkin' },
+            'Smoke Wagon Christmas Edition': { topColor: red, ink: '#7fc79a', scene: 'holly' },
+            'Smoke Wagon America Edition': { topColor: navy, ink: '#ff7a6b', scene: 'flag' },
         },
     ],
     'Smooth Ambler': [
@@ -251,7 +282,12 @@ export const americanOToZ: Looks = {
     "Tom's Town": [look('decanter', 'cork', black, 'panel', black, gold)],
     'Traverse City Whiskey Co.': [look('round', 'cork', wood, 'panel', cream, black)],
     "Tumblin' Dice": [look('tall', 'wax', red, 'panel', black, '#ff7a6b', dark)],
-    'Turkey Tom': [look('squat', 'cork', brown, 'printed', white, cream)],
+    'Turkey Tom': [
+        look('squat', 'cork', brown, 'printed', white, cream),
+        {
+            'Turkey Tom': { figure: 'turkey', whiskey: '#8a4a22', paper: '#efd9a8', ink: cream, topColor: '#6b2a16' },
+        },
+    ],
     'T.W. Samuels': [look('tall', 'cap', red, 'band', cream, black)],
     TX: [
         look('squat', 'cork', '#7a5a3c', 'printed', white, '#fbe6bd'),
@@ -262,7 +298,7 @@ export const americanOToZ: Looks = {
         {
             'Templeton Rye 6 Year': { paper: '#2b3a44', ink: cream },
             'Templeton Rye 10 Year': { paper: '#26221f', ink: gold, whiskey: dark },
-            'Templeton America 250 Bourbon': { topColor: navy, ink: navy },
+            'Templeton America 250 Bourbon': { topColor: navy, ink: navy, scene: 'flag' },
         },
     ],
     'Ten High': [look('tall', 'cap', black, 'panel', '#1c1c1e', white)],
@@ -272,7 +308,7 @@ export const americanOToZ: Looks = {
     Traveller: [
         look('slim', 'cork', '#e6dcc6', 'band', white, '#7a2a1c'),
         {
-            'Traveller MLB Edition': { paper: white, ink: navy },
+            'Traveller MLB Edition': { paper: white, ink: navy, scene: 'baseball' },
         },
     ],
     'Uncle Nearest': [
@@ -343,7 +379,7 @@ export const americanOToZ: Looks = {
             'WhistlePig FarmStock Rye': { topColor: '#24508f', paper: '#e8ddc0', ink: '#24508f' },
             'WhistlePig HomeStock': { topColor: '#a5442f', paper: '#e8ddc0', ink: '#a5442f' },
             'WhistlePig The Boss Hog': {
-                top: 'ball',
+                top: 'hog',
                 topColor: '#b9bcc0',
                 paper: '#1d1d20',
                 ink: silver,
@@ -352,21 +388,25 @@ export const americanOToZ: Looks = {
             'WhistlePig Piggybank 10 Year Rye': {
                 shape: 'squat',
                 top: 'cork',
-                topColor: wood,
+                topColor: '#b3202a',
                 label: 'printed',
-                ink: wine,
-                whiskey: '#e79aa8',
+                ink: yellow,
+                whiskey: '#c0702c',
+                figure: 'pig',
+                paper: '#a85a1e',
             },
             'WhistlePig Piggybank Red White and Blue': {
                 shape: 'squat',
                 top: 'cork',
-                topColor: red,
+                topColor: navy,
                 label: 'printed',
                 ink: white,
-                whiskey: blue,
+                whiskey: '#c3c8cd',
+                figure: 'pig',
+                paper: red,
             },
-            'WhistlePig PiggyBack Rye Formula 1 Edition': { paper: red, ink: white },
-            'WhistlePig PiggyBack Rye Stake F1 Team Edition': { paper: black, ink: '#3fcf5a' },
+            'WhistlePig PiggyBack Rye Formula 1 Edition': { paper: red, ink: white, scene: 'checkers' },
+            'WhistlePig PiggyBack Rye Stake F1 Team Edition': { paper: black, ink: '#3fcf5a', scene: 'stripes' },
             'WhistlePig PiggyBack Bourbon Barstool Sports Edition': { paper: white, ink: black },
         },
     ],
@@ -414,6 +454,33 @@ export const americanOToZ: Looks = {
                 whiskey: dark,
             },
             'Wild Turkey Generations': { shape: 'squat', top: 'cork', topColor: wood, ink: gold, whiskey: dark },
+            "Wild Turkey Master's Keep 17 Year": {
+                scene: 'feathers',
+                label: 'panel',
+                paper: '#e9dcc0',
+                ink: '#7a4a22',
+            },
+            "Wild Turkey Master's Keep Decades": {
+                scene: 'feathers',
+                label: 'panel',
+                paper: '#23303f',
+                ink: '#d8b06a',
+                topColor: '#23303f',
+            },
+            "Wild Turkey Master's Keep Revival": {
+                scene: 'feathers',
+                label: 'panel',
+                paper: '#5d1a2b',
+                ink: '#e6c08a',
+                topColor: '#5d1a2b',
+            },
+            "Wild Turkey Master's Keep Cornerstone Rye": {
+                scene: 'feathers',
+                label: 'panel',
+                paper: '#2f4a35',
+                ink: '#dfc58a',
+                topColor: '#2f4a35',
+            },
         },
     ],
     'Wilderness Trail': [
@@ -458,16 +525,18 @@ export const americanOToZ: Looks = {
             },
             'Woodford Reserve Kentucky Derby Edition': {
                 top: 'cork',
-                topColor: '#d8477b',
+                topColor: '#1f3f77',
                 label: 'panel',
-                paper: '#f3c7cf',
-                ink: '#1f5c3d',
+                paper: white,
+                ink: blue,
+                scene: 'race',
             },
             'Woodford Reserve Holiday Edition': {
-                topColor: '#7a1f2c',
+                topColor: green,
                 label: 'panel',
-                paper: '#23422d',
-                ink: '#f0dcae',
+                paper: '#e9ecd9',
+                ink: green,
+                scene: 'berries',
             },
             'Woodford Reserve Baccarat Edition': {
                 shape: 'decanter',
@@ -489,16 +558,37 @@ export const americanOToZ: Looks = {
     'World Whiskey Society': [
         look('flask', 'cork', wood, 'printed', white, brown),
         {
-            'World Whiskey Society Rainbow Trout': { shape: 'slim', whiskey: '#c98a86', ink: brown },
-            'World Whiskey Society Buttery Brown Trout': { shape: 'slim', whiskey: '#a8803f', ink: white },
-            'World Whiskey Society Deer Head': { shape: 'squat', whiskey: brown, ink: cream },
+            'World Whiskey Society Rainbow Trout': {
+                shape: 'slim',
+                whiskey: '#5f8570',
+                ink: white,
+                figure: 'trout',
+                paper: '#e0838c',
+                topColor: '#2f5a63',
+            },
+            'World Whiskey Society Buttery Brown Trout': {
+                shape: 'slim',
+                whiskey: '#9a6a2c',
+                ink: white,
+                figure: 'trout',
+                paper: '#e9b84f',
+                topColor: '#5a3a1c',
+            },
+            'World Whiskey Society Deer Head': {
+                shape: 'squat',
+                whiskey: '#9a6236',
+                ink: cream,
+                figure: 'deer',
+                paper: '#e6cfa4',
+                topColor: brown,
+            },
         },
     ],
     'Wyoming Whiskey': [
         look('cylinder', 'cork', white, 'panel', white, '#a5342a'),
         {
-            'Wyoming Whiskey National Parks': { paper: '#5f7f4c', ink: cream },
-            'Wyoming Whiskey Great Smoky Mountains': { paper: '#5a7c93', ink: cream },
+            'Wyoming Whiskey National Parks': { paper: '#5f7f4c', ink: cream, scene: 'mountains' },
+            'Wyoming Whiskey Great Smoky Mountains': { paper: '#5a7c93', ink: cream, scene: 'mountains' },
             'Wyoming Whiskey Buffalo Bill Cody': { paper: tan, ink: brown },
         },
     ],
@@ -515,7 +605,7 @@ export const americanOToZ: Looks = {
                 whiskey: dark,
             },
             'Yellowstone American Single Malt': { paper: '#7a8f9a', ink: white, whiskey: pale },
-            'Yellowstone 7 Year America 250th Edition': { topColor: navy, ink: navy },
+            'Yellowstone 7 Year America 250th Edition': { topColor: navy, ink: navy, scene: 'flag', label: 'panel' },
         },
     ],
 };

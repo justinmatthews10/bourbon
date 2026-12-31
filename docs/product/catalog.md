@@ -63,7 +63,7 @@ Every product shows an image, so users never have to upload one.
 1. **Licensed photo** where allowed:
    - Wikimedia Commons photos under a CC license, with credit shown.
    - Producer press/media kit images, only after written permission.
-2. **Otherwise, our own drawing of the bottle** (story 2.10): the brand's shape, stopper and colors, with the name in our lettering. A brand we haven't drawn gets a plain bottle, colored by style (e.g. wheated, high-rye, BiB). No copying of real labels or logos: photos are only looked at, never traced or kept.
+2. **Otherwise, our own drawing of the bottle** (story 2.10): the brand's shape, stopper and colors, with the name in our lettering. A special label gets our own picture in the spirit of the real one (e.g. a horse race for the Derby bottles), and a bottle made in the shape of something, such as a trout or a pig, is drawn as that. No two Legendary bottles look the same. A brand we haven't drawn gets a plain bottle, colored by style (e.g. wheated, high-rye, BiB). No copying of real labels or logos: photos are only looked at, never traced or kept.
 3. **User photo** (optional): shown on that user's shelf only, also when it was attached to a suggested bourbon.
 
 Each image stores: source URL, license, credit text, date added. Images without a recorded license are not allowed. Credits are shown on the bourbon page.

@@ -1,6 +1,8 @@
 import { useId, type ReactNode } from 'react';
 
-import type { BottleLook, Shape } from '@/lib/bottles/look';
+import { figures, FigureStopper, type Area } from '@/components/bottle-figures';
+import { edgeToEdge, RunningHorse, scenes } from '@/components/bottle-scenes';
+import type { BottleLook, Figure, Shape } from '@/lib/bottles/look';
 import { gold } from '@/lib/bottles/look';
 import { bottleWords, fitLines } from '@/lib/bottles/words';
 import type { Product } from '@/types';
@@ -82,6 +84,11 @@ const shapes: Record<Shape, { glass: string; neck: [number, number]; label: [num
         neck: [28, 22],
         label: [14, 96, 92, 74],
     },
+    pin: {
+        glass: 'M51 28h18c0 14 4 20 4 32 0 16-4 20-2 30 3 16 21 26 21 56 0 20-6 34-12 46H40c-6-12-12-26-12-46 0-30 18-40 21-56 2-10-2-14-2-30 0-12 4-18 4-32z',
+        neck: [28, 18],
+        label: [26, 116, 68, 58],
+    },
 };
 
 const WAX =
@@ -109,19 +116,8 @@ function Horse({ y, width, color, paper, ink }: HorseProps) {
             </g>
             <path d={`M${x + 5} ${y + 10}h${width - 10}M${x + 8} ${y + 16}h${width - 16}`} stroke={ink} />
             <path d={`M40 ${y - 10}q20-6 40 0l2 9q-5 6-10 3-6 5-12 1-6 4-12 0-6 2-10-4z`} fill="#1d1715" />
-            <g transform={`translate(32 ${y - 39}) scale(0.940)`} fill={color} stroke={color}>
-                <path
-                    d="M19 15Q12 9 5 13M21 19l-7 4-7 6M23 20l-5 7-7 4M39 19l8 3 7-3M37 20l7 6 7 1M28 11l5 4-3 4M35 6l7 3"
-                    strokeWidth="2.600"
-                    fill="none"
-                    strokeLinecap="round"
-                />
-                <path d="M27 11l8-6" strokeWidth="5" strokeLinecap="round" />
-                <path
-                    d="M17 16q3-6 12-5 8 1 12-2 4-5 8-6l2 3 6 5-2 3-6-2q-3 3-5 8-3 4-10 3-7 1-12 0-5-2-5-7z"
-                    stroke="none"
-                />
-                <circle cx="38.500" cy="2.500" r="2.900" stroke="none" />
+            <g transform={`translate(32 ${y - 39}) scale(0.940)`}>
+                <RunningHorse color={color} />
             </g>
         </>
     );
@@ -200,18 +196,30 @@ function Stopper({ look: { shape, top, topColor, paper, ink } }: { look: BottleL
                     <circle cx="60" cy={y + 34} r="6" fill="none" stroke={gold} />
                 </>
             );
+        case 'hog':
+            return (
+                <g fill={topColor}>
+                    <rect x={x - 4} y={y - 8} width={width + 8} height="10" rx="2" />
+                    <path
+                        d={`M42 ${y - 17}l-5 1v-6l4-2 2-5 5 3q12-5 22 1 6 0 6 7-1 5-4 6v5h-5v-4H54v4h-5v-6z`}
+                        strokeLinejoin="round"
+                    />
+                </g>
+            );
+        case 'eagle':
+            return (
+                <g fill={topColor} strokeLinejoin="round">
+                    <rect x={x - 3} y={y - 7} width={width + 6} height="10" rx="2" />
+                    <path
+                        d={`M56 ${y - 7}l-2-12Q40 ${y - 24} 34 ${y - 46}q14 5 20 17 1-9 9-9l5 4-4 2q10-10 22-14-4 22-20 27l-2 12z`}
+                    />
+                </g>
+            );
         case 'caribou':
             return <Caribou y={y} width={width} color={topColor} />;
         case 'horse':
             return <Horse y={y} width={width} color={topColor} paper={paper} ink={ink} />;
     }
-}
-
-interface Area {
-    x: number;
-    y: number;
-    width: number;
-    height: number;
 }
 
 interface Paper {
@@ -301,6 +309,29 @@ function paperOn({ shape, label, paper, ink }: BottleLook): Paper {
     }
 }
 
+/** The top of the label holds the picture, and the words get what's left. */
+function withScene({ words, drawn }: Paper, look: BottleLook): Paper {
+    if (!look.scene) return { words, drawn };
+    const height = words.height * 0.56;
+
+    return {
+        drawn: (
+            <>
+                {drawn}
+                <svg
+                    {...words}
+                    height={height}
+                    viewBox="0 0 90 40"
+                    preserveAspectRatio={`xMidYMid ${edgeToEdge.has(look.scene) ? 'slice' : 'meet'}`}
+                >
+                    {scenes[look.scene](look)}
+                </svg>
+            </>
+        ),
+        words: { ...words, y: words.y + height + 2, height: words.height - height - 2 },
+    };
+}
+
 /** Where words are too small to read, bars stand in for them. */
 function Bars({ area: { x, y, width, height }, ink }: { area: Area; ink: string }) {
     const [middle, thick] = [y + height / 2, Math.min(8, height / 4)];
@@ -320,7 +351,7 @@ function Words({ product, area, ink }: { product: Product; area: Area; ink: stri
     return (
         <g fill={ink} textAnchor="middle" className="font-display font-medium">
             {lines.map(({ text, size, bottom }) => (
-                <text key={bottom} x="60" y={top + bottom} fontSize={size}>
+                <text key={bottom} x={area.x + area.width / 2} y={top + bottom} fontSize={size}>
                     {text}
                 </text>
             ))}
@@ -335,14 +366,57 @@ interface DrawnBottleProps {
     className?: string;
 }
 
+/** A bottle in the shape of something else, with its name on it. */
+function DrawnFigure({ product, look, figure, small, className }: DrawnBottleProps & { figure: Figure }) {
+    const id = useId();
+    const { outline, behind, details, stopper, words } = figures[figure];
+
+    return (
+        <svg
+            aria-hidden="true"
+            data-testid="bottle-illustration"
+            data-look={figure}
+            viewBox="0 0 120 200"
+            className={className}
+        >
+            <clipPath id={id}>
+                <path d={outline} />
+            </clipPath>
+            <linearGradient id={`${id}-round`}>
+                <stop offset="0" stopOpacity="0.280" />
+                <stop offset="0.300" stopOpacity="0" />
+                <stop offset="0.750" stopOpacity="0" />
+                <stop offset="1" stopOpacity="0.320" />
+            </linearGradient>
+            <g className="stroke-(--bottle-edge)" strokeWidth={small ? 2 : 1} strokeLinejoin="round">
+                {behind?.(look)}
+                <FigureStopper at={stopper} color={look.topColor} />
+                <path d={outline} strokeWidth={small ? 5 : 2.4} />
+            </g>
+            <path d={outline} fill={look.whiskey} />
+            <g clipPath={`url(#${id})`}>
+                {details(look)}
+                <rect width="120" height="200" fill={`url(#${id}-round)`} />
+            </g>
+            {small ? <Bars area={words} ink={look.ink} /> : <Words product={product} area={words} ink={look.ink} />}
+        </svg>
+    );
+}
+
 /**
  * Our own drawing of a real bottle: its shape, stopper and colors, with the name in our lettering. Never a copy of a logo
  * or a label's art. Hidden from screen readers: the name is beside it.
  */
-export function DrawnBottle({ product, look, small, className }: DrawnBottleProps) {
+export function DrawnBottle(props: DrawnBottleProps) {
+    const { figure } = props.look;
+
+    return figure ? <DrawnFigure {...props} figure={figure} /> : <DrawnGlass {...props} />;
+}
+
+function DrawnGlass({ product, look, small, className }: DrawnBottleProps) {
     const id = useId();
     const { glass } = shapes[look.shape];
-    const { drawn, words } = paperOn(look);
+    const { drawn, words } = withScene(paperOn(look), look);
     const slant = look.label === 'slanted' ? `rotate(-20 60 ${words.y + words.height / 2})` : undefined;
 
     return (

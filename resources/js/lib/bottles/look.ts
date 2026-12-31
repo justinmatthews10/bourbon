@@ -14,11 +14,58 @@ export type Shape =
     | 'apothecary'
     | 'faceted'
     | 'column'
-    | 'tapered';
+    | 'tapered'
+    | 'pin';
 
-export type Top = 'cap' | 'cork' | 'foil' | 'wax' | 'dip' | 'horse' | 'caribou' | 'ribbon' | 'ball';
+export type Top = 'cap' | 'cork' | 'foil' | 'wax' | 'dip' | 'horse' | 'caribou' | 'ribbon' | 'ball' | 'hog' | 'eagle';
 
 export type Label = 'band' | 'torn' | 'panel' | 'arch' | 'oval' | 'printed' | 'strip' | 'full' | 'slanted';
+
+/** A bottle made to look like something else. It takes the place of the glass, the top and the label. */
+export type Figure = 'trout' | 'pig' | 'duck' | 'turkey' | 'eagle' | 'deer' | 'cabin' | 'cat' | 'samurai';
+
+/** A picture on the label, above the words. */
+export type Scene =
+    | 'race'
+    | 'racehorse'
+    | 'galloping'
+    | 'winter'
+    | 'holly'
+    | 'berries'
+    | 'baseball'
+    | 'cornfield'
+    | 'stripes'
+    | 'walker'
+    | 'frost'
+    | 'flag'
+    | 'pumpkin'
+    | 'fireworks'
+    | 'mountains'
+    | 'nine'
+    | 'checkers'
+    | 'camo'
+    | 'golf'
+    | 'shield'
+    | 'dragon'
+    | 'raven'
+    | 'skull'
+    | 'sheep'
+    | 'bubbles'
+    | 'vapor'
+    | 'tornado'
+    | 'grain'
+    | 'leaf'
+    | 'log'
+    | 'tub'
+    | 'portrait'
+    | 'hare'
+    | 'spot'
+    | 'rose'
+    | 'cake'
+    | 'snowflakes'
+    | 'feathers'
+    | 'shop'
+    | 'candles';
 
 export interface BottleLook {
     shape: Shape;
@@ -29,6 +76,9 @@ export interface BottleLook {
     paper: string;
     ink: string;
     whiskey: string;
+    /** Its colors are then the whiskey for the body, the paper for what stands out on it, and the top's for the stopper. */
+    figure?: Figure;
+    scene?: Scene;
 }
 
 export const amber = '#b4601f';
