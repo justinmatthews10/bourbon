@@ -13,6 +13,7 @@ use crate::http::handlers::{
 use crate::http::middleware::{
     never_cached, no_referrer, no_reset_while_logged_in, only_the_person_shown, require_admin,
 };
+use crate::http::visitor::PerVisitor;
 
 pub fn routes(route: &mut Router) {
     route.middleware(RedirectIfAuthenticated).group(|route| {
@@ -20,15 +21,15 @@ pub fn routes(route: &mut Router) {
         route.get("/register", registration::create);
         route
             .post("/register", registration::store)
-            .middleware(Throttle::per_minute(20).bucket("register"));
+            .middleware(PerVisitor(Throttle::per_minute(20).bucket("register")));
         route.get("/login", session::create);
         // Per address, across accounts. The handler also limits each account.
         route
             .post("/login", session::store)
-            .middleware(Throttle::per_minute(30).bucket("login"));
+            .middleware(PerVisitor(Throttle::per_minute(30).bucket("login")));
 
         route
-            .middleware((never_cached, Throttle::per_minute(30).bucket("google")))
+            .middleware((never_cached, PerVisitor(Throttle::per_minute(30).bucket("google"))))
             .group(|route| {
                 route.get("/auth/google/redirect", google_login::create);
                 route.get("/auth/google/callback", google_login::store);
@@ -42,13 +43,13 @@ pub fn routes(route: &mut Router) {
         // Per address. The handler also limits each email.
         route
             .post("/forgot-password", reset_link::store)
-            .middleware(Throttle::per_minute(20).bucket("forgot-password"));
+            .middleware(PerVisitor(Throttle::per_minute(20).bucket("forgot-password")));
         // These addresses hold a secret, so nothing may keep or pass them on.
         route
             .middleware((
                 never_cached,
                 no_referrer,
-                Throttle::per_minute(30).bucket("reset-password"),
+                PerVisitor(Throttle::per_minute(30).bucket("reset-password")),
             ))
             .group(|route| {
                 route.get("/reset-password/{token}", password_reset::create);

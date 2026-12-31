@@ -7,6 +7,7 @@ use laravel::validation::ValidationError;
 use serde_json::json;
 
 use super::session;
+use crate::http::visitor;
 use crate::models::User;
 use crate::rules::NotBreached;
 
@@ -75,7 +76,7 @@ pub async fn store(
         })
         .await?;
     }
-    session::clear_login_limits(&user.email, &request.ip_network()).await?;
+    session::clear_login_limits(&user.email, &visitor::network(&request)).await?;
 
     session.flash("status", "Your password is changed. Log in with the new one.");
     // A full page load: otherwise the login page would keep this page's no-referrer rule, and a

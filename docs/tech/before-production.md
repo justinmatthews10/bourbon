@@ -73,7 +73,21 @@ Both pages show the GitHub variable `CONTACT_EMAIL`, which everyone can read. Th
 
 **The name** is Bourbon Rack for now (`decisions.md` L). `app_name` in `bin/project.sh` is the only place for the hosted app's name.
 Google's login screen still says "Bourbon": change it under Branding in the Google Auth Platform. The live site uses the free address that Google gives it. If
-there is ever a domain, it goes in the GitHub variable `SITE_HOST_PRODUCTION`, and the free address keeps working beside it. Accounts and buckets made here have neutral names.
+there is another address, it goes in the GitHub variable `SITE_HOST_PRODUCTION`, and Google's address sends page visits on to it. Accounts and buckets made here have neutral names.
+
+## A readable address for free: bourbonrack.pages.dev
+Cloudflare Pages gives it, and `cloudflare/address/_worker.js` passes every visit on to Cloud Run. The free plan allows 100,000 requests a
+day and stops there, so it can't send a bill. Firebase's `web.app` was the other choice. It drops all cookies but one, which ends "Keep me
+logged in", and adding Firebase to a Google project can't be undone. Staging first, then the same with `production`:
+
+1. `bin/setup-production address --apply` claims `bourbonrack.pages.dev` and `bourbonrack-staging.pages.dev`. A name can be taken: then it stops and says so.
+2. `bin/setup-secrets address staging`. Without this key, everyone at the new address shares one limit on login tries. Staging needs `OWN_SECRETS_STAGING` on.
+3. `bin/deploy-address staging`. Until step 5, the app refuses visits there.
+4. In Google Auth Platform → Clients, add `https://bourbonrack-staging.pages.dev/auth/google/callback` to staging's client. Keep the old one.
+5. `gh variable set SITE_HOST_STAGING --body bourbonrack-staging.pages.dev`, then `bin/setup-production storage --apply` (photos), then deploy.
+6. Check: log in with "Keep me logged in" and with Google, add a photo, open the old address. Is a friend link at the new address?
+
+To go back: delete the variable and deploy. Everyone logs in once more at a new address.
 
 ## What it costs: aim for $0 a month
 Free amounts per month, looked up on 2026-12-27, for about 20 friends. The estimates are ours.
