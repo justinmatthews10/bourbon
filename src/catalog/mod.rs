@@ -1,3 +1,4 @@
+pub mod browse;
 pub mod draft_file;
 pub mod entry_form;
 pub mod kept_product;

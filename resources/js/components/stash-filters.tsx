@@ -1,9 +1,7 @@
 import { Link, router } from '@inertiajs/react';
 import * as React from 'react';
 
-import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
-import { Select } from '@/components/ui/select';
+import { FiltersToggle, FilterSelect } from '@/components/filter-controls';
 import { styleNames } from '@/lib/bourbon';
 import { shelfStates, stateNames, statusNames } from '@/lib/shelf';
 import {
@@ -18,8 +16,6 @@ import {
 } from '@/lib/stash';
 import { cn } from '@/lib/utils';
 import type { ShelfState } from '@/types/shelf';
-
-export const FILTERS_BUTTON_ID = 'filters-button';
 
 interface StashTabsProps {
     label: string;
@@ -68,39 +64,6 @@ const ratingChoices = ({ best_rating: best, unrated }: Choices) => [
 const inOrder = <Choice extends string>(names: Record<Choice, string>, offered: Choice[]) =>
     (Object.keys(names) as Choice[]).filter((choice) => offered.includes(choice));
 
-interface FilterProps {
-    name: keyof Filters;
-    label: string;
-    chosen: string | null;
-    choices: string[];
-    describe: (choice: string) => string;
-    onChoose: (name: keyof Filters, choice: string | null) => void;
-}
-
-function Filter({ name, label, chosen, choices, describe, onChoose }: FilterProps) {
-    // A bookmark can ask for something that isn't on the shelf any more. The list then still says so.
-    const all = chosen && !choices.includes(chosen) ? [...choices, chosen] : choices;
-    if (all.length === 0) return null;
-
-    return (
-        <div className="grid min-w-0 gap-1.5">
-            <Label htmlFor={`filter-${name}`}>{label}</Label>
-            <Select
-                id={`filter-${name}`}
-                value={chosen ?? ''}
-                onChange={(event) => onChoose(name, event.target.value || null)}
-            >
-                <option value="">Any</option>
-                {all.map((choice) => (
-                    <option key={choice} value={choice}>
-                        {describe(choice)}
-                    </option>
-                ))}
-            </Select>
-        </div>
-    );
-}
-
 interface FiltersButtonProps {
     asked: Asked;
     open: boolean;
@@ -112,19 +75,7 @@ export function FiltersButton({ asked: { filters }, open, onOpen }: FiltersButto
     // The chips of a friend's stash say themselves which one is on.
     const active = countFilters({ ...filters, compare: null });
 
-    return (
-        <Button
-            id={FILTERS_BUTTON_ID}
-            type="button"
-            variant="outline"
-            size="touch"
-            aria-expanded={open}
-            aria-controls="filters"
-            onClick={() => onOpen(!open)}
-        >
-            Filters{active > 0 && ` (${active})`}
-        </Button>
-    );
+    return <FiltersToggle active={active} open={open} onOpen={onOpen} />;
 }
 
 interface FiltersPanelProps {
@@ -156,7 +107,7 @@ export function FiltersPanel({ asked, choices, whose = MINE, states = shelfState
             className="mt-3 grid gap-3 rounded-lg border bg-panel p-4 sm:grid-cols-2 [&[hidden]]:hidden"
         >
             {q && states.length > 1 && (
-                <Filter
+                <FilterSelect
                     name="state"
                     label={`On ${whose.theirs ? 'their' : 'my'} shelf as`}
                     chosen={filters.state}
@@ -165,7 +116,7 @@ export function FiltersPanel({ asked, choices, whose = MINE, states = shelfState
                     onChoose={choose}
                 />
             )}
-            <Filter
+            <FilterSelect
                 name="status"
                 label="Has a bottle that's"
                 chosen={filters.status}
@@ -173,7 +124,7 @@ export function FiltersPanel({ asked, choices, whose = MINE, states = shelfState
                 describe={(status) => statusNames[status as keyof typeof statusNames]}
                 onChoose={choose}
             />
-            <Filter
+            <FilterSelect
                 name="style"
                 label="Style"
                 chosen={filters.style}
@@ -181,7 +132,7 @@ export function FiltersPanel({ asked, choices, whose = MINE, states = shelfState
                 describe={(style) => styleNames[style as keyof typeof styleNames]}
                 onChoose={choose}
             />
-            <Filter
+            <FilterSelect
                 name="distillery"
                 label="Distillery"
                 chosen={filters.distillery}
@@ -189,7 +140,7 @@ export function FiltersPanel({ asked, choices, whose = MINE, states = shelfState
                 describe={(distillery) => distillery}
                 onChoose={choose}
             />
-            <Filter
+            <FilterSelect
                 name="rating"
                 label={`${whose.theirs ? 'Their' : 'My'} latest rating`}
                 chosen={filters.rating}

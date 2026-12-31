@@ -139,5 +139,13 @@ Each record: the decision, why, and what it rules out. Date: 2026-12-12.
 - **Friends see only letters of sealed and open bottles.** More letters than bottles would tell them that some are finished (M).
 - **It counts letters, never bottles,** and nothing asks people to buy or swap (`design.md` principle 4, F).
 
+## O. Sorting and filtering the catalog (2026-12-31)
+**Decided by the user**, with the plan for story 2.11.
+- **Type is apart from style.** Most bourbons have the style "straight bourbon" and few plain "bourbon", so one list of styles would hide most bourbons from whoever picks Bourbon. A bourbon is what has no other whiskey's style.
+- **Not kept in the profile,** unlike the order of the stash. Opening Catalog starts afresh, so an old filter never hides a bottle someone looks for in a store.
+- **An order can be chosen in a search too,** unlike in the stash. A new search still starts with the best match.
+- **By price range, not store price.** Only admins see the store price of a whiskey in the catalog, and an order by it would tell.
+- **No filter by distillery or age.** There are 168 distilleries, and the search finds them by name. Two thirds of the catalog has no age statement.
+
 ## G. Social is a later phase
 **Decision:** Private at launch. *Since 2026-12-27:* friends are planned as Phase 7 (M), before Analytics.

@@ -95,6 +95,14 @@ Seven jobs users hire the app for (numbers 4 and 5 are reserved for the parked m
   - AC: a brand nobody has drawn, such as one I just added, keeps the plain bottle in its style's color.
   - AC: the name is in our own lettering, with no logo or label art, and the page says it's our drawing.
 
+- **2.11 Sort and filter the catalog**: find a kind of whiskey without knowing its name (`decisions.md` O).
+  - AC: I can filter by type, style, rarity, price range, proof and whether it's in my stash. Filters combine with each other and with a search, and each choice counts at once.
+  - AC: I can sort by name (default), rarity (Legendary first), proof (highest first), age (oldest first) and price range (lowest first). Ties go by name, and what isn't known goes last.
+  - AC: a new search starts with the best match. I can then choose another order for it.
+  - AC: the page says how many are left and which filters are on, with one tap to clear them. With nothing left, that comes before adding a missing whiskey.
+  - AC: it's all in the address, so Back, reload and bookmarks keep it. A choice goes back to page 1, and turning the page keeps the choices.
+  - AC: no filter or order shows a whiskey that isn't approved to anyone but its sender.
+
 **Later**: barcode scan, CSV import. A stopper without its bottle.
 
 ---
