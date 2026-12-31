@@ -121,7 +121,12 @@ test('story 8.7: a card shows the newest bottles, my marks and what there is to 
     const slot = (await slots('Robin Ashdown').nth(2).boundingBox())!;
     await page.mouse.click(slot.x + slot.width / 2, slot.y + slot.height / 2);
     await expect(page.getByRole('heading', { level: 1, name: 'Robin Ashdown' })).toBeVisible();
+    // Back asks for the page again, and it starts afresh unless they did something on it. Only setting the focus isn't
+    // something they did, and gets lost then. A key is.
+    const askedAgain = page.waitForRequest((request) => new URL(request.url()).pathname === '/friends');
     await page.goBack();
+    await askedAgain;
+    await page.keyboard.press('Tab');
     await cards(page).getByRole('link', { name: 'Kim Larkspur' }).focus();
     await page.keyboard.press('Enter');
     await expect(page.getByRole('heading', { level: 1, name: 'Kim Larkspur' })).toBeVisible();
