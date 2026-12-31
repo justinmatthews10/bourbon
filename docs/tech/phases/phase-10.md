@@ -48,6 +48,13 @@ Three were found by two reviewers. No finding was thrown out as wrong. The ones 
 Deliberate mistakes in the code: 24 of 24 that compiled were caught in round 1, and 11 of 11 in round 2.
 The open minors are in `../followups.md`.
 
+The security reviewer looked at the fix from after round 2 once more, and it holds. The small change that keeps an error off the Close button has
+a test, and nobody independent has looked at it.
+
+## Checks
+673 server tests and 1068 browser tests pass, with every other step of `bin/check` (7 minutes). After that run only this file changed. Every
+test named in `../harness.md` 6b for Phase 10 exists and passes. `bin/check --fast` takes 28 seconds. The budget is 90.
+
 ## Decided for now, not by the user
 - Requests from before this phase aren't in "Waiting for an answer", because nobody knows what the other one was called then. Search still takes them back.
 - After unblocking someone who had asked, their request stays unanswered. If you then ask them, you're friends at once, as after a no.
