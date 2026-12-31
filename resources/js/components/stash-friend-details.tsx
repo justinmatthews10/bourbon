@@ -78,7 +78,7 @@ export function FriendFacts({ bourbon, stoppers, whose, canAdd, inSheet }: Frien
                         {canAdd && !mine && (
                             <AddToWishlist
                                 product={bourbon}
-                                className="border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground dark:border-primary dark:bg-primary dark:hover:bg-primary/90"
+                                className="border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground"
                             />
                         )}
                         <Link

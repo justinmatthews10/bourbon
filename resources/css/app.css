@@ -11,7 +11,17 @@
 @source not '../../storage';
 @source not '../../target';
 
-@custom-variant dark (&:where(.dark, .dark *));
+/* Dark by choice (.dark on the page), or by the device if nothing was chosen. */
+@custom-variant dark {
+    &:where(.dark, .dark *) {
+        @slot;
+    }
+    @media (prefers-color-scheme: dark) {
+        &:where(:root:not(.light, .dark) *) {
+            @slot;
+        }
+    }
+}
 
 /* Design tokens: docs/product/design.md section 4. Change them there first. */
 :root {

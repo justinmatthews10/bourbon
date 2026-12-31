@@ -26,6 +26,10 @@ Seven jobs users hire the app for (numbers 4 and 5 are reserved for the parked m
 - **0.4 Reset password** by email (sent through Resend).
   - AC: the reset link works once and expires within 1 hour.
   - AC: the "check your email" response is the same whether or not the email has an account.
+- **0.5 Light or dark** (the user, 2026-12-31)
+  - AC: the profile page has Same as device, Light and Dark. A tap changes the page at once, with nothing to save.
+  - AC: the choice wins over the device's setting on every page, logged out too, and is still there on the next visit. The other colors never flash first.
+  - AC: it's kept on this device only. Until someone chooses, the device decides, as before.
 
 ---
 

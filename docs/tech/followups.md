@@ -105,7 +105,6 @@ app (SEC-2): one always stayed, and both went once the lock was taken out.
 - [ ] On "What friends see", saving a new username or unblocking someone drops a switch that was changed and not saved, without asking. So does opening the preview for someone without a username, with what they typed. (UX-7)
 - [ ] Whoever asked someone and later finds that person's new username in search sees that they asked them before. It was like this before Phase 10, and it doesn't tell what the answer was. (SEC-4, QA-7) The user decides: does search treat a new name as not asked yet?
 - [ ] After a tap on "Add to your wishlist" on the page of someone who isn't a friend anymore, nothing says that the whiskey was saved. (BUG-2, QA-6)
-- [ ] The last step of "a card shows the newest bottles" in `e2e/story-8-7-friends-page.spec.ts` fails about one time in three on a slow computer, also before the small improvements: Enter right after Back is lost while the page is asked for again.
 - [ ] Someone who came from "Add to wishlist" and opens a whiskey's page, or sends a missing one, is offered "Add bottle" first. "Add to wishlist" is beside it. (small improvements, UX-2)
 - [ ] Lighthouse isn't installed, although `harness.md` lists it. Install it, or take it out of the checks of the UX reviewer.
 
