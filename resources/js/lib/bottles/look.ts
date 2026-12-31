@@ -16,7 +16,7 @@ export type Shape =
     | 'column'
     | 'tapered';
 
-export type Top = 'cap' | 'cork' | 'foil' | 'wax' | 'dip' | 'horse' | 'ribbon' | 'ball';
+export type Top = 'cap' | 'cork' | 'foil' | 'wax' | 'dip' | 'horse' | 'caribou' | 'ribbon' | 'ball';
 
 export type Label = 'band' | 'torn' | 'panel' | 'arch' | 'oval' | 'printed' | 'strip' | 'full' | 'slanted';
 

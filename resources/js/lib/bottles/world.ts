@@ -159,7 +159,7 @@ export const world: Looks = {
     'Canadian Mist': [look('tall', 'cap', '#24508f', 'panel', '#e6eef2', '#24427a', '#d99a34')],
     'Canadian Reserve': [look('tall', 'cap', '#7a1f1f', 'panel', '#f0e6cc', '#7a1f1f', '#d99a34')],
     'Caribou Crossing': [
-        look('decanter', 'horse', '#b9bcc0', 'printed', white, '#5a2a12', '#d99a34'),
+        look('decanter', 'caribou', '#9a9da2', 'printed', white, '#5a2a12', '#d99a34'),
         { 'Caribou Crossing 18 Year': { topColor: gold, ink: cream, whiskey: amber } },
     ],
     'Crown Royal': [

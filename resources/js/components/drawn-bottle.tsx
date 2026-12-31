@@ -127,6 +127,33 @@ function Horse({ y, width, color, paper, ink }: HorseProps) {
     );
 }
 
+/** A standing caribou with wide antlers, on a round base. */
+function Caribou({ y, width, color }: Pick<HorseProps, 'y' | 'width' | 'color'>) {
+    return (
+        <>
+            <rect x={58 - width / 2} y={y - 7} width={width + 4} height="12" rx="3" fill={color} />
+            <g transform={`translate(60 ${y - 6}) scale(0.920)`} fill={color} stroke={color}>
+                <path
+                    d="M-12-13l-2 13M-7-12l0 12M6-12l0 12M10-13l2 13"
+                    strokeWidth="2.800"
+                    strokeLinecap="round"
+                    fill="none"
+                />
+                <path
+                    d="M-15-20q1-4 7-4 7 1 12-1 3-2 5-8l3-4 4 0 7 4-1 3-6 0q0 8-3 14-1 5-5 5-9 1-17 0-5 0-6-4l-2-1z"
+                    stroke="none"
+                />
+                <path
+                    d="M13-36q-4-3-10-4-7-2-7-12M2-40q-6 1-10-3M-3-45l-6-2M14-37q0-6 4-9 5-4 3-11M18-46q5 0 7-5M15-41l-3-6"
+                    strokeWidth="1.900"
+                    strokeLinecap="round"
+                    fill="none"
+                />
+            </g>
+        </>
+    );
+}
+
 function Stopper({ look: { shape, top, topColor, paper, ink } }: { look: BottleLook }) {
     const [y, width] = shapes[shape].neck;
     const x = 60 - width / 2;
@@ -173,6 +200,8 @@ function Stopper({ look: { shape, top, topColor, paper, ink } }: { look: BottleL
                     <circle cx="60" cy={y + 34} r="6" fill="none" stroke={gold} />
                 </>
             );
+        case 'caribou':
+            return <Caribou y={y} width={width} color={topColor} />;
         case 'horse':
             return <Horse y={y} width={width} color={topColor} paper={paper} ink={ink} />;
     }
