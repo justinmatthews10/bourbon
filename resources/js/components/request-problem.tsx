@@ -13,6 +13,9 @@ function describe(status: number) {
     return 'Something went wrong on our side. Try again in a minute.';
 }
 
+/** The last one that these answered. There can be two on the screen: the page's, and one in an open dialog. */
+let answered: Event | undefined;
+
 /**
  * Says why a submit got no answer (offline, too many tries, server error). The form keeps what was typed.
  * It sticks to the top of the screen, because the button can be far down a long form.
@@ -32,7 +35,8 @@ export function RequestProblem() {
             }),
             router.on('httpException', (event) => {
                 // Someone else has an answer to it already.
-                if (event.defaultPrevented) return;
+                if (event.defaultPrevented && event !== answered) return;
+                answered = event;
                 event.preventDefault();
                 setProblem(describe(event.detail.response.status));
             }),

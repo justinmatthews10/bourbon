@@ -90,7 +90,7 @@ test('story 8.11: adding a favorite to the wishlist stays here, in the same plac
     const { me, robin, address } = await withRobin(page);
     fill(me, robin);
     await page.goto(`${address}/together`);
-    const add = page.getByRole('button', { name: 'Add Salt Owl to your wishlist', exact: true });
+    const add = page.getByRole('button', { name: 'Add to your wishlist: Salt Owl', exact: true });
     await add.scrollIntoViewIfNeeded();
     const before = await page.evaluate(() => window.scrollY);
     await add.focus();

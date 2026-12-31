@@ -24,14 +24,15 @@ export function PersonMenu({ id, name, shown, isFriend = false }: PersonMenuProp
     const [asking, setAsking] = useState<Choice | null>(null);
     const { dialog, opener, open, show, close, closed, onSending } = useAnswerDialog();
 
+    const afterRemove =
+        "Neither of you sees the other's stash, wishlist or news anymore. They aren't told. Either of you can ask again.";
     const choices: { choice: Choice; label: string; explained: string }[] = [
         ...(isFriend
             ? [
                   {
                       choice: 'Remove' as const,
                       label: 'Remove friend',
-                      explained:
-                          "Neither of you sees the other's stash, wishlist or news anymore. They aren't told. Either of you can ask again.",
+                      explained: afterRemove,
                   },
               ]
             : []),
@@ -44,7 +45,7 @@ export function PersonMenu({ id, name, shown, isFriend = false }: PersonMenuProp
         },
     ];
     const lost = {
-        Remove: choices[0].explained,
+        Remove: afterRemove,
         Block: `${isFriend ? "You're no longer friends then: neither of you sees the other's stash, wishlist or news." : 'Their request goes away.'} They can't find you or ask you. They aren't told. You can unblock them under What friends see.`,
     };
     const change = {

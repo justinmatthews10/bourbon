@@ -4,7 +4,7 @@ import { useState, type ReactNode } from 'react';
 import { Icon } from '@/components/icon';
 import { SearchBox } from '@/components/search-box';
 import { FiltersButton, FiltersPanel, StashTabs } from '@/components/stash-filters';
-import { firstNames } from '@/lib/friends';
+import { firstNamePossessive } from '@/lib/friends';
 import { overlapNames, stashAddress, type Asked, type Chips, type Choices, type Whose } from '@/lib/stash';
 import type { Overlap } from '@/types/friends';
 import type { ShelfState } from '@/types/shelf';
@@ -78,7 +78,7 @@ export function FriendControls(props: FriendControlsProps) {
                 <div className="mt-3 flex items-start gap-2">
                     <div className="min-w-0 flex-1">
                         <SearchBox
-                            label={`Search ${firstNames(whose.name)} shelf`}
+                            label={`Search ${firstNamePossessive(whose.name)} shelf`}
                             compact
                             q={q}
                             address={(q) => stashAddress({ ...wanted, q })}
@@ -91,7 +91,7 @@ export function FriendControls(props: FriendControlsProps) {
             )}
             {!q && states.length > 1 && (
                 <StashTabs
-                    label={`${firstNames(whose.name)} shelf`}
+                    label={`${firstNamePossessive(whose.name)} shelf`}
                     shown={shown}
                     wanted={wanted}
                     totals={totals}

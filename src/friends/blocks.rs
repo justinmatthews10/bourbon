@@ -1,6 +1,6 @@
 //! Ending it: removing a friend, and people someone doesn't want to be found or asked by (story 8.3).
 
-use laravel::model::create;
+use laravel::model::{create, update};
 use laravel::{crypt, db};
 use serde::{Deserialize, Serialize};
 
@@ -52,6 +52,8 @@ impl Shown {
 /// Blocks a friend, someone who asked, or someone who was `shown` as one of those, and ends whatever is between the
 /// two. Returns their name.
 ///
+/// A request of theirs counts as declined. If it went away, they could tell this from a request nobody answered.
+///
 /// A 404 for everyone else, also for someone who was asked and said no: that would tell.
 pub async fn block(user: &User, person_id: u64, shown: Option<&str>) -> laravel::Result<String> {
     let shown = shown.and_then(|sealed| Shown::open(sealed, user, person_id));
@@ -68,8 +70,15 @@ pub async fn block(user: &User, person_id: u64, shown: Option<&str>) -> laravel:
             Some(shown) => (shown.name.clone(), shown.username.clone()),
             None => return Err(laravel::abort(404)),
         };
-        if let Some(row) = row {
-            row.delete().await?;
+        match row {
+            Some(mut row) if row.asked_by == person_id && row.state != FriendshipState::Accepted => {
+                update!(row {
+                    state: FriendshipState::Declined
+                })
+                .await?;
+            }
+            Some(row) => row.delete().await?,
+            None => {}
         }
         // Can be there already, from another page.
         let there = Block::query().filter(Block::user_id.eq(user.id) & Block::blocked_id.eq(person_id));

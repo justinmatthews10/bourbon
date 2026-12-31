@@ -72,9 +72,10 @@ test('story 8.13: a day of a friend is a few lines, with stars and what I have o
     // By keyboard: from the friend's name to the line that opens, and on to what's in it.
     const heron = added.getByRole('link', { name: 'Paper Heron' });
     await expect(heron).toBeHidden();
-    await added.getByText('Show the 3 whiskeys').focus();
+    await added.locator('summary', { hasText: 'Show the 3 whiskeys' }).focus();
     await page.keyboard.press('Space');
     await expect(heron).toBeVisible();
+    await expect(added.getByText('Hide the 3 whiskeys')).toBeVisible();
     const inIt = added.getByRole('listitem');
     await expect(inIt).toHaveCount(3);
     await expect(inIt.filter({ hasText: 'Crooked Ladder' })).toContainText('You own it');

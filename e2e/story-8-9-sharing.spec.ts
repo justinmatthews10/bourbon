@@ -48,6 +48,22 @@ test('story 8.9: what friends see is on one page, and each part is saved by itse
         expect(stored()).toBe(`${username}|t|f|f`);
     });
 
+    await test.step('a switch that isn’t saved asks before the preview, which goes by the saved ones', async () => {
+        const stash = page.getByRole('checkbox', { name: 'Your stash' });
+        const preview = page.getByRole('link', { name: 'See your page as a friend' });
+        await stash.click();
+        page.once('dialog', async (dialog) => {
+            expect(dialog.message()).toBe('Leave without saving? Your friends still see what they saw before.');
+            await dialog.dismiss();
+        });
+        await preview.click();
+        await expect(page).toHaveURL('/friends/sharing');
+        await expect(stash).not.toBeChecked();
+        // Back as it was: nothing to ask. The last step opens the preview.
+        await stash.click();
+        await expect(stash).toBeChecked();
+    });
+
     const size = page.viewportSize()!;
     await page.setViewportSize({ width: 320, height: 640 });
     await expectNoSidewaysScroll(page);

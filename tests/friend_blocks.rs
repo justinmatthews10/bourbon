@@ -227,7 +227,14 @@ async fn sec_friends_only_the_two_can_end_it(app: Application) -> laravel::Resul
                 assert_eq!(response.status() == 404, !allowed, "{cell}");
                 let rows = Friendship::query().get().await?;
                 let left: Vec<_> = rows.iter().map(|row| (row.state, row.taken_back)).collect();
-                assert_eq!(left, Vec::from_iter(state.filter(|_| !allowed)), "{cell}");
+                // After a block, a request stays as declined: whoever asked could see it go.
+                let kept = match state {
+                    Some((state, taken_back)) if allowed && action == "block" && state != Accepted => {
+                        Some((Declined, taken_back))
+                    }
+                    _ => state.filter(|_| !allowed),
+                };
+                assert_eq!(left, Vec::from_iter(kept), "{cell}");
                 let expected = Vec::from_iter((allowed && action == "block").then_some((who.id, other)));
                 assert_eq!(blocks().await?, expected, "{cell}");
                 Friendship::query().delete().await?;

@@ -8,6 +8,9 @@ const ONE_OF_MINE = /^\/(bottles|tastings)\/\d+/;
 /** A page about one friend, or the order of their stash. */
 const A_FRIEND = /^\/friends\/\d+(\/(sort|stats|together))?$/;
 
+/** Adding a whiskey to one's own shelf. */
+const ADDING = /^\/catalog\/\d+\/shelf$/;
+
 /** Whether a page is about one friend, so nothing of it may stay once they aren't. */
 export const isAboutFriend = (component: string) =>
     ['Friends/Show', 'Friends/Stats', 'Friends/Together'].includes(component);
@@ -41,9 +44,13 @@ export function leaveWhatIsGone() {
         bourbon = product && `/catalog/${product.id}`;
     });
     router.on('before', ({ detail: { visit } }) => {
-        changing = visit.method !== 'get' && ONE_OF_MINE.test(visit.url.pathname);
+        const { pathname } = visit.url;
+        // Added from the page of someone who isn't a friend anymore, it's saved, but the way back is a 404. Loading that
+        // page again finds out.
+        const addingFromFriend = ADDING.test(pathname) && A_FRIEND.test(window.location.pathname);
+        changing = visit.method !== 'get' && (ONE_OF_MINE.test(pathname) || addingFromFriend);
         // Removing them has its own answer, in `ChangeButton`.
-        ofFriend = visit.method !== 'delete' && A_FRIEND.test(visit.url.pathname);
+        ofFriend = visit.method !== 'delete' && A_FRIEND.test(pathname);
     });
     router.on('httpException', (event) => {
         if (event.detail.response.status !== 404 || !(changing || ofFriend)) return;

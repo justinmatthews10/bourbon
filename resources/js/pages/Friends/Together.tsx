@@ -7,7 +7,7 @@ import { FriendHeader } from '@/components/friend-header';
 import { FriendWhiskey } from '@/components/friend-whiskey';
 import { describeStars, Stars } from '@/components/stars';
 import { AppLayout } from '@/layouts/app-layout';
-import { firstName, firstNames } from '@/lib/friends';
+import { firstName, firstNamePossessive } from '@/lib/friends';
 import { describeBottles } from '@/lib/shelf';
 import { cn } from '@/lib/utils';
 import type { BothRated, FriendProfile, Some, TogetherProps } from '@/types/friends';
@@ -126,7 +126,7 @@ export default function FriendsTogether({
                     {name} keeps their {isPrivate} private.
                 </p>
             )}
-            <div className="mt-4 grid grid-cols-[repeat(auto-fill,minmax(min(100%,20rem),1fr))] items-start gap-4">
+            <div className="mt-4 grid grid-cols-[repeat(auto-fill,minmax(min(100%,20rem),1fr))] items-start gap-4 wrap-anywhere">
                 {(youWant || theyWant) && (
                     <div className="grid gap-4">
                         {youWant && (
@@ -159,7 +159,7 @@ export default function FriendsTogether({
                                 id="they-want"
                                 title={`You have, ${name} wants`}
                                 list={theyWant}
-                                empty={`You have nothing from ${firstNames(friend.name)} wishlist right now.`}
+                                empty={`You have nothing from ${firstNamePossessive(friend.name)} wishlist right now.`}
                             >
                                 {(whiskeys) => (
                                     <ul className="-my-2">
@@ -194,7 +194,7 @@ export default function FriendsTogether({
                 {favorites && (
                     <List
                         id="favorites"
-                        title={`${firstNames(friend.name)} favorites, new to you`}
+                        title={`${firstNamePossessive(friend.name)} favorites, new to you`}
                         list={favorites}
                         empty={`Nothing ${name} gave 4 stars or more is new to you right now.`}
                     >

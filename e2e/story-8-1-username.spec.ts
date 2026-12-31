@@ -65,7 +65,7 @@ test('story 8.1: pick a username on Friends, then change and remove it on What f
 
         await page.getByRole('checkbox', { name: 'Your written notes' }).press('Space');
         await save(page);
-        await expect(page.getByTestId('status')).toHaveText(saved);
+        await expect(page.getByTestId('status')).toHaveText('What friends see is saved.');
         await expect(page).toHaveURL('/friends/sharing');
         await change(page);
         await expect(usernameField(page)).toHaveValue(username);

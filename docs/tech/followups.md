@@ -99,6 +99,14 @@ app (SEC-2): one always stayed, and both went once the lock was taken out.
 - [ ] `amount_as_typed` is in `src/stash/new_bottles.rs`, and the admin's catalog page uses it too. Move it somewhere shared. (STD-3)
 - [ ] The page of a bottle doesn't show the store price that an own value would replace. (UX-4)
 
+## Phase 10 (the friends redesign)
+- [ ] `StashBrowser` is 135 lines and holds the layout of one's own stash and a friend's. This replaces STD-12 of Phase 7. (STD-1)
+- [ ] `tests/friend_stash.rs` and `tests/friends_feed.rs` are far over 400 lines, and the test files copy each other's setup for friends and shelves. (STD-2, STD-3)
+- [ ] The rule for "bought in" is in `src/friends/stats.rs` and in `src/analytics/distilleries.rs`. (STD-4)
+- [ ] "Keeps their stash private" and stars with their number are written out on each page of a friend. (STD-6, STD-7)
+- [ ] Saving a new username on "What friends see" drops a switch that was changed there and not saved, without asking.
+- [ ] Lighthouse isn't installed, although `harness.md` lists it. Install it, or take it out of the checks of the UX reviewer.
+
 ## For later phases
 Deleting an account happens in one place: `src/actions/accounts.rs`. Anything new that belongs to a person is deleted there.
 - [ ] **Not urgent: let an admin take an approved bourbon out of the catalog.** Asked for by the user on 2026-12-26. Decide first what people who have it on their shelf see (Phase 4 adds shelves). Hiding it, so it can come back, is safer than deleting. Rule 4 in `../product/catalog.md` changes with it.

@@ -79,9 +79,16 @@ function Several({ line }: { line: NewsLine }) {
             <BottleImage product={whiskeys[0].product} small className="mt-3 h-15 w-9 shrink-0" />
             <div className="min-w-0 flex-1">
                 <Who line={line} whiskeys={whiskeys.length} />
+                {(want > 0 || own > 0) && (
+                    <p className="flex flex-wrap gap-x-4 gap-y-1">
+                        {want > 0 && <MarkWords mark="want">{want} on your wishlist</MarkWords>}
+                        {own > 0 && <MarkWords mark="own">You own {own}</MarkWords>}
+                    </p>
+                )}
                 <details className="group">
                     <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1 font-medium underline [&::-webkit-details-marker]:hidden">
-                        Show the {whiskeys.length} whiskeys
+                        <span className="group-open:hidden">Show the {whiskeys.length} whiskeys</span>
+                        <span className="hidden group-open:inline">Hide the {whiskeys.length} whiskeys</span>
                         <Icon name="next" className="size-4 group-open:rotate-90" />
                     </summary>
                     <ul>
@@ -92,12 +99,6 @@ function Several({ line }: { line: NewsLine }) {
                         ))}
                     </ul>
                 </details>
-                {(want > 0 || own > 0) && (
-                    <p className="flex flex-wrap gap-x-4 gap-y-1">
-                        {want > 0 && <MarkWords mark="want">{want} on your wishlist</MarkWords>}
-                        {own > 0 && <MarkWords mark="own">You own {own}</MarkWords>}
-                    </p>
-                )}
             </div>
         </li>
     );
