@@ -29,6 +29,8 @@ pub struct Friendship {
     /// Declined, and then taken back by the person who asked. They see "Add" again, the other one sees nothing.
     #[default]
     pub taken_back: bool,
+    /// The username of the person who was asked, as it was then. Whoever asked may never learn a later one from this.
+    pub asked_username: Option<String>,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
 

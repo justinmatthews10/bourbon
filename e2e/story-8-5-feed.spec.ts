@@ -64,7 +64,7 @@ test('story 8.5: what a friend does shows in the feed, with a dot until it is op
     // The day's whiskeys are one line that opens, by keyboard too.
     const whiskey = added.getByRole('link', { name: 'Paper Heron' });
     await expect(whiskey).toBeHidden();
-    await added.getByText('Show the 2 whiskeys').focus();
+    await added.locator('summary', { hasText: 'Show the 2 whiskeys' }).focus();
     await page.keyboard.press('Enter');
     await expect(whiskey).toBeVisible();
     const both = added.getByRole('listitem').filter({ hasText: 'Lantern Moth Barrel Proof' });

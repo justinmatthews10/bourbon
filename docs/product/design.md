@@ -148,6 +148,7 @@ Desktop-only extras, all optional, since every action also works by click and to
 - Hover previews follow WCAG 2.2 SC 1.4.13: they appear on focus too, stay while hovered, and close with Esc.
 - Keyboard: arrow keys move between slots, Enter opens a bottle, Esc closes it.
 - The Stats page shows its lists and charts two per row.
+- A friend's stats (8.12) are four lists of bars with every number beside its bar, in text. So they need no table or summary line, unlike the charts on the Stats page.
 
 Built with Tailwind's `sm` / `lg` breakpoints (640 / 1024). The `ux-reviewer` takes screenshots at 375px and 1280px (already in its brief).
 

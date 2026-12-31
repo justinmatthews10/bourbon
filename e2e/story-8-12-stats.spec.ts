@@ -99,7 +99,7 @@ test('story 8.12: with a private stash the tab is gone, and the address says why
     await page.goto(`${address}/stats`);
     await expect(page.getByTestId('kept-private')).toHaveText('Robin keeps their stash private.');
     await expect(page.getByRole('navigation', { name: 'Robin Ashdown' }).getByRole('link')).toHaveText([
-        'Stash',
+        'Wishlist',
         'You and Robin',
     ]);
     await expect(page.getByRole('heading', { level: 2 })).toHaveCount(0);

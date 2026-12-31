@@ -260,7 +260,7 @@ Friends only: nobody sees anything of mine until we both agreed (rules in `decis
   - AC: Friends is a place in the navigation, between Catalog and For you. It has the feed, waiting requests, my friends, search and Share.
   - AC: it has a dot, also read out by a screen reader, when a request waits or there is feed news since I last opened it.
   - AC: removing a friend asks first and ends access on both sides. They aren't told. Either of us can ask again.
-  - AC: blocking also removes the friendship and any request. The blocked person can't find me or ask me. I can unblock them from a list, which doesn't make us friends again.
+  - AC: blocking also ends the friendship and any request. A request of theirs counts as declined, so to them it looks unanswered, and I never see it again, also not after unblocking. The blocked person can't find me or ask me. I can unblock them from a list, which doesn't make us friends again.
   - AC: deleting an account deletes its friendships, requests, blocks and username.
 - **8.4 Look at a friend's profile and stash**
   - AC: the page shows their name and username, how many whiskeys they own and have tasted, and up to 5 flavors they use most on tastings of 4 stars and up.
@@ -288,7 +288,7 @@ Friends only: nobody sees anything of mine until we both agreed (rules in `decis
   - AC: the page asks the database the same number of questions for 1 friend as for 30.
 - **8.8 Add a friend** (`/friends/find`)
   - AC: search and my share link have their own page.
-  - AC: "Waiting for an answer" lists whom I asked, each with Take back. Someone who declined is in the list like anyone who hasn't answered: same words, same place, same data.
+  - AC: "Waiting for an answer" lists whom I asked, each with Take back. Someone who declined or blocked me is in the list like anyone who hasn't answered: same words, same place, same data. The list keeps the username they had when I asked, so a new one stays unknown to me.
 - **8.9 What friends see** (`/friends/sharing`, `/friends/preview`)
   - AC: the switches, my username, whom I blocked and what is never shown are on one page. The profile page links to it. The stash switch says that it's also about the Stats tab.
   - AC: without a username, Friends still asks for one first, and a share link still works as in 8.1 and 8.2.

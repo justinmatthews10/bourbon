@@ -61,6 +61,7 @@ pub async fn update(user: Authenticated<User>, Valid(choices): Valid<Choices>) -
         choices.username
     };
     let status = match username {
+        Some(_) if choices.keep_username => "What friends see is saved.",
         Some(_) => "Your username and what friends see are saved.",
         None => "Saved. Without a username, nobody can find you or ask you.",
     };

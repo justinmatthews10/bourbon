@@ -29,10 +29,13 @@ export function AddToWishlist({ product, iconOnly = false, className }: AddToWis
                         type="submit"
                         variant="outline"
                         size="touch"
-                        disabled={processing}
-                        aria-label={`Add ${product.name} to your wishlist`}
+                        // Not `disabled`: that loses the keyboard focus, and it's still needed when this fails.
+                        aria-disabled={processing}
+                        onClick={(event) => processing && event.preventDefault()}
+                        // Starts with the words on it, for whoever says them.
+                        aria-label={`Add to your wishlist: ${product.name}`}
                         data-testid="add-to-wishlist"
-                        className={cn(iconOnly && 'w-11 px-0', className)}
+                        className={cn('aria-disabled:opacity-50', iconOnly && 'w-11 px-0', className)}
                     >
                         <Icon name="bookmark" className="size-5" />
                         {!iconOnly && 'Add to your wishlist'}

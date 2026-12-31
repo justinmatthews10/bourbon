@@ -45,7 +45,7 @@ src/
   export/                everything someone keeps in the app, as JSON or CSV
   api_tokens.rs          logins of a phone app
   stash/                 people's shelves: adding bottles, opening and finishing them, the state that follows, and what a merge does to them
-  friends/               who may see what of whom (access.rs), requests and blocks, the feed
+  friends/               who may see what of whom (access.rs), what two people have in common (compare.rs), requests and blocks, the feed, and one file per page of friends (cards, stash, together, stats)
   analytics/             the numbers on the stats page, one file per part, always about the logged-in person
   config/                database.rs, services.rs (Google OAuth), filesystems.rs (R2)
   console/               our commands: catalog:import, catalog:approve, catalog:prices, user:promote-admin
@@ -63,7 +63,7 @@ Our additions: `e2e/` (Playwright), `docker/` (Dockerfile, compose), `bin/check`
 | Catalog | search, bourbon detail, add-missing form | 2.1, 2.2, 2.5 |
 | Shelf | My Shelf (tabs Owned/Tasted/Wishlist, search, filters), owned details, bottle status | 1.x, 2.3, 2.4, 2.6, 2.7 |
 | Tastings | rate/review on bourbon page, history | 3.x |
-| Friends | feed, requests, search, a friend's profile and stash, friends on the bourbon page | 8.x |
+| Friends | cards and requests, search, what friends see and its preview, news; a friend's stash, stats, and what you both have; friends on the bourbon page | 8.x |
 | Analytics | one page: summary tiles, 2 lists of whiskeys and 7 charts, each chart with a table view; aggregates computed in SQL, scoped to the current user | 7.x |
 | Export | download JSON/CSV; `/api/me/export` | 6.1 |
 | Admin | catalog approval queue, merge | A.x |

@@ -120,7 +120,7 @@ Each record: the decision, why, and what it rules out. Date: 2026-12-12.
 - **What friends see:** name, username, and by switch: stash with stars and flavors (starts on), wishlist (on), written notes (off, because people wrote them when the app promised nobody could read them).
 - **Never, whatever the switches say:** price, own value, the total at store prices, store, every bottle date, finished bottles, photos, email, date of birth, whiskeys that aren't approved.
 - **Finished bottles stay private** because the app never shows how much or how fast someone drinks (`design.md` principle 4). For the same reason there are no leaderboards.
-- **Saying no is quiet.** Nobody is told they were declined, removed or blocked.
+- **Saying no is quiet.** Nobody is told they were declined, removed or blocked. A request keeps the username it was sent to, and stays unanswered after a block.
 - **No likes, comments, emails or phone notifications.** Friends has a dot.
 
 **The redesign (2026-12-31, stories 8.7 to 8.13).** Decided by the user, with drawings of every page. What friends see doesn't change.

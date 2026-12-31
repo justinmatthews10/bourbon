@@ -166,7 +166,14 @@ pub async fn ask(user: &User, username: &str) -> laravel::Result<Asked> {
                 .await?;
                 Ok(Asked::Friends(person.name))
             }
-            (Standing::Requested, _) => Ok(Asked::Requested(person.username.unwrap_or_default())),
+            (Standing::Requested, Some(mut row)) => {
+                // They typed this name, so they know it.
+                update!(row {
+                    asked_username: person.username.clone()
+                })
+                .await?;
+                Ok(Asked::Requested(person.username.unwrap_or_default()))
+            }
             (_, before) => {
                 if let Some(wait) = count_new_request(&me).await? {
                     return Ok(Asked::TooMany(wait));
@@ -216,6 +223,7 @@ async fn request(me: &User, person: &User, before: Option<Friendship>) -> larave
         high_user_id: high,
         asked_by: me.id,
         state: state,
+        asked_username: person.username.clone(),
     })
     .await?;
     Ok(())
@@ -340,10 +348,12 @@ pub async fn waiting_for(user: &User) -> laravel::Result<Vec<Waiting>> {
 pub struct Sent {
     /// The request's, for taking it back.
     id: u64,
-    username: Option<String>,
+    /// As it was when they were asked. A new one would lead someone who was declined to them again.
+    username: String,
 }
 
-/// Newest first, by when they were asked. An answer changes neither that nor the request's number.
+/// Newest first, by when they were asked. An answer, a block or a new username changes nothing here. Requests from
+/// before the username was kept aren't in it.
 pub async fn sent_by(user: &User) -> laravel::Result<Vec<Sent>> {
     let rows = Friendship::query()
         .filter(Friendship::involves(user.id) & Friendship::asked_by.eq(user.id))
@@ -351,17 +361,10 @@ pub async fn sent_by(user: &User) -> laravel::Result<Vec<Sent>> {
         .order_by(Friendship::id.desc())
         .get()
         .await?;
-    let ids: Vec<_> = rows.iter().map(|row| row.other(user.id)).collect();
-    let people = User::query()
-        .filter(User::id.is_in(ids))
-        .filter(not_blocked(user))
-        .get()
-        .await?;
     let sent = rows.into_iter().filter_map(|row| {
-        let person = people.iter().find(|person| person.id == row.other(user.id))?;
         Some(Sent {
             id: row.id,
-            username: person.username.clone(),
+            username: row.asked_username?,
         })
     });
     Ok(sent.collect())

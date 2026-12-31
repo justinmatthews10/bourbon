@@ -4,7 +4,7 @@ import type { Mark } from '@/types/friends';
 export const firstName = (name: string) => name.trim().split(/\s+/)[0];
 
 /** "Robin’s". */
-export const firstNames = (name: string) => `${firstName(name)}’s`;
+export const firstNamePossessive = (name: string) => `${firstName(name)}’s`;
 
 /** What a mark on a bottle means. */
 export const markWords: Record<Mark, string> = { want: 'On your wishlist', own: 'You own it' };

@@ -161,8 +161,9 @@ for (const first of ['block', 'accept'] as const) {
         await expect(other.page.getByTestId('blocked-person')).toHaveCount(1);
         await page.reload();
         await expect(page.getByTestId('nobody')).toHaveText('Nobody here has that username.');
+        // A blocked request stays as declined (story 8.8).
         const between = `select count(*) from friendships join users on users.id in (low_user_id, high_user_id)
-            where email = :'email'`;
+            where email = :'email' and state <> 'declined'`;
         expect(sql(between, { email: me.email })).toBe('0');
         await other.page.context().close();
     });

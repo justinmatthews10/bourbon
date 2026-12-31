@@ -2,9 +2,10 @@
 
 mod common;
 
+use app::friends::blocks::unblock;
 use app::friends::{friend, friends};
 use app::models::FriendshipState::{self, Accepted, Declined, Waiting};
-use app::models::{Friendship, User};
+use app::models::{Block, Friendship, User};
 use laravel::auth::social::{self, Provider};
 use laravel::http::client;
 use laravel::model::{create, update};
@@ -689,18 +690,15 @@ async fn story_8_8_lists_whom_i_asked(app: Application) -> laravel::Result<()> {
     between(&first, &nameless, Waiting).await?;
     let mut old = between(&me, &with_username("taken_back").await?, Declined).await?;
     update!(old { taken_back: true }).await?;
-    // Nor does anyone who can't be found, as in search.
-    let blocker = with_username("blocker").await?;
-    between(&me, &blocker, Waiting).await?;
-    block(&blocker, &me).await?;
+    // This one is from before the username was kept.
+    between(&me, &with_username("long_ago").await?, Waiting).await?;
     // Still there after they removed their username.
     update!(nameless {
         username: None::<String>
     })
     .await?;
-    expected[1].1 = Value::Null;
     assert_eq!(sent(&app, &me).await, expected);
-    assert_eq!(sent(&app, &first).await.len(), 1);
+    assert!(sent(&app, &first).await.is_empty());
 
     take_back(&app, &me, expected[0].0)
         .await
@@ -758,5 +756,99 @@ async fn sec_8_8_declined_looks_like_waiting(app: Application) -> laravel::Resul
         .map(|(key, _)| key.as_str())
         .collect();
     assert_eq!(fields, ["id", "username"]);
+    Ok(())
+}
+
+async fn rename(person: &User, username: &str) -> laravel::Result<()> {
+    let mut person = person.clone();
+    update!(person { username: username }).await
+}
+
+/// Or else someone who said no could never get away from whoever asked.
+#[laravel::test]
+async fn sec_8_8_a_new_username_stays_unknown_to_whoever_asked(app: Application) -> laravel::Result<()> {
+    let me = with_username("samr").await?;
+    let (declined, waiting) = (with_username("pal_one").await?, with_username("pal_two").await?);
+    for name in ["pal_one", "pal_two"] {
+        ask(&app, &me, name).await;
+    }
+    let before = everything_on(&app, &me, "/friends/find").await?;
+    let id = row(&me, &declined).await?.map(|row| row.id).unwrap_or_default();
+    answer(&app, &declined, id, "decline").await;
+
+    for (person, new) in [(&declined, "new_one"), (&waiting, "new_two")] {
+        rename(person, new).await?;
+        assert_eq!(everything_on(&app, &me, "/friends/find").await?, before, "{new}");
+    }
+    // Asking under the new name shows that they know it, whatever the answer was.
+    for new in ["new_one", "new_two"] {
+        ask(&app, &me, new).await;
+    }
+    let names: Vec<_> = sent(&app, &me).await.into_iter().map(|(_, name)| name).collect();
+    assert_eq!(names, [json!("new_two"), json!("new_one")]);
+    Ok(())
+}
+
+#[laravel::test]
+async fn sec_8_8_a_block_looks_like_waiting(app: Application) -> laravel::Result<()> {
+    let me = with_username("samr").await?;
+    let blocker = with_username("pal_one").await?;
+    let waiting = with_username("pal_two").await?;
+    for name in ["pal_one", "pal_two"] {
+        ask(&app, &me, name).await;
+    }
+    let before = everything_on(&app, &me, "/friends/find").await?;
+    let id = row(&me, &blocker).await?.map(|row| row.id).unwrap_or_default();
+
+    let form = json!({ "person": me.id });
+    send(&app, &blocker, ("POST", "/friends/blocks"), "/friends", form)
+        .await
+        .assert_redirect_to("/friends");
+    assert_eq!(everything_on(&app, &me, "/friends/find").await?, before);
+    let never_seen = async || {
+        assert_eq!(shown(&app, &blocker, "/friends", "requests").await, json!([]));
+        assert_eq!(shown(&app, &blocker, "/friends", "friends_news").await, json!(false));
+        answer(&app, &blocker, id, "accept").await.assert_not_found();
+    };
+    never_seen().await;
+
+    let blocked = Block::query().first_or_fail().await?.id;
+    unblock(&blocker, blocked).await?;
+    never_seen().await;
+    assert_eq!(everything_on(&app, &me, "/friends/find").await?, before);
+    assert_eq!(standing(&app, &me, "pal_one").await, (json!("requested"), Some(id)));
+    assert_eq!(standing(&app, &blocker, "samr").await.0, "none");
+
+    // The same answers for both, now and the second time.
+    let other = row(&me, &waiting).await?.map(|row| row.id).unwrap_or_default();
+    for id in [id, other] {
+        take_back(&app, &me, id)
+            .await
+            .assert_session_has("status", "Your request is taken back. You can ask again.");
+        take_back(&app, &me, id).await.assert_not_found();
+    }
+    assert!(sent(&app, &me).await.is_empty());
+    // Asked again: still as quiet.
+    ask(&app, &me, "pal_one").await;
+    assert_eq!(sent(&app, &me).await.len(), 1);
+    never_seen().await;
+    Ok(())
+}
+
+/// Requests from before the username was kept.
+#[laravel::test]
+async fn story_8_8_old_requests_are_taken_back_from_search(app: Application) -> laravel::Result<()> {
+    let me = with_username("samr").await?;
+    for (name, state) in [("pal_one", Waiting), ("pal_two", Declined)] {
+        let old = between(&me, &with_username(name).await?, state).await?;
+        assert!(sent(&app, &me).await.is_empty(), "{name}");
+        assert_eq!(standing(&app, &me, name).await, (json!("requested"), Some(old.id)));
+        ask(&app, &me, name).await;
+        assert_eq!(sent(&app, &me).await, [(old.id, json!(name))]);
+        take_back(&app, &me, old.id)
+            .await
+            .assert_session_has("status", "Your request is taken back. You can ask again.");
+        assert!(sent(&app, &me).await.is_empty(), "{name}");
+    }
     Ok(())
 }

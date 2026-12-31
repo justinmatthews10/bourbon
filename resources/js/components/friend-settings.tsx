@@ -2,6 +2,7 @@ import type { FormDataConvertible } from '@inertiajs/core';
 import { Form, Link, usePage } from '@inertiajs/react';
 import { useRef, useState, type ReactNode } from 'react';
 
+import { AskBeforeLeaving } from '@/components/ask-before-leaving';
 import { ClearOnSubmit } from '@/components/clear-on-submit';
 import { Field } from '@/components/field';
 import { FocusFirstError } from '@/components/focus-first-error';
@@ -197,7 +198,12 @@ export function SharingSwitches({ settings }: { settings: FriendSettings }) {
                 transform={(data) => ({ keep_username: true, ...changedSwitches(data, settings) })}
                 data-testid="friend-settings"
             >
-                {() => <Switches settings={settings} />}
+                {() => (
+                    <>
+                        <AskBeforeLeaving question="Leave without saving? Your friends still see what they saw before." />
+                        <Switches settings={settings} />
+                    </>
+                )}
             </SettingsForm>
             <div className="mt-3">
                 <PreviewLink />
