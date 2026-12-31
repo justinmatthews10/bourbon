@@ -114,7 +114,12 @@ Store and barrel picks inherit the product's rarity unless the admin sets the re
 
 Inside the tooltip, rarity always uses the dark-mode values, because the tooltip background is dark in both modes.
 
-**The drawn bottle** has its own `--bottle-*` colors in `resources/css/app.css`, the same in light and dark. The cap and label
+**The drawn bottle** (story 2.10) is put together from shared parts: a shape, a stopper, a label and their colors. One line for each
+brand in `resources/js/lib/bottles/` says which, and below it what differs on the bottles that don't look like the rest. To draw a new brand,
+add its line. The brands' colors are written there, not as tokens, and are the same in light and dark. Only the thin edge around a
+bottle differs, so a black cap shows on a dark slot. Small bottles have bars where a large one has words.
+
+**A brand without a line** gets the plain bottle, with its own `--bottle-*` colors in `resources/css/app.css`. The cap and label
 bands show the style. With several styles, the first of these wins: bottled-in-bond, wheated, high-rye (and rye whiskey), cask strength, single
 barrel, small batch, straight, bourbon. The styles are always written out on the bourbon page, so the color is only decoration.
 
