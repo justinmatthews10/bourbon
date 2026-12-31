@@ -43,7 +43,7 @@ The latest rating of each whiskey, if it's 4 stars or more:
 | Mint | G | 1 |
 | Nuts | G | 1 |
 
-Same count: by name. Oak (C) is ninth and doesn't show. Nothing says Cherry, Smoke or Tobacco.
+Same count: by name. Oak (C) is ninth and doesn't show, so there's **1 more**. Nothing says Cherry, Smoke or Tobacco.
 
 ## Styles
 | Style | Whiskeys | Count |
@@ -72,10 +72,14 @@ That's all 7: a whiskey can't be approved without a rarity, nor without a style.
 | Distillery | Whiskeys | Count |
 |---|---|---|
 | Quill Hollow | A, B, C. Small letters make no difference | **3** |
-| Bought in or undisclosed | F, G. Whoever they bought it from | **2** |
 | Tern Rock | D, E | **2** |
+| Bought in or undisclosed | F, G. Whoever they bought it from | **2**, last and not ranked |
 
-Same count: by name. That's all 7.
+Nothing more. That's all 7.
 
 ## At most 8
-Nine distilleries with one whiskey each, "Hollow 1" to "Hollow 9", show Hollow 1 to Hollow 8. With a second whiskey of Hollow 9, that one is first with 2, and Hollow 8 doesn't show.
+Nine distilleries with one whiskey each, "Hollow 1" to "Hollow 9", show Hollow 1 to Hollow 8 and **1 more**. With only the first eight, there's nothing more. With a second whiskey of Hollow 9, that one is first with 2, and Hollow 8 is the 1 more. Equal ones go by name.
+
+A bought in whiskey beside them doesn't take one of the 8 places, and isn't in the number of more. Without one, that line isn't there.
+
+Flavors: a whiskey with eight of them has nothing more, and with nine there's **1 more**.

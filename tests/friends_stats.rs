@@ -177,6 +177,7 @@ async fn story_8_12_matches_the_numbers_by_hand(app: Application) -> laravel::Re
             ("Mint", 1),
             ("Nuts", 1),
         ]),
+        "more_flavors": 1,
         "styles": counted("style", &[
             ("bourbon", 5),
             ("straight_rye", 2),
@@ -188,9 +189,10 @@ async fn story_8_12_matches_the_numbers_by_hand(app: Application) -> laravel::Re
         "rarities": [1, 1, 2, 2, 1],
         "distilleries": counted("name", &[
             ("Quill Hollow", 3),
-            ("Bought in or undisclosed", 2),
             ("Tern Rock", 2),
         ]),
+        "more_distilleries": 0,
+        "bought_in": 2,
     });
     assert_eq!(stats(&app, &me, &robin).await, expected);
     app.get(format!("/friends/{}/stats", robin.id))
@@ -201,30 +203,52 @@ async fn story_8_12_matches_the_numbers_by_hand(app: Application) -> laravel::Re
     Ok(())
 }
 
+async fn tasted_from(person: &User, name: &str, distillery: &str) -> laravel::Result<()> {
+    let whiskey = whiskey(name, distillery, &[Style::Bourbon], Availability::Wide).await?;
+    put_on_shelf(person, &whiskey, Some(Tasted)).await
+}
+
 #[laravel::test]
 async fn story_8_12_at_most_8_distilleries(app: Application) -> laravel::Result<()> {
     let (me, robin) = two_friends().await?;
-    for number in 1..=9 {
-        let one = whiskey(
-            &format!("Whiskey {number}"),
-            &format!("Hollow {number}"),
-            &[Style::Bourbon],
-            Availability::Wide,
-        )
-        .await?;
-        put_on_shelf(&robin, &one, Some(Tasted)).await?;
-    }
-    let names = async || {
-        let shown = stats(&app, &me, &robin).await["distilleries"].clone();
-        let rows = shown.as_array().cloned().unwrap_or_default();
-        rows.iter()
+    // The numbers of the distilleries, how many more there are, and what was bought in.
+    let shown = async || {
+        let stats = stats(&app, &me, &robin).await;
+        let rows = stats["distilleries"].as_array().cloned().unwrap_or_default();
+        let names: String = rows
+            .iter()
             .filter_map(|row| Some(row["name"].as_str()?.replace("Hollow ", "")))
-            .collect::<String>()
+            .collect();
+        (names, stats["more_distilleries"].clone(), stats["bought_in"].clone())
     };
-    assert_eq!(names().await, "12345678");
-    let second = whiskey("Whiskey 10", "Hollow 9", &[Style::Bourbon], Availability::Wide).await?;
-    put_on_shelf(&robin, &second, Some(Tasted)).await?;
-    assert_eq!(names().await, "91234567");
+    for number in 1..=8 {
+        tasted_from(&robin, &format!("Whiskey {number}"), &format!("Hollow {number}")).await?;
+    }
+    assert_eq!(shown().await, ("12345678".to_owned(), json!(0), Value::Null));
+    tasted_from(&robin, "From elsewhere", "sourced (MGP)").await?;
+    assert_eq!(shown().await, ("12345678".to_owned(), json!(0), json!(1)));
+    tasted_from(&robin, "Whiskey 9", "Hollow 9").await?;
+    assert_eq!(shown().await, ("12345678".to_owned(), json!(1), json!(1)));
+    tasted_from(&robin, "Whiskey 10", "Hollow 9").await?;
+    assert_eq!(shown().await, ("91234567".to_owned(), json!(1), json!(1)));
+    Ok(())
+}
+
+#[laravel::test]
+async fn story_8_12_at_most_8_flavors(app: Application) -> laravel::Result<()> {
+    let (me, robin) = two_friends().await?;
+    let whiskey = bourbon("Zinc Heron").await?;
+    put_on_shelf(&robin, &whiskey, Some(Tasted)).await?;
+    let names = [
+        "Apple", "Banana", "Caramel", "Cedar", "Cherry", "Clove", "Honey", "Mint", "Oak",
+    ];
+    for (day, count, more) in [(EARLIER, 8, 0), (LATER, 9, 1)] {
+        tasted(&robin, &whiskey, day, "4", &names[..count]).await?;
+        let stats = stats(&app, &me, &robin).await;
+        let first: Vec<_> = names[..8].iter().map(|name| (*name, 1)).collect();
+        assert_eq!(stats["flavors"], counted("name", &first));
+        assert_eq!(stats["more_flavors"], more);
+    }
     Ok(())
 }
 
@@ -232,7 +256,10 @@ async fn story_8_12_at_most_8_distilleries(app: Application) -> laravel::Result<
 #[laravel::test]
 async fn sec_8_12_only_the_visible_shelf_counts(app: Application) -> laravel::Result<()> {
     let (me, robin) = two_friends().await?;
-    let nothing = json!({ "flavors": [], "styles": [], "rarities": [0, 0, 0, 0, 0], "distilleries": [] });
+    let nothing = json!({
+        "flavors": [], "more_flavors": 0, "styles": [], "rarities": [0, 0, 0, 0, 0],
+        "distilleries": [], "more_distilleries": 0, "bought_in": null,
+    });
     assert_eq!(stats(&app, &me, &robin).await, nothing);
 
     let wanted = bourbon("Iron Marigold").await?;
