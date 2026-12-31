@@ -91,11 +91,13 @@ Each record: the decision, why, and what it rules out. Date: 2026-12-12.
 ## J. Analytics: "value" means what you paid (2026-12-22)
 **Decision:** The analytics page (Job 7) reports only money you actually recorded, never what a bottle is worth today. F and `catalog.md` ("Not in the catalog") rule out market and resale prices, and the app has no source for them.
 - **Paid for what's on your shelf:** the sum of `price` over bottles that are Sealed or Open. Open bottles count at full price, because fill level isn't tracked (B).
-- **Spending:** the sum of `price` by month of `purchase_date`, over all bottles, Finished included (the money was spent).
+- **Last paid** (story 7.8): the `price` of the newest purchase that has one, Finished bottles included. Bottles without a purchase date count as the oldest.
 - **Cost per pour:** `price ÷ (size_ml ÷ 44.36)`. A pour is 1.5 US fl oz (44.36 ml), the US standard drink, so a 750 ml bottle holds about 16.9 pours. This needs the bottle's size, so `bottles.size_ml` is added (375 / 700 / 750 / 1000 / 1750, default 750, so adding a bottle takes no extra tap).
-- **Missing data is never zero:** a bottle with no price, or no purchase date for spending, is left out and counted in a "not counted: N bottles" note under the figure. A $0 price is allowed only if you type 0 (a gift).
-- **Words:** labels say "Paid", "Spent" and "Cost per pour". The page never says "worth", "market", "resale" or "value" alone.
+- **Missing data is never zero:** a bottle with no price is left out and counted in a "not counted: N bottles" note under the figure. A $0 price is allowed only if you type 0 (a gift).
+- **Words:** labels say "Paid", "Last paid" and "Cost per pour". The page never says "worth", "market", "resale" or "value" alone.
 - **Small numbers:** each chart has a minimum amount of data before it draws; below it, the chart is replaced by one line saying what to add.
+- **Changed by the user on 2026-12-30:** spending by month and how long an open bottle lasts are gone. Buy again, Not tried yet, Top distilleries, Rarity mix and Best-rated styles came in their place (stories 7.8 to 7.12).
+- **Bought-in whiskey is one group** in Top distilleries: "sourced (MGP)" says where a brand bought it, or that it won't say, not who made it.
 
 **Rules out:** market or auction prices, "your collection is worth $X", price-trend lines per bourbon.
 

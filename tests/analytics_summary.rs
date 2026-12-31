@@ -172,12 +172,16 @@ async fn story_7_1_no_market_wording(app: Application) -> laravel::Result<()> {
     let person = fixture_person(&app).await?;
     for part in [
         "summary",
-        "spending",
+        "buy_again",
+        "not_tried",
+        "distilleries",
+        "styles",
+        "best_styles",
+        "rarities",
         "price_and_rating",
         "flavors",
-        "bottle_life",
         "proof",
-        "styles",
+        "whiskeys",
     ] {
         for text in texts(&shown(&app, &person, part).await) {
             assert_eq!(forbidden_word(&text), None, "{part}: {text}");

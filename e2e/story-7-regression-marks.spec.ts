@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
-import { openDemoStats, part, parts } from './analytics-support';
+import { charts, openDemoStats, part } from './analytics-support';
 import { collectConsoleErrors, signUpNew } from './support';
 
 const names = ['Amber Finch', 'Brass Kettledrum', 'Cedar Wren', 'Dusty Compass', 'Ember Teacup', 'Fallow Kite'];
@@ -68,14 +68,14 @@ test('story 7 regression: choosing a dot while the page refreshes with fewer of 
 
 test('story 7 regression: Home and End work right after Escape', async ({ page }) => {
     await openDemoStats(page);
-    const marks = part(page, 'spending').getByRole('option');
+    const marks = part(page, 'proof').getByRole('option');
     await marks.nth(4).click();
     await page.keyboard.press('Escape');
     await page.keyboard.press('End');
     await expect(marks.last()).toHaveAttribute('aria-selected', 'true');
 });
 
-for (const name of parts.slice(1)) {
+for (const name of charts) {
     test(`story 7 regression: with a mouse, the tooltip of ${name} can be pointed at, and Escape closes it`, async ({
         page,
     }) => {

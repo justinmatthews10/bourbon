@@ -9,6 +9,9 @@ const rarities: Record<Availability, { word: string; pips: number; color: string
     discontinued: { word: 'Legendary', pips: 5, color: 'text-r-legendary' },
 };
 
+/** From Common to Legendary. */
+export const availabilities = Object.keys(rarities) as Availability[];
+
 export const rarityWord = (availability: Availability) => rarities[availability].word;
 
 export const rarityColor = (availability: Availability) => rarities[availability].color;

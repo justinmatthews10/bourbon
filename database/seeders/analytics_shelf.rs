@@ -27,6 +27,9 @@ struct Shelf {
 struct Whiskey {
     key: String,
     name: String,
+    distillery: String,
+    /// `None` for one that nobody approved yet.
+    availability: Option<Availability>,
     proof: Decimal,
     styles: Vec<Style>,
     #[serde(default)]
@@ -36,6 +39,7 @@ struct Whiskey {
 #[derive(Deserialize)]
 struct Batch {
     label: String,
+    availability: Option<Availability>,
     proof: Decimal,
 }
 
@@ -102,19 +106,19 @@ async fn add_whiskeys(person: &User, whiskeys: Vec<Whiskey>) -> laravel::Result<
     for whiskey in whiskeys {
         // The catalog has none without a style, so that one is the person's own suggestion, still waiting for review.
         let is_suggestion = whiskey.styles.is_empty();
-        let (status, availability) = if is_suggestion {
-            (ProductStatus::Draft, None)
+        let status = if is_suggestion {
+            ProductStatus::Draft
         } else {
-            (ProductStatus::Approved, Some(Availability::Everyday))
+            ProductStatus::Approved
         };
         let product = create!(Product::factory() {
             name: whiskey.name.as_str(),
             brand: whiskey.name.as_str(),
-            distillery_name: "Made-Up Hollow Distillery",
+            distillery_name: whiskey.distillery.as_str(),
             styles: whiskey.styles,
             proof: whiskey.proof,
             status: status,
-            availability: availability,
+            availability: whiskey.availability,
         })
         .await?;
         if is_suggestion {
@@ -126,6 +130,7 @@ async fn add_whiskeys(person: &User, whiskeys: Vec<Whiskey>) -> laravel::Result<
                 kind: ReleaseKind::Batch,
                 label: batch.label.as_str(),
                 proof: batch.proof,
+                availability: batch.availability,
             })
             .await?;
             ids.insert((whiskey.key.clone(), Some(batch.label)), release.id);

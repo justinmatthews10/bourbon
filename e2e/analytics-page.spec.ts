@@ -23,12 +23,15 @@ test('stats: a place in the navigation, and what to add while there is nothing',
     await expect(nav.locator('[aria-current]')).toHaveText('Stats');
     await expect(page.getByTestId('empty')).toHaveText([
         'Add a bottle to see your collection summary.',
-        'Add prices and purchase dates to see your spending over time.',
+        "Whiskeys you rate 4 stars or more show up here when you're running low.",
+        "Add a bottle to see what you haven't tried.",
+        'Add 3 bottles to see your top distilleries.',
+        'Add 3 bottles to see your style mix.',
+        'Rate a few more whiskeys to see which styles you like best.',
+        'Add 3 bottles to see your rarity mix.',
         'Rate and price 5 bourbons to see whether price matches your taste.',
         'Rate 3 bourbons 4 stars or more and add flavor tags to see what you love.',
-        'Finish 3 bottles to see how long yours last.',
         'Add 5 bottles to see your proof spread.',
-        'Add 3 bottles to see your style mix.',
     ]);
     for (const colorScheme of ['light', 'dark'] as const) {
         await page.emulateMedia({ colorScheme });
@@ -37,6 +40,15 @@ test('stats: a place in the navigation, and what to add while there is nothing',
 
     await page.getByRole('link', { name: 'Browse the catalog' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Catalog' })).toBeVisible();
+});
+
+test('stats: its parts are in order', async ({ page }) => {
+    await openDemoStats(page);
+    const shown = await page
+        .getByRole('main')
+        .locator('section')
+        .evaluateAll((all) => all.map((one) => (one as HTMLElement).dataset.testid));
+    expect(shown).toEqual(parts);
 });
 
 test('stats: two charts beside each other on a wide screen, one on a smaller one', async ({ page }) => {
