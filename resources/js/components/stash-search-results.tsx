@@ -1,12 +1,13 @@
 import { Link } from '@inertiajs/react';
 
 import { ClearFilters } from '@/components/clear-filters';
-import { YourSide } from '@/components/stash-list';
+import { BothSides } from '@/components/stash-friend-list';
 import { describeStars } from '@/components/stars';
 import { Button } from '@/components/ui/button';
 import { describeShelf } from '@/lib/shelf';
 import { missingLetters, type Stoppers } from '@/lib/stoppers';
 import { countFilters, meansFinished, MINE, type Asked, type StashBourbon, type Whose } from '@/lib/stash';
+import { cn } from '@/lib/utils';
 
 interface ResultProps {
     bourbon: StashBourbon;
@@ -20,30 +21,43 @@ function Result({ bourbon, stoppers, whose, alwaysFinished }: ResultProps) {
     // For the store. A friend's are no shopping list.
     const missing = !whose.theirs && bourbon.has_stopper_letter && !!stoppers?.length && missingLetters(stoppers);
 
+    const row = { 'data-testid': 'shelf-result', className: 'grid gap-0.5 px-4 py-3' };
+    const words = (
+        <>
+            <span className="font-medium wrap-anywhere">{name}</span>
+            {brand !== name && <span className="text-sm wrap-anywhere text-muted-foreground">{brand}</span>}
+            <span data-testid="on-shelf">{describeShelf(state, bourbon, alwaysFinished, whose.theirs)}</span>
+            {missing && (
+                <span data-testid="stoppers-missing" className="text-sm">
+                    Stoppers: need {missing}
+                </span>
+            )}
+            {whose.theirs ? (
+                <BothSides bourbon={bourbon} whose={whose} />
+            ) : (
+                <span data-testid="my-rating" className="text-sm">
+                    {rating ? `Your rating: ${describeStars(rating)}` : 'Not rated yet'}
+                </span>
+            )}
+        </>
+    );
+
     return (
         <li className="border-b last:border-b-0">
-            <Link
-                href={`/catalog/${id}`}
-                data-testid="shelf-result"
-                className="grid gap-0.5 px-4 py-3 hover:bg-slot focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
-            >
-                <span className="font-medium wrap-anywhere">{name}</span>
-                {brand !== name && <span className="text-sm wrap-anywhere text-muted-foreground">{brand}</span>}
-                <span data-testid="on-shelf">{describeShelf(state, bourbon, alwaysFinished, whose.theirs)}</span>
-                {missing && (
-                    <span data-testid="stoppers-missing" className="text-sm">
-                        Stoppers: need {missing}
-                    </span>
-                )}
-                {whose.showsStash && (
-                    <span data-testid="my-rating" className="text-sm">
-                        {rating
-                            ? `${whose.theirs ? 'Their' : 'Your'} rating: ${describeStars(rating)}`
-                            : 'Not rated yet'}
-                    </span>
-                )}
-                <YourSide bourbon={bourbon} />
-            </Link>
+            {whose.preview ? (
+                <div {...row}>{words}</div>
+            ) : (
+                <Link
+                    href={`/catalog/${id}`}
+                    {...row}
+                    className={cn(
+                        row.className,
+                        'hover:bg-slot focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring',
+                    )}
+                >
+                    {words}
+                </Link>
+            )}
         </li>
     );
 }
@@ -71,9 +85,11 @@ export function StashSearchResults({ asked, wanted, bourbons, stoppers, whose = 
                             <ClearFilters asked={wanted} label="Search without filters" />
                         </Button>
                     )}
-                    <Button asChild size="touch" variant={filtered ? 'outline' : 'default'}>
-                        <Link href={`/catalog?${new URLSearchParams({ q })}`}>Search the catalog</Link>
-                    </Button>
+                    {!whose.preview && (
+                        <Button asChild size="touch" variant={filtered ? 'outline' : 'default'}>
+                            <Link href={`/catalog?${new URLSearchParams({ q })}`}>Search the catalog</Link>
+                        </Button>
+                    )}
                 </div>
             </div>
         );

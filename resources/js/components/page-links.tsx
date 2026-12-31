@@ -11,6 +11,8 @@ interface PageLinksProps {
     next?: string;
     /** For a list further down a page. */
     preserveScroll?: boolean;
+    /** For a page that keeps something open, such as the details of a bottle. */
+    preserveState?: boolean;
 }
 
 export function PageLinks({
@@ -21,6 +23,7 @@ export function PageLinks({
     previous = 'Previous',
     next = 'Next',
     preserveScroll = false,
+    preserveState = false,
 }: PageLinksProps) {
     if (last === 1) return null;
 
@@ -28,7 +31,7 @@ export function PageLinks({
         <nav aria-label={label} className="mt-4 flex flex-wrap items-center justify-between gap-2">
             {page > 1 && (
                 <Button asChild variant="outline" size="touch">
-                    <Link href={address(page - 1)} preserveScroll={preserveScroll}>
+                    <Link href={address(page - 1)} preserveScroll={preserveScroll} preserveState={preserveState}>
                         {previous}
                     </Link>
                 </Button>
@@ -38,7 +41,7 @@ export function PageLinks({
             </span>
             {page < last && (
                 <Button asChild variant="outline" size="touch">
-                    <Link href={address(page + 1)} preserveScroll={preserveScroll}>
+                    <Link href={address(page + 1)} preserveScroll={preserveScroll} preserveState={preserveState}>
                         {next}
                     </Link>
                 </Button>

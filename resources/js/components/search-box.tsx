@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { cn } from '@/lib/utils';
 
 const TYPING_PAUSE_MS = 250;
 /** Most answers are there before this, and then there's nothing to say. */
@@ -22,10 +23,12 @@ interface SearchBoxProps {
     onType?: (text: string) => void;
     /** Whether a search is a step of its own for Back. */
     addsStep?: boolean;
+    /** Says what it's for inside the box. The label is then only read out. */
+    compact?: boolean;
 }
 
 /** Searches while the person types. */
-export function SearchBox({ label, q, address, onType, addsStep = false }: SearchBoxProps) {
+export function SearchBox({ label, q, address, onType, addsStep = false, compact = false }: SearchBoxProps) {
     const [typed, setTyped] = useState(q);
     const pause = useRef<number>(undefined);
     /** A search that's taking long, or got no answer at all. */
@@ -74,11 +77,14 @@ export function SearchBox({ label, q, address, onType, addsStep = false }: Searc
             }}
             className="grid gap-1.5"
         >
-            <Label htmlFor="q">{label}</Label>
+            <Label htmlFor="q" className={cn(compact && 'sr-only')}>
+                {label}
+            </Label>
             <Input
                 id="q"
                 name="q"
                 type="search"
+                placeholder={compact ? label : undefined}
                 value={typed}
                 maxLength={100}
                 autoComplete="off"

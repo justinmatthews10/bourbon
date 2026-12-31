@@ -5,7 +5,8 @@ import { Rarity, rarityColor } from '@/components/rarity';
 import { RequestProblem } from '@/components/request-problem';
 import { ReviewBadge } from '@/components/review-badge';
 import { StashActions } from '@/components/stash-actions';
-import { YourSide } from '@/components/stash-list';
+import { FriendFacts } from '@/components/stash-friend-details';
+import { FILTERS_BUTTON_ID } from '@/components/stash-filters';
 import { StashPicture } from '@/components/stash-picture';
 import { describeStars, Stars } from '@/components/stars';
 import { StopperSet } from '@/components/stopper-set';
@@ -20,17 +21,15 @@ import { cn } from '@/lib/utils';
 interface FactsProps {
     bourbon: StashBourbon;
     stoppers: Stoppers;
-    /** Not beside a list: the same buttons are in its rows. */
     withActions: boolean;
     whose: Whose;
+    inSheet?: boolean;
     headingId: string;
 }
 
 /** Only what's on the label or in the person's own records, in the order of design.md. */
-function Facts({ bourbon, stoppers, withActions, whose, headingId }: FactsProps) {
+function Facts({ bourbon, stoppers, withActions, whose, inSheet = false, headingId }: FactsProps) {
     const { availability, my_rating: rating } = bourbon;
-    // The whiskey's own page shows the bottles and tastings of whoever looks.
-    const more = whose.theirs ? 'More about this whiskey' : 'Bottles, tastings and more';
 
     return (
         <>
@@ -59,33 +58,38 @@ function Facts({ bourbon, stoppers, withActions, whose, headingId }: FactsProps)
             {(bourbon.mashbill || !bourbon.review) && (
                 <p className="text-muted-foreground">Mashbill: {describeMashbill(bourbon.mashbill)}</p>
             )}
-            <div className="mt-3 border-t pt-3">
-                <p data-testid="details-shelf" className="font-medium text-tip-gold">
-                    {describeShelf(bourbon.state, bourbon, false, whose.theirs)}
-                </p>
-                {whose.showsStash && (
+            {whose.theirs ? (
+                <FriendFacts
+                    bourbon={bourbon}
+                    stoppers={stoppers}
+                    whose={whose}
+                    canAdd={withActions}
+                    inSheet={inSheet}
+                />
+            ) : (
+                <div className="mt-3 border-t pt-3">
+                    <p data-testid="details-shelf" className="font-medium text-tip-gold">
+                        {describeShelf(bourbon.state, bourbon)}
+                    </p>
                     <p className="mt-1 flex items-center gap-2">
                         {rating && <Stars stars={Number(rating)} />}
-                        {rating
-                            ? `${whose.theirs ? 'Their' : 'Your'} rating: ${describeStars(rating)}`
-                            : 'Not rated yet'}
+                        {rating ? `Your rating: ${describeStars(rating)}` : 'Not rated yet'}
                     </p>
-                )}
-                <YourSide bourbon={bourbon} />
-                {bourbon.has_stopper_letter && stoppers && (
-                    <StopperSet key={bourbon.id} stoppers={stoppers} whose={whose} />
-                )}
-                <div className="mt-3 grid gap-2">
-                    {withActions && <StashActions bourbon={bourbon} />}
-                    <Link
-                        href={`/catalog/${bourbon.id}`}
-                        aria-label={`${more}: ${bourbon.name}`}
-                        className="inline-flex min-h-11 items-center underline"
-                    >
-                        {more}
-                    </Link>
+                    {bourbon.has_stopper_letter && stoppers && (
+                        <StopperSet key={bourbon.id} stoppers={stoppers} whose={whose} />
+                    )}
+                    <div className="mt-3 grid gap-2">
+                        {withActions && <StashActions bourbon={bourbon} />}
+                        <Link
+                            href={`/catalog/${bourbon.id}`}
+                            aria-label={`Bottles, tastings and more: ${bourbon.name}`}
+                            className="inline-flex min-h-11 items-center underline"
+                        >
+                            Bottles, tastings and more
+                        </Link>
+                    </div>
                 </div>
-            </div>
+            )}
             {availability === 'everyday' && (
                 <p className="mt-1 text-sm text-muted-foreground">Sell price: none. This app doesn't do trading.</p>
             )}
@@ -105,6 +109,9 @@ interface DockedDetailsProps {
 export function DockedDetails({ details, stoppers, canKeep, whose = MINE }: DockedDetailsProps) {
     const id = React.useId();
     const { shown, kept } = details;
+    // Beside a list, the buttons are in the rows. A friend's rows have none.
+    const withActions = canKeep ? !!kept : whose.theirs;
+    const hasActions = !whose.theirs || (!whose.preview && !shown?.mine);
 
     return (
         <aside aria-label="Details">
@@ -124,13 +131,14 @@ export function DockedDetails({ details, stoppers, canKeep, whose = MINE }: Dock
                         <Facts
                             bourbon={shown}
                             stoppers={stoppers}
-                            withActions={canKeep && !!kept && !whose.theirs}
+                            withActions={withActions}
                             whose={whose}
                             headingId={id}
                         />
                         {canKeep && !kept && (
                             <p className="mt-2 text-sm text-muted-foreground">
-                                Click it to keep it here{!whose.theirs && ' and get its buttons'}.
+                                Click it to keep it here
+                                {hasActions && ` and get its ${whose.theirs ? 'button' : 'buttons'}`}.
                             </p>
                         )}
                     </div>
@@ -177,7 +185,10 @@ export function DetailsSheet({ bourbon, stoppers, whose = MINE, onClose }: Detai
     function closed() {
         onClose();
         // Safari doesn't do this by itself, because it doesn't focus a button that's tapped.
-        if (!answered.current) document.getElementById(slotId(bourbon.id))?.focus();
+        if (answered.current) return;
+        // "New to you" is on, and it just went on the wishlist: then it has no slot any more.
+        const slot = document.getElementById(slotId(bourbon.id)) ?? document.getElementById(FILTERS_BUTTON_ID);
+        slot?.focus();
     }
 
     return (
@@ -198,7 +209,7 @@ export function DetailsSheet({ bourbon, stoppers, whose = MINE, onClose }: Detai
                 </div>
                 {/* The page behind can't be read while this is open. */}
                 <RequestProblem />
-                <Facts bourbon={bourbon} stoppers={stoppers} withActions={!whose.theirs} whose={whose} headingId={id} />
+                <Facts bourbon={bourbon} stoppers={stoppers} withActions whose={whose} inSheet headingId={id} />
             </div>
         </dialog>
     );
