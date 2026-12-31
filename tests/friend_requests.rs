@@ -2,9 +2,10 @@
 
 mod common;
 
+use app::friends::blocks::unblock;
 use app::friends::{friend, friends};
 use app::models::FriendshipState::{self, Accepted, Declined, Waiting};
-use app::models::{Friendship, User};
+use app::models::{Block, Friendship, User};
 use laravel::auth::social::{self, Provider};
 use laravel::http::client;
 use laravel::model::{create, update};
@@ -267,6 +268,12 @@ async fn seen_by_the_asker(app: &Application, me: &User, robin: &User, declines:
             seen.push(format!("again: {}", take_back(app, me, id).await.status()));
         }
         seen.push(shown(app, me, "/friends", "requests").await.to_string());
+        // The list of whom I asked, with the number as above.
+        let sent = shown(app, me, "/friends/find", "sent").await;
+        let listed: Vec<_> = sent.as_array().into_iter().flatten().collect();
+        assert_eq!(listed.first().and_then(|one| one["id"].as_u64()), request, "{turn}");
+        let names: Vec<_> = listed.iter().map(|one| &one["username"]).collect();
+        seen.push(format!("{turn}: asked {names:?}"));
     }
     Ok(seen)
 }
@@ -651,5 +658,197 @@ async fn story_8_2_day_limit_holds_for_any_24_hours(app: Application) -> laravel
     let too_many = "You asked 20 people today, the most there is. You can ask again in 23 hours.";
     ask(&app, &me, "person_21").await.assert_session_has("status", too_many);
     assert_eq!(standing(&app, &me, "person_21").await.0, "none");
+    Ok(())
+}
+
+/// Whom this person asked, as "Waiting for an answer" lists them: the request's number and the username.
+async fn sent(app: &Application, person: &User) -> Vec<(u64, Value)> {
+    let sent = shown(app, person, "/friends/find", "sent").await;
+    let sent = sent.as_array().into_iter().flatten();
+    sent.map(|one| (one["id"].as_u64().unwrap_or_default(), one["username"].clone()))
+        .collect()
+}
+
+#[laravel::test]
+async fn story_8_8_lists_whom_i_asked(app: Application) -> laravel::Result<()> {
+    let me = with_username("samr").await?;
+    assert!(sent(&app, &me).await.is_empty());
+    let first = with_username("first").await?;
+    let mut nameless = with_username("second").await?;
+    let mut expected = Vec::new();
+    for person in [&first, &nameless, &with_username("third").await?] {
+        ask(&app, &me, person.username.as_deref().unwrap_or_default()).await;
+        let id = row(&me, person).await?.map(|row| row.id).unwrap_or_default();
+        expected.insert(0, (id, json!(person.username)));
+    }
+    assert_eq!(sent(&app, &me).await, expected);
+
+    // None of these waits for an answer to me.
+    befriend(&me, &with_username("friend").await?).await?;
+    between(&with_username("asked_me").await?, &me, Waiting).await?;
+    between(&with_username("declined_by_me").await?, &me, Declined).await?;
+    between(&first, &nameless, Waiting).await?;
+    let mut old = between(&me, &with_username("taken_back").await?, Declined).await?;
+    update!(old { taken_back: true }).await?;
+    // This one is from before the username was kept.
+    between(&me, &with_username("long_ago").await?, Waiting).await?;
+    // Still there after they removed their username.
+    update!(nameless {
+        username: None::<String>
+    })
+    .await?;
+    assert_eq!(sent(&app, &me).await, expected);
+    assert!(sent(&app, &first).await.is_empty());
+
+    take_back(&app, &me, expected[0].0)
+        .await
+        .assert_session_has("status", "Your request is taken back. You can ask again.");
+    assert_eq!(sent(&app, &me).await, expected[1..]);
+    Ok(())
+}
+
+/// All the data of a page, without the moment it was made.
+async fn everything_on(app: &Application, person: &User, page: &str) -> laravel::Result<Value> {
+    let response = app.get(page).acting_as(person).await;
+    let mut props = serde_json::to_value(&response.assert_ok().assert_inertia().page().props)?;
+    let made_at = props.as_object_mut().and_then(|props| props.remove("made_at"));
+    assert!(made_at.is_some(), "{page}");
+    Ok(props)
+}
+
+/// The pages of whoever asked are the same to the letter before and after the answer, also a day later.
+#[laravel::test]
+async fn sec_8_8_declined_looks_like_waiting(app: Application) -> laravel::Result<()> {
+    app.freeze_time();
+    let me = with_username("samr").await?;
+    let mut people = Vec::new();
+    for name in ["pal_one", "pal_two", "pal_three"] {
+        let person = with_username(name).await?;
+        ask(&app, &me, name).await;
+        people.push(person);
+        app.travel(1.hour());
+    }
+    let pages = ["/friends/find", "/friends/find?q=pal", "/add/pal_two", "/friends"];
+    let seen = async || {
+        let mut seen = Vec::new();
+        for page in pages {
+            seen.push(everything_on(&app, &me, page).await?);
+        }
+        Ok::<_, laravel::Error>(seen)
+    };
+    let waiting = seen().await?;
+    assert_eq!(waiting[0]["sent"].as_array().map(Vec::len), Some(3));
+
+    // The one in the middle first, so that an order by time of answer would show.
+    for (person, name) in [(&people[1], "pal_two"), (&people[0], "pal_one")] {
+        app.travel(1.hour());
+        let id = row(&me, person).await?.map(|row| row.id).unwrap_or_default();
+        answer(&app, person, id, "decline").await;
+        assert_eq!(stored(&me, person).await?, Some((me.id, Declined, false)));
+        assert_eq!(seen().await?, waiting, "{name} said no");
+    }
+
+    // One field more would be enough to tell.
+    let fields: Vec<_> = waiting[0]["sent"][0]
+        .as_object()
+        .into_iter()
+        .flatten()
+        .map(|(key, _)| key.as_str())
+        .collect();
+    assert_eq!(fields, ["id", "username"]);
+    Ok(())
+}
+
+async fn rename(person: &User, username: &str) -> laravel::Result<()> {
+    let mut person = person.clone();
+    update!(person { username: username }).await
+}
+
+/// Or else someone who said no could never get away from whoever asked.
+#[laravel::test]
+async fn sec_8_8_a_new_username_stays_unknown_to_whoever_asked(app: Application) -> laravel::Result<()> {
+    let me = with_username("samr").await?;
+    let (declined, waiting) = (with_username("pal_one").await?, with_username("pal_two").await?);
+    for name in ["pal_one", "pal_two"] {
+        ask(&app, &me, name).await;
+    }
+    let before = everything_on(&app, &me, "/friends/find").await?;
+    let id = row(&me, &declined).await?.map(|row| row.id).unwrap_or_default();
+    answer(&app, &declined, id, "decline").await;
+
+    for (person, new) in [(&declined, "new_one"), (&waiting, "new_two")] {
+        rename(person, new).await?;
+        assert_eq!(everything_on(&app, &me, "/friends/find").await?, before, "{new}");
+    }
+    // Asking under the new name shows that they know it, whatever the answer was.
+    for new in ["new_one", "new_two"] {
+        ask(&app, &me, new).await;
+    }
+    let names: Vec<_> = sent(&app, &me).await.into_iter().map(|(_, name)| name).collect();
+    assert_eq!(names, [json!("new_two"), json!("new_one")]);
+    Ok(())
+}
+
+#[laravel::test]
+async fn sec_8_8_a_block_looks_like_waiting(app: Application) -> laravel::Result<()> {
+    let me = with_username("samr").await?;
+    let blocker = with_username("pal_one").await?;
+    let waiting = with_username("pal_two").await?;
+    for name in ["pal_one", "pal_two"] {
+        ask(&app, &me, name).await;
+    }
+    let before = everything_on(&app, &me, "/friends/find").await?;
+    let id = row(&me, &blocker).await?.map(|row| row.id).unwrap_or_default();
+
+    let form = json!({ "person": me.id });
+    send(&app, &blocker, ("POST", "/friends/blocks"), "/friends", form)
+        .await
+        .assert_redirect_to("/friends");
+    assert_eq!(everything_on(&app, &me, "/friends/find").await?, before);
+    let never_seen = async || {
+        assert_eq!(shown(&app, &blocker, "/friends", "requests").await, json!([]));
+        assert_eq!(shown(&app, &blocker, "/friends", "friends_news").await, json!(false));
+        answer(&app, &blocker, id, "accept").await.assert_not_found();
+    };
+    never_seen().await;
+
+    let blocked = Block::query().first_or_fail().await?.id;
+    unblock(&blocker, blocked).await?;
+    never_seen().await;
+    assert_eq!(everything_on(&app, &me, "/friends/find").await?, before);
+    assert_eq!(standing(&app, &me, "pal_one").await, (json!("requested"), Some(id)));
+    assert_eq!(standing(&app, &blocker, "samr").await.0, "none");
+
+    // The same answers for both, now and the second time.
+    let other = row(&me, &waiting).await?.map(|row| row.id).unwrap_or_default();
+    for id in [id, other] {
+        take_back(&app, &me, id)
+            .await
+            .assert_session_has("status", "Your request is taken back. You can ask again.");
+        take_back(&app, &me, id).await.assert_not_found();
+    }
+    assert!(sent(&app, &me).await.is_empty());
+    // Asked again: still as quiet.
+    ask(&app, &me, "pal_one").await;
+    assert_eq!(sent(&app, &me).await.len(), 1);
+    never_seen().await;
+    Ok(())
+}
+
+/// Requests from before the username was kept.
+#[laravel::test]
+async fn story_8_8_old_requests_are_taken_back_from_search(app: Application) -> laravel::Result<()> {
+    let me = with_username("samr").await?;
+    for (name, state) in [("pal_one", Waiting), ("pal_two", Declined)] {
+        let old = between(&me, &with_username(name).await?, state).await?;
+        assert!(sent(&app, &me).await.is_empty(), "{name}");
+        assert_eq!(standing(&app, &me, name).await, (json!("requested"), Some(old.id)));
+        ask(&app, &me, name).await;
+        assert_eq!(sent(&app, &me).await, [(old.id, json!(name))]);
+        take_back(&app, &me, old.id)
+            .await
+            .assert_session_has("status", "Your request is taken back. You can ask again.");
+        assert!(sent(&app, &me).await.is_empty(), "{name}");
+    }
     Ok(())
 }

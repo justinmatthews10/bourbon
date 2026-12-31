@@ -1,4 +1,4 @@
-//! The friend list, removing and blocking (story 8.3).
+//! Removing and blocking (story 8.3), and the list of who is blocked (story 8.9).
 
 mod common;
 
@@ -25,7 +25,7 @@ async fn send_block(app: &Application, person: &User, other: u64) -> TestRespons
 
 async fn unblock(app: &Application, person: &User, id: u64) -> TestResponse {
     let path = format!("/friends/blocks/{id}");
-    send(app, person, ("DELETE", &path), "/friends", json!({})).await
+    send(app, person, ("DELETE", &path), "/friends/sharing", json!({})).await
 }
 
 async fn ask(app: &Application, person: &User, username: &str) -> TestResponse {
@@ -48,13 +48,11 @@ async fn shown(app: &Application, person: &User, page: &str, prop: &str) -> Valu
     found
 }
 
-/// Without the sealed proof, which is another text every time.
-fn unsealed(mut people: Value) -> Value {
-    for person in people.as_array_mut().into_iter().flatten() {
-        let sealed = person.as_object_mut().and_then(|person| person.remove("shown"));
-        assert!(sealed.is_some_and(|sealed| sealed.is_string()));
-    }
-    people
+/// The proof that comes with the menu on a page about a friend, for blocking them.
+async fn proof(app: &Application, person: &User, friend: u64) -> Value {
+    let proof = shown(app, person, &format!("/friends/{friend}/together"), "profile.shown").await;
+    assert!(proof.is_string());
+    proof
 }
 
 /// Presses Block on a page that was opened earlier, with the proof it got there.
@@ -80,12 +78,19 @@ async fn story_8_3_friends_are_listed_with_their_names(app: Application) -> lara
     befriend(&robin, &me).await?;
     befriend(&me, &alex).await?;
     between(&with_username("waiting").await?, &me, Waiting).await?;
+    let listed = shown(&app, &me, "/friends", "friends").await;
+    let listed: Vec<_> = listed
+        .as_array()
+        .into_iter()
+        .flatten()
+        .map(|one| json!([one["id"], one["name"], one["username"]]))
+        .collect();
     assert_eq!(
-        unsealed(shown(&app, &me, "/friends", "friends").await),
-        json!([
-            { "id": alex.id, "name": "alex reed", "username": null },
-            { "id": robin.id, "name": "Robin Ashdown", "username": "robin" },
-        ])
+        listed,
+        [
+            json!([alex.id, "alex reed", null]),
+            json!([robin.id, "Robin Ashdown", "robin"]),
+        ]
     );
     Ok(())
 }
@@ -155,15 +160,15 @@ async fn story_8_3_blocked_cannot_find_or_ask(app: Application) -> laravel::Resu
     // On my list only.
     let id = Block::query().first_or_fail().await?.id;
     assert_eq!(
-        shown(&app, &me, "/friends", "blocked").await,
+        shown(&app, &me, "/friends/sharing", "blocked").await,
         json!([{ "id": id, "username": "robin" }])
     );
-    assert_eq!(shown(&app, &robin, "/friends", "blocked").await, json!([]));
+    assert_eq!(shown(&app, &robin, "/friends/sharing", "blocked").await, json!([]));
 
     unblock(&app, &me, id)
         .await
-        .assert_redirect_to("/friends")
-        .assert_session_has("status", "Unblocked. You aren't friends again until one of you asks.");
+        .assert_redirect_to("/friends/sharing")
+        .assert_session_has("status", "Unblocked. That doesn't make you friends again.");
     assert!(blocks().await?.is_empty() && friends(&me).await?.is_empty());
     assert_eq!(shown(&app, &robin, "/add/samr", "person").await["standing"], "none");
     Ok(())
@@ -177,7 +182,7 @@ async fn story_8_3_blocked_people_are_listed_newest_first(app: Application) -> l
     let last = with_username("last").await?;
     block(&me, &last).await?;
     block(&last, &me).await?;
-    let blocked = shown(&app, &me, "/friends", "blocked").await;
+    let blocked = shown(&app, &me, "/friends/sharing", "blocked").await;
     let names: Vec<_> = blocked
         .as_array()
         .into_iter()
@@ -200,8 +205,9 @@ async fn sec_friends_only_the_two_can_end_it(app: Application) -> laravel::Resul
         (None, (false, false), (false, false)),
         (Some((Waiting, false)), (false, false), (false, true)),
         (Some((Accepted, false)), (true, true), (true, true)),
-        (Some((Declined, false)), (false, false), (false, true)),
-        (Some((Declined, true)), (false, false), (false, true)),
+        // After a no they're only known by what the page showed (`shown`).
+        (Some((Declined, false)), (false, false), (false, false)),
+        (Some((Declined, true)), (false, false), (false, false)),
     ];
     for (state, removing, blocking) in table {
         for (action, (by_asker, by_asked)) in [("remove", removing), ("block", blocking)] {
@@ -222,7 +228,14 @@ async fn sec_friends_only_the_two_can_end_it(app: Application) -> laravel::Resul
                 assert_eq!(response.status() == 404, !allowed, "{cell}");
                 let rows = Friendship::query().get().await?;
                 let left: Vec<_> = rows.iter().map(|row| (row.state, row.taken_back)).collect();
-                assert_eq!(left, Vec::from_iter(state.filter(|_| !allowed)), "{cell}");
+                // After a block, a request stays as declined: whoever asked could see it go.
+                let kept = match state {
+                    Some((state, taken_back)) if allowed && action == "block" && state != Accepted => {
+                        Some((Declined, taken_back))
+                    }
+                    _ => state.filter(|_| !allowed),
+                };
+                assert_eq!(left, Vec::from_iter(kept), "{cell}");
                 let expected = Vec::from_iter((allowed && action == "block").then_some((who.id, other)));
                 assert_eq!(blocks().await?, expected, "{cell}");
                 Friendship::query().delete().await?;
@@ -290,7 +303,7 @@ async fn story_8_3_deleted_account_leaves_nothing(app: Application) -> laravel::
         shown(&app, &others[0], "/friends/find?q=samr", "found").await,
         json!([])
     );
-    assert_eq!(shown(&app, &others[5], "/friends", "blocked").await, json!([]));
+    assert_eq!(shown(&app, &others[5], "/friends/sharing", "blocked").await, json!([]));
     // Free for someone else.
     with_username("samr").await?;
     Ok(())
@@ -330,7 +343,7 @@ async fn sec_friends_a_new_username_stays_unknown_to_whoever_blocked_them(app: A
     .assert_redirect();
     update!(other { username: "New_Name" }).await?;
 
-    let page = app.get("/friends").acting_as(&me).await;
+    let page = app.get("/friends/sharing").acting_as(&me).await;
     page.assert_ok();
     page.assert_inertia().equals("blocked.0.username", "Old_Name");
     Ok(())
@@ -343,7 +356,10 @@ async fn story_8_3_a_block_counts_after_the_other_one_ended_it(app: Application)
     for (asker, prop) in [(&me, "friends"), (&robin, "requests")] {
         let state = if prop == "friends" { Accepted } else { Waiting };
         let row = between(asker, if prop == "friends" { &robin } else { &me }, state).await?;
-        let sealed = shown(&app, &me, "/friends", prop).await[0]["shown"].clone();
+        let sealed = match prop {
+            "friends" => proof(&app, &me, robin.id).await,
+            _ => shown(&app, &me, "/friends", prop).await[0]["shown"].clone(),
+        };
         row.delete().await?;
 
         // Twice, as from two old tabs.
@@ -363,7 +379,7 @@ async fn story_8_3_a_block_counts_after_the_other_one_ended_it(app: Application)
     // Under the names I knew, not the ones they took since. And whatever became of my new request, it's over.
     befriend(&me, &robin).await?.delete().await?;
     let row = befriend(&me, &robin).await?;
-    let sealed = shown(&app, &me, "/friends", "friends").await[0]["shown"].clone();
+    let sealed = proof(&app, &me, robin.id).await;
     row.delete().await?;
     update!(robin {
         name: "Someone New",
@@ -378,7 +394,10 @@ async fn story_8_3_a_block_counts_after_the_other_one_ended_it(app: Application)
                 status.starts_with("Robin Ashdown is blocked.")
             });
         assert_eq!(Friendship::query().count().await?, 0);
-        assert_eq!(shown(&app, &me, "/friends", "blocked").await[0]["username"], "robin");
+        assert_eq!(
+            shown(&app, &me, "/friends/sharing", "blocked").await[0]["username"],
+            "robin"
+        );
         Block::query().delete().await?;
     }
     Ok(())
@@ -391,8 +410,8 @@ async fn sec_friends_a_block_needs_someone_who_was_shown(app: Application) -> la
     let (robin, third) = (with_username("robin").await?, with_username("third").await?);
     let mine = befriend(&me, &robin).await?;
     let theirs = befriend(&third, &robin).await?;
-    let sealed_for_me = shown(&app, &me, "/friends", "friends").await[0]["shown"].clone();
-    let sealed_for_third = shown(&app, &third, "/friends", "friends").await[0]["shown"].clone();
+    let sealed_for_me = proof(&app, &me, robin.id).await;
+    let sealed_for_third = proof(&app, &third, robin.id).await;
     mine.delete().await?;
     theirs.delete().await?;
     let changed = sealed_for_me
@@ -417,5 +436,39 @@ async fn sec_friends_a_block_needs_someone_who_was_shown(app: Application) -> la
     let id = robin.id;
     robin.delete().await?;
     send_shown_block(&app, &me, id, &sealed_for_me).await.assert_not_found();
+    Ok(())
+}
+
+/// Their request stays after a block, so without this a second block would look up what they're called now.
+#[laravel::test]
+async fn sec_8_8_blocking_again_tells_no_new_name(app: Application) -> laravel::Result<()> {
+    let me = with_username("samr").await?;
+    let mut asker = create!(User::factory() { name: "Old Name", username: "old_name" }).await?;
+    ask(&app, &asker, "samr").await;
+    let sealed = shown(&app, &me, "/friends", "requests").await[0]["shown"].clone();
+    send_block(&app, &me, asker.id).await.assert_redirect_to("/friends");
+    update!(asker {
+        name: "New Name",
+        username: "new_name"
+    })
+    .await?;
+
+    for unblocked in [false, true] {
+        if unblocked {
+            unblock(&app, &me, Block::query().first_or_fail().await?.id).await;
+        }
+        let refused = send_block(&app, &me, asker.id).await;
+        refused.assert_not_found();
+        assert!(!refused.text().contains("New Name"));
+
+        // An old tab still has the button. It knows them as they were.
+        send_shown_block(&app, &me, asker.id, &sealed).await.assert_session_has(
+            "status",
+            "Old Name is blocked. They can't find you or ask you, and they aren't told.",
+        );
+        let blocked = shown(&app, &me, "/friends/sharing", "blocked").await;
+        assert_eq!(blocked[0]["username"], "old_name");
+        assert_eq!(blocked.as_array().map(Vec::len), Some(1));
+    }
     Ok(())
 }

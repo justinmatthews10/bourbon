@@ -1,7 +1,7 @@
 import type { Page, SharedPageProps } from '@inertiajs/core';
 import { router } from '@inertiajs/react';
 
-import { leaveFormerFriend } from '@/lib/already-gone';
+import { isAboutFriend, leaveFormerFriend } from '@/lib/already-gone';
 
 /** When the server answered the last change, or `Infinity` while that isn't known. Every tab of the browser shares it. */
 const CHANGED_AT = 'changedAt';
@@ -12,7 +12,7 @@ const personOn = ({ props }: Page<Partial<SharedPageProps>>) => props.auth?.user
 
 /** What a friend shares can end at any moment, and nothing in this browser hears of it. */
 const showsFriends = ({ component, props }: Page<{ friends?: unknown[] }>) =>
-    component === 'Friends/Show' || !!props.friends?.length;
+    isAboutFriend(component) || component === 'Friends/News' || !!props.friends?.length;
 
 /**
  * Back shows a page as it was saved, which is quick, but wrong once something changed. So a page from before the last
@@ -58,7 +58,7 @@ export function refreshOnBack() {
                 // The saved page stays: they may be offline, or it's about something of theirs that's gone, which they
                 // hear when they try to change it. Only a former friend's goes.
                 onHttpException: ({ status }) => {
-                    if (page.component === 'Friends/Show' && status === 404) leaveFormerFriend();
+                    if (isAboutFriend(page.component) && status === 404) leaveFormerFriend();
 
                     return false;
                 },

@@ -1,9 +1,11 @@
 use laravel::db;
+use laravel::inertia::{self, Page, props};
 use laravel::model::update;
 use laravel::prelude::*;
 use laravel::validation::invalid;
 use serde::Serialize;
 
+use crate::friends::blocks;
 use crate::models::User;
 use crate::rules::Username;
 
@@ -25,6 +27,17 @@ pub fn of(user: &User) -> Settings {
     }
 }
 
+/// Everything about what friends see, in one place.
+pub async fn show(user: Authenticated<User>) -> laravel::Result<Page> {
+    Ok(inertia::render(
+        "Friends/Sharing",
+        props! {
+            settings => of(&user),
+            blocked => blocks::blocked_by(&user).await?,
+        },
+    ))
+}
+
 #[laravel::input]
 #[validate(authenticated)]
 pub struct Choices {
@@ -40,7 +53,7 @@ pub struct Choices {
     shares_notes: Option<bool>,
 }
 
-/// Goes back to the page it was saved on: Friends, the profile, or someone's share link.
+/// Goes back to the page it was saved on: Friends, What friends see, or someone's share link.
 pub async fn update(user: Authenticated<User>, Valid(choices): Valid<Choices>) -> laravel::Result<Redirect> {
     let username = if choices.keep_username {
         user.username.clone()
@@ -48,6 +61,7 @@ pub async fn update(user: Authenticated<User>, Valid(choices): Valid<Choices>) -
         choices.username
     };
     let status = match username {
+        Some(_) if choices.keep_username => "What friends see is saved.",
         Some(_) => "Your username and what friends see are saved.",
         None => "Saved. Without a username, nobody can find you or ask you.",
     };

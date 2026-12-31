@@ -99,7 +99,10 @@ fn pages(watched: &Watched) -> Vec<String> {
     let profile = format!("/friends/{}", watched.person.id);
     let mut pages: Vec<_> = [
         "/friends",
-        "/friends?page=2",
+        "/friends/news",
+        "/friends/news?page=2",
+        "/friends/sharing",
+        "/friends/preview",
         "/friends/find?q=wren",
         "/add/wren_h",
         "/shelf",
@@ -118,6 +121,13 @@ fn pages(watched: &Watched) -> Vec<String> {
         "?q=tin&status=finished",
         "?status=finished",
         "?common=true",
+        "?compare=want",
+        "?compare=new",
+        "?compare=both",
+        "?compare=new&tab=tasted",
+        "?compare=new&q=zinc",
+        "/stats",
+        "/together",
     ] {
         pages.push(format!("{profile}{asked}"));
     }
@@ -190,10 +200,12 @@ async fn sec_friends_every_page_keeps_secrets(app: Application) -> laravel::Resu
     // To all of them this person's page is the same as one of nobody.
     for (viewer, _) in others {
         for id in [watched.person.id, 999_999_999] {
-            app.get(format!("/friends/{id}"))
-                .acting_as(viewer)
-                .await
-                .assert_not_found();
+            for part in ["", "/stats", "/together"] {
+                app.get(format!("/friends/{id}{part}"))
+                    .acting_as(viewer)
+                    .await
+                    .assert_not_found();
+            }
         }
     }
     Ok(())
@@ -204,7 +216,9 @@ async fn sec_friends_every_page_keeps_secrets(app: Application) -> laravel::Resu
 async fn sec_friends_the_secrets_are_there_to_find(app: Application) -> laravel::Result<()> {
     let watched = watched().await?;
     let known = format!("/catalog/{}", watched.known.id);
-    let bottle = watched.person.bottles().order_by(Bottle::id).first_or_fail().await?;
+    // One with a value of their own: the bottles of the other whiskeys got none.
+    let of_known = watched.person.bottles().filter(Bottle::product_id.eq(watched.known.id));
+    let bottle = of_known.order_by(Bottle::id).first_or_fail().await?;
     let edit = format!("/bottles/{}/edit", bottle.id);
     let mut own = String::new();
     for page in ["/shelf", "/shelf?tab=tasted", "/profile", "/analytics", &known, &edit] {

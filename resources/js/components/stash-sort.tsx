@@ -3,6 +3,7 @@ import { router } from '@inertiajs/react';
 import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select';
 import { MINE, sortNames, stashAddress, type Asked, type Sort, type Whose } from '@/lib/stash';
+import { cn } from '@/lib/utils';
 
 /** Which go by ratings or bottles. */
 const byStash: Sort[] = ['my_rating', 'open_first'];
@@ -22,12 +23,14 @@ export function StashSort({ asked, sort, whose = MINE }: { asked: Asked; sort: S
 
     return (
         <div className="flex min-w-0 grow items-center gap-2 sm:grow-0">
-            <Label htmlFor="sort">Sort</Label>
+            <Label htmlFor="sort" className={cn(whose.theirs && 'sr-only')}>
+                Sort
+            </Label>
             <Select
                 id="sort"
                 value={sort}
                 onChange={(event) => choose(event.target.value as Sort)}
-                className="min-w-36 grow sm:w-auto"
+                className={cn('min-w-36 grow sm:w-auto', whose.theirs && 'max-w-70')}
             >
                 {offered.map((value) => (
                     <option key={value} value={value}>

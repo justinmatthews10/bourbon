@@ -14,6 +14,7 @@ interface MovingPhoto {
 }
 
 let form: HTMLFormElement | null = null;
+let question = '';
 let photo: MovingPhoto | null = null;
 /** What they said may go, until that one attempt to leave ends. It can take a second step, such as a full page load. */
 let givenUp: string | undefined;
@@ -44,7 +45,7 @@ export function giveUpForm() {
 
 function mayLeave() {
     if (!isUnsaved()) return true;
-    if (!window.confirm('Leave without saving? What you typed will be gone.')) return false;
+    if (!window.confirm(question)) return false;
     giveUpForm();
 
     return true;
@@ -53,8 +54,9 @@ function mayLeave() {
 const stillHere = () => (givenUp = undefined);
 
 /** Asks about this form from now on. What comes back stops that. */
-export function watchForm(watched: HTMLFormElement) {
+export function watchForm(watched: HTMLFormElement, asks: string) {
     form = watched;
+    question = asks;
     givenUp = undefined;
 
     return () => {

@@ -5,6 +5,9 @@ import { collectConsoleErrors, expectAccessible, expectNoSidewaysScroll, newAcco
 
 const usernameField = (page: Page) => page.getByLabel('Username', { exact: true });
 const save = (page: Page) => page.getByTestId('friend-settings-submit').click();
+/** On What friends see, where the username has a form of its own. */
+const change = (page: Page) => page.getByRole('button', { name: 'Change your username' }).click();
+const saveUsername = (page: Page) => page.getByTestId('username-form-submit').click();
 const saved = 'Your username and what friends see are saved.';
 
 /** Stash, wishlist and notes. */
@@ -13,7 +16,7 @@ async function expectSwitches(page: Page, on: [boolean, boolean, boolean]) {
         await expect(page.getByRole('checkbox', { name: label, exact: true })).toBeChecked({ checked: on[index] });
 }
 
-test('story 8.1: pick a username on Friends, then change and remove it on the profile', async ({ page }) => {
+test('story 8.1: pick a username on Friends, then change and remove it on What friends see', async ({ page }) => {
     const errors = collectConsoleErrors(page);
     const username = newUsername();
     await signUpNew(page);
@@ -51,25 +54,34 @@ test('story 8.1: pick a username on Friends, then change and remove it on the pr
         await expect(usernameField(page)).toHaveCount(0);
     });
 
-    await test.step('the profile shows it, and saving stays there', async () => {
+    await test.step('the profile leads to where it is, and saving stays there', async () => {
         await page.goto('/profile');
-        await expect(usernameField(page)).toHaveValue(username);
+        await expect(page.getByRole('checkbox')).toHaveCount(0);
+        await page.getByTestId('what-friends-see').click();
+        await expect(page).toHaveURL('/friends/sharing');
+        await expect(page.getByTestId('your-username')).toContainText(`@${username}`);
         await expectSwitches(page, [true, false, false]);
         await expectAccessible(page, errors);
 
         await page.getByRole('checkbox', { name: 'Your written notes' }).press('Space');
-        await usernameField(page).fill(username.toUpperCase());
         await save(page);
+        await expect(page.getByTestId('status')).toHaveText('What friends see is saved.');
+        await expect(page).toHaveURL('/friends/sharing');
+        await change(page);
+        await expect(usernameField(page)).toHaveValue(username);
+        await usernameField(page).fill(username.toUpperCase());
+        await saveUsername(page);
         await expect(page.getByTestId('status')).toHaveText(saved);
-        await expect(page).toHaveURL('/profile');
+        await expect(page).toHaveURL('/friends/sharing');
         await page.reload();
-        await expect(usernameField(page)).toHaveValue(username.toUpperCase());
+        await expect(page.getByTestId('your-username')).toContainText(`@${username.toUpperCase()}`);
         await expectSwitches(page, [true, false, true]);
     });
 
     await test.step('an empty one removes it', async () => {
+        await change(page);
         await usernameField(page).fill('');
-        await save(page);
+        await saveUsername(page);
         await expect(page.getByTestId('status')).toHaveText(
             'Saved. Without a username, nobody can find you or ask you.',
         );

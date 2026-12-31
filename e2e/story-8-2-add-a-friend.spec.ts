@@ -19,14 +19,14 @@ test('story 8.2: search by the first letters, ask in one tap, and be accepted', 
 
     await page.goto('/friends');
     await page.getByRole('link', { name: 'Search for a username' }).click();
-    const search = page.getByLabel('Search by username');
+    const search = page.getByLabel('Username', { exact: true });
     await expect(search).toBeFocused();
     await search.pressSequentially(other.username.slice(0, 2));
     await expect(page.getByTestId('result-count')).toHaveText('Type at least 3 letters.');
     // All test people start with "t_".
     await search.pressSequentially(other.username.slice(2));
     const found = page.getByTestId('person');
-    await expect(found).toHaveText(`${other.username}Add`);
+    await expect(found).toHaveText(`@${other.username}Add`);
     await expectAccessible(page, errors);
 
     await ask(page).click();
@@ -53,7 +53,7 @@ test('story 8.2: search by the first letters, ask in one tap, and be accepted', 
     // My page still says Requested. Taking it back there doesn't end anything.
     await page.getByTestId('take-back').click();
     await expect(page.getByTestId('status')).toHaveText("You're friends already, so nothing was changed.");
-    await expect(found).toHaveText(`${other.username}Friends`);
+    await expect(found).toHaveText(`@${other.username}Friends`);
     await other.page.context().close();
 });
 
@@ -142,19 +142,35 @@ test('story 8.2: Share opens the share menu, or copies the link', async ({ page 
         });
     });
     const { username } = await signUpWithUsername(page);
-    await page.goto('/friends');
-    const link = (await page.getByTestId('share-link').textContent())!;
-    expect(link).toMatch(new RegExp(`^https?://.+/add/${username}$`));
     const shared = () => page.evaluate(() => (window as unknown as { shared: string[] }).shared);
+    const address = expect.stringMatching(new RegExp(`^https?://.+/add/${username}$`));
 
+    // The page without friends has it too.
+    await page.goto('/friends');
     await page.getByTestId('share').click();
-    await expect.poll(shared).toEqual([link]);
+    await expect.poll(shared).toEqual([address]);
+
+    await page.getByRole('link', { name: 'Search for a username' }).click();
+    await expect(page.getByTestId('own-username')).toHaveText(`@${username}`);
+    await page.getByTestId('share').click();
+    await expect.poll(shared).toEqual([address, address]);
     await expect(page.getByTestId('share-outcome')).toBeEmpty();
+    const [link] = await shared();
 
     await page.evaluate(() => delete (Navigator.prototype as { share?: unknown }).share);
     await page.getByTestId('share').click();
     await expect(page.getByTestId('share-outcome')).toHaveText('Link copied.');
-    expect(await shared()).toEqual([link, `copied ${link}`]);
+    expect(await shared()).toEqual([link, link, `copied ${link}`]);
+
+    // Refused by the browser: then the link is there to select.
+    await page.evaluate(() =>
+        Object.assign(navigator.clipboard, { writeText: () => Promise.reject(new Error('refused')) }),
+    );
+    await page.getByTestId('share').click();
+    await expect(page.getByTestId('share-outcome')).toContainText("Couldn't copy the link.");
+    await expect(page.getByTestId('share-link')).toHaveText(link!);
+    await page.setViewportSize({ width: 320, height: 640 });
+    await expectNoSidewaysScroll(page);
 });
 
 test('story 8.2: a guest who logs in, or signs up, lands on the link', async ({ page, browser }) => {
@@ -187,7 +203,7 @@ test('story 8.2: someone who asked me is one tap away on their link', async ({ p
 
     await page.goto(`/friends/find?q=${other.username}`);
     await page.getByRole('button', { name: `Accept ${other.username}` }).click();
-    await expect(page.getByTestId('person')).toHaveText(`${other.username}Friends`);
+    await expect(page.getByTestId('person')).toHaveText(`@${other.username}Friends`);
 
     // Friends already, by the time an old page asks.
     const third = await another(browser);
