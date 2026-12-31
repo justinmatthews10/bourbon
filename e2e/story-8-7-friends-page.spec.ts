@@ -36,15 +36,24 @@ const fill = (email: string, state: 'owned' | 'wishlist', count: number, after =
         { email, state, count: String(count), after: String(after) },
     );
 
+/** One for everything they own, all added today, so it's in the news. */
+const bottles = (email: string) =>
+    sql(
+        `insert into bottles (user_id, product_id, created_at, updated_at)
+        select user_id, product_id, now(), now() from shelf_entries join users on users.id = user_id
+        where email = :'email' and state = 'owned'`,
+        { email },
+    );
+
 const cards = (page: Page) => page.getByTestId('friend');
 
 test('story 8.7: the first friend is on the screen, with a request waiting and a full feed', async ({ page }) => {
     const me = await signUpWithUsername(page);
     for (const name of ['Robin Ashdown', 'Kim Larkspur', 'Sam Whitlock']) {
         const email = person(name);
-        // Two long names in the news come from here as well.
         fill(email, 'owned', 14);
         fill(email, 'wishlist', 3, 14);
+        bottles(email);
         befriend(email, me.email);
     }
     ask(person('Priya Marsh'), me.email);
@@ -52,6 +61,8 @@ test('story 8.7: the first friend is on the screen, with a request waiting and a
     await page.goto('/friends');
     await expect(page.getByTestId('request')).toBeVisible();
     await expect(cards(page)).toHaveCount(3);
+    // Each of the three did two things today, and only the first few of those are here.
+    await expect(page.getByTestId('latest').getByTestId('feed-line')).toHaveCount(3);
 
     const first = (await cards(page).first().boundingBox())!;
     const bar = page.getByTestId('tab-bar').filter({ visible: true });
@@ -111,7 +122,7 @@ test('story 8.7: a card shows the newest bottles, my marks and what there is to 
     await page.mouse.click(slot.x + slot.width / 2, slot.y + slot.height / 2);
     await expect(page.getByRole('heading', { level: 1, name: 'Robin Ashdown' })).toBeVisible();
     await page.goBack();
-    await page.getByRole('link', { name: 'Kim Larkspur' }).focus();
+    await cards(page).getByRole('link', { name: 'Kim Larkspur' }).focus();
     await page.keyboard.press('Enter');
     await expect(page.getByRole('heading', { level: 1, name: 'Kim Larkspur' })).toBeVisible();
 });
@@ -148,7 +159,7 @@ test('story 8.7: See all opens the news, and the seeded friends are there', asyn
     await logInWithFriends(page);
     await page.goto('/friends');
     for (const name of ['Kim Larkspur', 'Lee Farrow', 'Robin Ashdown'])
-        await expect(page.getByRole('link', { name, exact: true })).toBeVisible();
+        await expect(cards(page).getByRole('link', { name, exact: true })).toBeVisible();
     await page.getByRole('link', { name: 'See all news' }).click();
     await expect(page).toHaveURL('/friends/news');
 });

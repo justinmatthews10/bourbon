@@ -710,12 +710,12 @@ async fn story_8_8_lists_whom_i_asked(app: Application) -> laravel::Result<()> {
 }
 
 /// All the data of a page, without the moment it was made.
-async fn everything_on(app: &Application, person: &User, page: &str) -> Value {
-    let response = app.get(page).acting_as(person).header("x-inertia", "true").await;
-    let mut page_data: Value = serde_json::from_str(&response.text()).unwrap_or_default();
-    let props = page_data["props"].as_object_mut();
-    assert!(props.is_some_and(|props| props.remove("made_at").is_some()), "{page}");
-    page_data["props"].clone()
+async fn everything_on(app: &Application, person: &User, page: &str) -> laravel::Result<Value> {
+    let response = app.get(page).acting_as(person).await;
+    let mut props = serde_json::to_value(&response.assert_ok().assert_inertia().page().props)?;
+    let made_at = props.as_object_mut().and_then(|props| props.remove("made_at"));
+    assert!(made_at.is_some(), "{page}");
+    Ok(props)
 }
 
 /// The pages of whoever asked are the same to the letter before and after the answer, also a day later.
@@ -734,11 +734,11 @@ async fn sec_8_8_declined_looks_like_waiting(app: Application) -> laravel::Resul
     let seen = async || {
         let mut seen = Vec::new();
         for page in pages {
-            seen.push(everything_on(&app, &me, page).await);
+            seen.push(everything_on(&app, &me, page).await?);
         }
-        seen
+        Ok::<_, laravel::Error>(seen)
     };
-    let waiting = seen().await;
+    let waiting = seen().await?;
     assert_eq!(waiting[0]["sent"].as_array().map(Vec::len), Some(3));
 
     // The one in the middle first, so that an order by time of answer would show.
@@ -747,7 +747,7 @@ async fn sec_8_8_declined_looks_like_waiting(app: Application) -> laravel::Resul
         let id = row(&me, person).await?.map(|row| row.id).unwrap_or_default();
         answer(&app, person, id, "decline").await;
         assert_eq!(stored(&me, person).await?, Some((me.id, Declined, false)));
-        assert_eq!(seen().await, waiting, "{name} said no");
+        assert_eq!(seen().await?, waiting, "{name} said no");
     }
 
     // One field more would be enough to tell.

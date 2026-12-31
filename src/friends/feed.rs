@@ -1,183 +1,204 @@
-//! What friends did lately (story 8.5).
+//! What friends did lately (stories 8.5 and 8.13).
 //!
-//! Read from the ratings, bottles and shelves themselves, so undoing or removing something takes its line away too.
+//! Read from the ratings, bottles and shelves themselves, so undoing or removing something takes it out of its line, and
+//! the line away with the last of them.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 use laravel::db::{self, Raw};
-use laravel::numeric::Decimal;
 use laravel::prelude::*;
 use laravel::time::civil::Date;
 use laravel::time::{ToSpan, today};
 use serde::{Deserialize, Serialize};
 
+use super::compare::{self, Mark};
 use super::{Friend, friends};
-use crate::models::User;
+use crate::http::handlers::catalog::{self, ProductSummary};
+use crate::models::{Product, User};
 
 const DAYS: i64 = 90;
 const LINES_PER_PAGE: i64 = 30;
+const LATEST: i64 = 3;
 
-#[derive(Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub struct FeedWhiskey {
-    id: u64,
-    name: String,
-}
-
-#[derive(Debug, Serialize)]
-#[serde(tag = "kind", rename_all = "snake_case")]
-pub enum News {
-    Rated {
-        whiskey: FeedWhiskey,
-        /// "0.5" to "5".
-        stars: String,
-        /// Only if it isn't the line's own day.
-        tasted_on: Option<Date>,
-    },
-    /// Everything they added that day, however many bottles.
-    Added {
-        bottles: i64,
-        whiskeys: Vec<FeedWhiskey>,
-    },
-    Wished {
-        whiskeys: Vec<FeedWhiskey>,
-    },
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Enum)]
+#[serde(rename_all = "snake_case")]
+enum Kind {
+    Added,
     /// Their first bottle of something that was on their wishlist.
-    Found {
-        whiskey: FeedWhiskey,
-    },
+    Found,
+    Rated,
+    Wished,
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Serialize)]
+struct NewsWhiskey {
+    product: ProductSummary,
+    mark: Option<Mark>,
+    /// "0.5" to "5", of a rating entered that day.
+    stars: Option<String>,
+    /// Only if it isn't the line's own day.
+    tasted_on: Option<Date>,
+}
+
+#[derive(Serialize)]
 pub struct Line {
     /// The same line keeps the same one, so the page can tell them apart.
     key: String,
     friend: Friend,
     /// The day it was entered, in UTC.
     day: Date,
-    #[serde(flatten)]
-    news: News,
+    kind: Kind,
+    /// By name. One, or for `Added` and `Wished` everything of that day.
+    whiskeys: Vec<NewsWhiskey>,
 }
 
 /// Newest first, one page at a time.
-#[derive(Debug, Serialize)]
+#[derive(Serialize)]
 pub struct Feed {
-    lines: Vec<Line>,
-    page: u64,
-    last_page: u64,
+    pub lines: Vec<Line>,
+    pub page: u64,
+    pub last_page: u64,
+}
+
+/// What the database knows of a whiskey in a line.
+#[derive(Deserialize)]
+struct Part {
+    product_id: u64,
+    stars: Option<String>,
+    tasted_on: Option<Date>,
 }
 
 /// A line as the database puts it together.
 #[derive(db::FromRow)]
 struct Row {
+    key: String,
     kind: Kind,
     user_id: u64,
     day: Date,
-    alone: u64,
-    entries: i64,
-    /// By name. One with several bottles is in here several times.
     #[db(json)]
-    whiskeys: Vec<FeedWhiskey>,
-    stars: Option<Decimal>,
-    tasted_on: Option<Date>,
+    parts: Vec<Part>,
     page: i64,
     last_page: i64,
 }
 
-#[derive(Clone, Copy, Debug, Serialize, Deserialize, Enum)]
-#[serde(rename_all = "snake_case")]
-enum Kind {
-    Rated,
-    Added,
-    Wished,
-    Found,
-}
-
 /// The newest few, for the Friends page.
-pub async fn latest(_viewer: &User, _friends: &[Friend]) -> laravel::Result<Vec<Line>> {
-    Ok(Vec::new())
+pub async fn latest(viewer: &User, friends: &[Friend]) -> laravel::Result<Vec<Line>> {
+    Ok(pages_of(LATEST, viewer, friends, 1).await?.lines)
 }
 
 /// A page past the end shows the last one.
-pub async fn page(_viewer: &User, friends: &[Friend], page: u64) -> laravel::Result<Feed> {
+pub async fn page(viewer: &User, friends: &[Friend], page: u64) -> laravel::Result<Feed> {
+    pages_of(LINES_PER_PAGE, viewer, friends, page).await
+}
+
+async fn pages_of(size: i64, viewer: &User, friends: &[Friend], page: u64) -> laravel::Result<Feed> {
     // The database can't hold a higher number.
     let asked = i64::try_from(page).unwrap_or(i64::MAX).max(1);
-    let lines = db::table(news(friends)?)
-        .select([
-            db::raw!("kind, user_id, day, alone, count(*) as entries, max(created_at) as latest"),
-            db::raw!(
-                "json_agg(json_build_object('id', product_id, 'name', name) order by name_key, product_id) as whiskeys"
-            ),
-            db::raw!("max(stars) as stars, max(tasted_on) as tasted_on"),
-        ])
-        .group_by(["kind", "user_id", "day", "alone"]);
-    let placed = db::table(db::sub(lines, "lines")).select([
+    let placed = db::table(db::sub(lines(friends)?, "lines")).select([
+        // No two lines have all of these the same, so the order never changes between two pages.
         db::raw!("*, row_number() over (order by latest desc, kind, user_id, alone desc) as place"),
-        db::raw!("(count(*) over () - 1) / {LINES_PER_PAGE} + 1 as last_page"),
+        db::raw!("concat_ws('-', kind, user_id, day, alone) as key"),
+        db::raw!("(count(*) over () - 1) / {size} + 1 as last_page"),
     ]);
     let rows: Vec<Row> = db::table(db::sub(placed, "placed"))
-        .select([db::raw!("*, (place - 1) / {LINES_PER_PAGE} + 1 as page")])
-        .filter(db::raw!(
-            "(place - 1) / {LINES_PER_PAGE} + 1 = least({asked}, last_page)"
-        ))
+        .select([db::raw!("*, (place - 1) / {size} + 1 as page")])
+        .filter(db::raw!("(place - 1) / {size} + 1 = least({asked}, last_page)"))
         .order_by("place")
         .get()
         .await?;
 
     let (page, last_page) = rows.first().map_or((1, 1), |row| (row.page, row.last_page));
-    let friends: HashMap<_, _> = friends.iter().map(|friend| (friend.id(), friend)).collect();
-    let lines = rows
-        .into_iter()
-        .filter_map(|row| {
-            let friend = friends.get(&row.user_id)?;
-            line(row, (*friend).clone())
-        })
-        .collect();
     Ok(Feed {
-        lines,
+        lines: with_whiskeys(viewer, friends, rows).await?,
         page: page.unsigned_abs(),
         last_page: last_page.unsigned_abs(),
     })
 }
 
-/// `None` never happens: a row has at least one whiskey, and a rating has stars.
-fn line(row: Row, friend: Friend) -> Option<Line> {
-    let Row {
-        kind,
-        day,
-        mut whiskeys,
-        ..
-    } = row;
-    let person = friend.id();
-    let (key, news) = match kind {
-        Kind::Rated => (
-            format!("rated-{}", row.alone),
-            News::Rated {
-                whiskey: whiskeys.pop()?,
-                stars: row.stars?.normalized().to_string(),
-                tasted_on: row.tasted_on.filter(|tasted_on| *tasted_on != day),
-            },
-        ),
-        Kind::Found => (
-            format!("found-{person}-{}", row.alone),
-            News::Found {
-                whiskey: whiskeys.pop()?,
-            },
-        ),
-        Kind::Added => {
-            whiskeys.dedup();
-            let bottles = row.entries;
-            (format!("added-{person}-{day}"), News::Added { bottles, whiskeys })
-        }
-        Kind::Wished => (format!("wished-{person}-{day}"), News::Wished { whiskeys }),
+/// First everything about the same whiskey, friend and day is put together: found beats added, and added beats rated. A
+/// wish stays apart. Then what's still added is one line for each friend and day, and so are the wishes.
+fn lines(friends: &[Friend]) -> laravel::Result<db::Builder> {
+    let whiskeys = db::table(news(friends)?)
+        .select([
+            db::raw!("user_id, day, product_id, name_key, max(created_at) as latest"),
+            db::raw!(
+                "case
+                    when bool_or(kind = 'found') then 'found'
+                    when bool_or(kind = 'added') then 'added'
+                    else min(kind)
+                end as kind"
+            ),
+            // The latest rating, as in `stash::tastings::latest_first`.
+            db::raw!(
+                "(array_agg(stars order by tasted_on desc, rating_id desc) filter (where kind = 'rated'))[1] as stars"
+            ),
+            db::raw!("nullif(max(tasted_on), day) as tasted_on"),
+        ])
+        .group_by([db::raw!("user_id, day, product_id, name_key, kind = 'wished'")]);
+    // The whiskey of a line that's only ever about one, otherwise 0.
+    let whiskeys = db::table(db::sub(whiskeys, "whiskeys")).select([db::raw!(
+        "*, case when kind in ('found', 'rated') then product_id else 0 end as alone"
+    )]);
+    Ok(db::table(db::sub(whiskeys, "whiskeys"))
+        .select([
+            db::raw!("kind, user_id, day, alone, max(latest) as latest"),
+            db::raw!(
+                "json_agg(
+                    json_build_object(
+                        'product_id', product_id, 'stars', trim_scale(stars)::text, 'tasted_on', tasted_on
+                    ) order by name_key, product_id
+                ) as parts"
+            ),
+        ])
+        .group_by(["kind", "user_id", "day", "alone"]))
+}
+
+/// Everything a page shows of the lines, in the same number of queries however many there are.
+async fn with_whiskeys(viewer: &User, friends: &[Friend], rows: Vec<Row>) -> laravel::Result<Vec<Line>> {
+    let ids: HashSet<_> = rows
+        .iter()
+        .flat_map(|row| &row.parts)
+        .map(|part| part.product_id)
+        .collect();
+    if ids.is_empty() {
+        return Ok(Vec::new());
+    }
+    let ids: Vec<_> = ids.into_iter().collect();
+    let products = Product::query()
+        .filter(Product::id.is_in(&ids))
+        .with(Product::image)
+        .get()
+        .await?;
+    let photo_urls = catalog::photo_urls(&products).await?;
+    let marks = compare::marks(viewer, &ids).await?;
+    let products: HashMap<_, _> = products.iter().map(|product| (product.id, product)).collect();
+    let friends: HashMap<_, _> = friends.iter().map(|friend| (friend.id(), friend)).collect();
+
+    let whiskey = |part: Part| {
+        let id = part.product_id;
+        Some(NewsWhiskey {
+            product: ProductSummary::new(products.get(&id)?, photo_urls.get(&id).cloned()),
+            mark: marks.get(&id).copied(),
+            stars: part.stars,
+            tasted_on: part.tasted_on,
+        })
     };
-    Some(Line { key, friend, day, news })
+    let line = |row: Row| {
+        Some(Line {
+            key: row.key,
+            friend: (*friends.get(&row.user_id)?).clone(),
+            day: row.day,
+            kind: row.kind,
+            whiskeys: row.parts.into_iter().filter_map(whiskey).collect(),
+        })
+    };
+    Ok(rows.into_iter().filter_map(line).collect())
 }
 
 /// Everything these friends share from the last 90 days, one row for each rating, bottle and wish. The only place that
 /// says what counts as news, so the dot can't be about something the feed doesn't show.
 ///
-/// Rows with the same `kind`, `user_id`, `day` and `alone` are one line. The first day is there in full, so its lines
-/// don't change in the course of today.
+/// The first day is there in full, so its lines don't change in the course of today.
 fn news(friends: &[Friend]) -> laravel::Result<Raw> {
     let first_day = today().checked_sub(DAYS.days())?;
     // Nobody has id 0. Without it a list could be empty, which the database doesn't take.
@@ -190,15 +211,15 @@ fn news(friends: &[Friend]) -> laravel::Result<Raw> {
 
     Ok(db::raw!(
         "(
-            select items.*, (items.created_at at time zone 'UTC')::date as day, products.name, products.name_key
+            select items.*, (items.created_at at time zone 'UTC')::date as day, products.name_key
             from (
-                select 'rated' as kind, tastings.id as alone, tastings.user_id, tastings.product_id,
+                select 'rated' as kind, tastings.id as rating_id, tastings.user_id, tastings.product_id,
                     tastings.created_at, tastings.stars, tastings.tasted_on
                 from tastings
                 join shelf_entries as entries using (user_id, product_id)
                 where user_id in ({...stash}) and (entries.state <> 'wishlist' or user_id in ({...wishlist}))
                 union all
-                select case when is_found then 'found' else 'added' end, case when is_found then product_id else 0 end,
+                select case when is_found then 'found' else 'added' end, null,
                     user_id, product_id, bottles.created_at, null, null
                 from bottles
                 join shelf_entries as entries using (user_id, product_id)
@@ -213,7 +234,7 @@ fn news(friends: &[Friend]) -> laravel::Result<Raw> {
                 ) as first_bottle
                 where user_id in ({...stash}) and bottles.status <> 'finished'
                 union all
-                select 'wished', 0, user_id, product_id, created_at, null, null
+                select 'wished', null, user_id, product_id, created_at, null, null
                 from shelf_entries
                 where user_id in ({...wishlist}) and state = 'wishlist'
             ) as items

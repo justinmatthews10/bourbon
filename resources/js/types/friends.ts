@@ -231,39 +231,3 @@ export interface NewsProps {
     page: number;
     last_page: number;
 }
-
-// What follows goes away with the page parts that still use it. Each lane deletes its own.
-
-// Lane 4, with components/friends-feed.tsx.
-
-export interface FeedWhiskey {
-    id: number;
-    name: string;
-}
-
-/** What one friend did, or everything of one kind they added on one day. */
-export type FeedLine = {
-    /** Tells lines apart, and stays the same for the same line. */
-    key: string;
-    friend: Friend;
-    /** The day it was entered, in UTC: `2026-05-20`. */
-    day: string;
-} & (
-    | {
-          kind: 'rated';
-          whiskey: FeedWhiskey;
-          stars: string;
-          /** Only if it isn't the line's own day. */
-          tasted_on: string | null;
-      }
-    | { kind: 'added'; bottles: number; whiskeys: FeedWhiskey[] }
-    | { kind: 'wished'; whiskeys: FeedWhiskey[] }
-    | { kind: 'found'; whiskey: FeedWhiskey }
-);
-
-/** Newest first. */
-export interface Feed {
-    lines: FeedLine[];
-    page: number;
-    last_page: number;
-}

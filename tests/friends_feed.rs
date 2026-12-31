@@ -1,4 +1,4 @@
-//! What friends did lately (story 8.5), and when there's something new.
+//! What friends did lately (stories 8.5 and 8.13), and when there's something new.
 
 mod common;
 
@@ -7,7 +7,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 
 use app::friends::{feed, friends};
 use app::models::ShelfState::{Owned, Tasted, Wishlist};
-use app::models::{BottleStatus, Product, ProductStatus, Tasting, User};
+use app::models::{BottleStatus, Friendship, Product, ProductStatus, Tasting, User};
 use app::stash::{NewBottles, bottles, shelf};
 use laravel::db;
 use laravel::model::{create, update};
@@ -65,30 +65,34 @@ async fn feed_of(me: &User, page: u64) -> laravel::Result<Value> {
 
 /// The lines of a page as short sentences.
 async fn told(me: &User) -> laravel::Result<Vec<String>> {
-    let feed = feed_of(me, 1).await?;
+    told_on(me, 1).await
+}
+
+async fn told_on(me: &User, page: u64) -> laravel::Result<Vec<String>> {
+    let feed = feed_of(me, page).await?;
     Ok(feed["lines"].as_array().into_iter().flatten().map(sentence).collect())
 }
 
 fn sentence(line: &Value) -> String {
     let text = |value: &Value| value.as_str().unwrap_or_default().to_owned();
-    let all: Vec<_> = line["whiskeys"]
-        .as_array()
-        .into_iter()
-        .flatten()
-        .map(|whiskey| text(&whiskey["name"]))
-        .collect();
-    let (one, all) = (text(&line["whiskey"]["name"]), all.join(", "));
-    let did = match line["kind"].as_str() {
-        Some("rated") => match line["tasted_on"].as_str() {
-            Some(day) => format!("rated {one} {} on {day}", text(&line["stars"])),
-            None => format!("rated {one} {}", text(&line["stars"])),
-        },
-        Some("added") => format!("added {}: {all}", line["bottles"]),
-        Some("wished") => format!("wants {all}"),
-        Some("found") => format!("found {one}"),
-        other => format!("{other:?}"),
+    let whiskey = |whiskey: &Value| {
+        let mut words = text(&whiskey["product"]["name"]);
+        if let Some(stars) = whiskey["stars"].as_str() {
+            words += &format!(" {stars}");
+        }
+        if let Some(day) = whiskey["tasted_on"].as_str() {
+            words += &format!(" on {day}");
+        }
+        words
     };
-    format!("{} {} {did}", text(&line["day"]), text(&line["friend"]["name"]))
+    let whiskeys: Vec<_> = line["whiskeys"].as_array().into_iter().flatten().map(whiskey).collect();
+    let (day, friend, kind) = (text(&line["day"]), text(&line["friend"]["name"]), text(&line["kind"]));
+    format!("{day} {friend} {kind} {}", whiskeys.join(", "))
+}
+
+fn keys(feed: &Value) -> Vec<String> {
+    let lines = feed["lines"].as_array().into_iter().flatten();
+    lines.map(|line| line["key"].to_string()).collect()
 }
 
 /// Whether the dot shows on a page that isn't Friends.
@@ -111,7 +115,7 @@ async fn story_8_5_shows_what_friends_did_newest_first(app: Application) -> lara
     let (me, sam) = me_and_sam(&app).await?;
     let kim = friend_of(&me, "Kim").await?;
     let (heron, moth) = (bourbon("Zinc Heron").await?, bourbon("Lantern Moth").await?);
-    let rating = rate(&sam, &heron, "4", DAY).await?;
+    rate(&sam, &heron, "4", DAY).await?;
     app.travel(1.minute());
     add_one(&kim, &moth).await?;
     app.travel(1.minute());
@@ -129,28 +133,27 @@ async fn story_8_5_shows_what_friends_did_newest_first(app: Application) -> lara
         told(&me).await?,
         [
             "2026-05-20 Kim rated Zinc Heron 3.5 on 2026-05-03",
-            "2026-05-20 Sam wants Lantern Moth",
-            "2026-05-20 Kim added 1: Lantern Moth",
+            "2026-05-20 Sam wished Lantern Moth",
+            "2026-05-20 Kim added Lantern Moth",
             "2026-05-20 Sam rated Zinc Heron 4",
         ]
     );
-    let last = json!({
-        "key": format!("rated-{}", rating.id),
-        "friend": { "id": sam.id, "name": "Sam", "username": null },
-        "day": "2026-05-20",
-        "kind": "rated",
-        "whiskey": { "id": heron.id, "name": "Zinc Heron" },
-        "stars": "4",
-        "tasted_on": null,
-    });
     app.get("/friends/news")
         .acting_as(&me)
         .await
         .assert_ok()
         .assert_inertia()
-        .equals("feed.lines.3", last)
-        .equals("feed.page", 1)
-        .equals("feed.last_page", 1);
+        .equals(
+            "lines.3.friend",
+            json!({ "id": sam.id, "name": "Sam", "username": null }),
+        )
+        .equals("lines.3.day", "2026-05-20")
+        .equals("lines.3.kind", "rated")
+        .equals("lines.3.whiskeys.0.product.id", heron.id)
+        .equals("lines.3.whiskeys.0.stars", "4")
+        .equals("lines.3.whiskeys.0.tasted_on", Value::Null)
+        .equals("page", 1)
+        .equals("last_page", 1);
     Ok(())
 }
 
@@ -178,20 +181,14 @@ async fn story_8_5_groups_a_day_of_bottles(app: Application) -> laravel::Result<
     assert_eq!(
         lines,
         [
-            "2026-05-20 Sam added 24: Lantern Moth, Zinc Heron",
-            "2026-05-20 Sam wants Brass Finch, Paper Fox",
-            "2026-05-20 Kim added 1: Zinc Heron",
-            "2026-05-19 Sam added 1: Zinc Heron",
-            "2026-05-19 Sam wants Tin Crane",
+            "2026-05-20 Sam added Lantern Moth, Zinc Heron",
+            "2026-05-20 Sam wished Brass Finch, Paper Fox",
+            "2026-05-20 Kim added Zinc Heron",
+            "2026-05-19 Sam added Zinc Heron",
+            "2026-05-19 Sam wished Tin Crane",
         ]
     );
-    let feed = feed_of(&me, 1).await?;
-    let mut keys: Vec<_> = feed["lines"]
-        .as_array()
-        .into_iter()
-        .flatten()
-        .map(|line| line["key"].to_string())
-        .collect();
+    let mut keys = keys(&feed_of(&me, 1).await?);
     keys.sort_unstable();
     keys.dedup();
     assert_eq!(keys.len(), 5);
@@ -211,15 +208,15 @@ async fn story_8_5_found_needs_shared_wishlist(app: Application) -> laravel::Res
     app.travel(1.minute());
     add_one(&sam, &bourbon("Tin Crane").await?).await?;
 
-    // The second bottle is an ordinary one.
+    // The second bottle is part of the same find.
     let found = [
-        "2026-05-20 Sam added 2: Tin Crane, Zinc Heron",
+        "2026-05-20 Sam added Tin Crane",
         "2026-05-20 Sam found Zinc Heron",
-        "2026-05-20 Sam wants Lantern Moth",
+        "2026-05-20 Sam wished Lantern Moth",
     ];
     assert_eq!(told(&me).await?, found);
     share(&mut sam, (true, false, false)).await?;
-    assert_eq!(told(&me).await?, ["2026-05-20 Sam added 3: Tin Crane, Zinc Heron"]);
+    assert_eq!(told(&me).await?, ["2026-05-20 Sam added Tin Crane, Zinc Heron"]);
     share(&mut sam, (true, true, false)).await?;
     assert_eq!(told(&me).await?, found);
 
@@ -230,15 +227,15 @@ async fn story_8_5_found_needs_shared_wishlist(app: Application) -> laravel::Res
     assert_eq!(
         lines,
         [
-            "2026-05-20 Sam added 1: Tin Crane",
+            "2026-05-20 Sam added Tin Crane",
             "2026-05-20 Sam found Zinc Heron",
-            "2026-05-20 Sam wants Lantern Moth",
+            "2026-05-20 Sam wished Lantern Moth",
         ]
     );
     bottles::finish(&sam, second.id, BottleStatus::Sealed, DAY).await?;
     assert_eq!(
         told(&me).await?,
-        ["2026-05-20 Sam added 1: Tin Crane", "2026-05-20 Sam wants Lantern Moth"]
+        ["2026-05-20 Sam added Tin Crane", "2026-05-20 Sam wished Lantern Moth"]
     );
     Ok(())
 }
@@ -258,7 +255,7 @@ async fn story_8_5_undo_removes_the_line(app: Application) -> laravel::Result<()
     bottles::open(&sam, bottle.id, date(2026, 5, 24)).await?;
     assert_eq!(told(&me).await?, ["2026-05-21 Sam found Zinc Heron"]);
     assert_eq!(remove(&sam, &bottle).await?, Some(Wishlist));
-    assert_eq!(told(&me).await?, ["2026-05-20 Sam wants Zinc Heron"]);
+    assert_eq!(told(&me).await?, ["2026-05-20 Sam wished Zinc Heron"]);
     shelf::take_off(&sam, heron.id, Wishlist).await?;
     assert!(told(&me).await?.is_empty());
 
@@ -289,7 +286,7 @@ async fn story_8_5_a_tasted_whiskey_moved_to_the_wishlist_is_no_news(app: Applic
     lines.sort_unstable();
     assert_eq!(
         lines,
-        ["2026-05-20 Sam rated Zinc Heron 4", "2026-05-20 Sam wants Zinc Heron"]
+        ["2026-05-20 Sam rated Zinc Heron 4", "2026-05-20 Sam wished Zinc Heron"]
     );
     // With the wishlist private, nothing says it's on there. Not even an old rating.
     share(&mut sam, (true, false, false)).await?;
@@ -307,7 +304,7 @@ async fn story_8_5_shows_the_last_90_days(app: Application) -> laravel::Result<(
         app.travel_to(at(time)?);
         let product = bourbon(name).await?;
         add_one(&sam, &product).await?;
-        rate(&sam, &product, "4", date(2026, 2, 1)).await?;
+        rate(&sam, &bourbon(&format!("{name} Three")).await?, "4", date(2026, 2, 1)).await?;
         shelf::put_on_wishlist(&sam, bourbon(&format!("{name} Two")).await?.id, None).await?;
     }
 
@@ -319,9 +316,9 @@ async fn story_8_5_shows_the_last_90_days(app: Application) -> laravel::Result<(
         assert_eq!(
             lines,
             [
-                "2026-02-19 Sam added 1: Just Right",
-                "2026-02-19 Sam rated Just Right 4 on 2026-02-01",
-                "2026-02-19 Sam wants Just Right Two",
+                "2026-02-19 Sam added Just Right",
+                "2026-02-19 Sam rated Just Right Three 4 on 2026-02-01",
+                "2026-02-19 Sam wished Just Right Two",
             ]
         );
         assert!(dot(&app, &me).await);
@@ -346,13 +343,7 @@ async fn story_8_5_a_merged_whiskey_goes_by_the_name_that_was_kept(app: Applicat
         .await
         .assert_redirect_to(format!("/admin/catalog/{}", kept.id));
 
-    assert_eq!(
-        told(&me).await?,
-        [
-            "2026-05-20 Sam rated Zinc Heron 4",
-            "2026-05-20 Sam added 2: Zinc Heron"
-        ]
-    );
+    assert_eq!(told(&me).await?, ["2026-05-20 Sam added Zinc Heron 4"]);
     Ok(())
 }
 
@@ -439,7 +430,6 @@ async fn story_8_5_dot_until_opened(app: Application) -> laravel::Result<()> {
 #[laravel::test]
 async fn story_8_5_thirty_lines_a_page(app: Application) -> laravel::Result<()> {
     let (me, sam) = me_and_sam(&app).await?;
-    let heron = bourbon("Zinc Heron").await?;
     let empty = json!({ "lines": [], "page": 1, "last_page": 1 });
     for page in [0, 1, 2, u64::MAX] {
         assert_eq!(feed_of(&me, page).await?, empty);
@@ -448,7 +438,7 @@ async fn story_8_5_thirty_lines_a_page(app: Application) -> laravel::Result<()> 
     for number in 0..30 {
         app.travel(1.minute());
         let tasted_on = DAY.checked_sub(number.days())?;
-        rate(&sam, &heron, "4", tasted_on).await?;
+        rate(&sam, &bourbon(&format!("Heron {number}")).await?, "4", tasted_on).await?;
     }
     let shown = async |page| {
         let feed = feed_of(&me, page).await?;
@@ -458,14 +448,14 @@ async fn story_8_5_thirty_lines_a_page(app: Application) -> laravel::Result<()> 
     assert_eq!(shown(2).await?, (30, Some(1), Some(1)));
 
     app.travel(1.minute());
-    rate(&sam, &heron, "5", DAY).await?;
+    rate(&sam, &bourbon("Zinc Heron").await?, "5", DAY).await?;
     assert_eq!(shown(0).await?, (30, Some(1), Some(2)));
     assert_eq!(shown(1).await?, (30, Some(1), Some(2)));
     for page in [2, 3, u64::MAX] {
         assert_eq!(shown(page).await?, (1, Some(2), Some(2)));
     }
-    assert_eq!(feed_of(&me, 1).await?["lines"][0]["stars"], "5");
-    assert_eq!(feed_of(&me, 2).await?["lines"][0]["tasted_on"], Value::Null);
+    assert_eq!(feed_of(&me, 1).await?["lines"][0]["whiskeys"][0]["stars"], "5");
+    assert_eq!(told_on(&me, 2).await?, ["2026-05-20 Sam rated Heron 0 4"]);
     Ok(())
 }
 
@@ -494,5 +484,356 @@ async fn story_8_5_many_friends_take_no_more_queries(app: Application) -> larave
     println!("queries: {counts:?}");
     assert!(counts[0] > 0);
     assert_eq!(counts[..4], counts[4..]);
+    Ok(())
+}
+
+/// What `/friends` gets of it.
+async fn latest(me: &User) -> laravel::Result<Value> {
+    Ok(serde_json::to_value(feed::latest(me, &friends(me).await?).await?)?)
+}
+
+#[laravel::test]
+async fn story_8_13_a_day_of_adding_is_one_line(app: Application) -> laravel::Result<()> {
+    let (me, sam) = me_and_sam(&app).await?;
+    let (heron, moth, crane) = (
+        bourbon("Zinc Heron").await?,
+        bourbon("Lantern Moth").await?,
+        bourbon("Tin Crane").await?,
+    );
+    shelf::put_on_wishlist(&me, heron.id, None).await?;
+    add_one(&me, &moth).await?;
+    shelf::mark_tasted(&me, crane.id, None).await?;
+    add_bottles(&sam, &heron, &several(3)).await?;
+    let first = feed_of(&me, 1).await?;
+    assert_eq!(told(&me).await?, ["2026-05-20 Sam added Zinc Heron"]);
+
+    app.travel(1.minute());
+    rate(&sam, &bourbon("Paper Fox").await?, "4", DAY).await?;
+    app.travel(1.minute());
+    for product in [&moth, &crane] {
+        add_one(&sam, product).await?;
+    }
+    // It stands where the newest of it does, and it's still the same line.
+    assert_eq!(
+        told(&me).await?,
+        [
+            "2026-05-20 Sam added Lantern Moth, Tin Crane, Zinc Heron",
+            "2026-05-20 Sam rated Paper Fox 4",
+        ]
+    );
+    let now = feed_of(&me, 1).await?;
+    assert_eq!(keys(&first)[0], keys(&now)[0]);
+
+    // My own mark for each, and nothing that a friend never sees.
+    let line = &now["lines"][0];
+    let marks: Vec<_> = line["whiskeys"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .map(|it| &it["mark"])
+        .collect();
+    assert_eq!(marks, [&json!("own"), &Value::Null, &json!("want")]);
+    let fields = |value: &Value| {
+        let mut names: Vec<_> = value
+            .as_object()
+            .into_iter()
+            .flatten()
+            .map(|(name, _)| name.clone())
+            .collect();
+        names.sort_unstable();
+        names.join(" ")
+    };
+    assert_eq!(fields(&now), "last_page lines page");
+    assert_eq!(fields(line), "day friend key kind whiskeys");
+    assert_eq!(fields(&line["whiskeys"][0]), "mark product stars tasted_on");
+    assert_eq!(
+        fields(&line["whiskeys"][0]["product"]),
+        "age_years availability brand id name photo_url proof review styles"
+    );
+    Ok(())
+}
+
+#[laravel::test]
+async fn story_8_13_added_found_and_rated_are_one_line(app: Application) -> laravel::Result<()> {
+    let (me, sam) = me_and_sam(&app).await?;
+    let kim = friend_of(&me, "Kim").await?;
+    let (heron, moth, crane, fox) = (
+        bourbon("Zinc Heron").await?,
+        bourbon("Lantern Moth").await?,
+        bourbon("Tin Crane").await?,
+        bourbon("Paper Fox").await?,
+    );
+    shelf::put_on_wishlist(&sam, heron.id, None).await?;
+    // Rated before it was added, or after. The latest rating is by day tasted, then by which came last.
+    rate(&sam, &heron, "3", date(2026, 5, 19)).await?;
+    rate(&sam, &heron, "4.5", date(2026, 5, 19)).await?;
+    rate(&sam, &heron, "1", date(2026, 5, 18)).await?;
+    app.travel(1.minute());
+    add_one(&sam, &heron).await?;
+    add_one(&sam, &heron).await?;
+    app.travel(1.minute());
+    rate(&sam, &fox, "3", DAY).await?;
+    rate(&sam, &fox, "2", DAY).await?;
+    app.travel(1.minute());
+    add_one(&sam, &moth).await?;
+    add_one(&sam, &crane).await?;
+    app.travel(1.minute());
+    // Someone else's is another line, and so is a wish for something rated the same day.
+    rate(&kim, &moth, "2.5", DAY).await?;
+    app.travel(1.minute());
+    shelf::put_on_wishlist(&kim, moth.id, Some(Tasted)).await?;
+    shelf::put_on_wishlist(&kim, fox.id, None).await?;
+    app.travel(1.minute());
+    rate(&sam, &crane, "5", DAY).await?;
+
+    let day = [
+        "2026-05-20 Sam added Lantern Moth, Tin Crane 5",
+        "2026-05-20 Sam rated Paper Fox 2",
+        "2026-05-20 Sam found Zinc Heron 4.5 on 2026-05-19",
+    ];
+    let mut lines = told(&me).await?;
+    // A whiskey that was tasted before it went on the wishlist keeps the time it came on the shelf.
+    let kims: Vec<_> = lines
+        .extract_if(.., |line| line.contains("Lantern Moth") && line.contains("Kim"))
+        .collect();
+    assert_eq!(
+        kims,
+        [
+            "2026-05-20 Kim wished Lantern Moth, Paper Fox",
+            "2026-05-20 Kim rated Lantern Moth 2.5"
+        ]
+    );
+    assert_eq!(lines, day);
+
+    // Another day is another line.
+    app.travel_to(at("2026-05-21T00:00:00Z")?);
+    rate(&sam, &moth, "4", date(2026, 5, 21)).await?;
+    add_one(&sam, &heron).await?;
+    let next = told(&me).await?;
+    assert_eq!(next.len(), 7);
+    assert_eq!(
+        next[..2],
+        ["2026-05-21 Sam added Zinc Heron", "2026-05-21 Sam rated Lantern Moth 4"]
+    );
+    assert_eq!(next[2], day[0]);
+    Ok(())
+}
+
+#[laravel::test]
+async fn story_8_13_undo_removes_the_part_or_the_line(app: Application) -> laravel::Result<()> {
+    let (me, mut sam) = me_and_sam(&app).await?;
+    let (heron, moth, crane) = (
+        bourbon("Zinc Heron").await?,
+        bourbon("Lantern Moth").await?,
+        bourbon("Tin Crane").await?,
+    );
+    let mut added = Vec::new();
+    for product in [&heron, &heron, &moth, &crane] {
+        added.push(add_one(&sam, product).await?);
+    }
+    let rating = rate(&sam, &heron, "3", DAY).await?;
+    let later = rate(&sam, &heron, "4", DAY).await?;
+    let moths = rate(&sam, &moth, "5", DAY).await?;
+    let all = ["2026-05-20 Sam added Lantern Moth 5, Tin Crane, Zinc Heron 4"];
+    assert_eq!(told(&me).await?, all);
+
+    // Each switch, both ways.
+    share(&mut sam, (false, true, true)).await?;
+    assert!(told(&me).await?.is_empty());
+    share(&mut sam, (true, false, false)).await?;
+    assert_eq!(told(&me).await?, all);
+
+    // One of two bottles, and one of two ratings.
+    remove(&sam, &added[0]).await?;
+    assert_eq!(told(&me).await?, all);
+    later.delete().await?;
+    assert_eq!(
+        told(&me).await?,
+        ["2026-05-20 Sam added Lantern Moth 5, Tin Crane, Zinc Heron 3"]
+    );
+    rating.delete().await?;
+    assert_eq!(
+        told(&me).await?,
+        ["2026-05-20 Sam added Lantern Moth 5, Tin Crane, Zinc Heron"]
+    );
+    remove(&sam, &added[1]).await?;
+    assert_eq!(told(&me).await?, ["2026-05-20 Sam added Lantern Moth 5, Tin Crane"]);
+    // What's left of one is its rating, which has its own line.
+    remove(&sam, &added[2]).await?;
+    let mut lines = told(&me).await?;
+    lines.sort_unstable();
+    assert_eq!(
+        lines,
+        ["2026-05-20 Sam added Tin Crane", "2026-05-20 Sam rated Lantern Moth 5"]
+    );
+    remove(&sam, &added[3]).await?;
+    assert_eq!(told(&me).await?, ["2026-05-20 Sam rated Lantern Moth 5"]);
+    moths.delete().await?;
+    assert!(told(&me).await?.is_empty() && !dot(&app, &me).await);
+
+    // Wishes, one by one.
+    share(&mut sam, (true, true, false)).await?;
+    for product in [&heron, &crane] {
+        shelf::take_off(&sam, product.id, Tasted).await?;
+        shelf::put_on_wishlist(&sam, product.id, None).await?;
+    }
+    assert_eq!(told(&me).await?, ["2026-05-20 Sam wished Tin Crane, Zinc Heron"]);
+    shelf::take_off(&sam, heron.id, Wishlist).await?;
+    assert_eq!(told(&me).await?, ["2026-05-20 Sam wished Tin Crane"]);
+
+    // Not a friend anymore. Someone else's news stays.
+    let kim = friend_of(&me, "Kim").await?;
+    add_one(&kim, &heron).await?;
+    assert_eq!(told(&me).await?.len(), 2);
+    Friendship::query()
+        .filter(Friendship::low_user_id.eq(sam.id) | Friendship::high_user_id.eq(sam.id))
+        .delete()
+        .await?;
+    assert_eq!(told(&me).await?, ["2026-05-20 Kim added Zinc Heron"]);
+    Ok(())
+}
+
+#[laravel::test]
+async fn story_8_13_found_needs_shared_wishlist(app: Application) -> laravel::Result<()> {
+    let (me, mut sam) = me_and_sam(&app).await?;
+    let (heron, moth) = (bourbon("Zinc Heron").await?, bourbon("Lantern Moth").await?);
+    shelf::put_on_wishlist(&sam, heron.id, None).await?;
+    app.travel(1.day());
+    add_one(&sam, &heron).await?;
+    rate(&sam, &heron, "5", date(2026, 5, 21)).await?;
+    app.travel(1.minute());
+    add_one(&sam, &moth).await?;
+
+    let found = ["2026-05-21 Sam added Lantern Moth", "2026-05-21 Sam found Zinc Heron 5"];
+    assert_eq!(told(&me).await?, found);
+    share(&mut sam, (true, false, true)).await?;
+    assert_eq!(told(&me).await?, ["2026-05-21 Sam added Lantern Moth, Zinc Heron 5"]);
+    // Not even between the lines.
+    for data in [feed_of(&me, 1).await?, latest(&me).await?] {
+        let data = data.to_string();
+        assert!(!data.contains("found") && !data.contains("wish"), "{data}");
+    }
+    // With only the wishlist shared, finding it isn't news, and it's no wish anymore.
+    share(&mut sam, (false, true, true)).await?;
+    assert!(told(&me).await?.is_empty());
+    share(&mut sam, (true, true, true)).await?;
+    assert_eq!(told(&me).await?, found);
+    Ok(())
+}
+
+#[laravel::test]
+async fn story_8_13_dot_until_opened(app: Application) -> laravel::Result<()> {
+    let (me, sam) = me_and_sam(&app).await?;
+    let (heron, moth) = (bourbon("Zinc Heron").await?, bourbon("Lantern Moth").await?);
+    add_one(&sam, &heron).await?;
+    let before = keys(&feed_of(&me, 1).await?);
+    for page in ["/friends", "/friends/news", "/friends/news?page=2"] {
+        assert!(dot(&app, &me).await, "{page}");
+        // Another page of friends doesn't show the news.
+        app.get("/friends/find").acting_as(&me).await.assert_ok();
+        assert!(dot(&app, &me).await, "{page}");
+        app.get(page).acting_as(&me).await.assert_ok();
+        assert!(!dot(&app, &me).await, "{page}");
+        // Something new in a line that was read before.
+        app.travel(1.second());
+        rate(&sam, &heron, "4", DAY).await?;
+    }
+    assert_eq!(keys(&feed_of(&me, 1).await?), before);
+
+    app.get("/friends/news").acting_as(&me).await.assert_ok();
+    app.travel(1.second());
+    let bottle = add_one(&sam, &moth).await?;
+    assert!(dot(&app, &me).await);
+    remove(&sam, &bottle).await?;
+    // Undone before I looked: the line is as I read it, so there's no dot.
+    assert!(!dot(&app, &me).await);
+    assert_eq!(told(&me).await?, ["2026-05-20 Sam added Zinc Heron 4"]);
+    Ok(())
+}
+
+#[laravel::test]
+async fn story_8_13_pages_hold_every_line_once(app: Application) -> laravel::Result<()> {
+    let (me, sam) = me_and_sam(&app).await?;
+    let kim = friend_of(&me, "Kim").await?;
+    // All at the very same moment. Kim's 40 bottles are one line, whatever page it's on.
+    let mut expected = Vec::new();
+    let mut names = Vec::new();
+    for number in 10..50 {
+        let product = bourbon(&format!("Heron {number}")).await?;
+        rate(&sam, &product, "4", DAY).await?;
+        add_one(&kim, &product).await?;
+        expected.push(format!("2026-05-20 Sam rated Heron {number} 4"));
+        names.push(format!("Heron {number}"));
+    }
+    let more = bourbon("Heron 50").await?;
+    for person in [&sam, &kim] {
+        shelf::put_on_wishlist(person, more.id, None).await?;
+    }
+    expected.push(format!("2026-05-20 Kim added {}", names.join(", ")));
+    expected.push("2026-05-20 Kim wished Heron 50".to_owned());
+    expected.push("2026-05-20 Sam wished Heron 50".to_owned());
+    expected.sort_unstable();
+
+    let (first, second) = (feed_of(&me, 1).await?, feed_of(&me, 2).await?);
+    assert_eq!((keys(&first).len(), keys(&second).len()), (30, 13));
+    let mut lines = told_on(&me, 1).await?;
+    lines.extend(told_on(&me, 2).await?);
+    lines.sort_unstable();
+    assert_eq!(lines, expected);
+    let mut all = [keys(&first), keys(&second)].concat();
+    all.sort_unstable();
+    all.dedup();
+    assert_eq!(all.len(), 43);
+    // Asked again, it's the same.
+    assert_eq!((feed_of(&me, 1).await?, feed_of(&me, 2).await?), (first, second));
+    Ok(())
+}
+
+#[laravel::test]
+async fn story_8_13_friends_gets_the_first_three_lines(app: Application) -> laravel::Result<()> {
+    let (me, sam) = me_and_sam(&app).await?;
+    assert_eq!(latest(&me).await?, json!([]));
+    for number in 1..=4 {
+        rate(&sam, &bourbon(&format!("Heron {number}")).await?, "4", DAY).await?;
+        let (latest, news) = (latest(&me).await?, feed_of(&me, 1).await?);
+        let first = news["lines"].as_array().map(|lines| &lines[..number.min(3)]);
+        assert_eq!(latest.as_array().map(Vec::as_slice), first);
+        assert_eq!(news["lines"].as_array().map(Vec::len), Some(number));
+    }
+    Ok(())
+}
+
+#[laravel::test]
+async fn story_8_13_many_friends_take_no_more_queries(app: Application) -> laravel::Result<()> {
+    let queries = Arc::new(AtomicUsize::new(0));
+    let counter = queries.clone();
+    db::listen(move |_| {
+        counter.fetch_add(1, Ordering::Relaxed);
+    });
+    let mut products = Vec::new();
+    for number in 0..6 {
+        products.push(bourbon(&format!("Heron {number}")).await?);
+    }
+    let mut counts = Vec::new();
+    for (friends, whiskeys) in [(1, 1), (30, 6)] {
+        let me = User::factory().create().await?;
+        add_one(&me, &products[0]).await?;
+        for number in 0..friends {
+            let friend = friend_of(&me, &format!("Friend {number}")).await?;
+            for product in &products[..whiskeys] {
+                add_one(&friend, product).await?;
+                rate(&friend, product, "4", DAY).await?;
+            }
+        }
+        queries.store(0, Ordering::Relaxed);
+        assert_eq!(told(&me).await?.len(), friends);
+        assert_eq!(latest(&me).await?.as_array().map(Vec::len), Some(friends.min(3)));
+        for path in ["/friends", "/friends/news"] {
+            app.get(path).acting_as(&me).await.assert_ok();
+        }
+        counts.push(queries.load(Ordering::Relaxed));
+    }
+    assert!(counts[0] > 0);
+    assert_eq!(counts[0], counts[1]);
     Ok(())
 }
