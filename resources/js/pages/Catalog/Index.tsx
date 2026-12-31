@@ -1,6 +1,9 @@
 import { Link } from '@inertiajs/react';
+import { useState } from 'react';
 
 import { BottleImage } from '@/components/bottle-image';
+import { CatalogControls } from '@/components/catalog-controls';
+import { ClearFiltersLink } from '@/components/filter-controls';
 import { PageLinks } from '@/components/page-links';
 import { Rarity } from '@/components/rarity';
 import { ReviewBadge } from '@/components/review-badge';
@@ -9,6 +12,16 @@ import { describeStars } from '@/components/stars';
 import { Button } from '@/components/ui/button';
 import { AppLayout } from '@/layouts/app-layout';
 import { describeAge } from '@/lib/bourbon';
+import {
+    catalogAddress,
+    countFilters,
+    describeFilters,
+    NO_FILTERS,
+    searchedFor,
+    useWanted,
+    type Asked,
+    type Sort,
+} from '@/lib/catalog';
 import { addAddress as shelfAddress, describeShelf, rateAddress } from '@/lib/shelf';
 import type { Product } from '@/types';
 import type { ShelfLine, ShelfState } from '@/types/shelf';
@@ -19,17 +32,6 @@ interface Results {
     current_page: number;
     last_page: number;
 }
-
-const address = ({ q, rate, add }: Pick<CatalogProps, 'q' | 'rate' | 'add'>, page = 1) => {
-    const query = new URLSearchParams({
-        ...(q && { q }),
-        ...(rate && { rate: 'true' }),
-        ...(add && { add }),
-        ...(page > 1 && { page: String(page) }),
-    }).toString();
-
-    return query ? `/catalog?${query}` : '/catalog';
-};
 
 /** What was searched for becomes the name on the form. */
 const addAddress = (q: string) => `/suggestions/create${q && `?${new URLSearchParams({ name: q })}`}`;
@@ -95,12 +97,54 @@ function Result({ product, mine, myRating, rate, add }: ResultProps) {
     );
 }
 
-function describeCount(q: string, total: number) {
-    if (total === 0) return q ? `Nothing in the catalog matches "${q}".` : 'The catalog is empty for now.';
-    const bourbons = total === 1 ? '1 whiskey' : `${total} whiskeys`;
-    if (!q) return `${bourbons}, by name`;
+const inOrder: Record<Sort, string> = {
+    name: 'by name',
+    rarity: 'rarest first',
+    proof: 'highest proof first',
+    age: 'oldest first',
+    price: 'lowest price first',
+};
 
-    return `${bourbons} ${total === 1 ? 'matches' : 'match'} "${q}"`;
+function describeCount({ q, filters, sort }: Asked, total: number) {
+    const filtered = countFilters(filters) > 0;
+    const what = `${q && ` "${q}"`}${filtered ? `: ${describeFilters(filters)}` : ''}`;
+    if (total === 0) return what ? `Nothing in the catalog matches${what}.` : 'The catalog is empty for now.';
+    const whiskeys = total === 1 ? '1 whiskey' : `${total} whiskeys`;
+    if (!what) return `${whiskeys}, ${inOrder[sort ?? 'name']}`;
+
+    return `${whiskeys} ${total === 1 ? 'matches' : 'match'}${what}`;
+}
+
+/** A filter is the likelier reason than a whiskey we don't have, so taking those off comes first. */
+function NoResults({ asked, wanted }: { asked: Asked; wanted: Asked }) {
+    const { q, filters } = asked;
+    const filtered = countFilters(filters) > 0;
+
+    return (
+        <div data-testid="no-results" className="mt-3 rounded-lg border-2 bg-panel p-6">
+            <p>{filtered ? 'Try fewer filters.' : 'Check the spelling, or try fewer words.'}</p>
+            <div className="mt-4 flex flex-wrap gap-3">
+                {filtered && (
+                    <Button asChild size="touch">
+                        <ClearFiltersLink
+                            href={catalogAddress({ ...wanted, filters: NO_FILTERS })}
+                            label={q ? 'Search without filters' : 'Show all whiskeys'}
+                        />
+                    </Button>
+                )}
+                {q && (
+                    <Button asChild variant={filtered ? 'outline' : 'default'} size="touch">
+                        <Link href={addAddress(q)}>Add this whiskey</Link>
+                    </Button>
+                )}
+                {q && !filtered && (
+                    <Button asChild variant="outline" size="touch">
+                        <Link href={catalogAddress({ ...wanted, q: '' })}>Show all whiskeys</Link>
+                    </Button>
+                )}
+            </div>
+        </div>
+    );
 }
 
 const titles: Record<ShelfState, string> = {
@@ -109,12 +153,7 @@ const titles: Record<ShelfState, string> = {
     wishlist: 'Add to your wishlist',
 };
 
-interface CatalogProps {
-    q: string;
-    /** The person came to rate one, not to add one. */
-    rate: boolean;
-    /** What they came from their stash to add. */
-    add: ShelfState | null;
+interface CatalogProps extends Asked {
     products: Results;
     /** By product id, only those in the person's stash. */
     mine: Record<number, ShelfLine | undefined>;
@@ -122,7 +161,13 @@ interface CatalogProps {
     my_ratings: Record<number, string>;
 }
 
-export default function CatalogIndex({ q, rate, add, products, mine, my_ratings: myRatings }: CatalogProps) {
+export default function CatalogIndex({ products, mine, my_ratings: myRatings, ...page }: CatalogProps) {
+    const { q, rate, add, filters, sort } = page;
+    const asked: Asked = { q, rate, add, filters, sort };
+    const [typed, setTyped] = useState(q);
+    const { wanted, loaded, addsStep } = useWanted(asked, typed);
+    const isShown = catalogAddress(wanted) === catalogAddress(asked);
+    const narrowed = !!q || countFilters(filters) > 0;
     const title = add ? titles[add] : 'Catalog';
 
     return (
@@ -134,15 +179,23 @@ export default function CatalogIndex({ q, rate, add, products, mine, my_ratings:
                 <SearchBox
                     label="Search by name, brand or distillery"
                     q={q}
-                    address={(q) => address({ q, rate, add })}
+                    address={(q) => catalogAddress(searchedFor(loaded, q))}
+                    onType={setTyped}
+                    addsStep={addsStep}
                 />
-                <p
-                    role="status"
-                    data-testid="result-count"
-                    className="mt-3 text-sm wrap-anywhere text-muted-foreground"
-                >
-                    {describeCount(q, products.total)}
-                </p>
+                <CatalogControls
+                    wanted={wanted}
+                    filtered={countFilters(filters) > 0}
+                    count={
+                        <p
+                            role="status"
+                            data-testid="result-count"
+                            className="text-sm wrap-anywhere text-muted-foreground"
+                        >
+                            {describeCount(asked, products.total)}
+                        </p>
+                    }
+                />
                 {products.total > 0 && (
                     <ul data-testid="results" className="mt-3 rounded-lg border-2 bg-panel">
                         {products.data.map((product) => (
@@ -157,24 +210,13 @@ export default function CatalogIndex({ q, rate, add, products, mine, my_ratings:
                         ))}
                     </ul>
                 )}
-                {products.total === 0 && q && (
-                    <div data-testid="no-results" className="mt-3 rounded-lg border-2 bg-panel p-6">
-                        <p>Check the spelling, or try fewer words.</p>
-                        <div className="mt-4 flex flex-wrap gap-3">
-                            <Button asChild size="touch">
-                                <Link href={addAddress(q)}>Add this whiskey</Link>
-                            </Button>
-                            <Button asChild variant="outline" size="touch">
-                                <Link href={address({ q: '', rate, add })}>Show all whiskeys</Link>
-                            </Button>
-                        </div>
-                    </div>
-                )}
+                {products.total === 0 && narrowed && <NoResults asked={asked} wanted={wanted} />}
                 <PageLinks
                     label="Pages of results"
                     page={products.current_page}
                     last={products.last_page}
-                    address={(page) => address({ q, rate, add }, page)}
+                    // While another choice loads, the page numbers are still those of the old list.
+                    address={(page) => catalogAddress(wanted, isShown ? page : 1)}
                 />
                 {(products.total > 0 || !q) && (
                     <p className="mt-4 text-sm text-muted-foreground">

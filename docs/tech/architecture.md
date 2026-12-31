@@ -41,7 +41,7 @@ src/
   models/                #[model] structs
   actions/               changes across several tables (accounts.rs: delete an account)
   rules/                 our own validation rules (age 21+, breached passwords)
-  catalog/               bourbon label rules (27 CFR Part 5), the draft file format, search text cleanup, adding a suggestion, reviewing and merging entries, following merges
+  catalog/               bourbon label rules (27 CFR Part 5), the draft file format, search text cleanup, what the catalog page lists (`browse.rs`), adding a suggestion, reviewing and merging entries, following merges
   export/                everything someone keeps in the app, as JSON or CSV
   api_tokens.rs          logins of a phone app
   stash/                 people's shelves: adding bottles, opening and finishing them, the state that follows, and what a merge does to them
@@ -60,7 +60,7 @@ Our additions: `e2e/` (Playwright), `docker/` (Dockerfile, compose), `bin/check`
 | Area | Pages | Stories |
 |---|---|---|
 | Auth & account | register (with date of birth), login, Google, profile, delete | 0.x |
-| Catalog | search, bourbon detail, add-missing form | 2.1, 2.2, 2.5 |
+| Catalog | search, filters and order, bourbon detail, add-missing form | 2.1, 2.2, 2.5, 2.11 |
 | Shelf | My Shelf (tabs Owned/Tasted/Wishlist, search, filters), owned details, bottle status | 1.x, 2.3, 2.4, 2.6, 2.7 |
 | Tastings | rate/review on bourbon page, history | 3.x |
 | Friends | cards and requests, search, what friends see and its preview, news; a friend's stash, stats, and what you both have; friends on the bourbon page | 8.x |

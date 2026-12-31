@@ -9,7 +9,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::catalog::search_text;
 use crate::friends::Friend;
-use crate::models::{Availability, BottleStatus, Product, ProductStatus, ShelfSort, ShelfState, Style, User};
+use crate::models::{BottleStatus, Product, ProductStatus, ShelfSort, ShelfState, Style, User};
 use crate::stash::lines::{ShelfLine, lines_of};
 use crate::stash::stoppers::{self, Stopper};
 use crate::stash::tastings;
@@ -190,9 +190,7 @@ impl Shelf {
     fn narrowed(&self, query: Builder<Product>, filters: &Filters) -> Builder<Product> {
         query
             .when_some(filters.status, |query, status| query.filter(self.has_bottle(status)))
-            .when_some(filters.style, |query, style| {
-                query.filter(db::raw!("products.styles @> to_jsonb({style}::text)"))
-            })
+            .when_some(filters.style, |query, style| query.filter(Product::has_style(style)))
             .when_some(filters.distillery.clone(), |query, name| {
                 query.filter(Product::distillery_name.eq(name))
             })
@@ -218,16 +216,7 @@ impl Shelf {
             ShelfSort::MyRating => query
                 .order_by(self.is_unrated())
                 .order_by(tastings::latest_stars(owner_id).desc()),
-            ShelfSort::Rarity => query.in_order_of(
-                Product::availability,
-                [
-                    Availability::Discontinued,
-                    Availability::Allocated,
-                    Availability::Limited,
-                    Availability::Wide,
-                    Availability::Everyday,
-                ],
-            ),
+            ShelfSort::Rarity => Product::rarest_first(query),
             ShelfSort::Proof => query.order_by(Product::proof.desc()),
             ShelfSort::OpenFirst => query
                 .order_by(self.has_bottle(BottleStatus::Open).desc())

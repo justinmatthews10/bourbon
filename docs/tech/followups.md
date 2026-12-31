@@ -108,6 +108,12 @@ app (SEC-2): one always stayed, and both went once the lock was taken out.
 - [ ] Someone who came from "Add to wishlist" and opens a whiskey's page, or sends a missing one, is offered "Add bottle" first. "Add to wishlist" is beside it. (small improvements, UX-2)
 - [ ] Lighthouse isn't installed, although `harness.md` lists it. Install it, or take it out of the checks of the UX reviewer.
 
+## Story 2.11 (sorting and filtering the catalog)
+- [ ] After a filter and then a search, Back goes to the list from before the filter: a search takes the place of the step before it, as in the stash. (QA-3)
+- [ ] With the arrow keys in a closed menu, each option passed is a step for Back in Chrome, as in the stash. (UX-3)
+- [ ] After a search that finds nothing, "Show all whiskeys" leaves the keyboard at the top of the page. (UX-2)
+- [ ] `lib/catalog.ts` has a second `useWanted`, simpler than the one in `lib/stash-wanted.ts`, and its own `countFilters`. (STD-4)
+
 ## For later phases
 Deleting an account happens in one place: `src/actions/accounts.rs`. Anything new that belongs to a person is deleted there.
 - [ ] **Not urgent: let an admin take an approved bourbon out of the catalog.** Asked for by the user on 2026-12-26. Decide first what people who have it on their shelf see (Phase 4 adds shelves). Hiding it, so it can come back, is safer than deleting. Rule 4 in `../product/catalog.md` changes with it.

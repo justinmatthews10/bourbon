@@ -1,12 +1,12 @@
 import { Link } from '@inertiajs/react';
 import * as React from 'react';
 
+import { FILTERS_BUTTON_ID } from '@/components/filter-controls';
 import { Rarity, rarityColor } from '@/components/rarity';
 import { RequestProblem } from '@/components/request-problem';
 import { ReviewBadge } from '@/components/review-badge';
 import { StashActions } from '@/components/stash-actions';
 import { FriendFacts } from '@/components/stash-friend-details';
-import { FILTERS_BUTTON_ID } from '@/components/stash-filters';
 import { StashPicture } from '@/components/stash-picture';
 import { describeStars, Stars } from '@/components/stars';
 import { StopperSet } from '@/components/stopper-set';
