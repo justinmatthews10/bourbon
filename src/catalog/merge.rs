@@ -164,6 +164,15 @@ async fn carry_out(plan: Plan, mut from: Product, mut kept: Product) -> laravel:
     })
     .await?;
     review::mark_handled(&kept).await?;
+    if kept.store_price.is_none() {
+        update!(kept {
+            store_price: from.store_price,
+            store_price_on: from.store_price_on,
+            // Whatever an admin decided about either one, catalog:prices leaves alone.
+            store_price_edited_at: kept.store_price_edited_at.or(from.store_price_edited_at),
+        })
+        .await?;
+    }
     update!(kept {
         updated_at: laravel::now()
     })

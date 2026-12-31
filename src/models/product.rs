@@ -3,6 +3,7 @@ use laravel::model::{BelongsTo, Faker, HasMany, HasOne, IntoCreate, create, fact
 use laravel::numeric::Decimal;
 use laravel::prelude::*;
 use laravel::time::Timestamp;
+use laravel::time::civil::Date;
 use serde::{Deserialize, Serialize};
 
 use crate::models::{Image, ProductAlias, Release, Submission, User};
@@ -105,6 +106,12 @@ pub struct Product {
     pub wheat_percent: Option<i16>,
     pub barley_percent: Option<i16>,
     pub price_range: Option<PriceRange>,
+    /// An estimate for a 750 ml bottle. `None` means not known, and it's never 0.
+    pub store_price: Option<Decimal>,
+    /// The day the price is from.
+    pub store_price_on: Option<Date>,
+    /// When an admin last changed the price. `catalog:prices` then leaves it alone.
+    pub store_price_edited_at: Option<Timestamp>,
     /// Set by the admin on approval.
     pub availability: Option<Availability>,
     pub description: Option<String>,

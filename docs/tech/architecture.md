@@ -48,7 +48,7 @@ src/
   friends/               who may see what of whom (access.rs), requests and blocks, the feed
   analytics/             the numbers on the stats page, one file per part, always about the logged-in person
   config/                database.rs, services.rs (Google OAuth), filesystems.rs (R2)
-  console/               our commands: catalog:import
+  console/               our commands: catalog:import, catalog:approve, catalog:prices, user:promote-admin
 database/migrations/     forward-only Rust migrations
 database/seeders/        catalog sample, demo users, a demo shelf (the flavor tags are in a migration, so production gets them)
 resources/js/pages/      React pages (Shelf, Bourbon, Analytics, Admin…)

@@ -40,6 +40,8 @@ pub struct Bottle {
     pub release_id: Option<u64>,
     /// `None` means not known. A gift is 0.
     pub price: Option<Decimal>,
+    /// What it counts for in place of the store price, says its owner. Nobody else ever sees it, friends included.
+    pub own_value: Option<Decimal>,
     pub store: Option<String>,
     pub purchase_date: Option<Date>,
     #[default]

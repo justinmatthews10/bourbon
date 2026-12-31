@@ -166,12 +166,13 @@ async fn story_7_1_only_my_bottles(app: Application) -> laravel::Result<()> {
     Ok(())
 }
 
-/// The app only knows what someone paid (`decisions.md` J). The browser test `story_7_page_words` reads the page's own words.
+/// The app knows what someone paid, and what a whiskey costs in a store (`decisions.md` J). The browser test `story_7_page_words` reads the page's own words.
 #[laravel::test]
 async fn story_7_1_no_market_wording(app: Application) -> laravel::Result<()> {
     let person = fixture_person(&app).await?;
     for part in [
         "summary",
+        "at_store_prices",
         "buy_again",
         "not_tried",
         "distilleries",

@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use laravel::model::create;
+use laravel::model::{create, update};
 use laravel::numeric::Decimal;
 use laravel::time::civil::Date;
 use laravel::time::{ToSpan, today};
@@ -18,6 +18,7 @@ const FILE: &str = include_str!("../../tests/fixtures/analytics_shelf/shelf.json
 #[derive(Deserialize)]
 struct Shelf {
     today: Date,
+    store_prices_on: Date,
     products: Vec<Whiskey>,
     bottles: Vec<OneBottle>,
     tastings: Vec<OneTasting>,
@@ -31,6 +32,7 @@ struct Whiskey {
     /// `None` for one that nobody approved yet.
     availability: Option<Availability>,
     proof: Decimal,
+    store_price: Option<Decimal>,
     styles: Vec<Style>,
     #[serde(default)]
     releases: Vec<Batch>,
@@ -49,6 +51,7 @@ struct OneBottle {
     release: Option<String>,
     status: BottleStatus,
     price: Option<Decimal>,
+    own_value: Option<Decimal>,
     size_ml: Option<i16>,
     bought: Option<Date>,
     opened: Option<Date>,
@@ -91,7 +94,7 @@ fn months_between(from: Date, to: Date) -> i32 {
 }
 
 async fn fill(person: &User, shelf: Shelf, months: i32) -> laravel::Result<()> {
-    let ids = add_whiskeys(person, shelf.products).await?;
+    let ids = add_whiskeys(person, shelf.products, shelf.store_prices_on).await?;
     for bottle in shelf.bottles {
         add_bottle(person, &ids, bottle, months).await?;
     }
@@ -101,7 +104,7 @@ async fn fill(person: &User, shelf: Shelf, months: i32) -> laravel::Result<()> {
     Ok(())
 }
 
-async fn add_whiskeys(person: &User, whiskeys: Vec<Whiskey>) -> laravel::Result<Ids> {
+async fn add_whiskeys(person: &User, whiskeys: Vec<Whiskey>, prices_on: Date) -> laravel::Result<Ids> {
     let mut ids = Ids::new();
     for whiskey in whiskeys {
         // The catalog has none without a style, so that one is the person's own suggestion, still waiting for review.
@@ -117,6 +120,8 @@ async fn add_whiskeys(person: &User, whiskeys: Vec<Whiskey>) -> laravel::Result<
             distillery_name: whiskey.distillery.as_str(),
             styles: whiskey.styles,
             proof: whiskey.proof,
+            store_price_on: whiskey.store_price.as_ref().map(|_| prices_on),
+            store_price: whiskey.store_price,
             status: status,
             availability: whiskey.availability,
         })
@@ -169,8 +174,12 @@ async fn add_bottle(person: &User, ids: &Ids, bottle: OneBottle, months: i32) ->
         ..usual
     };
     let added = bottles::add(person, product_id, &new).await?;
-    let id = added.and_then(|added| added.bottles.first().map(|bottle| bottle.id));
-    let id = id.ok_or_else(|| laravel::Error::msg("no bottle was added"))?;
+    let added = added.and_then(|added| added.bottles.into_iter().next());
+    let mut added = added.ok_or_else(|| laravel::Error::msg("no bottle was added"))?;
+    if let Some(own_value) = bottle.own_value {
+        update!(added { own_value: own_value }).await?;
+    }
+    let id = added.id;
 
     let mut status = BottleStatus::Sealed;
     if let Some(on) = moved(bottle.opened)? {

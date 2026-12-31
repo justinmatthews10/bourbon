@@ -173,6 +173,7 @@ Built with Tailwind's `sm` / `lg` breakpoints (640 / 1024). The `ux-reviewer` ta
 | Wishlist; "Add to wishlist"; "Found it" | Hunt log, Quest log, Quests |
 | Rarity: Common, Uncommon, Rare, Epic, Legendary | (shown only with pips) |
 | Your stats | Character sheet, Level, XP |
+| "Paid" for what someone typed, "store price" for our estimate, always with "About"; "your own value" | Worth, market, resale; "value" alone |
 | Sealed, Open, Finished | Killed, Emptied (killed is a search alias only) |
 | Friends; "Add", "Requested", "Accept", "Decline" | Party, Guild, Followers |
 | "Sam found Blanton's" (off the wishlist) | Loot, Drop |

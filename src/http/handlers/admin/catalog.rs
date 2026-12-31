@@ -10,6 +10,7 @@ use crate::catalog::draft_file::is_web_address;
 use crate::catalog::entry_form::EntryForm;
 use crate::catalog::review;
 use crate::models::{Product, ProductAlias, ProductStatus, Release, Submission};
+use crate::stash::amount_as_typed;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize, Enum)]
 #[serde(rename_all = "snake_case")]
@@ -134,6 +135,8 @@ fn entry(product: &Product, aliases: &[String], used_releases: &[u64]) -> Value 
         "wheat_percent": product.wheat_percent,
         "barley_percent": product.barley_percent,
         "price_range": product.price_range,
+        "store_price": product.store_price.as_ref().map(ToString::to_string),
+        "store_price_on": product.store_price_on,
         "availability": product.availability,
         "description": product.description,
         "aliases": aliases,
@@ -182,7 +185,8 @@ pub struct Submitted {
     approve: bool,
 }
 
-pub async fn update(product: Product, request: Request) -> laravel::Result<Redirect> {
+pub async fn update(product: Product, mut request: Request) -> laravel::Result<Redirect> {
+    request.transform_input(|form| amount_as_typed(form, "store_price"));
     let submitted: Submitted = request.parse()?;
 
     let saved = db::transaction(async |_| {

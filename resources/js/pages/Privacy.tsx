@@ -9,7 +9,7 @@ export default function Privacy({ contact }: { contact: string | null }) {
     const { photos } = usePage().props;
 
     return (
-        <TextLayout title="Privacy" updated="December 28, 2026">
+        <TextLayout title="Privacy" updated="December 30, 2026">
             <p className="mt-4">
                 {name} is a personal project run by one person, not a company. “We” on this page means that person. This
                 page says what we keep about you, why, and how to get rid of it.
@@ -27,7 +27,7 @@ export default function Privacy({ contact }: { contact: string | null }) {
                     </li>
                     <li>
                         <strong className="font-medium">Your stash:</strong> your wishlist, your bottles with what you
-                        paid, where and when, and your ratings, flavors and notes.
+                        paid, where and when, and your own value if you add one, and your ratings, flavors and notes.
                     </li>
                     <li>
                         <strong className="font-medium">Your friends:</strong> who they are, requests you sent or got,
@@ -110,10 +110,10 @@ export default function Privacy({ contact }: { contact: string | null }) {
                         entered it. A rating also shows the day you tasted it, if that was another day.
                     </li>
                     <li>
-                        <strong className="font-medium">Never:</strong> prices, stores, when you bought, opened or
-                        finished a bottle, your finished bottles{photos && ', your photos'}, your email, your date of
-                        birth, or whiskeys that aren't approved for the catalog. A whiskey with only finished bottles
-                        shows as Tasted.
+                        <strong className="font-medium">Never:</strong> prices, your own value for a bottle, stores,
+                        when you bought, opened or finished a bottle, your finished bottles{photos && ', your photos'},
+                        your email, your date of birth, or whiskeys that aren't approved for the catalog. A whiskey with
+                        only finished bottles shows as Tasted.
                     </li>
                 </ul>
                 <p>

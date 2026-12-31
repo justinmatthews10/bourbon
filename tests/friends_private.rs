@@ -18,8 +18,12 @@ use common::friends::{befriend, between, block, share, with_username};
 use common::{add_bottles, assert_not_found, bourbon};
 
 /// What no page may ever say to anyone but the person it belongs to, whatever their switches say.
-const SECRETS: [&str; 11] = [
+const SECRETS: [&str; 14] = [
     "4321.07",
+    // Their own value for a bottle, and the parts of the page that would say it.
+    "8765.43",
+    "own_value",
+    "at_store_prices",
     "Quillfeather Spirits",
     "secret-address@example.test",
     "Unapproved Moonquartz",
@@ -32,6 +36,8 @@ const SECRETS: [&str; 11] = [
     "\"finished\":2",
     "\"status\":\"finished\"",
 ];
+/// What a whiskey costs in a store is for admins, and in the total of someone's own stats.
+const STORE_PRICES: [&str; 2] = ["2468.13", "store_price"];
 const NOTE: &str = "Persimmon and saddle soap";
 const FRIEND: &str = "a friend";
 
@@ -50,7 +56,11 @@ async fn watched() -> laravel::Result<Watched> {
         date_of_birth: date(1971, 2, 3),
     })
     .await?;
-    let known = bourbon("Zinc Heron").await?;
+    let mut known = bourbon("Zinc Heron").await?;
+    update!(known {
+        store_price: "2468.13".parse::<Decimal>()?
+    })
+    .await?;
     let bought = NewBottles {
         count: 2,
         price: Some("4321.07".parse()?),
@@ -61,6 +71,7 @@ async fn watched() -> laravel::Result<Watched> {
     let added = add_bottles(&person, &known, &bought).await?;
     bottles::open(&person, added[0].id, date(2019, 4, 5)).await?;
     bottles::finish(&person, added[0].id, BottleStatus::Open, date(2019, 6, 7)).await?;
+    update!(person.bottles() { own_value: "8765.43".parse::<Decimal>()? }).await?;
     create!(Tasting {
         user: &person,
         product: &known,
@@ -126,7 +137,7 @@ async fn keeps_secrets(app: &Application, viewer: &User, watched: &Watched, who:
         let is_theirs = page.starts_with(&format!("/friends/{}", watched.person.id));
         let status = if is_theirs && who != FRIEND { 404 } else { 200 };
         let text = text_of(app, viewer, &page, status).await;
-        for secret in SECRETS {
+        for secret in SECRETS.into_iter().chain(STORE_PRICES) {
             assert!(!text.contains(secret), "{page} tells {who} {secret}");
         }
         assert!(note_shared || !text.contains(NOTE), "{page} tells {who} the note");
@@ -193,8 +204,10 @@ async fn sec_friends_every_page_keeps_secrets(app: Application) -> laravel::Resu
 async fn sec_friends_the_secrets_are_there_to_find(app: Application) -> laravel::Result<()> {
     let watched = watched().await?;
     let known = format!("/catalog/{}", watched.known.id);
+    let bottle = watched.person.bottles().first_or_fail().await?;
+    let edit = format!("/bottles/{}/edit", bottle.id);
     let mut own = String::new();
-    for page in ["/shelf", "/shelf?tab=tasted", "/profile", &known] {
+    for page in ["/shelf", "/shelf?tab=tasted", "/profile", "/analytics", &known, &edit] {
         own += &text_of(&app, &watched.person, page, 200).await;
     }
     // No page shows someone's date of birth, not even their own.

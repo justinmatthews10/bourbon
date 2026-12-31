@@ -70,6 +70,8 @@ pub struct ExportedBottle {
     pub finished_on: Option<Date>,
     /// Only for Blanton's.
     pub stopper_letter: Option<StopperLetter>,
+    /// What the person says it counts for, in place of a store price.
+    pub own_value: Option<f64>,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -194,6 +196,7 @@ impl From<Bottle> for ExportedBottle {
             opened_on: bottle.opened_on,
             finished_on: bottle.finished_on,
             stopper_letter: bottle.stopper_letter,
+            own_value: number(bottle.own_value.as_ref()),
         }
     }
 }
@@ -285,6 +288,7 @@ mod tests {
                     opened_on: Some(date(2026, 11, 20)),
                     finished_on: None,
                     stopper_letter: None,
+                    own_value: Some(65.0),
                 }],
                 ratings: vec![Rating {
                     tasted_on: date(2026, 11, 20),

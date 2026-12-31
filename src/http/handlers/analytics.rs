@@ -6,7 +6,8 @@ use serde::Serialize;
 
 use super::catalog::{self, ProductSummary};
 use crate::analytics::{
-    best_styles, buy_again, distilleries, flavors, not_tried, price_and_rating, proof, rarities, styles, summary,
+    best_styles, buy_again, distilleries, flavors, not_tried, price_and_rating, proof, rarities, store_prices, styles,
+    summary,
 };
 use crate::models::{Product, User};
 use crate::photos;
@@ -35,6 +36,7 @@ pub async fn index(user: Authenticated<User>) -> laravel::Result<Page> {
         "Analytics/Index",
         props! {
             summary => summary::of(&user).await?,
+            at_store_prices => store_prices::of(&user).await?,
             buy_again,
             not_tried,
             distilleries => distilleries::of(&user).await?,

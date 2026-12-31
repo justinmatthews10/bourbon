@@ -94,6 +94,11 @@ app (SEC-2): one always stayed, and both went once the lock was taken out.
 - [ ] `phase-6-plan.md`, `phases/phase-6.md` and `docs/design/prototype.html` still describe the two removed stats, as history. (stats update, STD-1 to 3)
 - [ ] Build the Docker image once before the next deploy: the `Dockerfile` has a new line for the demo shelf, tried only outside Docker.
 
+## Story 7.13 (store prices)
+- [ ] The day of a price an admin sets is the server's (UTC), so in the evening in the US it's tomorrow's. (BUG-3)
+- [ ] `amount_as_typed` is in `src/stash/new_bottles.rs`, and the admin's catalog page uses it too. Move it somewhere shared. (STD-3)
+- [ ] The page of a bottle doesn't show the store price that an own value would replace. (UX-4)
+
 ## For later phases
 Deleting an account happens in one place: `src/actions/accounts.rs`. Anything new that belongs to a person is deleted there.
 - [ ] **Not urgent: let an admin take an approved bourbon out of the catalog.** Asked for by the user on 2026-12-26. Decide first what people who have it on their shelf see (Phase 4 adds shelves). Hiding it, so it can come back, is safer than deleting. Rule 4 in `../product/catalog.md` changes with it.

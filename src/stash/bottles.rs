@@ -5,6 +5,7 @@
 
 use laravel::db::{self, Raw};
 use laravel::model::{create, update};
+use laravel::numeric::Decimal;
 use laravel::time::Timestamp;
 use laravel::time::civil::Date;
 use laravel::validation::{InvalidInput, Validate};
@@ -30,6 +31,8 @@ pub struct Finished {
 pub struct Changes {
     /// Everything but `count` and `shown_newest`.
     pub details: NewBottles,
+    /// `None` means the store price counts.
+    pub own_value: Option<Decimal>,
     /// Ignored for a sealed bottle. Empty is right for a finished one that was never opened.
     pub opened_on: Option<Date>,
     /// Ignored unless the bottle is finished.
@@ -106,6 +109,7 @@ pub async fn change(
         let mut changed = bottle.clone();
         changed.release_id = details.release_id;
         changed.price.clone_from(&details.price);
+        changed.own_value.clone_from(&changes.own_value);
         changed.store.clone_from(&details.store);
         changed.purchase_date = details.purchase_date;
         changed.size_ml = details.size_ml;
@@ -124,6 +128,7 @@ pub async fn change(
         update!(bottle {
             release_id: changed.release_id,
             price: changed.price,
+            own_value: changed.own_value,
             store: changed.store,
             purchase_date: changed.purchase_date,
             size_ml: changed.size_ml,
@@ -305,6 +310,7 @@ fn is_same(bottle: &Bottle, other: &Bottle) -> bool {
         (
             bottle.release_id,
             bottle.price.clone(),
+            bottle.own_value.clone(),
             bottle.store.clone(),
             bottle.size_ml,
             bottle.stopper_letter,

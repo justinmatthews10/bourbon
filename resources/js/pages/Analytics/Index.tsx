@@ -16,7 +16,7 @@ export default function AnalyticsIndex(props: AnalyticsProps) {
         <AppLayout title="Your stats">
             <div className="mx-auto grid max-w-[720px] gap-4 lg:max-w-none">
                 <h1 className="border-b-2 pb-2 font-display text-2xl font-medium">Your stats</h1>
-                <SummaryTiles summary={props.summary} />
+                <SummaryTiles summary={props.summary} atStorePrices={props.at_store_prices} />
                 <div className="grid gap-4 lg:grid-cols-2">
                     <BuyAgainList buyAgain={props.buy_again} whiskeys={props.whiskeys} />
                     <NotTriedList notTried={props.not_tried} whiskeys={props.whiskeys} />

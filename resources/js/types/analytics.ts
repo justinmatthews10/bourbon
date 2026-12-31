@@ -17,6 +17,18 @@ export interface Summary {
     per_pour_not_counted: number;
 }
 
+/** What the shelf costs at store prices (story 7.13). */
+export interface AtStorePrices {
+    /** Whole dollars, already rounded, like "640". `null` when no bottle counts, which isn't $0. */
+    total: string | null;
+    /** Sealed or open bottles with neither an own value nor a store price. */
+    not_counted: number;
+    /** Sealed or open bottles with an own value. */
+    own_values: number;
+    /** Of the store prices in the total, as `2026-12-01`. `null` when it has none. */
+    oldest_price_on: string | null;
+}
+
 /** Rating against price paid (story 7.3). */
 export interface PriceAndRating {
     chart: {
@@ -146,6 +158,7 @@ export type ListedWhiskey = Product & Pick<StashBourbon, 'my_photo_url'>;
 export interface AnalyticsProps {
     /** `null` for someone who never had a bottle. */
     summary: Summary | null;
+    at_store_prices: AtStorePrices;
     buy_again: BuyAgain;
     not_tried: NotTried;
     distilleries: Distilleries;

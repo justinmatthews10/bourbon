@@ -5,7 +5,7 @@
 
 use laravel::db;
 use laravel::model::{create, update};
-use laravel::time::Timestamp;
+use laravel::time::{Timestamp, today};
 
 use crate::catalog::entry_form::{EntryForm, ReleaseForm};
 use crate::models::{Product, ProductStatus, Release, Submission};
@@ -44,6 +44,14 @@ pub async fn save(mut product: Product, form: &EntryForm, approve: bool) -> lara
         return Err(problems.into());
     }
 
+    if form.store_price != product.store_price {
+        update!(product {
+            store_price: form.store_price.clone(),
+            store_price_on: form.store_price.as_ref().map(|_| today()),
+            store_price_edited_at: laravel::now(),
+        })
+        .await?;
+    }
     update!(product {
         name: &form.name,
         brand: &form.brand,
