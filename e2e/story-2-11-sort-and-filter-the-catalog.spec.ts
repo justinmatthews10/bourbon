@@ -183,10 +183,15 @@ test('story_2_11_regression_turning_the_page_while_a_choice_loads_keeps_it', asy
 
 test('story_2_11_regression_erasing_a_letter_keeps_the_order', async ({ page }) => {
     await openCatalog(page, '/catalog?sort=age');
-    const answered = page.waitForResponse(/\/catalog/);
+    // The pause after typing ends only when the test says so, however slow the computer is.
+    await page.clock.install();
+    await page.clock.pauseAt(Date.now() + 60_000);
     await search(page).pressSequentially('m');
     await search(page).press('Backspace');
+    const answered = page.waitForResponse(/\/catalog/);
+    await page.clock.runFor(300);
     await answered;
+    await page.clock.resume();
     await expect(page).toHaveURL(/\/catalog\?sort=age$/);
     await expect(sort(page).locator('option:checked')).toHaveText('Age, oldest first');
 
