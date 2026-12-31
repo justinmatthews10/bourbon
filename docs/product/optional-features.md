@@ -11,6 +11,7 @@ None of these are planned or scheduled. Pick any later and it gets its own stori
 | Blind tasting / flights | Set up a flight, rate blind, then reveal |
 | CSV import | Bring in a collection from a spreadsheet or another app |
 | Offline lookup | Search your shelf in stores with no signal |
+| Infinity bottle | A log of a blend you keep topping up, with its proof and what's in it. Plan: `infinity-bottle-plan.md` |
 
 ## Parked: distillery map and visit checklist (parked 2026-12-22)
 Designed and scheduled until 2026-12-22, then taken out of the MVP (`decisions.md` D). Kept here whole so it can come back without redesign.
