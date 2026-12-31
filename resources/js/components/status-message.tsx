@@ -45,8 +45,8 @@ export function StatusMessage() {
             className={cn(
                 notice,
                 'mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-primary bg-slot',
-                // A shadow, because it can be on top of anything.
-                sticks && 'sticky top-2 z-10 shadow-lg',
+                // On top of anything, so its other side and a shadow set it apart. In the dark a shadow alone doesn't.
+                sticks && 'sticky top-2 z-10 border-r-4 shadow-lg',
             )}
         >
             <p
