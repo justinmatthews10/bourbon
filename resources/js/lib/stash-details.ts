@@ -1,3 +1,4 @@
+import { router } from '@inertiajs/react';
 import { useCallback, useEffect, useState } from 'react';
 
 import type { StashBourbon } from '@/lib/stash';
@@ -8,12 +9,16 @@ export const slotId = (bourbon: number) => `slot-${bourbon}`;
 /**
  * Which bourbon the details are about. Pointing at one or moving focus to it previews it. A click or Enter keeps it: then
  * nothing else replaces it, so the pointer can pass other bourbons on its way to the buttons in the details.
+ *
+ * `elsewhere` is only for a friend's stash, where the details stay through another page, order or chip. It's the bourbon
+ * in the details when the list doesn't have it, fresh from the server, so nothing stays that the friend stopped sharing.
  */
-export function useStashDetails(bourbons: StashBourbon[]) {
+export function useStashDetails(bourbons: StashBourbon[], elsewhere?: StashBourbon | null) {
     const [keptId, setKept] = useState<number | null>(null);
     const [previewedId, setPreviewed] = useState<number | null>(null);
     // By id: after a change it's the new version, and one that left this tab is gone.
-    const find = (id: number | null) => bourbons.find((bourbon) => bourbon.id === id) ?? null;
+    const find = (id: number | null) =>
+        [...bourbons, elsewhere].find((bourbon) => bourbon && bourbon.id === id) ?? null;
     const kept = find(keptId);
     const shown = kept ?? find(previewedId);
     const shownId = shown?.id;
@@ -36,6 +41,16 @@ export function useStashDetails(bourbons: StashBourbon[]) {
         setKept(null);
         setPreviewed(id);
     };
+
+    const stays = elsewhere !== undefined;
+    useEffect(() => {
+        if (!stays || shownId === undefined) return;
+
+        return router.on('before', ({ detail: { visit } }) => {
+            // As in src/http/handlers/friend_stash.rs.
+            visit.headers['X-In-Details'] = String(shownId);
+        });
+    }, [stays, shownId]);
 
     // On the whole page, because what the pointer is on doesn't have focus.
     useEffect(() => {

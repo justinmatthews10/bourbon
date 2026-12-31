@@ -1,8 +1,10 @@
 import type { KeyboardEvent, MouseEvent } from 'react';
 
+import { MarkLegend, MarkTag } from '@/components/bottle-mark';
 import { Pips, rarityColor, rarityWord } from '@/components/rarity';
 import { DOCKED_ID } from '@/components/stash-details';
 import { StashPicture } from '@/components/stash-picture';
+import { markWords } from '@/lib/friends';
 import { describeShelf } from '@/lib/shelf';
 import { MINE, type StashBourbon, type Whose } from '@/lib/stash';
 import { slotId, type StashDetails } from '@/lib/stash-details';
@@ -41,6 +43,7 @@ function Slot({ bourbon, stoppers, details, whose }: SlotProps) {
     const { id, name, availability, state } = bourbon;
     const stopperCount = bourbon.has_stopper_letter && countStoppers(stoppers);
     const kept = details.kept?.id === id;
+    const mark = bourbon.mine?.mark;
 
     function press(event: MouseEvent) {
         if (kept) return details.letGo(id);
@@ -59,6 +62,7 @@ function Slot({ bourbon, stoppers, details, whose }: SlotProps) {
                 availability && rarityWord(availability),
                 describeShelf(state, bourbon, false, whose.theirs),
                 stopperCount && `stoppers ${stopperCount}`,
+                mark && markWords[mark],
             ]
                 .filter(Boolean)
                 .join(', ')}
@@ -81,11 +85,15 @@ function Slot({ bourbon, stoppers, details, whose }: SlotProps) {
                 <span
                     aria-hidden="true"
                     data-testid="stopper-tag"
-                    className="absolute -top-2 -right-1 rounded-sm bg-gold px-1 text-[11px] leading-[18px] font-medium text-panel"
+                    className={cn(
+                        'absolute -top-2 rounded-sm bg-gold px-1 text-[11px] leading-[18px] font-medium text-panel',
+                        mark ? '-left-1' : '-right-1',
+                    )}
                 >
                     {stoppers?.length}/{stopperLetters.length}
                 </span>
             )}
+            {mark && <MarkTag mark={mark} />}
         </button>
     );
 }
@@ -100,7 +108,7 @@ interface StashGridProps {
 /** One tab as slots. The border and gems show the rarity, the details say it in words. */
 export function StashGrid({ bourbons, stoppers, details, whose = MINE }: StashGridProps) {
     return (
-        <div className="mt-4 rounded-lg border-2 bg-panel p-2.5 min-[360px]:p-3">
+        <div className={cn('rounded-lg border-2 bg-panel p-2.5 min-[360px]:p-3', whose.theirs ? 'mt-3' : 'mt-4')}>
             <ul
                 data-testid="stash-grid"
                 onKeyDown={moveFocus}
@@ -115,10 +123,17 @@ export function StashGrid({ bourbons, stoppers, details, whose = MINE }: StashGr
                     <li key={`empty-${index}`} aria-hidden="true" className="size-[52px] rounded-md bg-slot" />
                 ))}
             </ul>
-            <p className="mt-3 text-sm text-muted-foreground">
-                The border and gems show how hard a bottle is to find, from ◆ Common to ◆◆◆◆◆ Legendary. Never its
-                price.
-            </p>
+            {whose.theirs ? (
+                <div className="mt-3 grid gap-1.5">
+                    {!whose.preview && <MarkLegend />}
+                    <p className="text-sm text-muted-foreground">◆ to ◆◆◆◆◆ is how hard a bottle is to find.</p>
+                </div>
+            ) : (
+                <p className="mt-3 text-sm text-muted-foreground">
+                    The border and gems show how hard a bottle is to find, from ◆ Common to ◆◆◆◆◆ Legendary. Never its
+                    price.
+                </p>
+            )}
         </div>
     );
 }

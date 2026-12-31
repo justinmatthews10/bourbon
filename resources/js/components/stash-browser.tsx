@@ -5,6 +5,8 @@ import { PageLinks } from '@/components/page-links';
 import { SearchBox } from '@/components/search-box';
 import { DetailsSheet, DockedDetails } from '@/components/stash-details';
 import { NoneLeft, StashFilters, StashTabs } from '@/components/stash-filters';
+import { FriendControls } from '@/components/stash-friend-controls';
+import { FriendList, FriendWishlist } from '@/components/stash-friend-list';
 import { StashGrid } from '@/components/stash-grid';
 import { StashList } from '@/components/stash-list';
 import { StashSearchResults } from '@/components/stash-search-results';
@@ -17,6 +19,7 @@ import {
     MINE,
     stashAddress,
     type Asked,
+    type Chips,
     type Choices,
     type Sort,
     type StashBourbon,
@@ -38,6 +41,10 @@ export interface Stash {
     totals: Record<ShelfState, number | null>;
     bourbons: { data: StashBourbon[]; total: number; current_page: number; last_page: number };
     stoppers: Stoppers;
+    /** Only on a friend's page. */
+    chips?: Chips;
+    /** Only on a friend's page: what the details show, if it isn't in `bourbons`. */
+    in_details?: StashBourbon | null;
 }
 
 interface StashBrowserProps {
@@ -46,33 +53,44 @@ interface StashBrowserProps {
     whose?: Whose;
     /** Above the search. */
     heading: ReactNode;
-    /** Another button beside the filters. It gets what's in the search box by now. */
-    extraFilter?: (wanted: Asked) => ReactNode;
     /** For a tab with nothing in it. */
     empty: ReactNode;
 }
 
 /** Someone's stash with its search, tabs, filters, list or grid, and details: the person's own, or a friend's. */
-export function StashBrowser({ asked, stash, whose = MINE, heading, extraFilter, empty }: StashBrowserProps) {
+export function StashBrowser({ asked, stash, whose = MINE, heading, empty }: StashBrowserProps) {
     const { tab, q, filters } = asked;
-    const { sort, choices, totals, bourbons, stoppers } = stash;
+    const { sort, choices, totals, bourbons, stoppers, chips, in_details: elsewhere } = stash;
     const [typed, setTyped] = useState(q);
     const { wanted, sort: nextSort, addsStep } = useWanted(asked, typed);
     const states = shelfStates.filter((state) => totals[state] !== null);
     const filtered = countFilters(filters) > 0;
     const found = bourbons.data;
     const [view, setView] = useStashView();
-    const details = useStashDetails(found);
+    const details = useStashDetails(found, elsewhere);
     const wide = useWide();
     const browsing = !q && found.length > 0;
     const onWishlist = tab === 'wishlist';
-    const inGrid = browsing && !onWishlist && view === 'grid';
+    // In a friend's stash they stay, also when a chip leaves nothing in the list.
+    const showsDetails = browsing || (!q && !!details.shown);
+    const canKeep = showsDetails && !onWishlist && view === 'grid';
+    const inGrid = browsing && canKeep;
     const shelf = `${whose.theirs ? 'their' : 'your'} shelf`;
     const chooseView = (view: StashView) => {
         setView(view);
         // Only the grid can keep one.
         details.close();
     };
+
+    const canFilter = !!q || filtered || found.length > 0;
+    const count = <MatchCount asked={asked} wanted={wanted} total={bourbons.total} whose={whose} />;
+    // A search is always a plain list with the best match first. The preview changes nothing, and the order would be kept.
+    const arranged = !q && (!onWishlist || !whose.preview) && (
+        <>
+            {!whose.preview && <StashSort asked={wanted} sort={nextSort ?? sort} whose={whose} />}
+            {!onWishlist && <StashViewSwitch view={view} onChoose={chooseView} />}
+        </>
+    );
 
     return (
         <div
@@ -82,40 +100,41 @@ export function StashBrowser({ asked, stash, whose = MINE, heading, extraFilter,
         >
             <div className="min-w-0">
                 {heading}
-                {states.some((state) => totals[state] !== 0) && (
-                    <SearchBox
-                        label={`Search ${shelf}`}
+                {whose.theirs ? (
+                    <FriendControls
+                        shown={tab}
                         q={q}
-                        address={(q) => stashAddress({ ...wanted, q })}
+                        wanted={wanted}
+                        whose={whose}
+                        choices={choices}
+                        chips={chips}
+                        totals={totals}
+                        states={states}
                         onType={setTyped}
                         addsStep={addsStep}
-                    />
-                )}
-                {!q && states.length > 0 && (
-                    <StashTabs
-                        label={whose.theirs ? 'Their shelf' : 'Your shelf'}
-                        shown={tab}
-                        wanted={wanted}
-                        totals={totals}
-                    />
-                )}
-                {(q || filtered || found.length > 0) && (
-                    <StashFilters
-                        asked={wanted}
-                        choices={choices}
-                        whose={whose}
-                        states={states}
-                        count={<MatchCount asked={asked} wanted={wanted} total={bourbons.total} whose={whose} />}
+                        canFilter={canFilter}
+                        count={count}
                     >
-                        {extraFilter?.(wanted)}
-                        {/* A search is always a plain list with the best match first. */}
-                        {!q && (
-                            <>
-                                <StashSort asked={wanted} sort={nextSort ?? sort} whose={whose} />
-                                {!onWishlist && <StashViewSwitch view={view} onChoose={chooseView} />}
-                            </>
+                        {arranged}
+                    </FriendControls>
+                ) : (
+                    <>
+                        {states.some((state) => totals[state] !== 0) && (
+                            <SearchBox
+                                label="Search your shelf"
+                                q={q}
+                                address={(q) => stashAddress({ ...wanted, q })}
+                                onType={setTyped}
+                                addsStep={addsStep}
+                            />
                         )}
-                    </StashFilters>
+                        {!q && <StashTabs label="Your shelf" shown={tab} wanted={wanted} totals={totals} />}
+                        {canFilter && (
+                            <StashFilters asked={wanted} choices={choices} count={count}>
+                                {arranged}
+                            </StashFilters>
+                        )}
+                    </>
                 )}
                 {q ? (
                     <StashSearchResults
@@ -128,15 +147,22 @@ export function StashBrowser({ asked, stash, whose = MINE, heading, extraFilter,
                 ) : inGrid ? (
                     <StashGrid bourbons={found} stoppers={stoppers} details={details} whose={whose} />
                 ) : browsing && onWishlist ? (
-                    <Wishlist bourbons={found} whose={whose} onPreview={details.preview} />
+                    whose.theirs ? (
+                        <FriendWishlist bourbons={found} whose={whose} onPreview={details.preview} />
+                    ) : (
+                        <Wishlist bourbons={found} onPreview={details.preview} />
+                    )
                 ) : browsing ? (
-                    <StashList
-                        bourbons={found}
-                        stoppers={stoppers}
-                        whose={whose}
-                        alwaysFinished={filters.status === 'finished'}
-                        onPreview={details.preview}
-                    />
+                    whose.theirs ? (
+                        <FriendList bourbons={found} stoppers={stoppers} whose={whose} onPreview={details.preview} />
+                    ) : (
+                        <StashList
+                            bourbons={found}
+                            stoppers={stoppers}
+                            alwaysFinished={filters.status === 'finished'}
+                            onPreview={details.preview}
+                        />
+                    )
                 ) : filtered ? (
                     <NoneLeft />
                 ) : (
@@ -147,10 +173,15 @@ export function StashBrowser({ asked, stash, whose = MINE, heading, extraFilter,
                     page={bourbons.current_page}
                     last={bourbons.last_page}
                     address={(page) => stashAddress(wanted, page)}
+                    // The end of a list is far from its start, but a grid fits on the screen.
+                    preserveScroll={whose.theirs && inGrid}
+                    preserveState={whose.theirs}
                 />
             </div>
-            {browsing && wide && <DockedDetails details={details} stoppers={stoppers} canKeep={inGrid} whose={whose} />}
-            {inGrid && !wide && details.kept && (
+            {showsDetails && wide && (
+                <DockedDetails details={details} stoppers={stoppers} canKeep={canKeep} whose={whose} />
+            )}
+            {canKeep && !wide && details.kept && (
                 <DetailsSheet
                     key={details.kept.id}
                     bourbon={details.kept}

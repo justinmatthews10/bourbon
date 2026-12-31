@@ -63,3 +63,25 @@ export function share(email: string, stash: boolean, wishlist: boolean) {
         { email, stash: String(stash), wishlist: String(wishlist) },
     );
 }
+
+/** The same for each of them. */
+export const each = (whiskeys: string[], shelf: OnShelf) =>
+    Object.fromEntries(whiskeys.map((whiskey) => [whiskey, shelf]));
+
+/** Enough for a full grid. Not the whiskeys of story-a-1-shelves, which counts who has them. */
+export const SOME = [
+    'Paper Heron',
+    'Paper Heron Small Batch',
+    'Paper Heron Single Barrel',
+    'Paper Heron Barrel Proof',
+    'Sleepy Anvil',
+    'Sleepy Anvil Bonded',
+    'Sleepy Anvil High Rye',
+    'Sleepy Anvil Night Shift',
+    'Marble Goose Wheated',
+    'Marble Goose 12 Year',
+    'Crooked Ladder Top Rung',
+    'Ninth Fence Bottled in Bond',
+    'Crooked Ladder Rung No. 7',
+    'Velvet Plough Bonded',
+];

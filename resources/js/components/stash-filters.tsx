@@ -16,6 +16,7 @@ import {
     type Filters,
     type Whose,
 } from '@/lib/stash';
+import { cn } from '@/lib/utils';
 import type { ShelfState } from '@/types/shelf';
 
 export const FILTERS_BUTTON_ID = 'filters-button';
@@ -27,11 +28,12 @@ interface StashTabsProps {
     wanted: Asked;
     /** How many are under each. One that a friend keeps private is `null`, and has no tab. */
     totals: Record<ShelfState, number | null>;
+    className?: string;
 }
 
-export function StashTabs({ label, shown, wanted, totals }: StashTabsProps) {
+export function StashTabs({ label, shown, wanted, totals, className }: StashTabsProps) {
     return (
-        <nav aria-label={label} className="mt-4 flex border-b">
+        <nav aria-label={label} className={cn('mt-4 flex border-b', className)}>
             {shelfStates.map(
                 (state) =>
                     totals[state] !== null && (
@@ -99,30 +101,44 @@ function Filter({ name, label, chosen, choices, describe, onChoose }: FilterProp
     );
 }
 
-interface StashFiltersProps {
+interface FiltersButtonProps {
+    asked: Asked;
+    open: boolean;
+    onOpen: (open: boolean) => void;
+}
+
+/** Opens the `FiltersPanel`. */
+export function FiltersButton({ asked: { filters }, open, onOpen }: FiltersButtonProps) {
+    // The chips of a friend's stash say themselves which one is on.
+    const active = countFilters({ ...filters, compare: null });
+
+    return (
+        <Button
+            id={FILTERS_BUTTON_ID}
+            type="button"
+            variant="outline"
+            size="touch"
+            aria-expanded={open}
+            aria-controls="filters"
+            onClick={() => onOpen(!open)}
+        >
+            Filters{active > 0 && ` (${active})`}
+        </Button>
+    );
+}
+
+interface FiltersPanelProps {
     asked: Asked;
     choices: Choices;
     whose?: Whose;
     /** The tabs there are. */
     states?: ShelfState[];
-    /** What goes beside the Filters button. */
-    children?: React.ReactNode;
-    /** What the filters leave. Above what they open, so a choice there shows it on a small screen too. */
-    count: React.ReactNode;
+    open: boolean;
 }
 
-/** The Filters button, and what it opens. A choice counts at once. */
-export function StashFilters({
-    asked,
-    choices,
-    whose = MINE,
-    states = shelfStates,
-    children,
-    count,
-}: StashFiltersProps) {
-    const [open, setOpen] = React.useState(false);
+/** A choice counts at once. */
+export function FiltersPanel({ asked, choices, whose = MINE, states = shelfStates, open }: FiltersPanelProps) {
     const { filters, q } = asked;
-    const active = countFilters(filters);
 
     const choose = (name: keyof Filters, choice: string | null) =>
         router.get(
@@ -132,72 +148,80 @@ export function StashFilters({
         );
 
     return (
+        <div
+            id="filters"
+            role="group"
+            aria-label="Filters"
+            hidden={!open}
+            className="mt-3 grid gap-3 rounded-lg border bg-panel p-4 sm:grid-cols-2 [&[hidden]]:hidden"
+        >
+            {q && states.length > 1 && (
+                <Filter
+                    name="state"
+                    label={`On ${whose.theirs ? 'their' : 'my'} shelf as`}
+                    chosen={filters.state}
+                    choices={states}
+                    describe={(state) => stateNames[state as keyof typeof stateNames]}
+                    onChoose={choose}
+                />
+            )}
+            <Filter
+                name="status"
+                label="Has a bottle that's"
+                chosen={filters.status}
+                choices={inOrder(statusNames, choices.statuses)}
+                describe={(status) => statusNames[status as keyof typeof statusNames]}
+                onChoose={choose}
+            />
+            <Filter
+                name="style"
+                label="Style"
+                chosen={filters.style}
+                choices={inOrder(styleNames, choices.styles)}
+                describe={(style) => styleNames[style as keyof typeof styleNames]}
+                onChoose={choose}
+            />
+            <Filter
+                name="distillery"
+                label="Distillery"
+                chosen={filters.distillery}
+                choices={choices.distilleries}
+                describe={(distillery) => distillery}
+                onChoose={choose}
+            />
+            <Filter
+                name="rating"
+                label={`${whose.theirs ? 'Their' : 'My'} latest rating`}
+                chosen={filters.rating}
+                choices={ratingChoices(choices)}
+                describe={describeRatingChoice}
+                onChoose={choose}
+            />
+        </div>
+    );
+}
+
+interface StashFiltersProps {
+    asked: Asked;
+    choices: Choices;
+    /** What goes beside the Filters button. */
+    children?: React.ReactNode;
+    /** What the filters leave. Above what they open, so a choice there shows it on a small screen too. */
+    count: React.ReactNode;
+}
+
+/** The Filters button, and what it opens, in the person's own stash. */
+export function StashFilters({ asked, choices, children, count }: StashFiltersProps) {
+    const [open, setOpen] = React.useState(false);
+
+    return (
         <>
             <div className="mt-4 flex flex-wrap items-center gap-2">
-                <Button
-                    id={FILTERS_BUTTON_ID}
-                    type="button"
-                    variant="outline"
-                    size="touch"
-                    aria-expanded={open}
-                    aria-controls="filters"
-                    onClick={() => setOpen(!open)}
-                >
-                    Filters{active > 0 && ` (${active})`}
-                </Button>
+                <FiltersButton asked={asked} open={open} onOpen={setOpen} />
                 {children}
             </div>
             {count}
-            <div
-                id="filters"
-                role="group"
-                aria-label="Filters"
-                hidden={!open}
-                className="mt-3 grid gap-3 rounded-lg border bg-panel p-4 sm:grid-cols-2 [&[hidden]]:hidden"
-            >
-                {q && states.length > 1 && (
-                    <Filter
-                        name="state"
-                        label={`On ${whose.theirs ? 'their' : 'my'} shelf as`}
-                        chosen={filters.state}
-                        choices={states}
-                        describe={(state) => stateNames[state as keyof typeof stateNames]}
-                        onChoose={choose}
-                    />
-                )}
-                <Filter
-                    name="status"
-                    label="Has a bottle that's"
-                    chosen={filters.status}
-                    choices={inOrder(statusNames, choices.statuses)}
-                    describe={(status) => statusNames[status as keyof typeof statusNames]}
-                    onChoose={choose}
-                />
-                <Filter
-                    name="style"
-                    label="Style"
-                    chosen={filters.style}
-                    choices={inOrder(styleNames, choices.styles)}
-                    describe={(style) => styleNames[style as keyof typeof styleNames]}
-                    onChoose={choose}
-                />
-                <Filter
-                    name="distillery"
-                    label="Distillery"
-                    chosen={filters.distillery}
-                    choices={choices.distilleries}
-                    describe={(distillery) => distillery}
-                    onChoose={choose}
-                />
-                <Filter
-                    name="rating"
-                    label={`${whose.theirs ? 'Their' : 'My'} latest rating`}
-                    chosen={filters.rating}
-                    choices={ratingChoices(choices)}
-                    describe={describeRatingChoice}
-                    onChoose={choose}
-                />
-            </div>
+            <FiltersPanel asked={asked} choices={choices} open={open} />
         </>
     );
 }
