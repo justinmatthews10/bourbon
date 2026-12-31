@@ -406,3 +406,20 @@ async fn sec_a_merge_never_reveals_a_hidden_bourbon(app: Application) -> laravel
     }
     Ok(())
 }
+
+#[laravel::test]
+async fn story_2_1_the_catalog_knows_what_they_came_to_add(app: Application) -> laravel::Result<()> {
+    let user = person().await?;
+    for (path, add) in [
+        ("/catalog", Value::Null),
+        ("/catalog?add=owned", json!("owned")),
+        ("/catalog?q=mill&add=wishlist", json!("wishlist")),
+    ] {
+        open(&app, &user, path)
+            .await
+            .assert_ok()
+            .assert_inertia()
+            .equals("add", add);
+    }
+    Ok(())
+}

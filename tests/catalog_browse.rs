@@ -284,10 +284,10 @@ async fn story_2_11_a_page_past_the_end_keeps_everything_asked(app: Application)
         whiskey(&format!("Windmill {number}"), &[Style::StraightRye], "101").await?;
     }
 
-    app.get("/catalog?q=windmill&rate=true&kind=rye&proof=100&sort=proof&page=9")
+    app.get("/catalog?q=windmill&rate=true&add=owned&kind=rye&proof=100&sort=proof&page=9")
         .acting_as(&user)
         .await
-        .assert_redirect_to("/catalog?q=windmill&rate=true&kind=rye&proof=100&sort=proof&page=2");
+        .assert_redirect_to("/catalog?q=windmill&rate=true&add=owned&kind=rye&proof=100&sort=proof&page=2");
     app.get("/catalog?kind=rye&page=2")
         .acting_as(&user)
         .await

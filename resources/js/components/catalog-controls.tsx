@@ -15,12 +15,13 @@ import {
     onShelfNames,
     priceNames,
     proofNames,
+    proofRanges,
     sortNames,
     type Asked,
     type Filters,
     type Sort,
 } from '@/lib/catalog';
-import type { Availability, PriceRange, Style } from '@/types';
+import type { PriceRange } from '@/types';
 
 const show = (asked: Asked) => router.get(catalogAddress(asked), {}, { preserveState: true, preserveScroll: true });
 
@@ -76,7 +77,7 @@ function FiltersPanel({ asked, open }: { asked: Asked; open: boolean }) {
                 label="Style"
                 chosen={filters.style}
                 choices={offeredStyles}
-                describe={(style) => styleNames[style as Style]}
+                describe={(style) => styleNames[style]}
                 onChoose={onChoose}
             />
             <FilterSelect
@@ -84,7 +85,7 @@ function FiltersPanel({ asked, open }: { asked: Asked; open: boolean }) {
                 label="Rarity"
                 chosen={filters.rarity}
                 choices={availabilities}
-                describe={(rarity) => rarityWord(rarity as Availability)}
+                describe={(rarity) => rarityWord(rarity)}
                 onChoose={onChoose}
             />
             <FilterSelect
@@ -99,9 +100,8 @@ function FiltersPanel({ asked, open }: { asked: Asked; open: boolean }) {
                 name="proof"
                 label="Proof"
                 chosen={filters.proof}
-                // Not `Object.keys`: that puts the numbers first.
-                choices={['under_90', '90', '100', '110', '120']}
-                describe={(proof) => proofNames[proof as keyof typeof proofNames]}
+                choices={proofRanges}
+                describe={(proof) => proofNames[proof]}
                 onChoose={onChoose}
             />
             <FilterSelect

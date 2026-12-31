@@ -36,7 +36,7 @@ pub async fn save(mut product: Product, form: &EntryForm, approve: bool) -> lara
         problems.add(
             "releases",
             format!(
-                "Someone has “{label}” on their shelf now, so it can't be removed. Open this page again to get it back."
+                "Someone has “{label}” in their stash now, so it can't be removed. Open this page again to get it back."
             ),
         );
     }

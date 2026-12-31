@@ -1,22 +1,23 @@
 import { Link } from '@inertiajs/react';
-import type { Ref } from 'react';
+import { useState, type ReactNode, type RefObject } from 'react';
 
 import { Button } from '@/components/ui/button';
-import { rateAddress } from '@/lib/shelf';
+import { addAddress, findAddress, rateAddress } from '@/lib/shelf';
 
-interface AddedPanelProps {
-    ref: Ref<HTMLDivElement>;
-    message: Ref<HTMLParagraphElement>;
-    /** The bourbon's id, and what was added. */
-    added: { product: number; message: string };
+interface PanelProps {
+    ref: RefObject<HTMLDivElement | null>;
+    message: RefObject<HTMLParagraphElement | null>;
+    text: string;
+    children: ReactNode;
+    'data-testid': string;
 }
 
-/** After adding bottles: that it worked, and where to go next. Filled, not outlined: an outline looks like a search box. */
-export function AddedPanel({ ref, message, added }: AddedPanelProps) {
+/** That it worked, and what's next. Filled, not outlined: an outline looks like a search box. */
+function Panel({ ref, message, text, children, 'data-testid': testId }: PanelProps) {
     return (
         <div
             ref={ref}
-            data-testid="added"
+            data-testid={testId}
             className="mx-auto mb-4 max-w-[720px] scroll-my-4 rounded-lg bg-slot p-4 lg:max-w-4xl"
         >
             <div className="flex items-center gap-3">
@@ -38,20 +39,70 @@ export function AddedPanel({ ref, message, added }: AddedPanelProps) {
                     data-testid="status"
                     className="min-w-0 text-lg font-medium wrap-anywhere outline-none"
                 >
-                    {added.message}
+                    {text}
                 </p>
             </div>
+            {children}
+        </div>
+    );
+}
+
+interface AddedPanelProps extends Pick<PanelProps, 'ref' | 'message'> {
+    /** The bourbon's id, and what was added. */
+    added: { product: number; message: string };
+}
+
+/** After adding bottles. */
+export function AddedPanel({ added, ...panel }: AddedPanelProps) {
+    return (
+        <Panel {...panel} text={added.message} data-testid="added">
             <div className="mt-4 flex flex-wrap gap-2">
                 <Button asChild size="touch">
                     <Link href="/shelf">View my stash</Link>
                 </Button>
                 <Button asChild variant="outline" size="touch">
-                    <Link href="/catalog">Add another whiskey</Link>
+                    <Link href={findAddress('owned')}>Add another whiskey</Link>
                 </Button>
                 <Button asChild variant="outline" size="touch">
                     <Link href={rateAddress(added.product)}>Rate a pour</Link>
                 </Button>
             </div>
-        </div>
+        </Panel>
+    );
+}
+
+interface SentPanelProps extends Pick<PanelProps, 'ref' | 'message' | 'text'> {
+    /** The whiskey's id. */
+    sent: number;
+}
+
+/** After sending a missing whiskey for review. It isn't in their stash yet, and that's easily missed. */
+export function SentPanel({ sent, ...panel }: SentPanelProps) {
+    const [asks, setAsks] = useState(true);
+
+    return (
+        <Panel {...panel} data-testid="sent">
+            {asks && (
+                <>
+                    <p className="mt-3">Do you have a bottle of it? You can add it to your stash now.</p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                        <Button asChild size="touch">
+                            <Link href={addAddress(sent, 'owned')}>Yes, add my bottle</Link>
+                        </Button>
+                        <Button
+                            type="button"
+                            variant="outline"
+                            size="touch"
+                            onClick={() => {
+                                setAsks(false);
+                                panel.message.current?.focus();
+                            }}
+                        >
+                            Not now
+                        </Button>
+                    </div>
+                </>
+            )}
+        </Panel>
     );
 }

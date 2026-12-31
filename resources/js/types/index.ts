@@ -90,6 +90,8 @@ declare module '@inertiajs/core' {
             stays?: boolean;
             /** Bottles were just added (components/added-panel.tsx). */
             added?: { product: number; message: string };
+            /** The id of a whiskey that was just sent for review (components/added-panel.tsx). */
+            sent?: number;
             /** The id of a bourbon to rate next. */
             rate?: number;
             /** What an unfinished suggestion looks like (pages/Suggestions/Create.tsx). */

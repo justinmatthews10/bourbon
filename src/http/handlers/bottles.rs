@@ -211,7 +211,7 @@ pub async fn destroy(
         Some(ShelfState::Owned) => "The bottle is removed.".to_owned(),
         Some(ShelfState::Tasted) => format!("The bottle is removed. {name} is under Tasted."),
         Some(ShelfState::Wishlist) => format!("The bottle is removed. {name} is on your wishlist."),
-        None => format!("The bottle is removed, and {name} is off your shelf."),
+        None => format!("The bottle is removed, and {name} is out of your stash."),
     };
     Ok(redirect!(catalog::show, removed.product_id).with("status", status))
 }

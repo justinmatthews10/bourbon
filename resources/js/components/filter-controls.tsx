@@ -30,16 +30,16 @@ export function FiltersToggle({ active, open, onOpen }: FiltersToggleProps) {
     );
 }
 
-interface FilterSelectProps<Name extends string> {
+interface FilterSelectProps<Name extends string, Choice extends string> {
     name: Name;
     label: string;
-    chosen: string | null;
-    choices: string[];
-    describe: (choice: string) => string;
+    chosen: Choice | null;
+    choices: Choice[];
+    describe: (choice: Choice) => string;
     onChoose: (name: Name, choice: string | null) => void;
 }
 
-export function FilterSelect<Name extends string>(props: FilterSelectProps<Name>) {
+export function FilterSelect<Name extends string, Choice extends string>(props: FilterSelectProps<Name, Choice>) {
     const { name, label, chosen, choices, describe, onChoose } = props;
     // A bookmark can ask for something that isn't offered any more. The list then still says so.
     const all = chosen && !choices.includes(chosen) ? [...choices, chosen] : choices;

@@ -65,9 +65,10 @@ export default function Privacy({ contact }: { contact: string | null }) {
 
             <Section title="Cookies">
                 <p>
-                    We use cookies only to keep you logged in and to protect forms from misuse. If you tick “Keep me
-                    logged in”, that cookie lasts up to 400 days. Your browser also remembers small things for us, such
-                    as whether you like your stash as a list or a grid. There are no ads and no tracking.
+                    We use cookies only to keep you logged in, to protect forms from misuse, and to know your time zone,
+                    so “Today” in your friends' news is your today. If you tick “Keep me logged in”, that cookie lasts
+                    up to 400 days. Your browser also remembers small things for us, such as whether you like your stash
+                    as a list or a grid. There are no ads and no tracking.
                 </p>
             </Section>
 

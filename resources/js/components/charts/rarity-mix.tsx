@@ -25,7 +25,7 @@ export function RarityMixChart({ rarities: { chart, not_counted: notCounted } }:
             table={{ head: ['Rarity', 'Bottles'], rows: bars.map(({ name, bottles }) => [name, String(bottles)]) }}
         >
             <RankedBars
-                name="Bottles on your shelf by rarity"
+                name="Bottles in your stash by rarity"
                 bars={bars.map(({ availability, name, bottles }) => ({
                     name,
                     detail: <Pips availability={availability} />,

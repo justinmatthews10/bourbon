@@ -6,7 +6,7 @@ use laravel::prelude::*;
 use serde::{Deserialize, Serialize};
 
 use crate::catalog::search_text;
-use crate::models::{Availability, PriceRange, Product, Style, User};
+use crate::models::{Availability, PriceRange, Product, ShelfState, Style, User};
 
 /// What a whiskey is, whatever else its label says. Each one is of one kind.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Enum)]
@@ -121,6 +121,8 @@ pub struct Asked {
     #[default]
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub rate: bool,
+    /// To add one as this, from the stash.
+    pub add: Option<ShelfState>,
     kind: Option<Kind>,
     style: Option<Style>,
     rarity: Option<Availability>,

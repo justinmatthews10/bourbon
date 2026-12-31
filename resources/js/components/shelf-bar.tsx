@@ -19,9 +19,9 @@ function TakeOff({ product, state, hasHistory }: { product: Bourbon; state: Shel
         <ConfirmRemove
             action={`/catalog/${product.id}/shelf`}
             shown={{ shown: state }}
-            label={wanted ? 'Take off wishlist' : 'Take off shelf'}
-            title={`Take ${product.name} off your ${wanted ? 'wishlist' : 'shelf'}?`}
-            confirmLabel="Take it off"
+            label={wanted ? 'Take off wishlist' : 'Take out of stash'}
+            title={`Take ${product.name} ${wanted ? 'off your wishlist' : 'out of your stash'}?`}
+            confirmLabel={wanted ? 'Take it off' : 'Take it out'}
             data-testid="take-off"
         >
             {hasHistory
@@ -37,19 +37,19 @@ interface ShelfBarProps {
     onRate: () => void;
 }
 
-/** Whether it's on the person's shelf, and what they can do about it. */
+/** Whether it's in the person's stash, and what they can do about it. */
 export function ShelfBar({ product, mine, onRate }: ShelfBarProps) {
     const { state, has_history: hasHistory } = mine;
-    // Right after adding one, it would look as if that still had to be done.
-    const { added } = usePage().flash;
+    // Right after adding one, it would look as if that still had to be done. After a suggestion, the panel asks.
+    const { added, sent } = usePage().flash;
 
     return (
-        <section aria-label="Your shelf" data-testid="shelf-bar" className="rounded-lg border-2 bg-panel p-4">
+        <section aria-label="Your stash" data-testid="shelf-bar" className="rounded-lg border-2 bg-panel p-4">
             <p data-testid="shelf-state" className="font-medium">
-                {state ? describeShelf(state, mine) : 'Not on your shelf'}
+                {state ? describeShelf(state, mine) : 'Not in your stash'}
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
-                <Button asChild variant={added ? 'outline' : 'default'} size="touch">
+                <Button asChild variant={added || sent ? 'outline' : 'default'} size="touch">
                     <Link href={addAddress(product.id, 'owned')}>
                         {state === 'wishlist' ? 'Found it' : 'Add bottle'}
                     </Link>

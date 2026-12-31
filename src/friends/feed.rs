@@ -7,8 +7,9 @@ use std::collections::{HashMap, HashSet};
 
 use laravel::db::{self, Raw};
 use laravel::prelude::*;
-use laravel::time::civil::Date;
-use laravel::time::{ToSpan, today};
+use laravel::time::civil::{Date, Time};
+use laravel::time::tz::TimeZone;
+use laravel::time::{Timestamp, ToSpan};
 use serde::{Deserialize, Serialize};
 
 use super::compare::{self, Mark};
@@ -45,7 +46,7 @@ pub struct Line {
     /// The same line keeps the same one, so the page can tell them apart.
     key: String,
     friend: Friend,
-    /// The day it was entered, in UTC.
+    /// The day it was entered, where the person looking is.
     day: Date,
     kind: Kind,
     /// By name. One, or for `Added` and `Wished` everything of that day.
@@ -82,19 +83,19 @@ struct Row {
 }
 
 /// The newest few, for the Friends page.
-pub async fn latest(viewer: &User, friends: &[Friend]) -> laravel::Result<Vec<Line>> {
-    Ok(pages_of(LATEST, viewer, friends, 1).await?.lines)
+pub async fn latest(viewer: &User, friends: &[Friend], zone: &TimeZone) -> laravel::Result<Vec<Line>> {
+    Ok(pages_of(LATEST, viewer, friends, 1, zone).await?.lines)
 }
 
 /// A page past the end shows the last one.
-pub async fn page(viewer: &User, friends: &[Friend], page: u64) -> laravel::Result<Feed> {
-    pages_of(LINES_PER_PAGE, viewer, friends, page).await
+pub async fn page(viewer: &User, friends: &[Friend], page: u64, zone: &TimeZone) -> laravel::Result<Feed> {
+    pages_of(LINES_PER_PAGE, viewer, friends, page, zone).await
 }
 
-async fn pages_of(size: i64, viewer: &User, friends: &[Friend], page: u64) -> laravel::Result<Feed> {
+async fn pages_of(size: i64, viewer: &User, friends: &[Friend], page: u64, zone: &TimeZone) -> laravel::Result<Feed> {
     // The database can't hold a higher number.
     let asked = i64::try_from(page).unwrap_or(i64::MAX).max(1);
-    let placed = db::table(db::sub(lines(friends)?, "lines")).select([
+    let placed = db::table(db::sub(lines(friends, zone)?, "lines")).select([
         // No two lines have all of these the same, so the order never changes between two pages.
         db::raw!("*, row_number() over (order by latest desc, kind, user_id, alone desc) as place"),
         db::raw!("concat_ws('-', kind, user_id, day, alone) as key"),
@@ -117,8 +118,8 @@ async fn pages_of(size: i64, viewer: &User, friends: &[Friend], page: u64) -> la
 
 /// First everything about the same whiskey, friend and day is put together: found beats added, and added beats rated. A
 /// wish stays apart. Then what's still added is one line for each friend and day, and so are the wishes.
-fn lines(friends: &[Friend]) -> laravel::Result<db::Builder> {
-    let whiskeys = db::table(news(friends)?)
+fn lines(friends: &[Friend], zone: &TimeZone) -> laravel::Result<db::Builder> {
+    let whiskeys = db::table(news(friends, zone)?)
         .select([
             db::raw!("user_id, day, product_id, name_key, max(created_at) as latest"),
             db::raw!(
@@ -199,8 +200,13 @@ async fn with_whiskeys(viewer: &User, friends: &[Friend], rows: Vec<Row>) -> lar
 /// says what counts as news, so the dot can't be about something the feed doesn't show.
 ///
 /// The first day is there in full, so its lines don't change in the course of today.
-fn news(friends: &[Friend]) -> laravel::Result<Raw> {
-    let first_day = today().checked_sub(DAYS.days())?;
+fn news(friends: &[Friend], zone: &TimeZone) -> laravel::Result<Raw> {
+    let first_day = laravel::now()
+        .with_time_zone(zone.clone())
+        .date()
+        .checked_sub(DAYS.days())?;
+    let starts = day_starts(first_day, zone)?;
+    let from = starts[0];
     // Nobody has id 0. Without it a list could be empty, which the database doesn't take.
     let sharing = |shares: fn(&Friend) -> bool| -> Vec<u64> {
         let ids = friends.iter().filter(|friend| shares(friend)).map(Friend::id);
@@ -211,7 +217,9 @@ fn news(friends: &[Friend]) -> laravel::Result<Raw> {
 
     Ok(db::raw!(
         "(
-            select items.*, (items.created_at at time zone 'UTC')::date as day, products.name_key
+            select items.*,
+                {first_day}::date + width_bucket(items.created_at, array[{...starts}]::timestamptz[]) - 1 as day,
+                products.name_key
             from (
                 select 'rated' as kind, tastings.id as rating_id, tastings.user_id, tastings.product_id,
                     tastings.created_at, tastings.stars, tastings.tasted_on
@@ -239,20 +247,28 @@ fn news(friends: &[Friend]) -> laravel::Result<Raw> {
                 where user_id in ({...wishlist}) and state = 'wishlist'
             ) as items
             join products on products.id = items.product_id and products.status = 'approved'
-            where items.created_at >= {first_day}::date::timestamp at time zone 'UTC'
+            where items.created_at >= {from}
         ) as news"
     ))
 }
 
+/// When each day of the news begins there, up to today. Not left to the database, which can lack a zone the browser
+/// knows.
+fn day_starts(first_day: Date, zone: &TimeZone) -> laravel::Result<Vec<Timestamp>> {
+    (0..=DAYS)
+        .map(|day| Ok(zone.to_timestamp(first_day.checked_add(day.days())?.to_datetime(Time::midnight()))?))
+        .collect()
+}
+
 /// Whether there's something newer than when the person last opened Friends. For the dot in the navigation, so it runs on
 /// every page, after the page's own work: ask the database when that was, because `user` can be from before it.
-pub async fn any_new(user: &User) -> laravel::Result<bool> {
+pub async fn any_new(user: &User, zone: &TimeZone) -> laravel::Result<bool> {
     let friends = friends(user).await?;
     if friends.is_empty() {
         return Ok(false);
     }
     let user_id = user.id;
-    db::table(news(&friends)?)
+    db::table(news(&friends, zone)?)
         .filter(db::raw!(
             "created_at > coalesce((select friends_seen_at from users where id = {user_id}), '-infinity')"
         ))

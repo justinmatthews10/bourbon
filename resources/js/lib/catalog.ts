@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { rarityWord } from '@/components/rarity';
 import { styleNames } from '@/lib/bourbon';
 import type { Availability, PriceRange, Style } from '@/types';
+import type { ShelfState } from '@/types/shelf';
 
 export const kindNames = {
     bourbon: 'Bourbon',
@@ -45,6 +46,10 @@ export const proofNames = {
     '120': '120 proof and up',
 };
 
+/** In order. `Object.keys` puts the numbers first. */
+export const proofRanges: (keyof typeof proofNames)[] = ['under_90', '90', '100', '110', '120'];
+
+/** Everything in the stash counts, on any of its tabs. */
 export const onShelfNames = { no: 'Not in my stash', yes: 'In my stash' };
 
 /** `null` means any. */
@@ -61,10 +66,10 @@ export const NO_FILTERS: Filters = { kind: null, style: null, rarity: null, pric
 
 export const sortNames = {
     name: 'Name A–Z',
-    rarity: 'Rarity',
-    proof: 'Proof',
-    age: 'Age',
-    price: 'Price',
+    rarity: 'Rarity, rarest first',
+    proof: 'Proof, highest first',
+    age: 'Age, oldest first',
+    price: 'Price, lowest first',
 };
 
 export type Sort = keyof typeof sortNames;
@@ -74,6 +79,8 @@ export interface Asked {
     q: string;
     /** The person came to rate one, not to add one. */
     rate: boolean;
+    /** What they came from their stash to add. */
+    add: ShelfState | null;
     filters: Filters;
     /** `null` is the best match first in a search, and by name without one. */
     sort: Sort | null;
@@ -81,10 +88,11 @@ export interface Asked {
 
 export const PATH = '/catalog';
 
-export function catalogAddress({ q, rate, filters, sort }: Asked, page = 1) {
+export function catalogAddress({ q, rate, add, filters, sort }: Asked, page = 1) {
     const query = new URLSearchParams({
         ...(q && { q }),
         ...(rate && { rate: 'true' }),
+        ...(add && { add }),
         ...Object.fromEntries(Object.entries(filters).filter(([, value]) => value)),
         ...(sort && { sort }),
         ...(page > 1 && { page: String(page) }),
@@ -100,17 +108,21 @@ function askedIn({ searchParams }: URL): Asked {
     return {
         q: searchParams.get('q') ?? '',
         rate: searchParams.has('rate'),
+        add: searchParams.get('add') as ShelfState | null,
         filters: Object.fromEntries(filters) as unknown as Filters,
         sort: searchParams.get('sort') as Sort | null,
     };
 }
 
+/** Without a letter or digit it's no search, as in src/catalog/search_text.rs. */
+const isSearch = (q: string) => /[\p{Alphabetic}\p{N}]/u.test(q);
+
 /** A new search starts with the best match, whatever the order was before it. */
-export const searchedFor = (asked: Asked, q: string): Asked => ({
-    ...asked,
-    q,
-    sort: asked.q || !q ? asked.sort : null,
-});
+export function searchedFor(asked: Asked, typed: string): Asked {
+    const q = isSearch(typed) ? typed : '';
+
+    return { ...asked, q, sort: asked.q || !q ? asked.sort : null };
+}
 
 export const countFilters = (filters: Filters) => Object.values(filters).filter(Boolean).length;
 
@@ -151,9 +163,13 @@ export function useWanted(shown: Asked, typed: string) {
         return () => stopListening.forEach((stop) => stop());
     }, []);
 
+    const loaded = loading?.asked ?? shown;
+
     return {
+        /** What was asked for last, without what's only in the search box. */
+        loaded,
         /** The search box is ahead of any request. */
-        wanted: searchedFor(loading?.asked ?? shown, typed.trim()),
+        wanted: searchedFor(loaded, typed.trim()),
         /** Whether Back should get a step for a choice that hasn't been answered yet. */
         addsStep: !!loading && !loading.replace,
     };

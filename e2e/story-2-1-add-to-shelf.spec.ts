@@ -78,7 +78,7 @@ test('stories 2.2 and 2.3: a release, a price and three at once', async ({ page 
 test('story 2.4: from the wishlist to found it, and to tasted by hand', async ({ page }) => {
     await signUpNew(page);
     await openBourbon(page, PLAIN);
-    await expect(shelfState(page)).toHaveText('Not on your shelf');
+    await expect(shelfState(page)).toHaveText('Not in your stash');
     await page.getByRole('button', { name: 'Mark as tasted' }).click();
     await expect(shelfState(page)).toHaveText('Tasted');
     await page.getByRole('button', { name: 'Add to wishlist' }).click();

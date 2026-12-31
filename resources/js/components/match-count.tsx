@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils';
 
 function describe({ q, filters }: Asked, total: number, theirs: boolean) {
     const matches = total === 0 ? 'Nothing' : total === 1 ? '1 whiskey' : `${total} whiskeys`;
-    const where = total === 0 ? (q ? ` on ${theirs ? 'their' : 'your'} shelf` : ' here') : '';
+    const where = total === 0 ? (q ? ` in ${theirs ? 'their' : 'your'} stash` : ' here') : '';
     const what = [
         q && ` "${q}"${!theirs && meansFinished(q) && total > 0 ? ', finished bottles included' : ''}`,
         countFilters(filters) > 0 && `: ${describeFilters(filters)}`,

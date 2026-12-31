@@ -269,7 +269,7 @@ async fn story_2_8_change_a_bottle_on_its_page(app: Application) -> laravel::Res
 #[laravel::test]
 async fn story_2_8_removing_says_where_the_bourbon_is_now(app: Application) -> laravel::Result<()> {
     for (before, message) in [
-        (None, "The bottle is removed, and Zinc Heron is off your shelf."),
+        (None, "The bottle is removed, and Zinc Heron is out of your stash."),
         (Some(Wishlist), "The bottle is removed. Zinc Heron is on your wishlist."),
         (Some(Tasted), "The bottle is removed. Zinc Heron is under Tasted."),
         (Some(Owned), "The bottle is removed."),
@@ -324,7 +324,7 @@ async fn story_2_8_take_it_off_from_its_page(app: Application) -> laravel::Resul
     };
     take_off(&product, "owned").await.assert_session_has(
         "status",
-        "Zinc Heron still has bottles or tastings. Remove those first, then you can take it off your shelf.",
+        "Zinc Heron still has bottles or tastings. Remove those first, then you can take it out of your stash.",
     );
 
     let wanted = create!(Product::factory().approved() { name: "Tin Lark" }).await?;

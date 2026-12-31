@@ -83,7 +83,7 @@ export function ReleaseFields({ releases, errors, clearErrors }: ReleaseFieldsPr
                         />
                         {release?.in_use ? (
                             <p data-testid="release-in-use" className="text-sm text-muted-foreground">
-                                This release is on someone's shelf, so it can't be removed.
+                                This release is in someone's stash, so it can't be removed.
                             </p>
                         ) : (
                             <Button

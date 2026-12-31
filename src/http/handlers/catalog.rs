@@ -171,6 +171,7 @@ pub async fn index(user: Authenticated<User>, Query(asked): Query<Asked>) -> lar
         props! {
             q => &asked.q,
             rate => asked.rate,
+            add => asked.add,
             filters => asked.filters(),
             sort => asked.sort,
             products,

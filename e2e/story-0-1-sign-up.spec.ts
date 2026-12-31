@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-import { birthDate, collectConsoleErrors, expectAccessible, newAccount, signUp } from './support';
+import { birthDate, collectConsoleErrors, expectAccessible, logOut, newAccount, signUp } from './support';
 
 test('story 0.1: sign up, log out, log in', async ({ page }) => {
     const account = newAccount();
@@ -10,7 +10,7 @@ test('story 0.1: sign up, log out, log in', async ({ page }) => {
     await expect(page.getByTestId('shelf-empty')).toBeVisible();
     await expect(page.getByTestId('user-name')).toHaveText(account.name);
 
-    await page.getByTestId('logout').click();
+    await logOut(page);
     await expect(page.getByTestId('welcome')).toBeVisible();
 
     await page.goto('/shelf');

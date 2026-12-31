@@ -129,6 +129,7 @@ Each item has a named test (see `harness.md`):
 - Passwords: ≥12 characters, breached-password check (HIBP k-anonymity range API), no composition rules.
 - Login: generic errors, rate limited per account and IP.
 - Sessions: `Secure`/`HttpOnly`/`SameSite=Lax` cookies, new session ID on login, logout invalidates. **Sessions must use the database or cookie driver, never files** (Cloud Run restarts).
+- `time_zone` is the one cookie that isn't encrypted: the browser sets it (`lib/time-zone.ts`), so friends' news goes by the person's own days. Anything unknown in it counts as UTC (`src/http/time_zone.rs`).
 - CSRF on web routes (built in). Security headers middleware: CSP, `X-Content-Type-Options: nosniff`, `Referrer-Policy`.
 - Password reset: single-use, ≤1 hour, same response for unknown emails. The framework keeps a hash of each link in the cache table, so clearing the cache cancels open links. Mail via Resend.
 - Every user-owned record is looked up **scoped to the current user** (another user's ID → 404). Admin routes return 403 for non-admins.

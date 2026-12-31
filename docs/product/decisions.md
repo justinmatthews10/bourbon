@@ -94,7 +94,7 @@ Each record: the decision, why, and what it rules out. Date: 2026-12-12.
 - **It's an estimate, and looks like one:** always "About", to the dollar under $100 and to $10 from there on. Halves go up, and only the sum is rounded.
 - **Store prices** are for a 750 ml bottle. They come from a list based on Iowa Liquor Products (State of Iowa, CC BY 4.0), loaded by `catalog:prices`, or from an admin. What an admin set stays when a list is loaded. The page credits the State of Iowa and says how old the oldest price is.
 - **Your own value** is for one bottle and only for you: no friend, stranger or admin page shows it. It stays when the bottle is opened or finished, and is in your export.
-- **Paid for what's on your shelf:** the sum of `price` over bottles that are Sealed or Open. Open bottles count at full price, because fill level isn't tracked (B).
+- **Paid for what's in your stash:** the sum of `price` over bottles that are Sealed or Open. Open bottles count at full price, because fill level isn't tracked (B).
 - **Last paid** (story 7.8): the `price` of the newest purchase that has one, Finished bottles included. Bottles without a purchase date count as the oldest.
 - **Cost per pour:** `price ÷ (size_ml ÷ 44.36)`. A pour is 1.5 US fl oz (44.36 ml), the US standard drink, so a 750 ml bottle holds about 16.9 pours. This needs the bottle's size, so `bottles.size_ml` is added (375 / 700 / 750 / 1000 / 1750, default 750, so adding a bottle takes no extra tap).
 - **Missing data is never zero:** a bottle with no price is left out and counted in a "not counted: N bottles" note under the figure. A $0 price is allowed only if you type 0 (a gift).
@@ -142,6 +142,8 @@ Each record: the decision, why, and what it rules out. Date: 2026-12-12.
 ## O. Sorting and filtering the catalog (2026-12-31)
 **Decided by the user**, with the plan for story 2.11.
 - **Type is apart from style.** Most bourbons have the style "straight bourbon" and few plain "bourbon", so one list of styles would hide most bourbons from whoever picks Bourbon. A bourbon is what has no other whiskey's style.
+- **"In my stash" is everything on the Stash page:** owned, tasted and the wishlist (`design.md`, section 6).
+- **A suggestion without a style has no type** until an admin gives it one.
 - **Not kept in the profile,** unlike the order of the stash. Opening Catalog starts afresh, so an old filter never hides a bottle someone looks for in a store.
 - **An order can be chosen in a search too,** unlike in the stash. A new search still starts with the best match.
 - **By price range, not store price.** Only admins see the store price of a whiskey in the catalog, and an order by it would tell.

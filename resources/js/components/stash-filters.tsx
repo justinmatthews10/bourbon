@@ -1,5 +1,4 @@
 import { Link, router } from '@inertiajs/react';
-import * as React from 'react';
 
 import { FiltersToggle, FilterSelect } from '@/components/filter-controls';
 import { styleNames } from '@/lib/bourbon';
@@ -109,7 +108,7 @@ export function FiltersPanel({ asked, choices, whose = MINE, states = shelfState
             {q && states.length > 1 && (
                 <FilterSelect
                     name="state"
-                    label={`On ${whose.theirs ? 'their' : 'my'} shelf as`}
+                    label={`In ${whose.theirs ? 'their' : 'my'} stash as`}
                     chosen={filters.state}
                     choices={states}
                     describe={(state) => stateNames[state as keyof typeof stateNames]}
@@ -149,30 +148,5 @@ export function FiltersPanel({ asked, choices, whose = MINE, states = shelfState
                 onChoose={choose}
             />
         </div>
-    );
-}
-
-interface StashFiltersProps {
-    asked: Asked;
-    choices: Choices;
-    /** What goes beside the Filters button. */
-    children?: React.ReactNode;
-    /** What the filters leave. Above what they open, so a choice there shows it on a small screen too. */
-    count: React.ReactNode;
-}
-
-/** The Filters button, and what it opens, in the person's own stash. */
-export function StashFilters({ asked, choices, children, count }: StashFiltersProps) {
-    const [open, setOpen] = React.useState(false);
-
-    return (
-        <>
-            <div className="mt-4 flex flex-wrap items-center gap-2">
-                <FiltersButton asked={asked} open={open} onOpen={setOpen} />
-                {children}
-            </div>
-            {count}
-            <FiltersPanel asked={asked} choices={choices} open={open} />
-        </>
     );
 }
