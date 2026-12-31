@@ -77,7 +77,7 @@ Store and barrel picks inherit the product's rarity unless the admin sets the re
 
 ## 4. Look
 
-**Mood:** parchment and oak by day, a candle-lit cellar by night. Light mode is designed first, because the main job happens in bright stores. Dark mode follows the phone's setting and can be toggled.
+**Mood:** parchment and oak by day, a candle-lit cellar by night. Light mode is designed first, because the main job happens in bright stores. Dark mode follows the phone's setting, unless someone chooses light or dark on their profile page (story 0.5).
 
 **Fonts** (free Google Fonts, two families only, so pages load fast):
 - **Cinzel** (400/500) for item names, page titles and achievement names: it gives a carved, Roman-inscription fantasy feel with no ties to any game's typeface. It's capitals only, so it's used only for short text at 16px and up.

@@ -3,6 +3,7 @@ import { Form, Link, usePage } from '@inertiajs/react';
 import { AccountForm } from '@/components/account-form';
 import { Field } from '@/components/field';
 import { LegalLinks } from '@/components/legal-links';
+import { ThemeSwitch } from '@/components/theme-switch';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { AppLayout } from '@/layouts/app-layout';
@@ -130,6 +131,7 @@ export default function ProfileShow({ logs_in_with: loginMethods, phone_logins: 
                         </dd>
                     </div>
                 </dl>
+                <ThemeSwitch />
                 <section aria-labelledby="friends" className="mt-10">
                     <h2 id="friends" className="text-lg font-medium">
                         Friends
