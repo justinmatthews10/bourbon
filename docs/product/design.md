@@ -36,7 +36,7 @@ The genre influences are classic fantasy MMOs: item rarity tiers, tooltip line o
 | Friends: feed, requests, list, search (8.2, 8.3, 8.5) | Light | News and answers have to be quick to read |
 | A friend's stash (8.4) | As your own stash | The same grid, list and search, without buttons that change it |
 | Username and what friends see (8.1) | Plain | Principle 6: privacy |
-| Stats page (7.x) | Light | Gold-trimmed header; charts follow the dataviz rules, and rarity colors are never used for chart series |
+| Stats page (7.x) | Light | Gold-trimmed header; charts follow the dataviz rules, and rarity colors are never used for chart series. Its two lists show whiskeys as the stash list does |
 | Sign up, log in, age gate, reset (0.1–0.4) | Plain | Principle 6 |
 | Profile, export, delete account (0.3, 6.1) | Plain | Principle 6 |
 | Errors and validation messages | Plain | Principle 6 |
@@ -114,7 +114,12 @@ Store and barrel picks inherit the product's rarity unless the admin sets the re
 
 Inside the tooltip, rarity always uses the dark-mode values, because the tooltip background is dark in both modes.
 
-**The drawn bottle** has its own `--bottle-*` colors in `resources/css/app.css`, the same in light and dark. The cap and label
+**The drawn bottle** (story 2.10) is put together from shared parts: a shape, a stopper, a label and their colors. One line for each
+brand in `resources/js/lib/bottles/` says which, and below it what differs on the bottles that don't look like the rest. To draw a new brand,
+add its line. The brands' colors are written there, not as tokens, and are the same in light and dark. Only the thin edge around a
+bottle differs, so a black cap shows on a dark slot. Small bottles have bars where a large one has words.
+
+**A brand without a line** gets the plain bottle, with its own `--bottle-*` colors in `resources/css/app.css`. The cap and label
 bands show the style. With several styles, the first of these wins: bottled-in-bond, wheated, high-rye (and rye whiskey), cask strength, single
 barrel, small batch, straight, bourbon. The styles are always written out on the bourbon page, so the color is only decoration.
 
@@ -139,7 +144,7 @@ The stash opens as a list. The Grid/List switch beside Sort is remembered on tha
 Desktop-only extras, all optional, since every action also works by click and touch:
 - Hover previews follow WCAG 2.2 SC 1.4.13: they appear on focus too, stay while hovered, and close with Esc.
 - Keyboard: arrow keys move between slots, Enter opens a bottle, Esc closes it.
-- The Stats page shows its charts two per row.
+- The Stats page shows its lists and charts two per row.
 
 Built with Tailwind's `sm` / `lg` breakpoints (640 / 1024). The `ux-reviewer` takes screenshots at 375px and 1280px (already in its brief).
 

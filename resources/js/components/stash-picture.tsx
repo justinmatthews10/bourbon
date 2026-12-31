@@ -2,9 +2,10 @@ import { BottleImage } from '@/components/bottle-image';
 import { usePhotoLoading } from '@/lib/photo-loading';
 import type { StashBourbon } from '@/lib/stash';
 import { cn } from '@/lib/utils';
+import type { Product } from '@/types';
 
 interface StashPictureProps {
-    bourbon: StashBourbon;
+    bourbon: Product & Pick<StashBourbon, 'my_photo_url'>;
     /** Give it a size. */
     className: string;
 }

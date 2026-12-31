@@ -15,13 +15,19 @@ export async function openDemoStats(page: Page) {
 /** The names of the parts of the page, in order. Each is a `data-testid`. */
 export const parts = [
     'summary',
-    'spending',
+    'buy-again',
+    'not-tried',
+    'distilleries',
+    'style-mix',
+    'best-styles',
+    'rarity-mix',
     'price-and-rating',
     'flavors',
-    'bottle-life',
     'proof',
-    'style-mix',
 ] as const;
+
+/** Those with marks. The others are in words. */
+export const charts = parts.slice(3);
 
 export const part = (page: Page, name: (typeof parts)[number]) => page.getByTestId(name);
 
@@ -35,7 +41,7 @@ export async function tableRows(card: Locator) {
         .evaluateAll((rows) => rows.map((row) => [...row.children].map((cell) => (cell as HTMLElement).innerText)));
 }
 
-/** What a screen reader says for each mark: "March 2026: $120, 2 bottles". */
+/** What a screen reader says for each mark: "Wheated: 4 bottles". */
 export const markNames = (card: Locator) =>
     card.getByRole('option').evaluateAll((marks) => marks.map((mark) => mark.getAttribute('aria-label')));
 

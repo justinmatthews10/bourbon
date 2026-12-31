@@ -1,21 +1,72 @@
 {
     "today": "2026-06-15",
     "products": [
-        { "key": "A", "name": "Amber Finch", "proof": "90", "styles": ["bourbon", "small_batch"] },
-        { "key": "B", "name": "Brass Kettledrum", "proof": "100", "styles": ["bourbon", "bottled_in_bond", "wheated"] },
+        {
+            "key": "A",
+            "name": "Amber Finch",
+            "distillery": "Quill Hollow",
+            "availability": "wide",
+            "proof": "90",
+            "styles": ["bourbon", "small_batch"]
+        },
+        {
+            "key": "B",
+            "name": "Brass Kettledrum",
+            "distillery": "Quill Hollow",
+            "availability": "limited",
+            "proof": "100",
+            "styles": ["bourbon", "bottled_in_bond", "wheated"]
+        },
         {
             "key": "C",
             "name": "Cedar Wren",
+            "distillery": "Quill Hollow",
+            "availability": "everyday",
             "proof": "107",
             "styles": ["bourbon", "wheated"],
-            "releases": [{ "label": "Batch 2", "proof": "121.3" }]
+            "releases": [{ "label": "Batch 2", "proof": "121.3", "availability": "allocated" }]
         },
-        { "key": "D", "name": "Dusty Compass", "proof": "115", "styles": ["bourbon", "single_barrel"] },
-        { "key": "E", "name": "Ember Teacup", "proof": "125.4", "styles": ["bourbon", "cask_strength", "high_rye"] },
-        { "key": "F", "name": "Fallow Kite", "proof": "86", "styles": ["straight_rye"] },
-        { "key": "G", "name": "Gravel Moon", "proof": "99.5", "styles": [] },
-        { "key": "H", "name": "Hollow Thimble", "proof": "80", "styles": ["irish"] },
-        { "key": "I", "name": "Iron Marigold", "proof": "130", "styles": ["bourbon", "cask_strength"] }
+        {
+            "key": "D",
+            "name": "Dusty Compass",
+            "distillery": "Tern Rock",
+            "availability": "limited",
+            "proof": "115",
+            "styles": ["bourbon", "single_barrel"]
+        },
+        {
+            "key": "E",
+            "name": "Ember Teacup",
+            "distillery": "Tern Rock",
+            "availability": "allocated",
+            "proof": "125.4",
+            "styles": ["bourbon", "cask_strength", "high_rye"]
+        },
+        {
+            "key": "F",
+            "name": "Fallow Kite",
+            "distillery": "sourced (Kentucky)",
+            "availability": "everyday",
+            "proof": "86",
+            "styles": ["straight_rye"]
+        },
+        { "key": "G", "name": "Gravel Moon", "distillery": "sourced (MGP)", "proof": "99.5", "styles": [] },
+        {
+            "key": "H",
+            "name": "Hollow Thimble",
+            "distillery": "Lowmoor",
+            "availability": "wide",
+            "proof": "80",
+            "styles": ["irish"]
+        },
+        {
+            "key": "I",
+            "name": "Iron Marigold",
+            "distillery": "Cinder Vale",
+            "availability": "limited",
+            "proof": "130",
+            "styles": ["bourbon", "cask_strength"]
+        }
     ],
     "bottles": [
         { "n": 1, "product": "A", "status": "sealed", "price": "40", "bought": "2025-11-08" },

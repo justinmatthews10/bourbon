@@ -90,6 +90,11 @@ Seven jobs users hire the app for (numbers 4 and 5 are reserved for the parked m
   - AC: finishing a bottle keeps its letter, and removing the bottle takes it away. The export has it.
   - AC: in a friend's stash, only the letters of sealed and open bottles count.
 
+- **2.10 A bottle that looks like the real one**: each whiskey's drawing has its own shape, stopper, label and colors (`design.md`, "The drawn bottle").
+  - AC: every whiskey in the catalog's drafts has a look, the same in the grid, the lists, the search and its own page. Bottles that differ within a brand differ here too.
+  - AC: a brand nobody has drawn, such as one I just added, keeps the plain bottle in its style's color.
+  - AC: the name is in our own lettering, with no logo or label art, and the page says it's our drawing.
+
 **Later**: barcode scan, CSV import. A stopper without its bottle.
 
 ---
@@ -130,13 +135,13 @@ The distillery map (stories 4.1–4.4) and visit checklist (5.1–5.3) are parke
 ---
 
 ## Job 7: Know my collection
-*When I look at my collection, I want to see what I've spent, what I drink and what I love, so I buy smarter and enjoy what I have.*
+*When I look at my collection, I want to see what I paid, what I drink and what I love, so I buy smarter and enjoy what I have.*
 
-One page, **Analytics**, built only from data the app already has (rules in `decisions.md` J). Every chart is computed on the server from the current user's rows only, has a one-line text summary and a "Show as table" view, a hover tooltip per mark, and a minimum amount of data below which it shows the empty-state line instead. Single-series charts use one hue; "emphasis" means one accent mark with the rest in gray, also named in text. No pie, donut, radar or dual-axis charts. All dates use a frozen clock in tests.
+One page, **Analytics**, built only from data the app already has (rules in `decisions.md` J). The parts are in this order: 7.1, 7.8, 7.9, 7.10, 7.7, 7.12, 7.11, 7.3, 7.4, 7.6. Every chart is computed on the server from the current user's rows only, has a one-line text summary and a "Show as table" view, a hover tooltip per mark, and a minimum amount of data below which it shows the empty-state line instead. Single-series charts use one hue; "emphasis" means one accent mark with the rest in gray, also named in text. No pie, donut, radar or dual-axis charts. All dates use a frozen clock in tests.
 
 **Applies to every story in this job:**
 - AC: Given the fixed analytics fixture shelf (`tests/fixtures/analytics_shelf`), every figure, bar and point matches the expected values worked out by hand in `docs/tech/analytics-expected.md` **before** the code is written. Any difference fails.
-- AC: a bottle with no price (or no purchase date, for spending) is never counted as $0; it appears in the "not counted: N" note.
+- AC: a bottle with no price is never counted as $0; it appears in the "not counted: N" note.
 - AC: no text on the page contains "worth", "market" or "resale".
 - AC (ownership): user B's analytics never include user A's bottles or tastings, and the page has no route that takes a user id.
 - AC: each chart's table view shows the same numbers as the chart; charts pass axe (WCAG 2.2 AA: 1.1.1 text alternative, 1.4.1 not color alone, 1.4.11 3:1 contrast for marks) in light and dark mode.
@@ -149,13 +154,7 @@ One page, **Analytics**, built only from data the app already has (rules in `dec
   - AC: Given 2 Sealed bottles at $40 and $60, 1 Open at $30 and 1 Sealed with no price, when I open Analytics, then "Paid for what's on your shelf" shows $130 and "not counted: 1 bottle".
   - AC: Given an Open 750 ml bottle at $50, then cost per pour shows $2.96.
   - Minimum: 1 bottle. Empty state: "Add a bottle to see your collection summary."
-- **7.2 Spending by month**: the last 12 months.
-  - Question: *when do I spend, and how much?*
-  - Query: `date_trunc('month', purchase_date)`, `sum(price)`, `count(*)` over bottles with a price and a purchase date in the last 12 months, joined to `generate_series` so months with no purchases show $0 (a real zero, not missing data).
-  - Form: column chart, one hue, months in order; direct label on the highest month only.
-  - AC: Given bottles bought in March ($45) and November ($60 + $90), then March shows $45, November $150, the other 10 months $0, and the summary line reads "You spent the most in November ($150)."
-  - AC: Finished bottles still count toward spending.
-  - Minimum: priced, dated bottles in 2 different months. Empty state: "Add prices and purchase dates to see your spending over time."
+- **7.2 Spending by month**: removed by the user on 2026-12-30.
 - **7.3 Rating vs price paid**: one dot per bourbon I've both bought and rated.
   - Question: *do I actually like the expensive ones more?*
   - Query: average `price` per product from my bottles (with a price), joined to average `stars` per product from my tastings.
@@ -170,13 +169,7 @@ One page, **Analytics**, built only from data the app already has (rules in `dec
   - AC: Given 4 tastings at 4★+, 3 tagged "caramel" and 1 tagged "cherry", then caramel shows 75% and cherry 25%.
   - AC: untagged loved tastings stay in the denominator and the note says "N of M top-rated tastings have tags".
   - Minimum: 3 tastings at 4★+ with at least one tag. Empty state: "Rate 3 bourbons 4 stars or more and add flavor tags to see what you love."
-- **7.5 How long an open bottle lasts**
-  - Question: *how long does a bottle last me once I open it?*
-  - Query: `finished_on - opened_on` for my Finished bottles that have both dates; `percentile_cont(0.5)` for the median; bins in days: under 30, 30–89, 90–179, 180–364, 365+ (labelled under 1 month, 1–3, 3–6, 6–12, 12+ months).
-  - Form: headline stat (median days) above a column chart of the bins in their natural order, one hue. Below it, one text line: the bottle that's been open the longest right now.
-  - AC: Given finished bottles open for 20, 45 and 200 days, then the median shows 45 days and the bins read 1 / 1 / 0 / 1 / 0.
-  - AC: bottles finished without being opened (gifts) are left out and counted in the note.
-  - Minimum: 3 finished bottles with both dates. Empty state: "Finish 3 bottles to see how long yours last."
+- **7.5 How long an open bottle lasts**: removed by the user on 2026-12-30.
 - **7.6 Proof spread**: proof of the bottles on my shelf (Sealed or Open), using the release's proof when it overrides the product's.
   - Question: *how hot do I drink, and which range do I rate best?*
   - Query: bottles grouped into bins under 90, 90–99, 100–109, 110–119, 120–129, 130+ proof; separately, my average stars per bin from tastings.
@@ -190,7 +183,41 @@ One page, **Analytics**, built only from data the app already has (rules in `dec
   - AC: Given 3 bottles, styles {wheated, bottled-in-bond}, {wheated} and {high-rye}, then wheated 2, bottled-in-bond 1, high-rye 1.
   - Minimum: 3 bottles on the shelf. Empty state: "Add 3 bottles to see your style mix."
 
-**Later**: distillery breakdown, year-over-year spending, compare my flavor profile with my low-rated tastings.
+**Added on 2026-12-30**, asked for by the user. "On the shelf" is Sealed or Open. A whiskey's stars are the average of all my ratings of it.
+- **7.8 Buy again**: whiskeys I love and am running low on.
+  - Question: *which favorites should I look for in the store?*
+  - Query: whiskeys with an average of 4.0 stars or more and 0 or 1 bottles on the shelf, with the newest purchase that has a price.
+  - Form: list of links, not a chart. The most stars first, then fewer bottles, then name. At most 10, and it says when there are more. Each shows its stars, "1 left", "None left" or "Not in your stash" (never had a bottle), and what I last paid.
+  - AC: Given a whiskey rated 4 and 5 with one Sealed bottle, then it shows "1 left"; when I add another bottle, then it's gone from the list.
+  - AC: an average that only rounds to 4.0 isn't enough.
+  - AC: a bottle without a price never counts as the last one paid.
+  - Empty state: "Whiskeys you rate 4 stars or more show up here when you're running low."
+- **7.9 Not tried yet**: whiskeys on my shelf that I haven't rated.
+  - Question: *what do I own and not know yet?*
+  - Query: whiskeys with a Sealed or Open bottle and no tasting of mine.
+  - Form: list of links. Those with an open bottle first, marked "Open", then by name. At most 10, and it says when there are more.
+  - AC: Given 3 whiskeys on the shelf and 1 of them rated, then the summary line reads "2 of your 3 whiskeys aren't rated yet."
+  - Empty states: "You've rated every whiskey in your stash." and, with nothing on the shelf, "Add a bottle to see what you haven't tried."
+- **7.10 Top distilleries**: bottles on my shelf by distillery.
+  - Question: *whose whiskey do I keep buying, and do I like it?*
+  - Query: count of bottles on the shelf per distillery, upper and lower case being the same; the average of all my ratings of its whiskeys.
+  - Form: ranked horizontal bars, top 8, then by name, one hue. The stars are text, not a second axis; "not rated" without any. Distilleries starting with "sourced" are one group, "Bought in or undisclosed", always last and outside the 8.
+  - AC: Given 2 bottles from "Far Mill", 1 from "FAR MILL" and 4 "sourced (MGP)", then Far Mill shows 3, above "Bought in or undisclosed" with 4.
+  - Minimum: 3 bottles on the shelf. Empty state: "Add 3 bottles to see your top distilleries."
+- **7.11 Rarity mix**: bottles on my shelf by rarity, using the release's when it has its own.
+  - Question: *how special is my stash?*
+  - Form: horizontal bars from Common to Legendary, zeros included, with the word and pips. One hue, never the rarity colors.
+  - AC: a bottle of a whiskey without a rarity is counted in the note.
+  - Minimum: 3 bottles on the shelf. Empty state: "Add 3 bottles to see your rarity mix."
+- **7.12 Best-rated styles**: my average stars by style.
+  - Question: *which styles do I like best?*
+  - Query: per style, the average of its rated whiskeys' own averages; only styles with 2 or more rated whiskeys.
+  - Form: ranked horizontal bars on a scale of 0 to 5 stars, one hue, each with "from 5 whiskeys". Highest first, then more whiskeys, then name.
+  - AC: Given a wheated whiskey rated 5, 5 and 5 and another rated 2, then wheated shows 3.5: each whiskey counts once.
+  - AC: a rated whiskey without a style is counted in the note.
+  - Minimum: 2 such styles. Empty state: "Rate a few more whiskeys to see which styles you like best."
+
+**Later**: compare my flavor profile with my low-rated tastings.
 
 ---
 

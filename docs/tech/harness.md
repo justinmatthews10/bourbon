@@ -53,7 +53,7 @@ Rule: **every MVP story gets at least one HTTP test named after it** (e.g. `stor
 `cargo run -- migrate:fresh --seed` gives a full demo dataset:
 - flavor tags
 - ~20 sample bourbons
-- a demo shelf with bottles in every status (sealed, open, finished, and one bourbon whose last bottle is finished), with prices, purchase dates over 12 months and tagged tastings, enough to draw every analytics chart, plus one bottle with no price
+- a demo shelf with bottles in every status (sealed, open, finished, and one bourbon whose last bottle is finished), with prices, purchase dates and tagged tastings, enough to draw every analytics chart, plus one bottle with no price
 - `stats@example.test`, whose shelf fills every analytics chart (`tests/fixtures/analytics_shelf`, with its dates moved to the present)
 - a demo user, a second demo user (for ownership checks) and an admin user (test-only credentials, stored in `.env.example`)
 - a big-shelf seed (200 bottles across every state and status) for volume testing, run on request
@@ -142,7 +142,7 @@ Each phase ends with `bin/check` green on the Mac and a merge into `develop`. CI
 
 **Parallel data track** (any time after Phase 1): Claude drafts catalog entries into `data/seed/catalog-drafts/` for admin approval.
 
-**Phase 6: Analytics**: the Analytics page, stories 7.1–7.7. First write `docs/tech/analytics-expected.md` by hand from the fixture shelf `tests/fixtures/analytics_shelf`, then write the tests against it, then the queries. Run the dataviz palette validator on the chart hue, accent and gray in light and dark mode.
+**Phase 6: Analytics**: the Analytics page, stories 7.1–7.7 (7.2 and 7.5 were removed and 7.8–7.12 added on 2026-12-30). First write `docs/tech/analytics-expected.md` by hand from the fixture shelf `tests/fixtures/analytics_shelf`, then write the tests against it, then the queries. Run the dataviz palette validator on the chart hue, accent and gray in light and dark mode.
 
 **Phase 7: Friends** (stories 8.1–8.6). **Runs before Phase 6** (the user, 2026-12-27), so the phase before it is 5. Groundwork first and alone, then four builders side by side, one shared review. The graph, who owns which file, and the rules settled up front are in `phase-7-plan.md`: P1 starts from that file. **Exit items:** `sec_friends_every_page_keeps_secrets` gets a 200 from every friend page, and the privacy page is changed.
 
@@ -179,6 +179,7 @@ Every MVP story, the tables it touches, its planned test names (HTTP unless mark
 | 2.7 Bottle status | bottles, shelf_entries | unit: every move in `decisions.md` I; `story_2_7_open_a_sealed_bottle`, `story_2_7_finish_rejects_date_before_open`, `story_2_7_last_finished_moves_to_tasted`, `story_2_7_undo`, `story_2_7_other_user_404`; e2e open → finish → Undo | 4 |
 | 2.8 Fix a mistake | bottles, shelf_entries | `story_2_8_edit_keeps_date_rules`, `story_2_8_removing_the_last_bottle_restores_the_state`, `story_2_8_other_user_404` | 4 |
 | 2.9 Blanton's letters | bottles | `tests/stoppers.rs`: one set for every Blanton's, the forms, refusals, merges, the export, `sec_2_9_friends_see_only_letters_of_bottles_they_see`; e2e `story-2-9-stoppers.spec.ts` | after 7 |
+| 2.10 A bottle that looks like the real one | none | e2e `story-2-10-bottle-looks.spec.ts`: a known brand, an unknown one, and every recipe against the catalog's drafts | after 7 |
 | 3.1 Rate | tastings, shelf_entries | `story_3_1_rating_adds_tasted` | 4 |
 | 3.2 Review | tastings, tasting_flavor_tags, flavor_tags | `story_3_2_stars_only_ok` | 4 |
 | 3.3 Multiple tastings | tastings | `story_3_3_latest_on_shelf_average_on_page` | 4 |
@@ -186,12 +187,15 @@ Every MVP story, the tables it touches, its planned test names (HTTP unless mark
 | 6.1 Export | all user-owned | `story_6_1_json_shape` (unit), `story_6_1_includes_bottle_status_dates` | 5 |
 | 6.2 Coming-soon placeholder | none | `story_6_2_placeholder_in_nav` (e2e) | 5 |
 | 7.1 Summary tiles | bottles | `story_7_1_paid_counts_sealed_and_open_only`, `story_7_1_unpriced_not_counted_as_zero`, `story_7_1_cost_per_pour_uses_size`, `story_7_1_no_market_wording`, `story_7_1_only_my_bottles` | 6 |
-| 7.2 Spending by month | bottles | `story_7_2_matches_fixture`, `story_7_2_finished_bottles_count`, `story_7_2_empty_state` | 6 |
 | 7.3 Rating vs price | bottles, tastings, products | `story_7_3_matches_fixture`, `story_7_3_best_buy_tie_goes_to_cheaper`, `story_7_3_unpriced_not_plotted` | 6 |
 | 7.4 What I love | tastings, tasting_flavor_tags, flavor_tags | `story_7_4_matches_fixture`, `story_7_4_untagged_stay_in_denominator` | 6 |
-| 7.5 Bottle life | bottles | `story_7_5_median_and_bins`, `story_7_5_gifts_excluded` | 6 |
 | 7.6 Proof spread | bottles, releases, products, tastings | `story_7_6_release_proof_overrides`, `story_7_6_best_range_needs_2_tastings` | 6 |
 | 7.7 Style mix | bottles, products | `story_7_7_multi_style_counts_once_each` | 6 |
+| 7.8 Buy again | tastings, bottles, products | `story_7_8_matches_fixture`, `story_7_8_needs_4_stars_before_rounding`, `story_7_8_last_paid_is_the_newest_purchase_with_a_price`, `sec_7_8_only_my_bottles_and_ratings` | after 6 |
+| 7.9 Not tried yet | bottles, tastings, products | `story_7_9_open_ones_first_then_by_name`, `story_7_9_the_first_10_and_how_many_there_are`, `sec_7_9_only_my_bottles_and_ratings` | after 6 |
+| 7.10 Top distilleries | bottles, products, tastings | `story_7_10_matches_fixture`, `story_7_10_capitals_do_not_make_it_different`, `story_7_10_the_top_8_then_by_name_with_the_bought_in_ones_apart`, `sec_7_10_only_my_bottles_and_ratings` | after 6 |
+| 7.11 Rarity mix | bottles, releases, products | `story_7_11_matches_fixture`, `story_7_11_release_rarity_overrides`, `sec_7_11_only_my_bottles` | after 6 |
+| 7.12 Best-rated styles | tastings, products | `story_7_12_matches_fixture`, `story_7_12_each_whiskey_counts_once`, `story_7_12_highest_before_rounding_then_more_whiskeys`, `sec_7_12_only_my_ratings` | after 6 |
 | 8.x Friends groundwork | friendships, blocks, users | `sec_friends_every_page_keeps_secrets` (strangers get a 404), `sec_8_4_unapproved_whiskeys_leave_no_trace`, `sec_8_6_an_unapproved_whiskey_shows_nobody` | 7 |
 | 8.1 Username and what friends see | users | `story_8_1_no_username_means_not_found`, `story_8_1_username_rules`, `story_8_1_capitals_do_not_make_it_different`, `story_8_1_notes_start_hidden`, `story_8_1_saving_goes_back`, `story_8_1_privacy_page_says_what_friends_see` (e2e), `sec_8_1_a_missing_switch_stays_as_it_is` | 7 |
 | 8.2 Add a friend | friendships, blocks, users | `story_8_2_search_shows_only_usernames`, `story_8_2_nothing_shared_until_accepted`, `story_8_2_both_asked_makes_friends`, `story_8_2_declined_stays_quiet`, `story_8_2_day_limit`, `story_8_2_day_limit_holds_for_any_24_hours`, `sec_friends_trying_usernames_has_a_limit_per_person`, `sec_friends_only_the_asked_person_accepts`; e2e share link → sign up → username → Add (written after the merges), and two people asking at the same moment | 7 |

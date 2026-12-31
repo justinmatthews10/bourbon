@@ -12,17 +12,21 @@ use laravel::testing::prelude::*;
 use laravel::time::civil::date;
 use serde_json::{Value, json};
 
-use common::analytics::{bought, fixture_person, rated, shown};
+use common::analytics::{bought, fixture_person, from, own, rated, shown};
 use common::bourbon;
 
-const PARTS: [&str; 7] = [
+const PARTS: [&str; 11] = [
     "summary",
-    "spending",
+    "buy_again",
+    "not_tried",
+    "distilleries",
+    "styles",
+    "best_styles",
+    "rarities",
     "price_and_rating",
     "flavors",
-    "bottle_life",
     "proof",
-    "styles",
+    "whiskeys",
 ];
 
 async fn everything(app: &Application, person: &User) -> Vec<Value> {
@@ -50,13 +54,14 @@ async fn story_7_a_new_person_sees_that_nothing_is_there_yet(app: Application) -
         .assert_inertia()
         .component("Analytics/Index")
         .equals("summary", Value::Null)
-        .equals("spending", json!({ "chart": null, "not_counted": 0 }))
+        .equals("buy_again", json!({ "whiskeys": [], "total": 0 }))
+        .equals("not_tried", json!({ "whiskeys": [], "total": 0, "on_shelf": 0 }))
+        .equals("distilleries", json!({ "chart": null }))
+        .equals("best_styles", json!({ "chart": null, "not_counted": 0 }))
+        .equals("rarities", json!({ "chart": null, "not_counted": 0 }))
+        .equals("whiskeys", json!({}))
         .equals("price_and_rating", json!({ "chart": null, "not_counted": 0 }))
         .equals("flavors", json!({ "chart": null, "loved": 0, "tagged": 0 }))
-        .equals(
-            "bottle_life",
-            json!({ "chart": null, "not_counted": 0, "longest_open": null }),
-        )
         .equals("proof", json!({ "chart": null }))
         .equals("styles", json!({ "chart": null, "counted": 0, "not_counted": 0 }));
     Ok(())
@@ -92,6 +97,7 @@ async fn sec_7_nobody_sees_the_stats_of_someone_else(app: Application) -> larave
 #[laravel::test]
 async fn story_7_a_big_shelf_takes_no_more_queries(app: Application) -> laravel::Result<()> {
     let person = fixture_person(&app).await?;
+    own(&person, &bourbon("Zinc Heron").await?, 1).await?;
     let queries = Arc::new(AtomicUsize::new(0));
     let counter = queries.clone();
     db::listen(move |_| {
@@ -104,6 +110,7 @@ async fn story_7_a_big_shelf_takes_no_more_queries(app: Application) -> laravel:
             let product = bourbon(&format!("Zinc Heron {number}")).await?;
             bought(&person, &product, Some("45.50"), Some(date(2026, 3, 7))).await?;
             rated(&person, &product, "4.5", date(2026, 3, 8)).await?;
+            own(&person, &from(&format!("Mill {number}")).await?, 1).await?;
         }
         queries.store(0, Ordering::Relaxed);
         app.get("/analytics").acting_as(&person).await.assert_ok();
