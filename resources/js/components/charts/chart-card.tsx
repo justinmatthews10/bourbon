@@ -11,19 +11,25 @@ interface CardProps {
     /** For the heading's address and the tests. */
     id: string;
     title: string;
+    /** What it counts or how it's sorted, if the title doesn't say. */
+    subtitle?: string;
     children: ReactNode;
 }
 
-function Card({ id, title, children }: CardProps) {
+/** By itself for what needs no summary: the page around it says what it's about. */
+export function Card({ id, title, subtitle, children }: CardProps) {
     return (
         <section
             aria-labelledby={id}
             data-testid={id}
             className="flex min-w-0 flex-col gap-3 rounded-lg border-2 bg-panel p-4"
         >
-            <h2 id={id} className="text-lg font-medium">
-                {title}
-            </h2>
+            <div>
+                <h2 id={id} className="text-lg font-medium">
+                    {title}
+                </h2>
+                {subtitle && <p className="text-sm text-muted-foreground">{subtitle}</p>}
+            </div>
             {children}
         </section>
     );
