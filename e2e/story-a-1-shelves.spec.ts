@@ -12,7 +12,7 @@ async function idOf(page: Page, name: string) {
 }
 
 // The demo account has a bottle of this one's "Batch A124" (database/seeders/stash.rs).
-test("story A.1: a release that's on someone's shelf can't be removed", async ({ page }) => {
+test("story A.1: a release that's in someone's stash can't be removed", async ({ page }) => {
     const errors = collectConsoleErrors(page);
     await page.setViewportSize({ width: 320, height: 700 });
     await logIn(page, 'admin@example.test');
@@ -21,7 +21,7 @@ test("story A.1: a release that's on someone's shelf can't be removed", async ({
     const used = page.getByTestId('release').filter({ has: page.getByTestId('release-in-use') });
     await expect(used).toHaveCount(1);
     await expect(used.getByLabel('What the label says')).toHaveValue('Batch A124');
-    await expect(used).toContainText("This release is on someone's shelf, so it can't be removed.");
+    await expect(used).toContainText("This release is in someone's stash, so it can't be removed.");
     await expect(used.getByRole('button')).toHaveCount(0);
     await expect(page.getByRole('button', { name: /^Remove release/ })).toHaveCount(3);
     await expectNoSidewaysScroll(page);
@@ -48,12 +48,12 @@ test('story A.1: the merge page says how many people have the bourbon', async ({
 
     await page.goto(`/admin/catalog/${wanted}/merge/${nobodys}`);
     await expect(page.getByTestId('merge-people')).toHaveText(
-        `One person has ${wantedName} on their shelf. It becomes ${nobodysName} there, and their bottles and ratings move along.`,
+        `One person has ${wantedName} in their stash. It becomes ${nobodysName} there, and their bottles and ratings move along.`,
     );
     await expect(page.getByRole('main')).not.toContainText(someone.name);
     await expectNoSidewaysScroll(page);
     await expectAccessible(page, errors);
 
     await page.goto(`/admin/catalog/${nobodys}/merge/${wanted}`);
-    await expect(page.getByTestId('merge-people')).toHaveText(`Nobody has ${nobodysName} on their shelf.`);
+    await expect(page.getByTestId('merge-people')).toHaveText(`Nobody has ${nobodysName} in their stash.`);
 });

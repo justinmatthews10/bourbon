@@ -39,6 +39,12 @@ export async function logIn(page: Page, email: string, password = 'password') {
     await expect(page.getByTestId('user-name')).toBeVisible();
 }
 
+/** By way of the profile, where the button is. */
+export async function logOut(page: Page) {
+    await page.getByTestId('user-name').click();
+    await page.getByTestId('logout').click();
+}
+
 /** Uses a seeded account, so it doesn't count against the sign-up limit. */
 export const logInAsDemo = (page: Page) => logIn(page, 'demo2@example.test');
 

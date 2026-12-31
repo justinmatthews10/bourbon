@@ -111,7 +111,7 @@ Store and barrel picks inherit the product's rarity unless the admin sets the re
 | `--r-uncommon` | oklch(0.5 0.14 150) #007834 | oklch(0.8 0.17 145) #6fda75 |
 | `--r-rare` | oklch(0.42 0.16 260) #0a46a2 | oklch(0.68 0.15 250) #449df0 |
 | `--r-epic` | oklch(0.5 0.2 320) #922ba8 | oklch(0.8 0.13 330) #ed9ee5 |
-| `--r-legendary` | oklch(0.55 0.14 60) #ab5900 | oklch(0.82 0.14 70) #feb354 |
+| `--r-legendary` | oklch(0.48 0.12 55) #8f4700 | oklch(0.82 0.14 70) #feb354 |
 
 Inside the tooltip, rarity always uses the dark-mode values, because the tooltip background is dark in both modes.
 
@@ -154,7 +154,7 @@ Built with Tailwind's `sm` / `lg` breakpoints (640 / 1024). The `ux-reviewer` ta
 
 ## 5. Checks (run 2026-12-22)
 
-**WCAG 2.2 contrast:** all 47 text and border pairs pass (text needs 4.5:1, borders and slot outlines need 3:1). The first run failed one pair: the light trim on a slot was 2.82:1. Trim was darkened to oklch(0.57 0.11 72), which gives 3.49:1. Lowest text pairs: Legendary on the light panel at 4.85:1, and Uncommon on the light panel at 5.40:1.
+**WCAG 2.2 contrast:** all 47 text and border pairs pass (text needs 4.5:1, borders and slot outlines need 3:1). The first run failed one pair: the light trim on a slot was 2.82:1. Trim was darkened to oklch(0.57 0.11 72), which gives 3.49:1. Lowest text pairs then: Legendary on the light panel at 4.85:1, and Uncommon on the light panel at 5.40:1. On the page itself (`--bg`), where a whiskey's name stands, Legendary was 4.37:1, too faint. It was darkened on 2026-12-31 to oklch(0.48 0.12 55): 5.89:1 there and 6.53:1 on the panel.
 
 **Color-blind check (dataviz `validate_palette.js`, all pairs):**
 
@@ -173,7 +173,7 @@ Built with Tailwind's `sm` / `lg` breakpoints (640 / 1024). The `ux-reviewer` ta
 
 | Use | Instead of |
 |---|---|
-| Stash (your owned bottles) | Inventory, Bags |
+| Stash: everything on the Stash page, so "in your stash". The addresses and the code still say `shelf` | Shelf, Inventory, Bags |
 | Wishlist; "Add to wishlist"; "Found it" | Hunt log, Quest log, Quests |
 | Rarity: Common, Uncommon, Rare, Epic, Legendary | (shown only with pips) |
 | Your stats | Character sheet, Level, XP |
@@ -189,7 +189,7 @@ Built with Tailwind's `sm` / `lg` breakpoints (640 / 1024). The `ux-reviewer` ta
 **Empty states**
 - Stash: "Your stash is empty." / "Add the first bottle you own." / button *Add bottle*
 - Wishlist: "Your wishlist is empty." / "Add a bourbon you're looking for and it'll wait here." / *Add to wishlist*
-- Search, no match: "Nothing in your shelf matches "blan"." / *Search the catalog*
+- Search, no match: "Nothing in your stash matches "blan"." / *Search the catalog*
 - Friends: "No friends here yet." / "When you both say yes, you can look through each other's stash and see what they're looking for." / *Share your link* and *Search for a username*
 - Friends feed: "Nothing new from your friends."
 - Tastings: "No tastings yet." / "Rate a pour to start your notes." / *Rate a pour*
@@ -207,6 +207,7 @@ Built with Tailwind's `sm` / `lg` breakpoints (640 / 1024). The `ux-reviewer` ta
 
 **Toasts** (a colored bar at the side and no outline, so none looks like a search box: `lib/notice.ts`)
 - "Added Weller Special Reserve to your stash." (a panel with *View my stash*, *Add another whiskey* and *Rate a pour*. It has a tick)
+- "“Zinc Heron” is sent for review." (the same kind of panel. It asks "Do you have a bottle of it?", with *Yes, add my bottle* and *Not now*)
 - "Weller Special Reserve opened" (with *Undo*)
 - "Last bottle of Blanton's finished. Moved to Tasted." (with *Undo*)
 - "Found it. Blanton's moved to your stash." (from the wishlist)

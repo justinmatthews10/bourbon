@@ -31,5 +31,8 @@ export const describeShelf = (state: ShelfState, counts: BottleCounts, alwaysFin
 export const addAddress = (product: number, state?: ShelfState) =>
     `/catalog/${product}/shelf/create${state ? `?state=${state}` : ''}`;
 
+/** The catalog, to find the one to add. */
+export const findAddress = (state: ShelfState) => `/catalog?add=${state}`;
+
 /** A bourbon's page with its rating form open. */
 export const rateAddress = (product: number) => `/catalog/${product}?rate=true`;

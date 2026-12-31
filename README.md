@@ -1,6 +1,6 @@
 # Bourbon Rack
 
-Your shelf, in your pocket: track the bourbon you own, what you paid, and what you thought of it.
+Your stash, in your pocket: track the bourbon you own, what you paid, and what you thought of it.
 Rust ([Laravel for Rust](docs/tech/laravel-rust-notes.md)) with Inertia, React, TypeScript and Tailwind.
 
 ## Set up

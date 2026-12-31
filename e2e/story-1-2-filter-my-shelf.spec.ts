@@ -57,10 +57,10 @@ test('story 1.2: on a phone, a choice shows what it leaves', async ({ page }) =>
 
 test('story 1.2: filters narrow a search down, by state too', async ({ page }) => {
     await openFilters(page);
-    await expect(page.getByLabel('On my shelf as')).toHaveCount(0);
+    await expect(page.getByLabel('In my stash as')).toHaveCount(0);
     await page.getByRole('searchbox').fill('distilling');
     await expect(count(page)).toHaveText('6 whiskeys match "distilling"');
-    await choose(page, 'On my shelf as', 'Tasted');
+    await choose(page, 'In my stash as', 'Tasted');
     await expect(count(page)).toHaveText('2 whiskeys match "distilling": Tasted');
     await page.getByRole('searchbox').fill('owl');
     await expect(count(page)).toHaveText('1 whiskey matches "owl": Tasted');

@@ -244,7 +244,7 @@ export default function CatalogShow({ product, mine, tastings, friends }: ShowPr
                     <FriendsOnBourbon friends={friends} />
                     {mine.has_history && mine.state !== 'wishlist' && (
                         <p className="text-sm text-muted-foreground">
-                            To take it off your shelf, remove its bottles and tastings first.
+                            To take it out of your stash, remove its bottles and tastings first.
                         </p>
                     )}
                     {mine.state && facts}

@@ -131,7 +131,7 @@ pub async fn store(
     let rated = tastings::rate(&user, product_id, &form, shown.shown_newest.unwrap_or(0)).await?;
 
     let status = match rated {
-        Rated::Saved { put_on_shelf: true } => "Rating saved. This whiskey is on your shelf as Tasted now.",
+        Rated::Saved { put_on_shelf: true } => "Rating saved. This whiskey is in your stash as Tasted now.",
         Rated::Saved { put_on_shelf: false } => "Rating saved.",
         Rated::AlreadySaved => "You saved this rating already, so it wasn't added twice.",
         Rated::Merged => {

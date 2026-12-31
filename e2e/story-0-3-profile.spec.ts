@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-import { collectConsoleErrors, expectAccessible, logIn, newAccount, signUp } from './support';
+import { collectConsoleErrors, expectAccessible, logIn, logInAsDemo, logOut, newAccount, signUp } from './support';
 
 // Few tests with several steps each: sign-ups are limited to 20 a minute for all browser tests together.
 
@@ -136,7 +136,7 @@ test('story 0.3 regression: an old tab changes only the account it shows', async
 
     const otherTab = await context.newPage();
     await otherTab.goto('/shelf');
-    await otherTab.getByTestId('logout').click();
+    await logOut(otherTab);
     await expect(otherTab.getByTestId('welcome')).toBeVisible();
     await logIn(otherTab, 'admin@example.test');
 
@@ -145,4 +145,13 @@ test('story 0.3 regression: an old tab changes only the account it shows', async
     await expect(page.getByTestId('status')).toHaveText(/different account now, so nothing was changed/);
     await expect(page.getByTestId('profile-email')).toHaveText('admin@example.test');
     await expect(page.getByLabel('Name', { exact: true })).toHaveValue('Admin User');
+});
+
+test('story 0.3: "Log out" is on the profile, and only there', async ({ page }) => {
+    await logInAsDemo(page);
+    await expect(page.getByTestId('logout')).toHaveCount(0);
+    await page.getByTestId('user-name').click();
+    await expect(page.getByTestId('logout')).toBeInViewport();
+    await page.getByTestId('logout').click();
+    await expect(page.getByTestId('welcome')).toBeVisible();
 });

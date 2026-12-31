@@ -1,7 +1,14 @@
 import { randomUUID } from 'node:crypto';
 import { expect, test, type Page } from '@playwright/test';
 
-import { collectConsoleErrors, expectAccessible, expectNoSidewaysScroll, logInAsDemo, signUpNew } from './support';
+import {
+    collectConsoleErrors,
+    expectAccessible,
+    expectNoSidewaysScroll,
+    logInAsDemo,
+    signUpNew,
+    suggest,
+} from './support';
 
 const SAMPLE = 'Lantern Moth Barrel Proof';
 
@@ -129,4 +136,41 @@ test('story 2.5: the form is accessible in light and dark, and fits the narrowes
     await expectNoSidewaysScroll(page);
     const match = await page.getByTestId('matches').getByRole('link').boundingBox();
     expect(match!.height).toBeGreaterThanOrEqual(44);
+});
+
+test('story 2.5: after sending one, it asks whether they have a bottle of it', async ({ page }) => {
+    const errors = collectConsoleErrors(page);
+    const name = `Zinc Plover ${randomUUID().slice(0, 8)}`;
+    await signUpNew(page);
+    await suggest(page, name);
+
+    const panel = page.getByTestId('sent');
+    const status = page.getByTestId('status');
+    await expect(status).toHaveText(`“${name}” is sent for review.`);
+    await expect(status).toBeFocused();
+    await expect(panel).toBeInViewport({ ratio: 1 });
+    await expect(panel).toContainText('Do you have a bottle of it?');
+    for (const colorScheme of ['light', 'dark'] as const) {
+        await page.emulateMedia({ colorScheme });
+        await expectAccessible(page, errors);
+    }
+    await page.setViewportSize({ width: 320, height: 568 });
+    await expectNoSidewaysScroll(page);
+
+    await panel.getByRole('link', { name: 'Yes, add my bottle' }).click();
+    await page.getByTestId('add-submit').click();
+    await expect(page.getByTestId('added')).toContainText(`Added ${name} to your stash.`);
+    await expect(page.getByTestId('shelf-state')).toHaveText('Owned · 1 sealed');
+});
+
+test('story 2.5: "Not now" takes the question away and leaves the rest', async ({ page }) => {
+    const name = `Zinc Dunlin ${randomUUID().slice(0, 8)}`;
+    await signUpNew(page);
+    await suggest(page, name);
+
+    await page.getByRole('button', { name: 'Not now' }).click();
+    await expect(page.getByText('Do you have a bottle of it?')).toHaveCount(0);
+    await expect(page.getByTestId('status')).toHaveText(`“${name}” is sent for review.`);
+    await expect(page.getByTestId('status')).toBeFocused();
+    await expect(page.getByTestId('shelf-state')).toHaveText('Not in your stash');
 });

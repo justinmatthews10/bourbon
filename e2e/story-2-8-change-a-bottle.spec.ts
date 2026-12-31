@@ -48,7 +48,7 @@ test('story 2.8: change a bottle, and remove one added by mistake', async ({ pag
     await page.getByTestId('take-off').click();
     await page.getByTestId('take-off-confirm').click();
     await expect(status(page)).toHaveText(`${NAME} is off your wishlist.`);
-    await expect(shelfState(page)).toHaveText('Not on your shelf');
+    await expect(shelfState(page)).toHaveText('Not in your stash');
 });
 
 test('story 2.8: a bottle changed in another tab keeps what was typed here', async ({ page, context }) => {

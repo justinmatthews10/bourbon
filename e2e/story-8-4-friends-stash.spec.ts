@@ -25,7 +25,7 @@ const DESKTOP = { width: 1280, height: 800 };
 const names = (page: Page) => page.getByTestId('shelf-row').getByRole('link');
 const slot = (page: Page, name: string) => page.getByRole('button', { name: new RegExp(`^${name},`) });
 const view = (page: Page, name: 'Grid' | 'List') => page.getByRole('button', { name, exact: true });
-const tabs = (page: Page) => page.getByRole('navigation', { name: /’s shelf$/ });
+const tabs = (page: Page) => page.getByRole('navigation', { name: /’s stash$/ });
 const tab = (page: Page, name: string) => tabs(page).getByRole('link', { name: new RegExp(`^${name}`) });
 const chips = (page: Page) => page.locator('[data-testid^=chip-]');
 const bothOwn = (page: Page) => page.getByRole('button', { name: /^Both own \d+$/ });
@@ -102,7 +102,7 @@ test('story 8.4: a friend shows what they have, and none of it can be changed', 
     await expect(chips(page)).toHaveCount(0);
     await expectNothingToChange();
 
-    await page.getByRole('searchbox', { name: 'Search Robin’s shelf' }).fill('crooked');
+    await page.getByRole('searchbox', { name: 'Search Robin’s stash' }).fill('crooked');
     await expect(page.getByTestId('shelf-result')).toContainText('On their wishlist');
     await expectNothingToChange();
     expect(changes).toEqual([]);

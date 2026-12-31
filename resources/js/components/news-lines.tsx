@@ -5,7 +5,7 @@ import { MarkWords } from '@/components/bottle-mark';
 import { FriendWhiskey } from '@/components/friend-whiskey';
 import { Icon } from '@/components/icon';
 import { describeStars, Stars } from '@/components/stars';
-import { describeDay } from '@/lib/dates';
+import { describeDay, localToday } from '@/lib/dates';
 import { firstName } from '@/lib/friends';
 import type { NewsLine, NewsWhiskey } from '@/types/friends';
 
@@ -18,10 +18,11 @@ const did: Record<NewsLine['kind'], string> = {
 
 const short = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 
-/** "Today", "Yesterday" or "Dec 28". The lines go by the day in UTC, so today is that one too. */
+/** "Today", "Yesterday" or "Dec 28". */
 function describeLately(day: string) {
     const date = new Date(`${day}T00:00:00Z`);
-    const daysAgo = Math.floor((Date.now() - date.getTime()) / 86_400_000);
+    const daysAgo = (Date.parse(localToday()) - date.getTime()) / 86_400_000;
+    // Below 0 if the server hasn't heard the time zone yet and goes by UTC.
     if (daysAgo <= 0) return 'Today';
 
     return daysAgo === 1 ? 'Yesterday' : short.format(date);

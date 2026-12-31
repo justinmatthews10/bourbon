@@ -36,7 +36,7 @@ async fn story_a_1_a_release_on_a_shelf_cannot_be_removed(app: Application) -> l
     };
     let message = |label: &str| {
         format!(
-            "Someone has “{label}” on their shelf now, so it can't be removed. Open this page again to get it back."
+            "Someone has “{label}” in their stash now, so it can't be removed. Open this page again to get it back."
         )
     };
 

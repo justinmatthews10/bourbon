@@ -27,8 +27,8 @@ function summarize({ bins, best_rated: best }: NonNullable<Proof['chart']>): Rea
     const highest = bins.findLastIndex((some) => some > 0);
 
     return lowest === highest
-        ? `The ${bottles} bottles on your shelf are all ${inSentence(lowest)} proof.`
-        : `The ${bottles} bottles on your shelf go from ${inSentence(lowest)} to ${inSentence(highest)} proof.`;
+        ? `The ${bottles} bottles in your stash are all ${inSentence(lowest)} proof.`
+        : `The ${bottles} bottles in your stash go from ${inSentence(lowest)} to ${inSentence(highest)} proof.`;
 }
 
 export function ProofChart({ proof: { chart } }: { proof: Proof }) {
@@ -52,7 +52,7 @@ export function ProofChart({ proof: { chart } }: { proof: Proof }) {
             <div>
                 {/* A range without a bottle has no column to highlight, so the others keep their color. */}
                 <ColumnChart
-                    name="Bottles on your shelf by proof"
+                    name="Bottles in your stash by proof"
                     columns={columns}
                     accent={best && bins[best.bin] > 0 ? best.bin : null}
                 />

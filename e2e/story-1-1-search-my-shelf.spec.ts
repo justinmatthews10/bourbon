@@ -10,7 +10,7 @@ import {
     signUpNew,
 } from './support';
 
-const search = (page: Page) => page.getByRole('searchbox', { name: 'Search your shelf' });
+const search = (page: Page) => page.getByRole('searchbox', { name: 'Search your stash' });
 const results = (page: Page) => page.getByTestId('shelf-result');
 const count = (page: Page) => page.getByTestId('match-count');
 
@@ -61,7 +61,7 @@ test('story 1.2: "killed" finds what I finished', async ({ page }) => {
 test('story 1.1: what is not on my shelf can be looked up in the catalog', async ({ page }) => {
     await openDemoStash(page);
     await search(page).fill('velvet');
-    await expect(count(page)).toHaveText('Nothing on your shelf matches "velvet".');
+    await expect(count(page)).toHaveText('Nothing in your stash matches "velvet".');
     await page.getByRole('link', { name: 'Search the catalog' }).click();
     await expect(page.getByRole('searchbox')).toHaveValue('velvet');
     await expect(page.getByTestId('result')).toHaveCount(2);

@@ -16,7 +16,7 @@ export default function Welcome() {
                     className="w-full max-w-md rounded-lg border-2 border-trim bg-panel p-8 text-center shadow-sm"
                 >
                     <h1 className="font-display text-3xl font-medium tracking-wide">{name}</h1>
-                    <p className="mt-3 text-muted-foreground">Your shelf, in your pocket.</p>
+                    <p className="mt-3 text-muted-foreground">Your stash, in your pocket.</p>
                     <p className="mt-3">
                         Keep track of the whiskey bottles you own, the ones you've tasted and the ones you want. Rate
                         each one and note how it tasted. Free, for people 21 and older.
