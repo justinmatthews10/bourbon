@@ -10,7 +10,7 @@ use laravel::testing::prelude::*;
 use laravel::time::civil::date;
 use serde_json::{Value, json};
 
-use common::{add_bottles, person_and_bourbon, send, shelf_state, suggested_by};
+use common::{ADDED, add_bottles, person_and_bourbon, send, shelf_state, suggested_by};
 
 async fn add(app: &Application, person: &User, product: &Product, form: Value) -> TestResponse {
     let path = format!("/catalog/{}/shelf", product.id);
@@ -19,10 +19,10 @@ async fn add(app: &Application, person: &User, product: &Product, form: Value) -
 
 #[laravel::test]
 async fn story_2_1_add_as_owned_tasted_or_wishlist(app: Application) -> laravel::Result<()> {
-    for (state, expected, message) in [
-        ("owned", Owned, "Added to your stash."),
-        ("tasted", Tasted, "Zinc Heron is marked as tasted."),
-        ("wishlist", Wishlist, "Zinc Heron is on your wishlist."),
+    for (state, expected, key, message) in [
+        ("owned", Owned, ADDED, "Added Zinc Heron to your stash."),
+        ("tasted", Tasted, "status", "Zinc Heron is marked as tasted."),
+        ("wishlist", Wishlist, "status", "Zinc Heron is on your wishlist."),
     ] {
         let (person, product) = person_and_bourbon().await?;
         // What the page sends with nothing else filled in.
@@ -30,7 +30,7 @@ async fn story_2_1_add_as_owned_tasted_or_wishlist(app: Application) -> laravel:
         add(&app, &person, &product, form)
             .await
             .assert_redirect_to(format!("/catalog/{}", product.id))
-            .assert_session_has("status", message);
+            .assert_session_has(key, message);
 
         assert_eq!(shelf_state(&person, &product).await?, Some(expected));
         let bottles = person.bottles().get().await?;
@@ -61,7 +61,7 @@ async fn story_2_1_the_form_sent_twice_adds_once_and_says_so(app: Application) -
 
     add(&app, &person, &product, form.clone())
         .await
-        .assert_session_has("status", "Added 2 bottles to your stash.");
+        .assert_session_has(ADDED, "Added 2 bottles of Zinc Heron to your stash.");
     add(&app, &person, &product, form).await.assert_session_has(
         "status",
         "Nothing was added this time. Either the form was sent twice, or your bottles changed after you opened it. \
@@ -131,7 +131,7 @@ async fn story_2_3_how_many_creates_n_sealed(app: Application) -> laravel::Resul
 
     add(&app, &person, &product, form)
         .await
-        .assert_session_has("status", "Added 3 bottles to your stash.");
+        .assert_session_has(ADDED, "Added 3 bottles of Zinc Heron to your stash.");
 
     let bottles = person.bottles().get().await?;
     assert_eq!(bottles.len(), 3);
@@ -206,7 +206,7 @@ async fn story_2_4_keeps_ratings(app: Application) -> laravel::Result<()> {
         json!({ "state": "owned", "shown": "wishlist", "shown_newest": "0" }),
     )
     .await
-    .assert_session_has("status", "Found it. Zinc Heron moved to your stash.");
+    .assert_session_has(ADDED, "Found it. Zinc Heron moved to your stash.");
 
     assert_eq!(shelf_state(&person, &product).await?, Some(Owned));
     assert_eq!(person.tastings().count().await?, 1);

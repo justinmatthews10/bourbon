@@ -1,15 +1,13 @@
 import { Link, usePage } from '@inertiajs/react';
 import { useEffect, useRef } from 'react';
 
+import { AddedPanel } from '@/components/added-panel';
 import { UndoButton } from '@/components/bottle-moves';
 import { Button } from '@/components/ui/button';
+import { notice } from '@/lib/notice';
 import { useRoomForBar } from '@/lib/room-for-bar';
 import { rateAddress } from '@/lib/shelf';
 import { cn } from '@/lib/utils';
-
-export const STATUS_ID = 'status-message';
-
-export const openButtonId = (bottle: number) => `open-${bottle}`;
 
 /** Fields someone can be filling in while an earlier tap, or a photo, is still being saved. */
 const TYPING = 'textarea, select, input:not([type=file])';
@@ -22,42 +20,41 @@ export function StatusMessage() {
         ? 'That was removed already, so nothing was changed.'
         : noFriendPage
           ? "That page isn't there for you anymore."
-          : props.status;
+          : (added?.message ?? props.status);
     // It then sticks to the top of the screen, because the page isn't at its top.
-    const sticks = !!(undo || flash.stays || added || gone || noFriendPage);
+    const sticks = !!(undo || flash.stays || gone || noFriendPage);
     const bar = useRef<HTMLDivElement>(null);
     const message = useRef<HTMLParagraphElement>(null);
     useRoomForBar(bar, sticks && !!status);
 
     useEffect(() => {
-        // A bottle that was just added is ready to open. Its button is described by the message, so that's read out too.
-        const open = added && document.getElementById(openButtonId(added));
-        if (open) {
-            open.scrollIntoView({ block: 'nearest' });
-            open.focus({ preventScroll: true });
-        } else if (!(sticks && document.activeElement?.matches(TYPING))) {
-            message.current?.focus({ preventScroll: sticks });
+        // The form before it can have been scrolled down.
+        if (added) bar.current?.scrollIntoView({ block: 'nearest' });
+        if (!(sticks && document.activeElement?.matches(TYPING))) {
+            message.current?.focus({ preventScroll: sticks || !!added });
         }
         // On `props`, not `status`: the same message twice in a row is read out twice.
     }, [props, added, sticks]);
 
     if (!status) return null;
+    if (added) return <AddedPanel ref={bar} message={message} added={added} />;
 
     return (
         <div
             ref={bar}
             className={cn(
-                'mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-md border p-3',
-                sticks && 'sticky top-2 z-10 border-2 border-primary bg-panel',
+                notice,
+                'mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-primary bg-slot',
+                // On top of anything, so its other side and a shadow set it apart. In the dark a shadow alone doesn't.
+                sticks && 'sticky top-2 z-10 border-r-4 shadow-lg',
             )}
         >
             <p
                 ref={message}
-                id={STATUS_ID}
                 role="status"
                 tabIndex={-1}
                 data-testid="status"
-                className="min-w-0 text-sm wrap-anywhere outline-none"
+                className="min-w-0 wrap-anywhere outline-none"
             >
                 {status}
             </p>

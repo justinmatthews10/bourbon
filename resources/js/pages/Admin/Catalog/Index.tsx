@@ -52,7 +52,7 @@ function Pages({ tab, current, last }: { tab: Tab; current: number; last: number
 
 export default function CatalogIndex({ tab, entries }: CatalogIndexProps) {
     return (
-        <AppLayout title="Review the catalog" tabBarAtEnd>
+        <AppLayout title="Review the catalog">
             <div className="max-w-2xl">
                 <h1 className="text-2xl font-medium">Review the catalog</h1>
                 <nav aria-label="Which entries" className="mt-4 flex flex-wrap gap-2 border-b">

@@ -61,7 +61,7 @@ export default function ProfileDelete({ proof, only_admin: onlyAdmin }: ProfileD
 
     if (onlyAdmin) {
         return (
-            <AppLayout title="Delete account" tabBarAtEnd>
+            <AppLayout title="Delete account">
                 <div className="max-w-sm">
                     <h1 className="mb-5 text-2xl font-medium">Delete account</h1>
                     <p data-testid="only-admin">
@@ -76,7 +76,7 @@ export default function ProfileDelete({ proof, only_admin: onlyAdmin }: ProfileD
     }
 
     return (
-        <AppLayout title="Delete account" tabBarAtEnd>
+        <AppLayout title="Delete account">
             <div className="max-w-sm">
                 <h1 className="mb-5 text-2xl font-medium">Delete account</h1>
                 <p>

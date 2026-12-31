@@ -1,5 +1,6 @@
 import { Link, usePage } from '@inertiajs/react';
 
+import { useOnScreenKeyboard } from '@/lib/on-screen-keyboard';
 import { cn } from '@/lib/utils';
 
 const places = [
@@ -118,7 +119,8 @@ export function SidebarNav() {
 }
 
 /** For phones and tablets. It comes after the page's content, so it never hides the end of a page. */
-export function TabBar({ floating }: { floating: boolean }) {
+export function TabBar() {
+    const typing = useOnScreenKeyboard();
     const current = useCurrent();
     const spoken = useSpoken();
 
@@ -127,8 +129,9 @@ export function TabBar({ floating }: { floating: boolean }) {
             aria-label="Main"
             data-testid="tab-bar"
             className={cn(
-                'flex border-t-2 bg-panel pb-[env(safe-area-inset-bottom)] lg:hidden',
-                floating && 'sticky bottom-0 z-10',
+                'sticky bottom-0 z-10 flex border-t-2 bg-panel pb-[env(safe-area-inset-bottom)] lg:hidden',
+                // It keeps its place in the page, so nothing moves under someone's thumb.
+                typing && 'invisible',
             )}
         >
             {places.map(({ href, label, icon }) => (

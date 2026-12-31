@@ -236,7 +236,7 @@ export default function CatalogShow({ product, mine, tastings, friends }: ShowPr
     const facts = <Facts key="facts" product={product} />;
 
     return (
-        <AppLayout title={product.name} tabBarAtEnd>
+        <AppLayout title={product.name}>
             <div className="mx-auto grid max-w-[720px] gap-4 lg:max-w-4xl">
                 <NameAndPicture product={product} />
                 <ReviewNotice product={product} />

@@ -88,8 +88,8 @@ declare module '@inertiajs/core' {
             upload?: { id: number; url: string; type: string };
             /** The page stays where it was scrolled to. */
             stays?: boolean;
-            /** The id of a bottle that was just added. */
-            added?: number;
+            /** Bottles were just added (components/added-panel.tsx). */
+            added?: { product: number; message: string };
             /** The id of a bourbon to rate next. */
             rate?: number;
             /** What an unfinished suggestion looks like (pages/Suggestions/Create.tsx). */

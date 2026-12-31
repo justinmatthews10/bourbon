@@ -53,7 +53,7 @@ function Nobody({ own }: { own: boolean }) {
 /** Where a share link goes (story 8.2). */
 export default function FriendsAdd({ person, is_me: isMe, settings }: AddProps) {
     return (
-        <AppLayout title="Add a friend" tabBarAtEnd>
+        <AppLayout title="Add a friend">
             <div className="mx-auto grid max-w-[720px] gap-4">
                 {person ? <Person person={person} settings={settings} /> : <Nobody own={isMe} />}
                 <p>
