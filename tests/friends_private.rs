@@ -4,7 +4,7 @@ mod common;
 
 use app::friends::{friend, friends};
 use app::models::FriendshipState::{Accepted, Declined, Waiting};
-use app::models::{Block, BottleStatus, Friendship, Product, ProductStatus, Tasting, User};
+use app::models::{Block, Bottle, BottleStatus, Friendship, Product, ProductStatus, Tasting, User};
 use app::stash::{NewBottles, bottles, shelf};
 use laravel::db;
 use laravel::model::{create, update};
@@ -204,7 +204,7 @@ async fn sec_friends_every_page_keeps_secrets(app: Application) -> laravel::Resu
 async fn sec_friends_the_secrets_are_there_to_find(app: Application) -> laravel::Result<()> {
     let watched = watched().await?;
     let known = format!("/catalog/{}", watched.known.id);
-    let bottle = watched.person.bottles().first_or_fail().await?;
+    let bottle = watched.person.bottles().order_by(Bottle::id).first_or_fail().await?;
     let edit = format!("/bottles/{}/edit", bottle.id);
     let mut own = String::new();
     for page in ["/shelf", "/shelf?tab=tasted", "/profile", "/analytics", &known, &edit] {

@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Puts the site's own free address online: bin/deploy-address <staging|production>
+# Run it yourself, signed in with `wrangler login`. First bin/setup-secrets address <staging|production>, once.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+source bin/project.sh
+
+case "${1:-}" in
+    staging) name=$address_staging ;;
+    production) name=$address_production ;;
+    *) echo "usage: bin/deploy-address <staging|production>" >&2; exit 1 ;;
+esac
+export WRANGLER_HIDE_BANNER=true
+# From an empty folder with only the worker, so nothing else of the project can go online.
+site=$(mktemp -d)
+trap 'rm -rf "$site"' EXIT
+cp cloudflare/address/_worker.js "$site/"
+wrangler pages deploy "$site" --project-name "$name" --branch main --commit-dirty=true
