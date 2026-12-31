@@ -55,7 +55,7 @@ export function FriendHeader({ profile: { friend, shares, counts, wished, shown 
                             key={key}
                             href={href}
                             aria-current={key === part ? 'page' : undefined}
-                            className="flex min-h-11 min-w-0 flex-1 items-center justify-center bg-background px-3 text-center text-sm font-medium focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-current aria-[current]:bg-primary aria-[current]:text-primary-foreground"
+                            className="flex min-h-11 min-w-0 flex-1 items-center justify-center bg-background px-2 sm:px-3 text-center text-sm font-medium focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-current aria-[current]:bg-primary aria-[current]:text-primary-foreground"
                         >
                             <span className="min-w-0 wrap-anywhere">{label}</span>
                         </Link>

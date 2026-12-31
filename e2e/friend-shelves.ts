@@ -1,37 +1,74 @@
-import { sql } from './friends-support';
+import type { Page } from '@playwright/test';
 
-/**
- * Puts whiskeys on someone's shelf without the pages for it, as they'd be after adding a sealed bottle, rating one or
- * choosing Wishlist. The last one is the newest. Each is a name, and the stars for one that's rated.
- */
-export function shelve(email: string, state: 'owned' | 'tasted' | 'wishlist', whiskeys: (string | [string, number])[]) {
-    for (const whiskey of whiskeys) {
-        const [name, stars] = typeof whiskey === 'string' ? [whiskey, null] : whiskey;
-        const values = { email, state, name };
-        const from = `from users, products where users.email = :'email' and products.name = :'name' and products.status = 'approved'`;
+import { anotherPhone, befriend, signUpWithUsername, sql, userId } from './friends-support';
+
+export interface OnShelf {
+    state?: 'owned' | 'tasted' | 'wishlist';
+    /** Sealed and open. Only for `owned`. */
+    bottles?: [number, number];
+    stars?: number;
+    flavors?: string[];
+}
+
+/** Straight into the test database: a shelf with every kind of whiskey would take the pages minutes. */
+export function putOnShelf(email: string, shelf: Record<string, OnShelf>) {
+    for (const [whiskey, { state, bottles = [1, 0], stars, flavors = [] }] of Object.entries(shelf)) {
+        const [sealed, open] = state === 'owned' ? bottles : [0, 0];
         sql(
-            `insert into shelf_entries (user_id, product_id, state, state_before_bottles, created_at, updated_at)
-            select users.id, products.id, :'state', case when :'state' = 'owned' then 'off_shelf' end, now(), now() ${from}`,
-            values,
+            `create temp table about as
+                select users.id as user_id, products.id as product_id from users, products
+                where email = :'email' and products.name = :'whiskey' and products.status = 'approved';
+            insert into shelf_entries (user_id, product_id, state, created_at, updated_at)
+                select user_id, product_id, :'state', now(), now() from about where :'state' <> '';
+            insert into bottles (user_id, product_id, status, created_at, updated_at)
+                select user_id, product_id, 'sealed', now(), now() from about, generate_series(1, :sealed);
+            insert into bottles (user_id, product_id, status, opened_on, created_at, updated_at)
+                select user_id, product_id, 'open', '2026-05-01', now(), now() from about, generate_series(1, :open);
+            with rated as (
+                insert into tastings (user_id, product_id, tasted_on, stars, created_at, updated_at)
+                select user_id, product_id, '2026-05-02', nullif(:'stars', '')::numeric, now(), now()
+                from about where :'stars' <> '' returning id
+            )
+            insert into tasting_flavor_tags (tasting_id, flavor_tag_id)
+                select rated.id, flavor_tags.id from rated, flavor_tags
+                where name = any(string_to_array(:'flavors', ','));`,
+            {
+                email,
+                whiskey,
+                state: state ?? '',
+                sealed: String(sealed),
+                open: String(open),
+                stars: stars === undefined ? '' : String(stars),
+                flavors: flavors.join(','),
+            },
         );
-        if (state === 'owned') {
-            sql(
-                `insert into bottles (user_id, product_id, status, created_at, updated_at)
-                select users.id, products.id, 'sealed', now(), now() ${from}`,
-                values,
-            );
-        }
-        if (stars !== null) {
-            sql(
-                `insert into tastings (user_id, product_id, tasted_on, stars, created_at, updated_at)
-                select users.id, products.id, '2026-05-01', :'stars', now(), now() ${from}`,
-                { ...values, stars: String(stars) },
-            );
-        }
     }
 }
 
-/** Approved whiskeys of the seeders. Not those of story-a-1-shelves, which counts who has them. */
+/** Someone new on `page`, with a new friend called Robin. */
+export async function withRobin(page: Page) {
+    const me = await signUpWithUsername(page);
+    const phone = await anotherPhone(page.context().browser()!);
+    const robin = await signUpWithUsername(phone);
+    await phone.context().close();
+    sql("update users set name = 'Robin Ashdown' where email = :'email'", { email: robin.email });
+    befriend(me.email, robin.email);
+
+    return { me: me.email, robin: robin.email, address: `/friends/${userId(robin.email)}` };
+}
+
+export function share(email: string, stash: boolean, wishlist: boolean) {
+    sql(
+        "update users set shares_stash = :'stash'::boolean, shares_wishlist = :'wishlist'::boolean where email = :'email'",
+        { email, stash: String(stash), wishlist: String(wishlist) },
+    );
+}
+
+/** The same for each of them. */
+export const each = (whiskeys: string[], shelf: OnShelf) =>
+    Object.fromEntries(whiskeys.map((whiskey) => [whiskey, shelf]));
+
+/** Enough for a full grid. Not the whiskeys of story-a-1-shelves, which counts who has them. */
 export const SOME = [
     'Paper Heron',
     'Paper Heron Small Batch',

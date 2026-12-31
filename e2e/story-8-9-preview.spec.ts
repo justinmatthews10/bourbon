@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-import { SOME, shelve } from './friend-shelves';
+import { putOnShelf, SOME } from './friend-shelves';
 import { signUpWithUsername, sql, userId } from './friends-support';
 import { collectConsoleErrors, expectAccessible, expectNoSidewaysScroll } from './support';
 
@@ -10,9 +10,12 @@ const tabs = (page: Page) => page.getByRole('navigation', { name: 'Sam’s shelf
 
 async function withShelf(page: Page) {
     const me = await signUpWithUsername(page);
-    shelve(me.email, 'owned', [[SOME[0], 4], SOME[1]]);
-    shelve(me.email, 'tasted', [SOME[2]]);
-    shelve(me.email, 'wishlist', [SOME[3]]);
+    putOnShelf(me.email, {
+        [SOME[0]]: { state: 'owned', stars: 4 },
+        [SOME[1]]: { state: 'owned' },
+        [SOME[2]]: { state: 'tasted' },
+        [SOME[3]]: { state: 'wishlist' },
+    });
     sql("update tastings set nose = 'My private words' where user_id = :'id'", { id: userId(me.email) });
 
     return me;

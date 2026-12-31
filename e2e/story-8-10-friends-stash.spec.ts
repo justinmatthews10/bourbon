@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
-import { SOME, shelve } from './friend-shelves';
-import { anotherPhone, befriend, signUpWithUsername, sql, userId } from './friends-support';
+import { each, putOnShelf, SOME, withRobin } from './friend-shelves';
+import { sql, userId } from './friends-support';
 import { collectConsoleErrors, expectAccessible, expectNoSidewaysScroll } from './support';
 
 const PHONE = { width: 390, height: 844 };
@@ -15,25 +15,27 @@ const view = (page: Page, name: 'Grid' | 'List') => page.getByRole('button', { n
 const sheet = (page: Page) => page.getByTestId('details-sheet');
 const docked = (page: Page) => page.getByTestId('details');
 
-/** Someone new on `page` with a friend Robin. Of `SOME`, Robin owns all but the last 2 and tasted those. */
-async function withRobin(page: Page) {
-    const me = await signUpWithUsername(page);
-    const other = await anotherPhone(page.context().browser()!);
-    const robin = await signUpWithUsername(other);
-    await other.context().close();
-    sql("update users set name = 'Robin Ashdown', shares_notes = true where email = :'email'", { email: robin.email });
-    befriend(robin.email, me.email);
-    shelve(robin.email, 'owned', [...SOME.slice(0, 10), [SOME[10], 4.5], SOME[11]]);
-    shelve(robin.email, 'tasted', [[SOME[12], 3], SOME[13]]);
+/** Of `SOME`, Robin owns all but the last 2 and tasted those. */
+async function withFullShelves(page: Page) {
+    const { me, robin, address: path } = await withRobin(page);
+    sql("update users set shares_notes = true where email = :'email'", { email: robin });
+    putOnShelf(robin, {
+        ...each(SOME.slice(0, 12), { state: 'owned' }),
+        [SOME[10]]: { state: 'owned', stars: 4.5, flavors: ['Caramel', 'Oak'] },
+        [SOME[12]]: { state: 'tasted', stars: 3 },
+        [SOME[13]]: { state: 'tasted' },
+    });
     sql("update tastings set palate = 'Huge oak, then caramel.' where user_id = :'id' and stars = 4.5", {
-        id: userId(robin.email),
+        id: userId(robin),
     });
     // I want 2 of what they own, own 1 myself, and tasted another.
-    shelve(me.email, 'wishlist', SOME.slice(0, 2));
-    shelve(me.email, 'owned', [[SOME[2], 3.5]]);
-    shelve(me.email, 'tasted', [SOME[3]]);
+    putOnShelf(me, {
+        ...each(SOME.slice(0, 2), { state: 'wishlist' }),
+        [SOME[2]]: { state: 'owned', stars: 3.5 },
+        [SOME[3]]: { state: 'tasted' },
+    });
 
-    return { me, robin, path: `/friends/${userId(robin.email)}` };
+    return { me, robin, path };
 }
 
 /** From the top of the page to the first bottle. */
@@ -50,7 +52,7 @@ async function firstBottle(page: Page, path: string, view: 'grid' | 'list') {
 
 test('story 8.10: the first bottle starts at most 30px lower than on my own stash', async ({ page }) => {
     await page.setViewportSize(PHONE);
-    const { path } = await withRobin(page);
+    const { path } = await withFullShelves(page);
     for (const view of ['grid', 'list'] as const) {
         const [mine, theirs] = [await firstBottle(page, '/shelf', view), await firstBottle(page, path, view)];
         expect(theirs - mine, `${view}: mine at ${mine}, theirs at ${theirs}`).toBeLessThanOrEqual(30);
@@ -59,7 +61,7 @@ test('story 8.10: the first bottle starts at most 30px lower than on my own stas
 
 test('story 8.10: marks and chips say what a friend’s bottles are to me', async ({ page }) => {
     await page.setViewportSize(PHONE);
-    const { path } = await withRobin(page);
+    const { path } = await withFullShelves(page);
     await page.goto(path);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Robin Ashdown');
     await expect(page.getByTestId('friend-line')).toHaveText(/^@t_\w+ · 12 owned · 2 tasted$/);
@@ -120,7 +122,7 @@ test('story 8.10: marks and chips say what a friend’s bottles are to me', asyn
 
 test('story 8.10: adding to my wishlist from the details keeps the place and the details', async ({ page }) => {
     await page.setViewportSize(PHONE);
-    const { me, path } = await withRobin(page);
+    const { me, path } = await withFullShelves(page);
     const wanted = SOME[10];
     await page.goto(`${path}?compare=new`);
     await view(page, 'Grid').click();
@@ -128,6 +130,7 @@ test('story 8.10: adding to my wishlist from the details keeps the place and the
     await slot(page, wanted).click();
     await expect(sheet(page).getByTestId('details-shelf')).toHaveText('Robin: 1 sealed');
     await expect(sheet(page)).toContainText('4.5 of 5 stars');
+    await expect(sheet(page).getByTestId('friend-flavors')).toHaveText('Caramel, Oak');
     await expect(sheet(page).getByTestId('friend-note')).toHaveText('Palate: “Huge oak, then caramel.”');
     await expect(sheet(page).getByTestId('your-side')).toHaveText('You: not on your shelf yet');
 
@@ -147,14 +150,14 @@ test('story 8.10: adding to my wishlist from the details keeps the place and the
     await expect(page.getByRole('button', { name: 'Filters' })).toBeFocused();
     expect(
         sql("select count(*) from shelf_entries where user_id = :'id' and state = 'wishlist'", {
-            id: userId(me.email),
+            id: userId(me),
         }),
     ).toBe('3');
 });
 
 test('story 8.10: the last one a chip leaves can be added, with its details still there', async ({ page }) => {
-    const { me, path } = await withRobin(page);
-    shelve(me.email, 'tasted', SOME.slice(4, 11));
+    const { me, path } = await withFullShelves(page);
+    putOnShelf(me, each(SOME.slice(4, 11), { state: 'tasted' }));
     await page.goto(`${path}?compare=new`);
     await view(page, 'Grid').click();
     await expect(slots(page)).toHaveCount(1);
@@ -173,7 +176,7 @@ test.afterEach(() => cleanUp());
 
 test('story 8.10: the details beside a friend’s bottles stay through a new order, chip and page', async ({ page }) => {
     await page.setViewportSize(DESKTOP);
-    const { robin, path } = await withRobin(page);
+    const { robin, path } = await withFullShelves(page);
     // More than one page of them.
     sql(
         `with made as (
@@ -186,7 +189,7 @@ test('story 8.10: the details beside a friend’s bottles stay through a new ord
         )
         insert into bottles (user_id, product_id, status, created_at, updated_at)
         select :'id', product_id, 'sealed', now() - interval '1 day', now() from kept`,
-        { id: userId(robin.email), tag: robin.username },
+        { id: userId(robin), tag: robin.replace(/\W/g, '') },
     );
     // Gone afterwards, so the catalog stays as small as other tests expect.
     cleanUp = () =>
@@ -194,7 +197,7 @@ test('story 8.10: the details beside a friend’s bottles stay through a new ord
             `delete from bottles where user_id = :'id';
             delete from shelf_entries where user_id = :'id';
             delete from products where name like 'Zpage ' || :'tag' || ' %'`,
-            { id: userId(robin.email), tag: robin.username },
+            { id: userId(robin), tag: robin.replace(/\W/g, '') },
         );
     await page.goto(path);
     await view(page, 'Grid').click();
@@ -219,20 +222,20 @@ test('story 8.10: the details beside a friend’s bottles stay through a new ord
     await expectKept();
 
     // What they stop sharing goes, from the details too.
-    sql("update users set shares_notes = false where email = :'email'", { email: robin.email });
+    sql("update users set shares_notes = false where email = :'email'", { email: robin });
     await page.getByRole('link', { name: 'Previous' }).click();
     await expect(slots(page)).toHaveCount(40);
     await expect(docked(page).getByRole('heading')).toHaveText(SOME[10]);
     await expect(docked(page).getByTestId('friend-note')).toHaveCount(0);
-    sql("update users set shares_stash = false where email = :'email'", { email: robin.email });
+    sql("update users set shares_stash = false where email = :'email'", { email: robin });
     await chip(page, 'new').click();
     await expect(page.getByTestId('kept-private')).toHaveText('Robin keeps their stash private.');
     await expect(page.getByRole('main')).not.toContainText(SOME[10]);
 });
 
 test('story 8.10: the list shows both ratings and what I have', async ({ page }) => {
-    const { me, path } = await withRobin(page);
-    shelve(me.email, 'tasted', [[SOME[10], 2]]);
+    const { me, path } = await withFullShelves(page);
+    putOnShelf(me, { [SOME[10]]: { state: 'tasted', stars: 2 } });
     await page.goto(path);
     const row = (name: string) => rows(page).filter({ has: page.getByRole('link', { name, exact: true }) });
     await expect(row(SOME[10]).getByTestId('my-rating')).toHaveText('Robin 4.5 of 5 stars');
@@ -250,7 +253,7 @@ test('story 8.10: chips and details work with the keyboard', async ({ page, brow
     // Safari reaches buttons with Option and Tab.
     const tab = browserName === 'webkit' ? 'Alt+Tab' : 'Tab';
     await page.setViewportSize(PHONE);
-    const { path } = await withRobin(page);
+    const { path } = await withFullShelves(page);
     await page.goto(path);
     await view(page, 'Grid').click();
     await chip(page, 'want').focus();
@@ -274,7 +277,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
         test.slow();
         const errors = collectConsoleErrors(page);
         await page.emulateMedia({ colorScheme });
-        const { path } = await withRobin(page);
+        const { path } = await withFullShelves(page);
         for (const size of [{ width: 320, height: 640 }, PHONE, DESKTOP]) {
             await page.setViewportSize(size);
             await page.goto(`${path}?compare=new`);

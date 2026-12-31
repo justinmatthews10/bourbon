@@ -9,7 +9,7 @@ export default function Privacy({ contact }: { contact: string | null }) {
     const { photos } = usePage().props;
 
     return (
-        <TextLayout title="Privacy" updated="December 30, 2026">
+        <TextLayout title="Privacy" updated="December 31, 2026">
             <p className="mt-4">
                 {name} is a personal project run by one person, not a company. “We” on this page means that person. This
                 page says what we keep about you, why, and how to get rid of it.
@@ -95,7 +95,7 @@ export default function Privacy({ contact }: { contact: string | null }) {
                     </li>
                     <li>
                         <strong className="font-medium">Your stash,</strong> unless you turn it off: the whiskeys you
-                        own or tasted, how many, your stars, and your flavors.
+                        own or tasted, how many, your stars and flavors, and stats made from those.
                     </li>
                     <li>
                         <strong className="font-medium">Your wishlist,</strong> unless you turn it off.
@@ -106,8 +106,8 @@ export default function Privacy({ contact }: { contact: string | null }) {
                     </li>
                     <li>
                         <strong className="font-medium">Your news</strong> from the last 90 days, from what you share:
-                        what you rated, how many bottles you added and what went on your wishlist, with the day you
-                        entered it. A rating also shows the day you tasted it, if that was another day.
+                        which whiskeys you rated or added and what went on your wishlist, with the day you entered it. A
+                        rating also shows the day you tasted it, if that was another day.
                     </li>
                     <li>
                         <strong className="font-medium">Never:</strong> prices, your own value for a bottle, stores,
@@ -121,9 +121,9 @@ export default function Privacy({ contact }: { contact: string | null }) {
                     username, but not your name or email. Whoever you ask to be friends sees your name and username.
                 </p>
                 <p>
-                    You choose what friends see on your profile page. Turning something off, removing a friend or
-                    blocking someone counts from the next page they open. We don't tell people that you declined,
-                    removed or blocked them.
+                    You choose what friends see on the page “What friends see”, under Friends. Turning something off,
+                    removing a friend or blocking someone counts from the next page they open. We don't tell people that
+                    you declined, removed or blocked them.
                 </p>
             </Section>
 
@@ -175,8 +175,9 @@ export default function Privacy({ contact }: { contact: string | null }) {
                         bottles, ratings and notes. Your username and friends aren't in them.
                     </li>
                     <li>
-                        <strong className="font-medium">Change:</strong> you can change your name, your username and
-                        what friends see on your profile page. To change your email or date of birth, write to us.
+                        <strong className="font-medium">Change:</strong> you can change your name on your profile page,
+                        and your username and what friends see under Friends. To change your email or date of birth,
+                        write to us.
                     </li>
                     <li>
                         <strong className="font-medium">Delete:</strong> your profile page has “Delete account”. It
