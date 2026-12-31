@@ -13,9 +13,6 @@ import type { FriendStats, StatsProps } from '@/types/friends';
 /** With fewer whiskeys there's nothing to tell from them yet. */
 const ENOUGH = 3;
 
-/** The server sends no more flavors and distilleries than this. */
-const MOST_BARS = 8;
-
 interface Bar {
     name: string;
     detail?: ReactNode;
@@ -36,7 +33,17 @@ function Bars({ name, bars }: { name: string; bars: Bar[] }) {
     );
 }
 
-function Charts({ stats: { flavors, styles, rarities, distilleries } }: { stats: FriendStats }) {
+function Note({ children }: { children: ReactNode }) {
+    return (
+        <p data-testid="note" className="text-sm text-muted-foreground">
+            {children}
+        </p>
+    );
+}
+
+function Charts({ stats }: { stats: FriendStats }) {
+    const { flavors, more_flavors: moreFlavors, styles, rarities } = stats;
+    const { distilleries, more_distilleries: moreDistilleries, bought_in: boughtIn } = stats;
     const namedStyles = styles
         .map(({ style, whiskeys }) => ({ name: styleNames[style], whiskeys }))
         .sort((one, other) => other.whiskeys - one.whiskeys || one.name.localeCompare(other.name, 'en-US'));
@@ -47,19 +54,18 @@ function Charts({ stats: { flavors, styles, rarities, distilleries } }: { stats:
             whiskeys: rarities[place],
         }))
         .filter(({ whiskeys }) => whiskeys > 0);
+    const makers =
+        boughtIn === null ? distilleries : [...distilleries, { name: 'Bought in or undisclosed', whiskeys: boughtIn }];
 
     return (
         <div className="mt-4 grid gap-4 lg:grid-cols-2">
-            <Card
-                id="flavors"
-                title="Flavors they rate highest"
-                subtitle={`Whiskeys with 4 stars or more${flavors.length === MOST_BARS ? `, first ${MOST_BARS} flavors` : ''}`}
-            >
+            <Card id="flavors" title="Flavors they rate highest" subtitle="Whiskeys with 4 stars or more">
                 {flavors.length > 0 ? (
                     <Bars name="Whiskeys by flavor" bars={flavors} />
                 ) : (
                     <p data-testid="empty">No flavors on those yet.</p>
                 )}
+                {moreFlavors > 0 && <Note>And {count(moreFlavors, 'more flavor')}.</Note>}
             </Card>
             <Card id="styles" title="Styles" subtitle="A whiskey can be in several">
                 <Bars name="Whiskeys by style" bars={namedStyles} />
@@ -67,12 +73,12 @@ function Charts({ stats: { flavors, styles, rarities, distilleries } }: { stats:
             <Card id="rarity" title="Rarity">
                 <Bars name="Whiskeys by rarity" bars={namedRarities} />
             </Card>
-            <Card
-                id="distilleries"
-                title="Distilleries"
-                subtitle={distilleries.length === MOST_BARS ? `The first ${MOST_BARS}` : undefined}
-            >
-                <Bars name="Whiskeys by distillery" bars={distilleries} />
+            <Card id="distilleries" title="Distilleries">
+                <Bars name="Whiskeys by distillery" bars={makers} />
+                {moreDistilleries > 0 && (
+                    <Note>And {count(moreDistilleries, 'more distillery', 'more distilleries')}.</Note>
+                )}
+                {boughtIn !== null && <Note>Not ranked: bought in or undisclosed.</Note>}
             </Card>
         </div>
     );

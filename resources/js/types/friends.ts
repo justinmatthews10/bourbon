@@ -182,11 +182,17 @@ export interface TogetherProps {
 export interface FriendStats {
     /** Of whiskeys whose latest rating is 4 stars or more: the flavors of that rating. The most used first. */
     flavors: { name: string; whiskeys: number }[];
+    /** How many flavors didn't fit. */
+    more_flavors: number;
     /** A whiskey with several styles counts in each. */
     styles: { style: Style; whiskeys: number }[];
     /** Common, Uncommon, Rare, Epic, Legendary. */
     rarities: [number, number, number, number, number];
     distilleries: { name: string; whiskeys: number }[];
+    /** How many distilleries didn't fit. */
+    more_distilleries: number;
+    /** Whiskeys that were bought in, or whose maker isn't known. Not ranked. `null` without any. */
+    bought_in: number | null;
 }
 
 /** `/friends/{friend}/stats` (story 8.12) */
